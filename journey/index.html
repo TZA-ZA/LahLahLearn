@@ -1302,22 +1302,31 @@ function lawnTex(){const S2=1024,t=canvasTex(S2,S2,x=>{x.fillStyle='#e4ebdc';x.f
  for(let i=0;i<70;i++){const px=Math.random()*S2,py=Math.random()*S2;x.fillStyle=Math.random()<.6?'rgba(255,255,250,.9)':'rgba(255,225,90,.9)';x.beginPath();x.arc(px,py,1.4,0,TAU);x.fill()};
  /* a small plain corner, used for the beach and sea floor so no blades show there */x.fillStyle='#ece9e2';x.fillRect(0,0,20,20)});
  t.wrapS=t.wrapT=T.RepeatWrapping;try{if(typeof renderer!=='undefined'&&renderer)t.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy())}catch(e){}return t}
+/* colours the top of an island. With grass off a grassy island is one clean, smooth lawn colour with only a very soft
+   change across it; with grass on the ground under the blades is darker so the gaps do not show */
+function groundPaint(e){const{m,Z,r}=e,geo=m.geometry,pos=geo.attributes.position,col=geo.attributes.color.array,n=pos.count,cA=new T.Color(),cB=new T.Color(),cw=new T.Color('#b9a883'),cd=new T.Color('#6f9c9a');
+ const on=Z.grass&&grassOn(),plain=Z.grass&&!on,G=new T.Color(Z.ground),E=new T.Color(Z.edge),Sd=new T.Color(Z.sand);
+ if(on)G.lerp(new T.Color(Z.grass),.55).lerp(new T.Color('#5b5a2e'),.18).multiplyScalar(.6);else if(plain)G.lerp(new T.Color(Z.grass),.45);
+ for(let v=0;v<n;v++){const x=pos.getX(v),y=pos.getY(v),z=pos.getZ(v),d=Math.hypot(x,z);
+  if(y>-.01&&d<=r-1.2){cA.copy(G);const wx=x+Z.c[0],wz=z+Z.c[1],nz=Math.sin(wx*.13+Math.cos(wz*.09)*2)*Math.cos(wz*.11-wx*.05);
+   if(plain)cA.multiplyScalar(1+nz*.025);else{cA.multiplyScalar(1+nz*.07+e.jit[v]*.03);if(nz>.4)cA.offsetHSL(-.015,.03,.01)}}
+  else if(y>-.01){cA.copy(G).lerp(E,smooth(r-1.2,r,d))}
+  else if(y>-1.4){cA.copy(Sd).lerp(cw,smooth(-.3,-1.4,y)*.35)}
+  else{cA.copy(Sd).lerp(cw,.5);cB.copy(cd);cA.lerp(cB,smooth(-1.4,-5,y))}
+  col[v*3]=cA.r;col[v*3+1]=cA.g;col[v*3+2]=cA.b}
+ geo.attributes.color.needsUpdate=true;const mat=Array.isArray(m.material)?m.material[0]:m.material,want=plain?null:e.tex;if(mat.map!==want){mat.map=want;mat.needsUpdate=true}}
+function groundRepaint(){(W.grounds||[]).forEach(e=>{try{groundPaint(e)}catch(_){}})}
 function buildIslands(){
- const tex=detailTex(),lawn=GFX()==='low'?null:lawnTex(),cA=new T.Color(),cB=new T.Color(),cw=new T.Color('#b9a883'),cd=new T.Color('#6f9c9a');
+ const tex=detailTex(),cA=new T.Color(),cB=new T.Color(),cw=new T.Color('#b9a883'),cd=new T.Color('#6f9c9a');
  ZONES.forEach((Z,i)=>{
   const sh=Z.deep>4?16:30,r=Z.r,ds=[0,r*.06,r*.13,r*.2,r*.28,r*.36,r*.44,r*.52,r*.6,r*.68,r*.76,r*.84,r*.92,r-1.2,r-.5,r,r+.5,r+1,r+1.6,r+2.3,r+3.1,r+3.8,r+4.5];[.2,.4,.6,.8,1].forEach(f=>ds.push(r+4.5+sh*f));ds.push(r+4.5+sh+5,r+4.5+sh+10,r+4.5+sh+12);
   const pts=ds.map((d,k)=>new T.Vector2(Math.max(.01,d),k===ds.length-1?-6.4:hIsl(Z.c[0]+d,Z.c[1],Z))).reverse();
   const geo=new T.LatheGeometry(pts,i===3?120:160),pos=geo.attributes.position,n=pos.count,col=new Float32Array(n*3),uv=new Float32Array(n*2);
   /* under a lawn the soil reads darker and greener, so the blades blend into it */
-  const G=new T.Color(Z.ground),E=new T.Color(Z.edge),Sd=new T.Color(Z.sand),lw=Z.grass&&lawn;if(Z.grass&&(S.settings.grass||'off')!=='off')G.lerp(new T.Color(Z.grass),.55).lerp(new T.Color('#5b5a2e'),.18).multiplyScalar(.6);else if(lw)G.lerp(new T.Color(Z.grass),.35).multiplyScalar(1.22);
-  for(let v=0;v<n;v++){const x=pos.getX(v),y=pos.getY(v),z=pos.getZ(v),d=Math.hypot(x,z);
-   if(y>-.01&&d<=r-1.2){cA.copy(G);const wx=x+Z.c[0],wz=z+Z.c[1],nz=Math.sin(wx*.13+Math.cos(wz*.09)*2)*Math.cos(wz*.11-wx*.05),j=1+nz*.07+(Math.random()-.5)*.03;cA.multiplyScalar(j);if(nz>.4)cA.offsetHSL(-.015,.03,.01)}
-   else if(y>-.01){cA.copy(G).lerp(E,smooth(r-1.2,r,d))}
-   else if(y>-1.4){cA.copy(Sd).lerp(cw,smooth(-.3,-1.4,y)*.35)}
-   else{cA.copy(Sd).lerp(cw,.5);cB.copy(cd);cA.lerp(cB,smooth(-1.4,-5,y))}
-   col[v*3]=cA.r;col[v*3+1]=cA.g;col[v*3+2]=cA.b;const us=lw?.16:.11;if(lw&&(d>r+.4||y<-.05)){uv[v*2]=.0098;uv[v*2+1]=.9902}else{uv[v*2]=(x+Z.c[0])*us;uv[v*2+1]=(z+Z.c[1])*us}}
+  for(let v=0;v<n;v++){const x=pos.getX(v),z=pos.getZ(v);uv[v*2]=(x+Z.c[0])*.11;uv[v*2+1]=(z+Z.c[1])*.11}
   geo.setAttribute('color',new T.BufferAttribute(col,3));geo.setAttribute('uv',new T.BufferAttribute(uv,2));
-  const m=add(geo,causticMat(lam(0xffffff,{vertexColors:true,map:lw?lawn:tex})),Z.c[0],0,Z.c[1]);m.receiveShadow=true;
+  const m=add(geo,causticMat(lam(0xffffff,{vertexColors:true,map:tex})),Z.c[0],0,Z.c[1]);m.receiveShadow=true;
+  const gEnt={m,Z,r,tex,jit:Array.from({length:n},()=>Math.random()-.5)};(W.grounds||(W.grounds=[])).push(gEnt);groundPaint(gEnt);
  });
 }
 
@@ -2141,7 +2150,7 @@ function grassInit(){
   GR.mat.uniforms.uBl.value=bl}}
 function buildGrass(){
  grassClear();if(!grassOn())return;grassInit();FX.grass=GR.chunks;
- const q=GFX(),gs=S.settings.grass||'off';GR.dens=(q==='high'?130:60)*(gs==='light'?.35:1);GR.far=q==='high'?34:24;GR.mat.uniforms.uFar.value=GR.far;
+ const q=GFX(),gs=S.settings.grass||'off';GR.dens=(q==='high'?52:26)*(gs==='light'?.4:1);GR.far=q==='high'?28:20;GR.mat.uniforms.uFar.value=GR.far;
  const C=8;ZONES.forEach((Z,zi)=>{if(!Z.grass)return;const r=Z.r-.9,n=Math.ceil(r/C);
   for(let a=-n;a<n;a++)for(let b=-n;b<n;b++){const x0=Z.c[0]+a*C,z0=Z.c[1]+b*C,cx=x0+C/2,cz=z0+C/2;
    const nx=Math.max(x0,Math.min(Z.c[0],x0+C)),nz=Math.max(z0,Math.min(Z.c[1],z0+C));if(Math.hypot(nx-Z.c[0],nz-Z.c[1])>r)continue;
@@ -2160,8 +2169,8 @@ function grassChunk(ch){
   /* clumps: a slow wave for tall and short areas, a faster one for tufts, and a third for drier patches */
   const n1=Math.sin(x*.21+Math.cos(z*.17)*1.8)*Math.cos(z*.19-x*.07),n2=Math.sin(x*1.3+z*.9)*Math.sin(z*1.1-x*.6),n3=Math.sin(x*.09-z*.06+1.7)*Math.cos(z*.08+x*.05);
   const tall=Math.max(0,Math.min(1,(n1+.4)/.9)),tuft=n2*.5+.5,dry=Math.max(0,n3-.25)*1.6;
-  if(Math.random()>.55+.45*tall)continue;
-  const h=(.16+tall*.34+tuft*.12+Math.pow(Math.random(),2)*.22)*(.45+.55*v);
+  if(Math.random()>.25+.6*tall)continue;
+  const h=(.1+tall*.22+tuft*.07+Math.pow(Math.random(),2)*.12)*(.45+.55*v);
   P.push(x,z,Math.random()*TAU,h);V.push(.022+Math.random()*.022+tall*.008,(Math.random()-.5)*.55,Math.random(),Math.random());
   let k=Math.floor(Math.pow(Math.random(),1.3)*5+tall*1.2+dry*3);k=Math.max(0,Math.min(pal.length-1,k));if(Math.random()<.04+dry*.15)k=pal.length-1-Math.floor(Math.random()*2);
   tmp.copy(pal[k]);if(lilac)tmp.lerp(base,.75);else tmp.lerp(base,.18);tmp.offsetHSL((Math.random()-.5)*.02,(Math.random()-.5)*.06,(Math.random()-.5)*.05);Cc.push(tmp.r,tmp.g,tmp.b)}
@@ -3799,8 +3808,8 @@ function openSettings(){closeDrawer();const p=$('#setp');if(!p.hidden){p.hidden=
  p.innerHTML=`<button id="sMode">${I(MODE_ART[modeKey()][1])} Play style<b>${MODE().name}${Object.keys(S.settings.adj||{}).length?' *':''}</b></button><button id="sAdj">${I('sliders')} Change things<b>…</b></button><button id="sTod">${I(TOD_IC[td[0]])} Time of day<b>${td[1]}</b></button>`+row('music','note','Music')+row('sfx','speaker','Sounds')+row('voice','talk','Read aloud')+`<button id="sGfx">${I('picture')} Graphics<b>${GFX_N[S.settings.gfx]||'Auto'}</b></button><button id="sGrass">${I('leaf')} Grass<b>${modeKey()==='simple'?'Off':({full:'Full',light:'Light',off:'Off'})[S.settings.grass||'off']}</b></button><button id="sReset">${I('redo')} Start over<b>…</b></button>`;p.hidden=false;
  $$('#setp [data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;S.settings[k]=S.settings[k]?0:1;save();setVol();if(k==='voice'&&!S.settings.voice&&window.speechSynthesis)speechSynthesis.cancel();p.hidden=true;openSettings()});
  $('#sMode').onclick=()=>{p.hidden=true;enqueue(d=>pickMode(d))};$('#sAdj').onclick=()=>{p.hidden=true;enqueue(d=>openAdjust(d))};$('#sTod').onclick=()=>{cycleTod();p.hidden=true;openSettings()};
- $('#sGrass').onclick=()=>{const o=['full','light','off'],i=o.indexOf(S.settings.grass||'off');S.settings.grass=o[(i+1)%3];save();grassClear();if(grassOn())buildGrass();p.hidden=true;openSettings()};
- $('#sGfx').onclick=()=>{const o=['auto','low','med','high'],i=o.indexOf(S.settings.gfx);S.settings.gfx=o[(i+1)%4];save();grassClear();applyMagic();p.hidden=true;openSettings()};
+ $('#sGrass').onclick=()=>{const o=['full','light','off'],i=o.indexOf(S.settings.grass||'off');S.settings.grass=o[(i+1)%3];save();grassClear();if(grassOn())buildGrass();groundRepaint();p.hidden=true;openSettings()};
+ $('#sGfx').onclick=()=>{const o=['auto','low','med','high'],i=o.indexOf(S.settings.gfx);S.settings.gfx=o[(i+1)%4];save();grassClear();applyMagic();groundRepaint();p.hidden=true;openSettings()};
  let arm=false;$('#sReset').onclick=e=>{if(!arm){arm=true;e.currentTarget.innerHTML='Tap again to erase progress<b>!</b>';return}lsSet(SAVE_KEY,'');S=freshState();lsSet(SAVE_KEY,JSON.stringify(S));location.reload()}}
 
 /* ================= play styles ================= */
@@ -3811,7 +3820,7 @@ function pickMode(done){
  speak('How do you like to play? '+Object.values(MODES).map(m=>m.name).join(', ')+'.');
  $$('#ov [data-m]').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);hideOv();toast(MODE().name+': '+MODE().kid);speak(MODE().name+'. '+MODE().kid);done&&done()});
  $('#mAdj').onclick=()=>{S.settings.picked=1;save();hideOv();openAdjust(done)}}
-function setMode(k){S.settings.mode=k;S.settings.picked=1;S.settings.adj={};MV++;save();applyMode();emit('mode',{mode:k});try{if(grassOn()!==!!(FX.grass&&FX.grass.length)){grassClear();if(grassOn())buildGrass()}}catch(e){}}
+function setMode(k){S.settings.mode=k;S.settings.picked=1;S.settings.adj={};MV++;save();applyMode();emit('mode',{mode:k});try{if(grassOn()!==!!(FX.grass&&FX.grass.length)){grassClear();if(grassOn())buildGrass();groundRepaint()}}catch(e){}}
 /* every part of a play style can be turned up or down, with pictures for each choice */
 const KNOBS=[
  ['words','open','Words','Pictures only, or words too',[['None','picture'],['A few','talk'],['All','book']]],
