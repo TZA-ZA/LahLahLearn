@@ -3914,6 +3914,20 @@ function pipTaskQ(mode,hard,L,prev){
   else{const a=R(5),b=R(5),c=R(9);q=Math.random()<.5?{txt:`Try this two-step one: ${a} × ${b}, then add ${c}. What do you get?`,num:a*b+c}:{txt:`Pip has ${a*b} apples and shares them with ${b} friends. How many does each friend get?`,num:a}}
   PIPCHAT.lq=Object.assign(prev||{},q,{mode});return q.txt;
 }
+/* Pip can work some things out itself even without the AI: sums, spelling and first letters */
+const PNUM={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,lapan:8,sembilan:9,sepuluh:10};
+function pipMath(s){const n=w=>w==null?NaN:/^\d+$/.test(w)?+w:PNUM[w]??NaN;
+ const s2=s.replace(/what('?s| is)|how much is|berapa/g,''),m=/(\d+|[a-z]+)\s*(\+|plus|add|and|tambah|-|minus|take away|tolak|x|\*|×|times|multiplied by|darab|÷|\/|divided by|bahagi)\s*(\d+|[a-z]+)/.exec(s2);if(!m)return null;
+ const a=n(m[1]),b=n(m[3]);if(isNaN(a)||isNaN(b)||a>1000||b>1000)return null;const op=m[2];let r,sym,how;
+ if(/\+|plus|add|and|tambah/.test(op)){r=a+b;sym='+';how=a+b<=20?`Start at ${a} and count on ${b}: ${Array.from({length:b},(_,i)=>a+i+1).join(', ')}.`:`Add the tens, then the ones.`}
+ else if(/-|minus|take away|tolak/.test(op)){r=a-b;sym='−';how=a>=b&&a<=20?`Start with ${a} and take away ${b}, counting back: ${Array.from({length:b},(_,i)=>a-i-1).join(', ')}.`:''}
+ else if(/x|\*|×|times|multipl|darab/.test(op)){r=a*b;sym='×';how=b<=6&&a<=12?`That is ${b} groups of ${a}: ${Array.from({length:b},(_,i)=>a*(i+1)).join(', ')}.`:''}
+ else{if(b===0)return"We can't share into zero groups! Try another number.";r=a/b;sym='÷';how=Number.isInteger(r)?`Share ${a} into ${b} equal groups. Each group gets ${r}.`:''}
+ if(op==='and'&&!/\b(add|plus|together|altogether)\b/.test(s)&&!/^\s*(\d|[a-z]+\s+and\s+[a-z0-9]+\s*\??\s*$)/.test(s2))return null;
+ const rs=Number.isInteger(r)?r:Math.round(r*100)/100;return`${a} ${sym} ${b} = ${rs}. ${how} Want to try one yourself?`.replace(/\s+/g,' ')}
+function pipWord(s){let m=/how (do you|do i|to|can i) spell (\w+)/.exec(s)||/\bspell (\w+)$/.exec(s);if(m){const w=(m[2]||m[1]).toLowerCase();if(w.length>12)return null;return`${w.toUpperCase().split('').join('-')}. ${w[0].toUpperCase()+w.slice(1)}! Say each sound slowly: ${w.split('').join(', ')}.`}
+ m=/what (letter|sound) does (an? )?(\w+) (start|begin)s? with/.exec(s);if(m){const w=m[3],l=w[0].toLowerCase();return`${w[0].toUpperCase()+w.slice(1)} starts with ${l.toUpperCase()}. ${l.toUpperCase()} says ${LSN2[l]||l}. Can you think of another word that starts with ${l.toUpperCase()}?`}
+ return null}
 function pipScripted(t,mode,failed){
   if(PIP_TASKS[mode]){const r=pipTaskLocal(t,mode);if(r)return r}
   const s=(t||'').toLowerCase();
@@ -3923,6 +3937,7 @@ function pipScripted(t,mode,failed){
     const f=["I think I understand a little! Can you tell me why that happens?","Thank you for teaching me! What part comes next?","That makes sense so far. Can you explain it in an even simpler way?","I'm listening carefully. What is the most important part?"];
     return pre+f[Math.floor(Math.random()*f.length)];
   }
+  {const mx=pipMath(s)||pipWord(s);if(mx)return pre+mx}
   for(const[re,replies]of PIP_TOPICS)if(re.test(s)){const r=replies[Math.floor(Math.random()*replies.length)];return pre+(typeof r==='function'?r():r)}
   const g=["That's a good question! Let's think about it together, one small step at a time.","I like how you're thinking about this. Can you tell me a bit more?","Let's look at it again, nice and slow.","You're doing great. Want to go over it once more, together?"];
   return pre+g[Math.floor(Math.random()*g.length)];
@@ -4154,7 +4169,8 @@ function moodOf(t){t=String(t||'');const l=t.toLowerCase();
 let sayMood=null,sayQ=null;
 /* stories are read slower and softer than everyday talk */
 const storyVoice=()=>{try{return (cur==='learn'&&/^(story|make-story|grow-emo|read|world)/.test(curArg||''))||(typeof PIPCHAT!=='undefined'&&PIPCHAT.task==='story')}catch(e){return false}};
-const sayVol=()=>storyVoice()?.55:1,sayPace=()=>storyVoice()?.8:1;
+/* Pip's chat voice is softer than lesson prompts so it never sounds loud */
+const sayVol=()=>storyVoice()?.55:pipTalk?.6:.85,sayPace=()=>storyVoice()?.8:1;
 function sayChain(parts){sayQ={parts,i:0};const step=()=>{if(!sayQ||sayQ.parts!==parts)return;if(sayQ.i>=parts.length){sayQ=null;sayMood=null;pipTalk=0;return}const t=parts[sayQ.i++];sayMood=MOODS[moodOf(t)];sayNext=()=>setTimeout(step,moodOf(t)==='calm'?420:220);if(!say(t)){sayNext=null;sayQ=null;sayMood=null;pipTalk=0}};step()}
 let sayNext=null;function sayEnded(){const f=sayNext;sayNext=null;pipTalk=0;if(f)f()}
 function pipSay(text){const t=speakable(String(text||''));if(!t)return;pipTalk=1;const parts=t.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[t];sayChain(parts.map(x=>x.trim()).filter(Boolean))}
@@ -4664,7 +4680,7 @@ function hear(text){text=String(text||'').replace(/<[^>]+>/g,' ').replace(/_{2,}
   if(!('speechSynthesis' in window)&&!window.Audio){toast(tr('Your device cannot read aloud here.'));return false}
   stopSay();sayForceUntil=Date.now()+text.length*120+6000;try{speechSynthesis.resume()}catch(e){}const t0=Date.now(),id0=sayId;pipSay(text);
   /* watchdog: if nothing has started playing after a moment, read it with the plainest device voice, and say so if even that fails */
-  clearTimeout(hear.t);hear.t=setTimeout(()=>{if(sayStarted>=t0||sayId!==id0)return;try{stopSay();const u=new SpeechSynthesisUtterance(speakable(text));u.lang='en-US';u.rate=.95;u.volume=1;u.onstart=()=>{sayStarted=Date.now()};speechSynthesis.speak(u);
+  clearTimeout(hear.t);hear.t=setTimeout(()=>{if(sayStarted>=t0||sayId!==id0)return;try{stopSay();const u=new SpeechSynthesisUtterance(speakable(text));u.lang='en-US';u.rate=.95;u.volume=sayVol();u.onstart=()=>{sayStarted=Date.now()};speechSynthesis.speak(u);
     setTimeout(()=>{if(sayStarted<t0)toast(tr('No sound came out. Please check the volume, or pick a voice in Settings.'))},2500)}catch(e){toast(tr('Your device cannot read aloud here.'))}},1600);return true}
 let sayStarted=0;
 function say(text){
@@ -7555,6 +7571,10 @@ function pixify(root){if(!root||!pixSeg)return;const tw=document.createTreeWalke
   parts.forEach(g=>{const f=PIX[g]||PIX[g.replace(/️/g,'')];if(f){if(buf){fr.appendChild(document.createTextNode(buf));buf=''}const im=document.createElement('img');im.className='pix';im.onerror=()=>{try{im.replaceWith(document.createTextNode(g))}catch(e){}};im.src='assets/pics/'+f+'.webp';im.alt='';im.draggable=false;im.decoding='async';fr.appendChild(im)}else buf+=g});if(buf)fr.appendChild(document.createTextNode(buf));n.parentNode.replaceChild(fr,n)})}
 const PIX_ROUTES=/^(learn|lesson|signs|world|explore-|study)/;
 let pixMO=null;function pixWatch(){const pg=document.getElementById('page');if(!pg||pixMO)return;let q=false;pixMO=new MutationObserver(()=>{if(q||!PIX_ROUTES.test(cur||''))return;q=true;requestAnimationFrame(()=>{q=false;try{pixify(pg)}catch(e){}})});pixMO.observe(pg,{childList:true,subtree:true,characterData:true})}
+/* the sound each letter makes, written so a voice can say it (b says buh, s says sss) */
+const LSN2={a:'aah',b:'buh',c:'kuh',d:'duh',e:'eh',f:'fff',g:'guh',h:'hhh',i:'ih',j:'juh',k:'kuh',l:'lll',m:'mmm',n:'nnn',o:'oh',p:'puh',q:'kwuh',r:'rrr',s:'sss',t:'tuh',u:'uh',v:'vvv',w:'wuh',x:'ks',y:'yuh',z:'zzz'};
+/* tapping the big letter in a lesson says its sound */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.bigword');if(!b)return;const m=/^\s*([A-Z]) ([a-z])\s*$/.exec(b.textContent||'');if(m&&LSN2[m[2]])try{hear(m[1]+' says '+LSN2[m[2]]+'.')}catch(_){}});
 function askQ(box,q,{head='',onDone,explain=true}){
   const t0=performance.now(),tone=P.tone||'gentle';let done=false,hinted=false;
   box.innerHTML=`${head}<h2 class="qtext" id="qp">${esc(q.prompt)}</h2><div class="abv">${q.vis}</div>
@@ -7643,7 +7663,7 @@ const CBANK={
    if(r<.75){const i=Math.floor(Math.random()*24),L=CABC[i],N=CABC[i+1];return CQ(`What comes after ${L}?`,`<span class="bigword">${L} → ?</span>`,N,shuffle(CABC.filter(x=>x!==N&&x!==L)).slice(0,2),`What letter comes after ${L}?`)}
    const L=pick(CABC);return CQ('Which one is a letter?','',L,[String(1+Math.floor(Math.random()*9)),pick(['★','●','▲','♥'])],'Which one is a letter?')},
  sounds:()=>{const[w,e]=pick(CW),others=shuffle(CW.filter(x=>x[0][0]!==w[0])).slice(0,2);
-   return CQ(`Which one starts with ${w[0].toUpperCase()}?`,`<span class="bigword">${w[0].toUpperCase()} ${w[0]}</span>`,e,others.map(x=>x[1]),`Which picture starts with the letter ${w[0].toUpperCase()}?`,'read','emoji')},
+   return CQ(`Which one starts with ${w[0].toUpperCase()}?`,`<span class="bigword">${w[0].toUpperCase()} ${w[0]}</span>`,e,others.map(x=>x[1]),`${w[0].toUpperCase()} says ${LSN2[w[0]]||w[0]}. Which picture starts with ${w[0].toUpperCase()}, ${LSN2[w[0]]||w[0]}?`,'read','emoji')},
  words:()=>{const[w,e]=pick(CW),others=shuffle(CW.filter(x=>x[0]!==w)).slice(0,2).map(x=>x[0]);
    return Math.random()<.6?CQ('Which word is this?',cqPic(e,w),w,others,'Which word matches the picture?'):CQ(`Find the word "${w}"`,'',w,others,`Find the word ${w}.`)},
  count:()=>{const n=1+Math.floor(Math.random()*10),e=pick(['🍎','⭐','🐟','🎈','🌸','🚗']),w=shuffle([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,2);
@@ -8429,7 +8449,7 @@ function hdFace(mood,size){
 }
 const ABCW=[['apple','🍎'],['ball','⚽'],['cat','🐱'],['dog','🐶'],['elephant','🐘'],['fish','🐟'],['grapes','🍇'],['house','🏠'],['ice cream','🍦'],['juice','🧃'],['kite','🪁'],['lion','🦁'],['moon','🌙'],['nest','🪺'],['orange','🍊'],['pig','🐷'],['queen','👑'],['rainbow','🌈'],['sun','☀️'],['tree','🌳'],['umbrella','☂️'],['van','🚐'],['whale','🐳'],['xylophone','🎶'],['yo-yo','🪀'],['zebra','🦓']];
 const DISC={
- abc:{n:'Letters',d:'Say each letter and its word.',c:'--coral',ic:'abc',go:'learn-read',items:()=>ABCW.map(([w,e],i)=>{const L=String.fromCharCode(65+i),l=L.toLowerCase();return{k:L,big:L+l,art:e,label:w[0].toUpperCase()+w.slice(1),sub:L+' for '+w[0].toUpperCase()+w.slice(1)+'.',say:L+' for '+w+'.',hi:w,L,snd:LSND[l],sign:FSP[l],sid:'L-'+l}})},
+ abc:{n:'Letters',d:'Say each letter and its word.',c:'--coral',ic:'abc',go:'learn-read',items:()=>ABCW.map(([w,e],i)=>{const L=String.fromCharCode(65+i),l=L.toLowerCase();return{k:L,big:L+l,art:e,label:w[0].toUpperCase()+w.slice(1),sub:L+' for '+w[0].toUpperCase()+w.slice(1)+'.',say:L+' for '+w+'.',hi:w,L,snd:LSN2[l],sign:FSP[l],sid:'L-'+l}})},
  num:{n:'Numbers',d:'Count from 1 to 20.',c:'--sun',ic:'hash',go:'learn-num',items:()=>Array.from({length:20},(_,i)=>{const n=i+1,e=['🍎','⭐','🐟','🌸','🎈'][i%5];return{k:String(n),big:String(n),count:n,emoji:e,label:NUMW[n][0].toUpperCase()+NUMW[n].slice(1),sub:'Tap each one to count.',say:NUMW[n]+'.'}})},
  col:{n:'Colours',d:'Find colours all around you.',c:'--brand2',ic:'palette',go:'learn-pat',items:()=>[['Red','#e0463c',[['🍎','apple'],['🍓','strawberry'],['🚒','fire truck'],['🌹','rose']]],['Blue','#3f86d8',[['🐳','whale'],['🌊','sea'],['🫐','blueberries'],['🦋','butterfly']]],['Yellow','#f5c842',[['🍌','banana'],['⭐','star'],['🌻','sunflower'],['🐥','chick']]],['Green','#4fae62',[['🐸','frog'],['🥦','broccoli'],['🌳','tree'],['🐢','turtle']]],['Orange','#f28c28',[['🍊','orange'],['🥕','carrot'],['🎃','pumpkin'],['🦊','fox']]],['Purple','#8a5fd0',[['🍇','grapes'],['🍆','aubergine'],['☂️','umbrella'],['🔮','crystal ball']]],['Pink','#f48fb8',[['🌸','flower'],['🐷','pig'],['🍭','lollipop'],['🦩','flamingo']]],['Brown','#8a5a3a',[['🐻','bear'],['🍫','chocolate'],['🪵','log'],['🥔','potato']]],['Black','#26302b',[['🐈‍⬛','black cat'],['🕷️','spider'],['🎩','hat'],['🌑','night sky']]],['White','#f4f4ee',[['☁️','cloud'],['🥛','milk'],['⛄','snowman'],['🐑','sheep']]]].map(([n,c,ex])=>({k:n,big:n,swatch:c,ex,label:n,sub:'Look for '+n.toLowerCase()+' things: '+ex.map(e=>e[1]).join(', ')+'.',say:n+'. '+ex.map(e=>'A '+e[1]+' is '+n.toLowerCase()).join('. ')+'.'}))},
  shp:{n:'Shapes',d:'Meet circles, squares and more.',c:'--kb',ic:'shape',go:'learn-pat',items:()=>[['Circle','<circle cx="50" cy="50" r="38"/>','It is round. It has no corners.'],['Square','<rect x="14" y="14" width="72" height="72" rx="4"/>','It has 4 equal sides and 4 corners.'],['Triangle','<path d="M50 10 92 88H8z" stroke-linejoin="round"/>','It has 3 sides and 3 corners.'],['Rectangle','<rect x="8" y="26" width="84" height="48" rx="4"/>','It has 4 sides. Two are long and two are short.'],['Star','<path d="M50 8l12 27 29 3-22 20 7 29-26-15-26 15 7-29L9 38l29-3z" stroke-linejoin="round"/>','It has 5 points.'],['Heart','<path d="M50 88C14 62 8 40 22 26c12-11 24-4 28 6 4-10 16-17 28-6 14 14 8 36-28 62z" stroke-linejoin="round"/>','A heart shape means love and care.'],['Diamond','<path d="M50 6 92 50 50 94 8 50z" stroke-linejoin="round"/>','It has 4 equal sides, standing on a corner.'],['Oval','<ellipse cx="50" cy="50" rx="42" ry="28"/>','It is like a stretched circle.']].map(([n,p,s],i)=>({k:n,big:n,svg:p,label:n,sub:s,say:n+'. '+s,col:['#e0765c','#5f9c78','#e9b949','#6a9ad0','#f2b84a','#e583ad','#8a5fd0','#4fc0cc'][i]}))},
@@ -8915,7 +8935,7 @@ function rigPose(svg,p){
   q('.rg-m').setAttribute('d',`M${m1[0].toFixed(1)} ${m1[1].toFixed(1)}Q${mc[0].toFixed(1)} ${mc[1].toFixed(1)} ${m2[0].toFixed(1)} ${m2[1].toFixed(1)}`);
   const sh=q('.rg-sh');sh.setAttribute('cx',H[0]);sh.setAttribute('rx',Math.max(14,34-Math.max(0,-p.y)*.5));
 }
-const RIG_SLOW={clap:1.5,jump:1.4,sway:1.5,spin:1.6,flap:1.6,wave:1.5,star:1.5,robot:1.5,march:1.4,stomp:1.4,elephant:1.3,frog:1.5,bunny:1.6,kangaroo:1.5,penguin:1.5,cross:1.4,bear:1.5,puppy:1.5,wiggle:1.5,stretch:1.2,rocket:1.4,wallpush:1.3};
+const RIG_SLOW={clap:2.1,jump:2,sway:2.1,spin:2.3,freeze:1.6,flap:1.6,wave:2.1,star:1.5,robot:1.5,march:1.4,stomp:1.4,elephant:1.3,frog:1.5,bunny:1.6,kangaroo:1.5,penguin:1.5,cross:1.4,bear:1.5,puppy:1.5,wiggle:1.5,stretch:1.2,rocket:1.4,wallpush:1.3};
 function rigPlay(svg,key){
   const M=RIG_MV[key]||RIG_MV.stand,[per0,,K,prop]=M,per=per0*(RIG_SLOW[key]||1.2);let raf=0,paused=false,t0=performance.now(),acc=0;
   const pr=svg.querySelector('.rg-prop');pr.innerHTML=prop==='wall'?'<rect x="166" y="40" width="22" height="144" rx="4" fill="#d9c4a5" stroke="#b39a78" stroke-width="3"/><path d="M166 70h22M166 100h22M166 130h22M166 160h22" stroke="#b39a78" stroke-width="2"/>':'';
@@ -9037,7 +9057,7 @@ function playTune(line,ms){
 function sceneShow(o){
   const sc=o.scenes,n=sc.length;let i=0,playing=true,t0=Date.now(),dur=0,tm=0,away=0,manual=false,fin=false,rigCur=null;
   const tn=()=>{if(o.tune)playTune(o.tune[i],dur)};
-  const dFor=s=>o.rig?9500+s[2].length*40:(o.sing?4200:3800)+s[2].length*55;
+  const dFor=s=>o.rig?11500+s[2].length*45:(o.sing?4200:3800)+s[2].length*55;
   $('#page').innerHTML=growShell(o.title,o.back,`<div class="gr-stage" id="grst"><div class="gr-chars" id="grch" aria-hidden="true"></div><div class="gr-cap" id="grcap" aria-live="polite"></div><div class="gr-cnt" id="grcnt" aria-hidden="true"></div><video class="gr-vid" id="grvid" muted playsinline hidden></video></div><div class="gr-seg">${sc.map(()=>'<i></i>').join('')}</div>
    <div class="row" style="justify-content:center;gap:10px"><button class="btn" id="grpv">${ic('arrow',16).replace('<svg','<svg style="transform:rotate(180deg)"')} Back</button><button class="btn" id="grp">${ic('pause',16)} <span id="grpt">Pause</span></button><button class="btn" id="grn">Next ${ic('arrow',16)}</button>${o.tune?`<button class="btn" id="grmu" aria-pressed="${TUNE_ON}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg> <span>Music ${TUNE_ON?'on':'off'}</span></button>`:''}</div><p class="dv-away" id="graway" hidden>Paused. Look at the screen to keep going.</p><div id="grbox"></div>`,o.hero);
   const draw=()=>{

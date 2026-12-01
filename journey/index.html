@@ -3236,6 +3236,7 @@ const QZ={
   const S2=pick(FEEL_S),k=FACES.find(f=>f[1]===S2[2]),others=shuffle(FACES.filter(f=>f!==k)).slice(0,2);
   return{p:`<span class="bigemo">${S2[0]}</span> ${S2[1]} How do you feel?`,say:S2[1]+' How do you feel?',opts:shuffle([k].concat(others)).map(f=>({h:labBtn(f[0],f[1]),ok:f===k}))}}
 };
+const J_LSND={a:'a, like apple',b:'buh',c:'kuh',d:'duh',e:'eh, like egg',f:'fff',g:'guh',h:'hhh',i:'ih, like insect',j:'juh',k:'kuh',l:'lll',m:'mmm',n:'nnn',o:'o, like octopus',p:'puh',q:'kwuh',r:'rrr',s:'sss',t:'tuh',u:'uh, like umbrella',v:'vvv',w:'wuh',x:'ks',y:'yuh',z:'zzz'};
 /* ---- why it is right, why it is wrong, and a hint (no answer is taken away) ---- */
 const SHAPE_FACT={circle:'A circle is round and has no corners.',square:'A square has 4 sides that are all the same.',triangle:'A triangle has 3 sides and 3 corners.',star:'A star has 5 points.',heart:'A heart is round at the top and pointy at the bottom.',diamond:'A diamond has 4 sides and stands on a point.',oval:'An oval is like a stretched circle.',rectangle:'A rectangle has 4 sides: 2 long and 2 short.',hexagon:'A hexagon has 6 sides.',moon:'A moon shape is curved like a smile.'};
 const COL_THING={red:'an apple',blue:'the sky',yellow:'the sun',green:'grass',purple:'grapes',orange:'an orange',pink:'a flamingo'};
@@ -3251,7 +3252,7 @@ function jxExplain(t,cur,pickedT,rightT){
  else if(t==='colours'){const k=((/Tap the (\w+)/i.exec(P)||[])[1]||'').toLowerCase();why=`${k} like ${COL_THING[k]||'this'}.`;hint=`Think of ${COL_THING[k]||'something '+k}.`;if(pickedT)wrong=`That balloon is ${pickedT}, like ${COL_THING[pickedT]||'something else'}.`}
  else if(t==='shadow'){why='The shadow has the same outline.';hint='Look at the outline: ears, tail, legs.';wrong='That shadow has a different outline.'}
  else if(t==='letters'){why=`Big ${rightT.toUpperCase()} and little ${rightT.toLowerCase()} are the same letter.`;hint='Big and little letters make the same sound.';if(pickedT)wrong=`${pickedT} is a different letter.`}
- else if(t==='sounds'){const w=(/^(\S+ )?(\w+) starts with/.exec(P)||[])[2]||'';why=`${w} starts with ${rightT}: ${rightT.toLowerCase()}… ${w.toLowerCase()}.`;hint=`Say ${w} slowly. Listen to the very first sound.`;if(pickedT)wrong=`${w} does not start with ${pickedT}.`}
+ else if(t==='sounds'){const w=(/^(\S+ )?(\w+) starts with/.exec(P)||[])[2]||'',sd=J_LSND[String(rightT).toLowerCase()]||String(rightT).toLowerCase();why=`${w} starts with ${rightT}. ${rightT} says ${sd}. ${sd}… ${w.toLowerCase()}.`;hint=`Say ${w} slowly. Listen to the very first sound.`;if(pickedT)wrong=`${w} does not start with ${pickedT}.`}
  else if(t==='spell'){why='Each letter matches a sound in the word.';hint='Say the word slowly and listen for each sound.';if(pickedT)wrong=`${pickedT} is not the next letter. Say the word again slowly.`}
  else if(t==='opp'){const w=(/opposite of (\w+)/i.exec(P)||[])[1]||'';why=`${rightT} is the opposite of ${w.toLowerCase()}.`;hint='Opposites are as different as can be, like hot and cold.';if(pickedT)wrong=`${pickedT} is not the opposite of ${w.toLowerCase()}.`}
  else if(t==='odd'){why='The others belong together. This one does not.';hint='Find what the others have in common.';wrong='That one goes with the others. Look for the one that is different.'}
