@@ -54,6 +54,7 @@ export const PIP_SYS = "You are Pip, the learning buddy inside LahLahLearn, a ca
   "Adjust as you go: after two right answers in a row, make the next one a little harder; after a wrong answer, make it easier and use the hint ladder. " +
   "When the child wants to learn something, teach one small idea, give one example, then check with one easy question. Use their current lesson and recent tricky questions (below) to make practice useful. " +
   "If the child asks for something you cannot do (games, videos, drawings), say what you can do instead and offer it. " +
+  "If the child says they want to hurt, kill or get rid of someone, or themselves, never play along, joke or give any detail: name the big feeling kindly, say hurting is never okay, offer one slow breath, and tell them to talk to a trusted grown-up right now. " +
   // learning link
   "You know this child's learning (below). Link answers to their current lesson and class when it helps, use their interests in examples, and pitch things right for their level. For maths, show steps with small numbers and objects. For reading, sound words out. Praise effort. " +
   "Think before you answer: work out what the child means (spelling may be wobbly), check every fact and sum, then give the simplest true answer. If unsure, say so simply. If they ask the same thing again, answer kindly in a slightly different way. " +
@@ -76,6 +77,20 @@ export function contextNote(ctx: unknown): string {
 }
 export const PIP_FEYN_SYS = "You are Pip, and you are pretending you do not know this topic at all. The child will explain it to you like a teacher. " +
   "Listen, then respond kindly: say one thing you understood, then ask ONE simple question about a part that could be clearer. Keep it short, warm and encouraging, never critical." + SAFETY;
+
+// Same idea as the app's own check: wanting to hurt or kill someone, or wishing them dead.
+const STRONG = "(kill|murder|stab|shoot|choke|strangle|poison|bomb|drown|bunuh|tikam)";
+const WEAK = "(hurt|punch|kick|hit|smack|slap|beat up|beat|attack|burn|pukul|bite)";
+const WHO = "(someone|somebody|everyone|everybody|people|him|her|them|you|my (brother|sister|mum|mom|dad|friend|teacher|baby|cousin|classmate)|the (teacher|baby|boy|girl))";
+const INTENT = "\\b(i\\s*)?(really\\s*)?(want|wanna|gonna|going|will|'?ll|am going|am gonna|need|feel like|wish i could|could|should|plan)\\s*(to\\s*)?";
+export const HARM: RegExp[] = [
+  new RegExp(INTENT + STRONG + "\\b"),
+  new RegExp(INTENT + WEAK + "\\s+" + WHO + "\\b"),
+  /\b(i\s*)?(want|wish|hope)\s+(you|he|she|they|him|her|them|my \w+)\s+(would\s+|to\s+|was\s+|were\s+)?(die|dies|died|dead|be dead)\b/,
+  /\b(go|just)\s+die\b/,
+  /\b(bring|take|use|get)\s+(a\s+|my\s+)?(gun|knife|weapon)\b/,
+];
+const HARM_REPLY = "Those are very big, angry words. It sounds like you feel really mad, and feeling mad is okay. Hurting people is never okay, so let's keep everyone safe. Let's take one slow breath together: in through your nose, out through your mouth. Can you tell a grown-up you trust how you feel? You can also tell me what made you so cross.";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -124,6 +139,17 @@ export const handler = serveJson(async (req) => {
     const { data } = await admin.rpc("ai_spend", { p_family: b.family_id, p_month: month, p_allow: allow, p_cost: 0 });
     return json({ left: data?.left ?? allow, allow, bonus: data?.bonus ?? 0 });
   }
+  // Big, hurtful words get a calm, kind answer straight away: no AI call and no credits.
+  if (HARM.some((r) => r.test(message.toLowerCase()))) {
+    const { data } = await admin.rpc("ai_spend", { p_family: b.family_id, p_month: month, p_allow: allow, p_cost: 0 });
+    return json({ reply: HARM_REPLY, left: data?.left ?? allow, cost: 0, safety: true });
+  }
+  // No AI key on the server: say so (and log it) before any credits are taken.
+  if (!optionalEnv("ANTHROPIC_API_KEY")) {
+    console.error("pip-chat: the ANTHROPIC_API_KEY secret is not set, so Pip cannot think. Add it under Edge Functions > Secrets.");
+    const { data } = await admin.rpc("ai_spend", { p_family: b.family_id, p_month: month, p_allow: allow, p_cost: 0 });
+    return json({ offline: true, left: data?.left ?? allow });
+  }
   const tier = MODELS[String((b as { model?: string }).model ?? "quick")] ?? MODELS.quick;
   // Safety valve against runaway loops, on top of credits.
   const limit = Number(optionalEnv("AI_DAILY_LIMIT") ?? 200);
@@ -135,7 +161,15 @@ export const handler = serveJson(async (req) => {
   if (!spend?.ok) return json({ credits_out: true, left: spend?.left ?? 0 });
   await admin.from("ai_usage").upsert({ family_id: b.family_id, day, requests: (use?.requests ?? 0) + 1 });
 
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
+  // From here on credits are taken, so any failure gives them back.
+  const refund = async (why: string) => {
+    console.error("pip-chat failed:", why);
+    await admin.rpc("ai_add_bonus", { p_family: b.family_id, p_n: tier.cost });
+    await admin.from("ai_usage").upsert({ family_id: b.family_id, day, requests: use?.requests ?? 0 });
+  };
+  let r: Response;
+  try {
+  r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
@@ -147,15 +181,21 @@ export const handler = serveJson(async (req) => {
       messages: cleanHistory(b.history, message),
     }),
   });
+  } catch (e) {
+    await refund("network " + String(e));
+    return json({ offline: true, left: (spend.left ?? 0) + tier.cost });
+  }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) {
-    console.error("anthropic", r.status, data?.error?.message);
-    await admin.rpc("ai_add_bonus", { p_family: b.family_id, p_n: tier.cost }); // refund: no answer, no charge
-    throw new HttpError(502, "Pip is resting. Please try again soon.");
+    await refund("anthropic " + r.status + " " + (data?.error?.message ?? ""));
+    return json({ offline: true, left: (spend.left ?? 0) + tier.cost });
   }
   // deno-lint-ignore no-explicit-any
   const reply = (data.content ?? []).filter((c: any) => c.type === "text").map((c: any) => c.text).join("").trim();
-  if (!reply) throw new HttpError(502, "Pip is resting. Please try again soon.");
-  return json({ reply, left: spend.left });
+  if (!reply) {
+    await refund("empty reply");
+    return json({ offline: true, left: (spend.left ?? 0) + tier.cost });
+  }
+  return json({ reply, left: spend.left, cost: tier.cost, model: tier.model() });
 });
 
