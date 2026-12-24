@@ -19,6 +19,9 @@ export function addRoutes(): void {
   pages.school = lazyPage(() => import('./school/SchoolPage'));
   titles.school = 'School - LahLahLearn';
 
+  pages.guides = lazyPage(() => import('./guides/GuidesPage'));
+  titles.guides = 'Guides for parents, teachers and staff - LahLahLearn';
+
   // homework from a class, on the child's own page
   addEventListener('dash:ready', () => {
     const list = teardowns as (() => void)[];

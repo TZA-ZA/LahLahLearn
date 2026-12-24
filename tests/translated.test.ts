@@ -19,7 +19,7 @@ describe('new screens', () => {
     const { known } = await import('../src/features/kit/i18n');
     for (const f of files(root)) if (/(strings|words)\.ts$/.test(f)) await import(f);
     // names of languages and of people are the same everywhere
-    const own = new Set(['Bahasa Malaysia', 'English', 'Aisyah', 'Nurul']);
+    const own = new Set(['Bahasa Malaysia', 'English', 'Aisyah', 'Nurul', 'Wei Han']);
     const missing: string[] = [];
     const said = /\bt\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g;
     // names kept in tables and shown through t(x.name)
