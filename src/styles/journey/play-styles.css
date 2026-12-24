@@ -1,0 +1,249 @@
+/* journey plan strip, intro, read-along line */
+.nn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--paper2);
+  border: 2px dashed rgba(59, 44, 34, 0.45);
+  border-radius: var(--r3);
+  padding: 5px 10px;
+}
+.nn .tg {
+  background: var(--mintd);
+  color: #fff;
+  border-radius: 8px;
+  padding: 1px 8px;
+  font-size: 0.8rem;
+}
+.nn .tg.nx {
+  background: #a8998a;
+}
+.intro .plan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px 0 4px;
+}
+.intro .plan span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.intro .plan i {
+  font-style: normal;
+  font-size: 2.4rem;
+  font-family: var(--emo);
+  width: 68px;
+  height: 68px;
+  border-radius: var(--r2);
+  border: 3px solid var(--ink);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.intro .plan .pnow i {
+  background: #d8f5e3;
+}
+.intro .plan small {
+  font-weight: 700;
+  color: var(--mut);
+  font-family: var(--hand);
+  font-size: 1rem;
+}
+.intro .plan b {
+  color: #a8998a;
+  font-size: 1.4rem;
+}
+.rl,
+.rl2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.7;
+  margin: 4px 0 8px;
+}
+.rl span,
+.rl2 span {
+  padding: 1px 3px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+.rl span.hl,
+.rl2 span.hl {
+  background: #ffe48a;
+  box-shadow: 0 2px 0 #e0b84a;
+}
+/* play style picker */
+.card.modes {
+  width: min(780px, 100%);
+}
+.mgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+.card.adj {
+  width: min(760px, 100%);
+  text-align: left;
+}
+.card.adj h2 {
+  justify-content: flex-start;
+  padding-right: 50px;
+}
+.kgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  margin-top: 10px;
+}
+.krow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r2);
+  background: #fff;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.krow .kl {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.1;
+}
+.krow .kl small {
+  display: block;
+  color: var(--mut);
+  font-weight: 600;
+  font-size: 0.74rem;
+  margin-top: 2px;
+}
+.seg {
+  display: flex;
+  gap: 5px;
+}
+.seg button {
+  width: 54px;
+  height: 56px;
+  border-radius: var(--r3);
+  border: 2.5px solid var(--ink);
+  background: var(--paper2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.seg button.on {
+  background: var(--mint);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.14);
+}
+.seg button:active {
+  transform: translateY(2px);
+}
+.adjnote {
+  font-size: 0.85rem;
+  color: var(--mut);
+  margin: 8px 2px 0;
+}
+.mcard {
+  border-radius: var(--r2);
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: 0 5px 0 var(--ink);
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  position: relative;
+}
+.mcard:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+.mcard:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+.mcard.on {
+  background: #e7f8ed;
+}
+.mcard .mi {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 92px;
+}
+.mcard .mi .art {
+  width: 74px;
+  height: 90px;
+}
+.mcard .mi .ico {
+  margin-left: -14px;
+  margin-bottom: 2px;
+}
+.mcard .good {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 2px;
+  text-align: left;
+}
+.mcard .good span {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink2);
+}
+.mcard .good .ico {
+  margin-top: 1px;
+}
+.mcard b {
+  font-size: 1.6rem;
+  font-family: var(--hand);
+  font-weight: 400;
+  line-height: 1;
+}
+.mcard .mk {
+  font-weight: 700;
+  color: var(--mintd);
+}
+.mcard small {
+  color: var(--mut);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+/* wiggle break */
+.wigN {
+  font-size: 4rem;
+  font-family: var(--hand);
+  color: var(--mintd);
+  margin: 2px 0;
+  line-height: 1;
+}
+.wig .cheer {
+  animation: wig2 0.8s ease-in-out infinite;
+}
+@keyframes wig2 {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg) translateY(-6px);
+  }
+}

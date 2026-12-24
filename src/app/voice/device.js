@@ -1,0 +1,91 @@
+import { pipTalk, setPipTalk } from '../pip/config.js';
+import { voxGet } from './config.js';
+import { MOODS, sayEnded, sayMood, sayPace, sayVol } from './moods.js';
+import { sayId } from './playback.js';
+import { sayStarted, setSayStarted } from './say.js';
+
+/* Pip should sound like a warm person, not a robot: pick the most natural English voice this device has
+   (the Natural/Neural/Premium/Enhanced ones first), speak at an easy pace with a little lift, and never read emoji aloud. */
+let BESTV = null;
+
+export function bestVoice() {
+  if (BESTV && speechSynthesis.getVoices().includes(BESTV)) return BESTV;
+  const vs = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang) || v.lang === 'en');
+  if (!vs.length) return null;
+  const sc = v => {
+    const n = v.name;
+    let s = 0;
+    if (v.localService) s += 45; /* online voices (like Chrome's Google voices) can fail silently, so voices on the device come first */
+    if (/natural|neural/i.test(n)) s += 60;
+    if (/premium|enhanced|siri/i.test(n)) s += 50;
+    if (/^Google (US|UK) English/i.test(n)) s += 35;
+    if (/Ava|Samantha|Allison|Susan|Joelle|Nicky|Zoe|Serena|Kate|Moira|Tessa|Karen|Aria|Jenny|Ana|Emma|Libby|Sonia|Michelle|Clara/i.test(n))
+      s += 20;
+    if (/en[-_](US|GB|AU)/i.test(v.lang)) s += 8;
+    if (
+      /compact|eloquence|espeak|robot|Fred|Albert|Zarvox|Trinoids|Bad News|Bells|Boing|Bubbles|Cellos|Wobble|Whisper|Junior|Ralph|Kathy|Organ|Hysterical/i.test(
+        n,
+      )
+    )
+      s -= 80;
+    return s;
+  };
+  BESTV = vs.slice().sort((a, b) => sc(b) - sc(a))[0];
+  return BESTV;
+}
+
+export const speakable = t =>
+  String(t)
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}→←↑↓★●▲♥✓✔✦]/gu, ' ')
+    .replace(/[_*#~`|<>]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+export function sayDevice(text, pref) {
+  if (!('speechSynthesis' in window)) return false;
+  try {
+    text = speakable(text);
+    if (!text) return false;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    const md = sayMood || MOODS.plain;
+    u.rate = md.rate * sayPace();
+    u.pitch = md.pitch;
+    u.volume = sayVol();
+    const want = pref || voxGet().device.voice;
+    let v = want ? speechSynthesis.getVoices().find(x => x.voiceURI === want || x.name === want) : null;
+    if (!v) v = bestVoice();
+    if (v) {
+      u.voice = v;
+      u.lang = v.lang;
+    }
+    u.onstart = () => {
+      setPipTalk(1);
+      setSayStarted(Date.now());
+    };
+    u.onend = () => sayEnded();
+    u.onerror = e => {
+      if (e && e.error === 'interrupted') return;
+      sayEnded();
+    };
+    const id = sayId;
+    try {
+      speechSynthesis.resume();
+    } catch (e) {}
+    /* speak straight away when nothing else is talking, so it still counts as part of the tap (Safari needs that) */
+    if (!speechSynthesis.speaking && !speechSynthesis.pending) speechSynthesis.speak(u);
+    else {
+      speechSynthesis.cancel();
+      setTimeout(() => {
+        if (id !== sayId) return;
+        try {
+          speechSynthesis.resume();
+        } catch (e) {}
+        speechSynthesis.speak(u);
+      }, 80);
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}

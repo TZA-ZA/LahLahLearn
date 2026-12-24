@@ -1,0 +1,76 @@
+/* ===== Care Circle: calmer, less wordy ===== */
+body.carepro .cc {
+  gap: 18px;
+}
+body.carepro .cc-hero {
+  padding: 18px 24px !important;
+  gap: 10px !important;
+  border-radius: 24px;
+}
+body.carepro .cc-hero .cc-rings {
+  display: none !important;
+}
+body.carepro .cc-hero h2 {
+  font-size: clamp(1.5rem, calc(2.6vw / var(--z, 1)), 2.1rem) !important;
+}
+body.carepro .cc-hero .cc-av {
+  width: 54px !important;
+  height: 54px !important;
+}
+body.carepro .gr-n {
+  display: none !important;
+}
+body.carepro .gr-sh p.muted,
+body.carepro .gr-sec > p.muted.small,
+body.carepro .gr-sec label small.muted,
+body.carepro .gr-sec label br {
+  display: none !important;
+}
+body.carepro .gr-sec {
+  padding: 20px 22px;
+  gap: 14px;
+}
+body.carepro .gr-sh h3 {
+  font-size: 1.05rem;
+}
+.cc-ttl {
+  margin: 2px 0 2px;
+  font-size: clamp(1.4rem, calc(2.2vw / var(--z, 1)), 1.8rem);
+}
+.cc[data-tab="settings"] .gr-sec > .stack {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 18px !important;
+}
+.cc[data-tab="settings"] .gr-sec > .stack > label {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surf2);
+  align-items: center !important;
+}
+.cc-main .dh-g2.b > section.dc.nopad:first-child {
+  display: none;
+}
+.cc-main .dh-g2.b {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+}
+.cc-main .dh-g2.b > .dh-side {
+  display: contents;
+}
+.cc-main .dg-r {
+  font-size: 0.9rem;
+}
+.cc-main .cc-more {
+  margin-top: 4px;
+}
+.cc-wheel {
+  height: 280px !important;
+}
+.cc-wheel.ow {
+  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+}
+.cc-navh {
+  display: none !important;
+}

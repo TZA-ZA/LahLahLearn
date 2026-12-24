@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# written by scripts/build-pages.mjs
+public/*/index.html linguist-generated
+public/404.html linguist-generated
+public/assets/vendor/** linguist-vendored

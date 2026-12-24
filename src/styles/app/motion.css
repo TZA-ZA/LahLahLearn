@@ -1,0 +1,373 @@
+/* ===== motion primitives ===== */
+@property --bta {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.bt {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 4px;
+  pointer-events: none;
+  z-index: 1;
+  background: conic-gradient(
+    from var(--bta),
+    transparent 0 50%,
+    rgba(47, 163, 107, 0.55) 72%,
+    #2fa36b 90%,
+    #bff5d6 97%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: btspin 8800ms linear infinite;
+  filter: drop-shadow(0 0 8px rgba(47, 163, 107, 0.8));
+}
+@keyframes btspin {
+  to {
+    --bta: 360deg;
+  }
+}
+.plan {
+  position: relative;
+}
+.plan .bt {
+  border-radius: inherit;
+}
+.calm {
+  background: radial-gradient(circle at 50% 30%, #f1faf4, #cde9d9 55%, #9ccbb2);
+  color: #17382a;
+}
+.calm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  padding: clamp(24px, calc(4vw / var(--z, 1)), 44px) clamp(22px, calc(5vw / var(--z, 1)), 56px);
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.52);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow:
+    0 24px 60px -24px rgba(23, 70, 48, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  max-width: min(calc(94vw / var(--z, 1)), 560px);
+  transform: scale(0.97);
+  transition:
+    transform 6400ms cubic-bezier(0.45, 0, 0.35, 1),
+    box-shadow 6400ms;
+}
+.calm-card[data-b="in"] {
+  transform: scale(1.035);
+  box-shadow:
+    0 30px 80px -20px rgba(63, 168, 119, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+.calm-card[data-b="out"] {
+  transform: scale(0.97);
+  transition-duration: 9600ms;
+}
+body.noanim .calm-card {
+  transform: none !important;
+  transition: none;
+}
+body.noanim .bt {
+  animation: none;
+  opacity: 0.6;
+}
+.calm .btn {
+  color: #17382a;
+  border-color: #5f9c78;
+  background: rgba(255, 255, 255, 0.6);
+}
+.calm .btn:hover {
+  background: #fff;
+}
+.calm-wait {
+  color: #3d6b55;
+}
+.calm .cbm-r {
+  border-color: rgba(255, 255, 255, 0.95);
+}
+.calm .cbm-aura {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.9),
+    rgba(207, 236, 220, 0.65) 55%,
+    rgba(127, 190, 156, 0.3) 72%,
+    transparent 74%
+  );
+}
+.calm .cbm-n {
+  background: rgba(23, 56, 42, 0.7);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.calm .cbm-pet {
+  filter: drop-shadow(0 14px 22px rgba(23, 70, 48, 0.3));
+}
+.modal {
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+.modal .card {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+html[data-theme="dark"] .modal {
+  background: rgba(12, 18, 26, 0.72);
+}
+.pblur {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+.pblur i {
+  position: absolute;
+  inset: 0;
+}
+.pblur.left,
+.pblur.right {
+  top: 0;
+  bottom: 0;
+  width: clamp(50px, calc(10vw / var(--z, 1)), 160px);
+}
+.pblur.left {
+  left: 0;
+}
+.pblur.right {
+  right: 0;
+}
+.pblur.left i:nth-child(1) {
+  -webkit-backdrop-filter: blur(0.5px);
+  backdrop-filter: blur(0.5px);
+  -webkit-mask-image: linear-gradient(to right, #000 0, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, transparent 100%);
+}
+.pblur.left i:nth-child(2) {
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(to right, #000 0, transparent 75%);
+  mask-image: linear-gradient(to right, #000 0, transparent 75%);
+}
+.pblur.left i:nth-child(3) {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to right, #000 0, transparent 50%);
+  mask-image: linear-gradient(to right, #000 0, transparent 50%);
+}
+.pblur.left i:nth-child(4) {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to right, #000 0, transparent 28%);
+  mask-image: linear-gradient(to right, #000 0, transparent 28%);
+}
+.pblur.right i:nth-child(1) {
+  -webkit-backdrop-filter: blur(0.5px);
+  backdrop-filter: blur(0.5px);
+  -webkit-mask-image: linear-gradient(to left, #000 0, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0, transparent 100%);
+}
+.pblur.right i:nth-child(2) {
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(to left, #000 0, transparent 75%);
+  mask-image: linear-gradient(to left, #000 0, transparent 75%);
+}
+.pblur.right i:nth-child(3) {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to left, #000 0, transparent 50%);
+  mask-image: linear-gradient(to left, #000 0, transparent 50%);
+}
+.pblur.right i:nth-child(4) {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to left, #000 0, transparent 28%);
+  mask-image: linear-gradient(to left, #000 0, transparent 28%);
+}
+.pblur.bottom {
+  display: none !important;
+}
+.pblur.bottom i:nth-child(1) {
+  -webkit-backdrop-filter: blur(0.5px);
+  backdrop-filter: blur(0.5px);
+  -webkit-mask-image: linear-gradient(to top, #000 0, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0, transparent 100%);
+}
+.pblur.bottom i:nth-child(2) {
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(to top, #000 0, transparent 75%);
+  mask-image: linear-gradient(to top, #000 0, transparent 75%);
+}
+.pblur.bottom i:nth-child(3) {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to top, #000 0, transparent 50%);
+  mask-image: linear-gradient(to top, #000 0, transparent 50%);
+}
+.pblur.bottom i:nth-child(4) {
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(to top, #000 0, transparent 30%);
+  mask-image: linear-gradient(to top, #000 0, transparent 30%);
+}
+.pblur[hidden],
+body.calming .pblur,
+body.calming #scrollp {
+  display: none !important;
+}
+.lp-mq.mpsl {
+  position: relative;
+}
+#scrollp {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 480ms;
+}
+#scrollp.on {
+  opacity: 1;
+}
+#scrollp i {
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--brand2) 40%, var(--brand) 85%, var(--sun));
+}
+.mpw {
+  display: inline-block;
+  animation: mpwave 1760ms ease-in-out infinite;
+}
+@keyframes mpwave {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+.mpr {
+  display: inline-grid;
+  overflow: clip;
+  vertical-align: bottom;
+  line-height: 1.25;
+}
+.mpr > span {
+  grid-area: 1/1;
+  transition: transform 672ms cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+.mpr > span + span {
+  transform: translateY(110%);
+}
+a:hover > .mpr > span:first-child,
+button:hover > .mpr > span:first-child,
+.tl:hover > .mpr > span:first-child {
+  transform: translateY(-110%);
+}
+a:hover > .mpr > span + span,
+button:hover > .mpr > span + span,
+.tl:hover > .mpr > span + span {
+  transform: translateY(0);
+}
+body.noanim .mpr > span {
+  transition: none;
+}
+.mpl {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+.lp-chip {
+  perspective: 400px;
+}
+.msn {
+  display: inline-flex;
+}
+.msd {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.msc {
+  display: flex;
+  flex-direction: column;
+  transition: transform 2080ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.msc i {
+  font-style: normal;
+  height: 1em;
+  line-height: 1;
+  display: block;
+}
+/* quick help toolbar */
+.qtool {
+  position: fixed;
+  right: 16px;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.qt-bar {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surf) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.45);
+}
+.qtool .calmfab,
+.qtool .guidebtn {
+  position: static;
+  box-shadow: none;
+  border-radius: 16px;
+  height: 42px;
+  transition:
+    transform 320ms,
+    background 320ms;
+}
+.qtool .guidebtn {
+  width: 42px;
+}
+.qtool .calmfab {
+  padding: 0 14px;
+}
+.qtool .guidebtn[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.qtool .guidepop {
+  position: static;
+  width: min(320px, calc(calc(100vw / var(--z, 1)) - 32px));
+  animation: none;
+  background: color-mix(in srgb, var(--surf) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+body.calming .qtool {
+  display: none !important;
+}

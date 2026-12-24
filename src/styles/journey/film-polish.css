@@ -1,0 +1,313 @@
+/* film polish: chapter title card, iris transition with a slow push-in, drifting light motes, breathing friends */
+.fm-card {
+  position: absolute;
+  left: 24px;
+  top: calc(7% + 22px);
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.45);
+  font:
+    800 clamp(14px, 2.2vmin, 20px) Fredoka,
+    system-ui,
+    sans-serif;
+  color: #1d2a3a;
+  opacity: 0;
+  transform: translateX(-30px);
+  pointer-events: none;
+}
+.fm-card i {
+  font-style: normal;
+  font-size: 1.4em;
+}
+.fm-card.in {
+  animation: fmCard 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes fmCard {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  14% {
+    opacity: 1;
+    transform: none;
+  }
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+.fm-sc.on {
+  animation:
+    fmIris 0.95s cubic-bezier(0.3, 0.7, 0.3, 1),
+    fmPush 9s ease-out 0.95s forwards;
+}
+@keyframes fmIris {
+  0% {
+    clip-path: circle(0% at 50% 55%);
+  }
+  100% {
+    clip-path: circle(150% at 50% 55%);
+  }
+}
+@keyframes fmPush {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.045);
+  }
+}
+.fm-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, rgba(255, 244, 200, 0.8) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 0 2px, transparent 3px);
+  background-size:
+    180px 160px,
+    240px 210px,
+    330px 300px;
+  background-position:
+    0 0,
+    40px 60px,
+    120px 30px;
+  animation: fmMotes 26s linear infinite;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+@keyframes fmMotes {
+  to {
+    background-position:
+      60px -320px,
+      -80px -420px,
+      160px -600px;
+  }
+}
+.fm-conf {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+.fm-sc.on .fm-buds img {
+  animation: fmBreathe 2.6s ease-in-out infinite alternate;
+}
+.fm-buds span:nth-child(2) img {
+  animation-delay: -0.9s !important;
+}
+.fm-buds span:nth-child(3) img {
+  animation-delay: -1.7s !important;
+}
+@keyframes fmBreathe {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  100% {
+    transform: translateY(-6px) scale(1.02, 0.985);
+  }
+}
+.fm.paused .fm-motes,
+.fm.paused .fm-card {
+  animation-play-state: paused;
+}
+.fm.rm .fm-motes,
+.fm.rm .fm-card {
+  display: none;
+}
+.fm.rm .fm-sc.on {
+  animation: none;
+}
+
+/* one or two words under each button, so every icon says what it does */
+.ib {
+  flex-direction: column;
+}
+.ib .lb {
+  display: block !important;
+  position: absolute;
+  left: 50%;
+  bottom: -19px;
+  transform: translateX(-50%);
+  font:
+    800 11.5px/1 Fredoka,
+    system-ui,
+    sans-serif;
+  color: #1d2a3a;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dt .lb {
+  display: block !important;
+  font:
+    800 12.5px/1.1 Fredoka,
+    system-ui,
+    sans-serif;
+  color: #1d2a3a;
+  margin-top: 2px;
+}
+.rbtn > span:not(.key) {
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  font:
+    800 11.5px/1 Fredoka,
+    system-ui,
+    sans-serif !important;
+  color: #1d2a3a;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.rbtn .key {
+  top: -7px !important;
+  right: -7px !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+}
+#minimap,
+#mini {
+  margin-top: 16px;
+}
+.rbtn > span.rl {
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  font:
+    800 11.5px/1 Fredoka,
+    system-ui,
+    sans-serif;
+  color: #1d2a3a;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.spd.sp2 {
+  width: 176px !important;
+  height: 176px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow:
+    0 12px 26px -8px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 0, 0, 0.25) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  display: block;
+  left: 12px !important;
+  top: calc(78px + env(safe-area-inset-top, 0px)) !important;
+  transform: none !important;
+}
+.sp2 svg {
+  width: 176px !important;
+  height: 176px !important;
+  display: block;
+}
+.sp2 #spdGr {
+  position: absolute !important;
+  left: calc(50% - 28px) !important;
+  top: calc(50% - 28px) !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 0 !important;
+  display: grid !important;
+  place-items: center;
+  border: 0 !important;
+  background: none !important;
+  border-radius: 50%;
+  font:
+    700 36px/1 "Barlow",
+    "Segoe UI",
+    system-ui,
+    sans-serif !important;
+  color: #fff !important;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+  transform: none;
+}
+.sp2 #spdGr.r {
+  color: #ff8a8d !important;
+}
+.sp2 #spdGr.n {
+  color: #7bd389 !important;
+}
+.sp2 #spdGr.sh {
+  animation: gearSh2 0.35s ease-out;
+}
+@keyframes gearSh2 {
+  0% {
+    transform: scale(1.35);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.sp2 .sp2-d {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 124px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: #fff;
+}
+.sp2 .sp2-d b {
+  position: static !important;
+  font:
+    600 21px/1 "Barlow",
+    "Segoe UI",
+    system-ui,
+    sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.sp2 .sp2-d small {
+  position: static !important;
+  font:
+    600 9px/1.2 system-ui,
+    sans-serif !important;
+  color: #9aa7b5;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+.sp2 i#spdHB {
+  position: absolute;
+  right: auto !important;
+  left: calc(50% - 56px) !important;
+  bottom: auto !important;
+  top: 128px !important;
+  transform: none;
+  width: 18px !important;
+  height: 18px !important;
+  font-size: 10px !important;
+}

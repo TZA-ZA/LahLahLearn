@@ -1,0 +1,117 @@
+import { CASTLE_POS, NZ, START, TRANS, Y_W, ZONES, terrainH } from './zones.js';
+
+/* 40 stops: 5 per land, learning quizzes and 3D action games take turns */
+export const PLAN = [
+  [
+    ['count', 'Count the apples', '🍎'],
+    ['coins', 'Coin dash', '🪙'],
+    ['bigger', 'Bigger or smaller', '🐘'],
+    ['moles', 'Bop the moles', '🐹'],
+    ['shapes', 'Find the shape', '🔺'],
+  ],
+  [
+    ['colours', 'Colour hunt', '🎨'],
+    ['balloons', 'Leaf balloons', '🎈'],
+    ['order', 'Number order', '🔢'],
+    ['lantern', 'Lantern Quest', '🏮'],
+    ['odd', 'Odd one out', '🧩'],
+  ],
+  [
+    ['letters', 'Letter match', '🔤'],
+    ['sort', 'Shell sort', '🐚'],
+    ['sounds', 'Letter sounds', '🐝'],
+    ['race', 'Crab race', '🦀'],
+    ['balloons', 'Balloon pop', '🎈'],
+  ],
+  [
+    ['rings', 'Swim rings', '🏊'],
+    ['shadow', 'Match the shadow', '🌓'],
+    ['pearls', 'Pearl dive', '🦪'],
+    ['pattern', 'What comes next?', '🔴'],
+    ['catch', 'Starfish catch', '⭐'],
+  ],
+  [
+    ['spell', 'Build the word', '🔡'],
+    ['sled', 'Candy rush', '🍬'],
+    ['opp', 'Opposites', '🔥'],
+    ['music', 'Music stones', '🎵'],
+    ['memory', 'Memory match', '🃏'],
+  ],
+  [
+    ['count', 'Count the snowflakes', '⛄'],
+    ['sled', 'Snow slide', '🛷'],
+    ['feelings', 'How do they feel?', '😊'],
+    ['hop', 'Ice tower climb', '🧊'],
+    ['shapes', 'Ice shapes', '🔷'],
+  ],
+  [
+    ['world', 'Our World', '🌍'],
+    ['eggs', 'Dino egg hunt', '🥚'],
+    ['bigger', 'Big dino, small dino', '🦕'],
+    ['hop', 'Lava rock hop', '🌋'],
+    ['spell', 'Dino words', '🦖'],
+  ],
+  [
+    ['feelings', 'Kind hearts', '💖'],
+    ['balloons', 'Castle balloons', '🎈'],
+    ['music', 'Royal music', '🎺'],
+    ['memory', 'Castle memory', '👑'],
+    ['party', 'Rainbow party', '🌈'],
+  ],
+];
+
+export const LEARN_TYPES = [
+  'count',
+  'bigger',
+  'order',
+  'shapes',
+  'colours',
+  'shadow',
+  'letters',
+  'sounds',
+  'spell',
+  'opp',
+  'odd',
+  'pattern',
+  'memory',
+  'world',
+  'feelings',
+];
+
+const WIGGLE = [0.5, -0.62, 0.68, -0.62, 0.42];
+
+const LAG_WIGGLE = [1.28, -0.3, 1.32, -0.3, 1.25];
+
+export const STOPS = [];
+
+export const N_STOPS = STOPS.length;
+
+export function init() {
+  ZONES.forEach((Z, k) => {
+    const E = k === 0 ? START : TRANS[k - 1].B,
+      X = k < NZ - 1 ? TRANS[k].A : [CASTLE_POS[0], CASTLE_POS[1] + 8.5],
+      dx = X[0] - E[0],
+      dz = X[1] - E[1],
+      L = Math.hypot(dx, dz),
+      px = -dz / L,
+      pz = dx / L;
+    PLAN[k].forEach((p, j) => {
+      const t = (j + 1) / 6,
+        amp = (k === 3 ? LAG_WIGGLE : WIGGLE)[j] * Z.r;
+      let x = E[0] + dx * t + px * amp,
+        z = E[1] + dz * t + pz * amp;
+      if (k === 7 && j === 4) {
+        x = X[0];
+        z = X[1];
+      }
+      const d = Math.hypot(x - Z.c[0], z - Z.c[1]),
+        lim = k === 3 ? Z.r + 11 : Z.r - 5;
+      if (d > lim) {
+        x = Z.c[0] + ((x - Z.c[0]) * lim) / d;
+        z = Z.c[1] + ((z - Z.c[1]) * lim) / d;
+      }
+      const idx = STOPS.length;
+      STOPS.push({ idx, t: p[0], n: p[1], i: p[2], zone: k, pos: [x, z], raft: terrainH(x, z) < Y_W - 0.4, last: j === 4 });
+    });
+  });
+}

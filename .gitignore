@@ -3,3 +3,6 @@ supabase/tests/node_modules
 supabase/.temp/
 .env
 .env.*
+dist/
+*.tsbuildinfo
+coverage/
