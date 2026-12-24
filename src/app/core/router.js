@@ -3,7 +3,7 @@ import { KIDS, feat, planNow } from '../billing/prices.js';
 import { trialSync } from '../billing/trial.js';
 import { overlayClose } from '../calm/fox.js';
 import { CU, careUser, set_CU } from '../care/portal.js';
-import { CLOUD, cloudHelps } from '../cloud/client.js';
+import { CLOUD, cloudHelps, cloudWorkHome } from '../cloud/client.js';
 import { $, devRestore, lsDel, toast, todayStr } from './dom.js';
 import { ic } from './icons.js';
 import { setSync } from './progress.js';
@@ -227,7 +227,7 @@ export function chrome() {
 function resolve() {
   if (CLOUD.on && CLOUD.user && (CLOUD.helperOnly || CLOUD.readonly)) {
     let { base, arg } = parseHash();
-    if (!HELPERS.includes(base) || (base === 'care' && !CLOUD.readonly)) base = cloudHelps().length ? 'helping' : 'school';
+    if (!HELPERS.includes(base) || (base === 'care' && !CLOUD.readonly)) base = cloudWorkHome();
     return { base, arg };
   }
   let { base, arg } = parseHash();

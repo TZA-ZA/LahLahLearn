@@ -22,6 +22,14 @@ export function addRoutes(): void {
   pages.guides = lazyPage(() => import('./guides/GuidesPage'));
   titles.guides = 'Guides for parents, teachers and staff - LahLahLearn';
 
+  pages.chat = lazyPage(() => import('./chat/ChatPage'));
+  titles.chat = 'Messages - LahLahLearn';
+
+  // unread messages, next to "Messages" in the Care Circle
+  addEventListener('care:frame', () => {
+    if (cloud()) void import('./chat/unread').then(m => m.showUnread()).catch(() => undefined);
+  });
+
   // homework from a class, on the child's own page
   addEventListener('dash:ready', () => {
     const list = teardowns as (() => void)[];

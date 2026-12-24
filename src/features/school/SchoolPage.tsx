@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import { CLOUD, cloudContext } from '../../app/cloud/client.js';
-import { child, firstName, go, lsSetPlain, signedIn, toast } from '../kit/app';
+import { child, firstName, signedIn, toast } from '../kit/app';
 import { cloud, family, friendly, rpc, userId } from '../kit/cloud';
 import { t } from '../kit/i18n';
 import { useLoad } from '../kit/load';
 import { Empty, Icon, Tabs, Toggle } from '../kit/ui';
-import { openGrown } from '../grownups/frame';
+import { begin, openGrown } from '../grownups/frame';
 import { ClassRoom } from './ClassRoom';
 import { exampleSchool } from './example';
 import { Home } from './Home';
@@ -68,12 +68,6 @@ function Example({ onLeave }: { onLeave?: () => void }) {
       {hat === 'parent' ? mine && <Home api={api} mine={mine} onChanged={async () => undefined} /> : <Inside key={hat} api={api} school={school} meId={hat === 'staff' ? 'me' : 't1'} />}
     </>
   );
-}
-
-/** Remember which page the person wants, then let them log in or make an account. */
-export function begin(page: 'school' | 'chat'): void {
-  lsSetPlain('lll.as', page);
-  go('auth-register');
 }
 
 /* ---------- one school, for the people who work there ---------- */

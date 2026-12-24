@@ -6,7 +6,7 @@ import { careUser } from '../../app/care/portal.js';
 import { CLOUD, cloudHelps } from '../../app/cloud/client.js';
 import { esc } from '../../app/core/dom.js';
 import { teardowns } from '../../app/core/routes.js';
-import { child, go, kidMode, signedIn } from '../kit/app';
+import { child, go, kidMode, lsSetPlain, signedIn } from '../kit/app';
 import { t } from '../kit/i18n';
 import { mountIn, mountPage } from '../kit/mount';
 import './grownups.css';
@@ -54,7 +54,7 @@ export function openGrown(at: Place, title: string, sub: string, el: ReactElemen
   const helps = CLOUD.user && (cloudHelps() as unknown[]).length > 0;
   mountPage(
     <div className="wrap gu-plain">
-      <nav className="gu-nav" aria-label={t('For grown-ups')}>
+      <nav className={'gu-nav' + (CLOUD.helperOnly ? ' twice' : '')} aria-label={t('For grown-ups')}>
         {NAV.filter(n => (n.id === 'helping' ? helps : n.id !== 'chat' || CLOUD.user)).map(n => (
           <button key={n.id} aria-current={n.id === at ? 'page' : undefined} onClick={() => go(n.id)}>
             {t(n.name)}
@@ -70,4 +70,10 @@ export function openGrown(at: Place, title: string, sub: string, el: ReactElemen
       <Awake>{el}</Awake>
     </div>,
   );
+}
+
+/** Remember which page the person wants, then let them log in or make an account. */
+export function begin(page: 'school' | 'chat'): void {
+  lsSetPlain('lll.as', page);
+  go('auth-register');
 }

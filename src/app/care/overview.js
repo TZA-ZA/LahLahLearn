@@ -393,7 +393,8 @@ export function careFrame(active, { title, sub, acts = '' }) {
     a =>
       (a.onclick = e => {
         e.preventDefault();
-        if (a.dataset.k !== active) pick(a.dataset.k);
+        // pressing the open page again goes back to its first screen
+        if (a.dataset.k !== active || !here) pick(a.dataset.k);
       }),
   );
   nfyBell(false);

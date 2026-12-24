@@ -130,7 +130,16 @@ function render(d){
     document.getElementById('cnt').textContent=list.length+' shown';
     document.getElementById('tb').innerHTML=list.map(f=>`<tr><td>${esc(f.name||'—')}</td><td>${esc(f.email)}</td><td class="n">${f.children}</td><td><span class="tag ${esc(f.plan)}">${esc(f.plan)}</span></td><td class="n">${fmt(f.minutes_7d)}</td><td>${f.last_active?dshort(f.last_active):'—'}</td><td>${new Date(f.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">No families yet.</td></tr>'};
   q.oninput=rows;rows();
+  thLoad();
   aiLoad();
+}
+/* ---- therapists who want to help families online: check the register, then say yes or no ---- */
+async function thLoad(){
+  let box=document.getElementById('ths');if(!box){box=document.createElement('section');box.id='ths';app.appendChild(box)}
+  const {data,error}=await sb.rpc('therapists_waiting');
+  if(error){box.innerHTML=`<h2>Therapists waiting</h2><div class="card"><p class="muted">${esc(error.message)}</p></div>`;return}
+  box.innerHTML=`<h2>Therapists waiting (${data.length})</h2><div class="card">${data.length?`<p class="muted small" style="margin:0 0 12px">Look the number up in the register of the organisation they name, and make sure the name matches, before you press Yes. Families see everyone you say yes to.</p><div class="tw"><table><thead><tr><th>Name</th><th>Profession</th><th>Registered with</th><th>Number</th><th>Email</th><th>About</th><th></th></tr></thead><tbody>${data.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.title)}</td><td>${esc(t.reg_body)}</td><td><b>${esc(t.reg_no)}</b></td><td>${esc(t.email)}</td><td>${esc(t.about)}</td><td style="white-space:nowrap"><button class="pri" data-th="${esc(t.user_id)}" data-ok="1">Yes</button> <button data-th="${esc(t.user_id)}">No</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted" style="margin:0">Nobody is waiting.</p>'}</div>`;
+  box.querySelectorAll('[data-th]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await sb.rpc('therapist_check',{p_user:b.dataset.th,p_ok:!!b.dataset.ok});if(error)alert(error.message);thLoad()});
 }
 /* ---- Pip AI settings: API key and models, saved in Supabase Vault through the admin-settings function ---- */
 async function aiLoad(){

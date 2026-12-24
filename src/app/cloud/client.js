@@ -51,6 +51,13 @@ export const cloudHelps = () => ((CLOUD.ctx && CLOUD.ctx.memberships) || []).fil
 export const cloudWorks = () =>
   !!(CLOUD.ctx && ((CLOUD.ctx.schools || []).length || CLOUD.ctx.therapist)) || ['school', 'chat'].includes(lsGet('lll.as'));
 
+/* where such an account starts */
+export const cloudWorkHome = () => {
+  const as = lsGet('lll.as');
+  if (['school', 'chat'].includes(as)) return as;
+  return cloudHelps().length ? 'helping' : CLOUD.ctx && CLOUD.ctx.therapist ? 'chat' : 'school';
+};
+
 export function cloudApplyPlan() {
   const f = CLOUD.fam;
   if (!f || !P || CLOUD.readonly) return;

@@ -831,7 +831,12 @@ create policy "see your own listing" on public.therapists for select to authenti
 create policy "see your own requests" on public.care_requests for select to authenticated using (helper = auth.uid() or public.is_parent(family_id));
 
 create or replace function public.is_admin() returns boolean
-language sql stable security definer set search_path = public as $$ select coalesce((select is_admin from public.profiles where id = auth.uid()), false) $$;
+language sql stable security definer set search_path = public as $$
+  -- the same people as in the admin functions: a flag on the profile, or an email in the ADMIN_EMAILS setting
+  select auth.uid() is not null and (coalesce((select is_admin from public.profiles where id = auth.uid()), false)
+    or exists (select 1 from auth.users u, unnest(string_to_array(coalesce(public.get_app_settings()->>'ADMIN_EMAILS', ''), ',')) x
+               where u.id = auth.uid() and btrim(x) <> '' and lower(btrim(x)) = lower(u.email)))
+$$;
 
 -- Changing a name, a title or a registration sends the listing back to be checked again.
 create or replace function public.therapist_save(p jsonb) returns text
@@ -911,7 +916,7 @@ language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'user_id', auth.uid(),
     'email', (select email from public.profiles where id = auth.uid()),
-    'is_admin', public.is_admin(),
+    'is_admin', coalesce((select is_admin from public.profiles where id = auth.uid()), false),
     'therapist', (select t.status from public.therapists t where t.user_id = auth.uid()),
     'schools', coalesce((select jsonb_agg(jsonb_build_object('id', s.id, 'name', s.name, 'country', s.country, 'town', s.town, 'role', m.role, 'approved', m.approved) order by m.created_at)
       from public.school_members m join public.schools s on s.id = m.school_id where m.user_id = auth.uid()), '[]'::jsonb),

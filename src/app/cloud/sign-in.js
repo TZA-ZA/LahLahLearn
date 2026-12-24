@@ -2,7 +2,7 @@ import { OB } from '../account/onboarding.js';
 import { consentOk, emailGate } from '../account/sign-in.js';
 import { KIDS, set_KIDS } from '../billing/prices.js';
 import { setPinFetched, setPinLoading, set_CU } from '../care/portal.js';
-import { CFG, CLOUD, cloudApplyPlan, cloudContext, cloudHelps, cloudWorks } from './client.js';
+import { CFG, CLOUD, cloudApplyPlan, cloudContext, cloudHelps, cloudWorkHome, cloudWorks } from './client.js';
 import { cloudClearLocal, cloudUseFamily } from './storage.js';
 import { $, $$, esc, lsDel, lsGet, lsSet, set_DEV_DONE, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
@@ -45,7 +45,7 @@ export async function cloudAfterLogin(o = {}) {
       setMode('local');
       setSession(true);
       lsSet('ll1.session', '1');
-      go(as || (cloudHelps().length ? 'helping' : CLOUD.ctx.therapist ? 'chat' : 'school'));
+      go(cloudWorkHome());
       return;
     }
     const r = await CLOUD.sb.rpc('ensure_family', { p_name: null, p_display_name: null });
@@ -77,7 +77,7 @@ export async function cloudAfterLogin(o = {}) {
     setMode('local');
     setSession(true);
     lsSet('ll1.session', '1');
-    go(as || (CLOUD.ctx.therapist ? 'chat' : 'school'));
+    go(cloudWorkHome());
     return;
   }
   setSession(false);

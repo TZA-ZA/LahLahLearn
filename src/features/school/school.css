@@ -24,19 +24,6 @@ html[data-theme='dark'] .fx .m-sick {
   --m: #ff9d94;
 }
 
-.sc-step {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: var(--edge);
-  border-radius: 50%;
-  background: var(--surf);
-  color: var(--ink);
-}
-.sc-step:disabled {
-  opacity: 0.35;
-}
 .sc-reg h2 {
   min-width: 7.2em;
   text-align: center;
@@ -50,7 +37,6 @@ html[data-theme='dark'] .fx .m-sick {
   color: var(--m, var(--ink));
 }
 .sc-rows,
-.sc-notices,
 .sc-people,
 .sc-tags,
 .sc-skills,
@@ -248,20 +234,6 @@ html[data-theme='dark'] .sc-marks [aria-checked='true'] {
 }
 
 /* homework and notices */
-.sc-notices > li {
-  display: grid;
-  gap: 8px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-}
-.sc-notices > li:first-child {
-  padding-top: 0;
-  border: 0;
-}
-.sc-notices p {
-  line-height: 1.6;
-  white-space: pre-line;
-}
 .sc-notices .done h3 {
   color: var(--muted);
 }
@@ -406,37 +378,6 @@ html[data-theme='dark'] .sc-ok .fx-ic {
   line-height: 1.6;
   white-space: pre-line;
 }
-.sc-pick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.sc-pick legend {
-  margin-bottom: 8px;
-  padding: 0;
-  font-weight: 600;
-}
-.sc-pick button {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 50px;
-  padding: 6px 16px 6px 9px;
-  border: 1.5px solid color-mix(in srgb, var(--ink) 20%, transparent);
-  border-radius: 99px;
-  background: none;
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 0.94rem;
-}
-.sc-pick [aria-pressed='true'] {
-  border-color: var(--brand);
-  background: color-mix(in srgb, var(--brand) 13%, transparent);
-  box-shadow: inset 0 0 0 1px var(--brand);
-}
 .sc-parts {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -480,17 +421,6 @@ html[data-theme='dark'] .sc-ok .fx-ic {
 .sc-wait > span:nth-child(2) {
   flex: 1;
 }
-.sc-sure {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
-}
-.sc-red {
-  background: #b3322b !important;
-  color: #fff !important;
-}
 
 /* a parent's view of the last four weeks */
 .sc-month {
@@ -533,11 +463,6 @@ html[data-theme='dark'] .sc-ok .fx-ic {
 .sc-narrow {
   max-width: 520px;
 }
-.sc-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
 .fx-field .sc-codein {
   max-width: 280px;
   font: 700 1.35rem/1.3 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -567,8 +492,7 @@ html[data-theme='dark'] .sc-ok .fx-ic {
   .sc-rows .sc-past {
     display: none;
   }
-  .sc-parts,
-  .sc-pair {
+  .sc-parts {
     grid-template-columns: minmax(0, 1fr);
   }
   .sc-child {
