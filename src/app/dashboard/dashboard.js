@@ -102,9 +102,11 @@ function pageDashboard0() {
     <div class="stk-side"><div class="stk-best"><b>${Math.max(G.best || 0, stk)}</b><span>best streak</span></div>
      ${cDone ? '<div class="stk-chest done">Chest opened this week</div>' : cOpen ? '<button class="btn sun" id="chestBtn">Open your chest</button>' : `<div class="stk-chest"><span>${cn} of 5 days</span><span class="meter"><i style="width:${Math.round((cn / 5) * 100)}%"></i></span><small>to open this week’s chest</small></div>`}</div>
    </section>
+   <div id="hwStrip"></div>
    <div class="stack" style="gap:12px"><div class="sec" style="padding-block:0"><h3>Let’s play</h3></div>
     ${kTiles()}${newDoors()}</div>
   </div>`;
+  dispatchEvent(new Event('dash:ready'));
   $$('[data-lm]').forEach(b => (b.onclick = () => islGoto(b.dataset.lm)));
   $$('.kt,.kc').forEach(b => b.addEventListener('click', () => sfxStar(1 + Math.floor(Math.random() * 4))));
   const ks = $('#kpSay');

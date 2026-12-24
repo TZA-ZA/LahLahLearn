@@ -78,4 +78,7 @@ export const sayIfOn = (text: string): void => {
 };
 export const icon = (name: string, size = 20): string => ic(name, size) as string;
 
+/** Keep a plain word on this device, for the first version of the app to read. */
+export const lsSetPlain = (key: string, value: string): void => lsSet(key, value);
+
 export { $, award, gmAdd, go, hear, kidMode, recordAnswer, REDUCED, say, toast, today, todayStr, touchDay };

@@ -1,6 +1,7 @@
 /* Every newer screen, fetched the first time it is opened. */
-import { R } from '../app/core/routes.js';
+import { R, teardowns } from '../app/core/routes.js';
 import { PAGE_TITLE } from '../app/core/router.js';
+import { cloud } from './kit/cloud';
 import { lazyPage } from './kit/lazy';
 
 const pages = R as Record<string, (arg: string) => void>;
@@ -15,4 +16,15 @@ export function addRoutes(): void {
   titles.friends = 'Play together - LahLahLearn';
   pages.clips = lazyPage(() => import('./clips/ClipsPage'));
   titles.clips = 'Clips - LahLahLearn';
+  pages.school = lazyPage(() => import('./school/SchoolPage'));
+  titles.school = 'School - LahLahLearn';
+
+  // homework from a class, on the child's own page
+  addEventListener('dash:ready', () => {
+    const list = teardowns as (() => void)[];
+    if (cloud())
+      void import('./school/strip')
+        .then(m => m.strip(document.getElementById('hwStrip'), list))
+        .catch(() => undefined);
+  });
 }

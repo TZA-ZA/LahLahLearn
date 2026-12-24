@@ -1,5 +1,5 @@
 import { KIDS, set_KIDS } from '../billing/prices.js';
-import { CLOUD, cloudContext, cloudHelps, cloudInit, famPick } from '../cloud/client.js';
+import { CLOUD, cloudContext, cloudHelps, cloudInit, cloudWorks, famPick } from '../cloud/client.js';
 import { cloudUseFamily } from '../cloud/storage.js';
 import { $, lsDel, lsGet, lsSet, toast, todayStr, yesterStr } from './dom.js';
 import { DB, G, P, UID, mode, setMode, setSession, set_G, set_P } from './state.js';
@@ -85,7 +85,7 @@ export async function initStore() {
         } catch (_) {}
       }
       if (CLOUD.fam) cloudUseFamily();
-      else if (cloudHelps().length) CLOUD.helperOnly = true;
+      else if (cloudHelps().length || cloudWorks()) CLOUD.helperOnly = true;
     }
     setSync();
     return;

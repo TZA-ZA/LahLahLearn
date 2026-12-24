@@ -18,8 +18,8 @@ describe('new screens', () => {
   it('have all their words in three languages', async () => {
     const { known } = await import('../src/features/kit/i18n');
     for (const f of files(root)) if (/(strings|words)\.ts$/.test(f)) await import(f);
-    // names of languages are written in their own language everywhere
-    const own = new Set(['Bahasa Malaysia', 'English']);
+    // names of languages and of people are the same everywhere
+    const own = new Set(['Bahasa Malaysia', 'English', 'Aisyah', 'Nurul']);
     const missing: string[] = [];
     const said = /\bt\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g;
     // names kept in tables and shown through t(x.name)

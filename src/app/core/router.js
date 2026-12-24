@@ -23,7 +23,13 @@ import { musSync } from '../sound/music.js';
 import { studyUI } from '../together/leaderboard.js';
 import { JR_ON, jrKeep, set_JR_ON } from '../world/journey-bridge.js';
 
-const PUBLIC = ['welcome', 'auth', 'home', 'team', 'pricing', 'community', 'join', 'privacy', 'terms', 'refunds', 'cookies'];
+const PUBLIC = ['welcome', 'auth', 'home', 'team', 'pricing', 'community', 'join', 'privacy', 'terms', 'refunds', 'cookies', 'school', 'guides', 'places'];
+
+/* Pages for grown-ups. In a child's view the PIN is asked first, and locking the parent area leaves them. */
+export const GROWN = ['pricing', 'home', 'profile', 'school', 'guides', 'chat', 'places'];
+
+/* What a teacher or therapist can open who has no child of their own in the app */
+const HELPERS = ['helping', 'care', 'home', 'join', 'billing', 'privacy', 'terms', 'refunds', 'cookies', 'school', 'guides', 'chat', 'places', 'challenge'];
 
 export const FULL = ['welcome', 'onboard', 'pick', 'who'];
 
@@ -137,7 +143,15 @@ export function chrome() {
           ],
     );
   if (CLOUD.on && CLOUD.user) {
-    if (CLOUD.helperOnly || CLOUD.readonly) links = [['helping', 'Children']].concat(CLOUD.readonly ? [['care', 'Care Circle']] : []);
+    if (CLOUD.helperOnly || CLOUD.readonly)
+      links = (cloudHelps().length ? [['helping', 'Children']] : [])
+        .concat(CLOUD.readonly ? [['care', 'Care Circle']] : [])
+        .concat([
+          ['chat', 'Messages'],
+          ['school', 'School'],
+          ['guides', 'Guides'],
+          ['places', 'Find help'],
+        ]);
     else if (!kid && cloudHelps().length) links.push(['helping', 'Children you support']);
   }
   const TLI = { dashboard: 'home', learn: 'book', who: 'users', community: 'users' };
@@ -171,7 +185,7 @@ export function chrome() {
           try {
             guideSync();
           } catch (e) {}
-          if (['pricing', 'home', 'profile', 'care'].includes(cur)) go('dashboard');
+          if (cur === 'care' || GROWN.includes(cur)) go('dashboard');
           toast('Parent area locked');
         };
         $('#meb').after(pl);
@@ -213,11 +227,7 @@ export function chrome() {
 function resolve() {
   if (CLOUD.on && CLOUD.user && (CLOUD.helperOnly || CLOUD.readonly)) {
     let { base, arg } = parseHash();
-    if (
-      !['helping', 'care', 'home', 'join', 'billing', 'privacy', 'terms', 'refunds', 'cookies'].includes(base) ||
-      (base === 'care' && !CLOUD.readonly)
-    )
-      base = 'helping';
+    if (!HELPERS.includes(base) || (base === 'care' && !CLOUD.readonly)) base = cloudHelps().length ? 'helping' : 'school';
     return { base, arg };
   }
   let { base, arg } = parseHash();
@@ -267,8 +277,8 @@ export function render(base, arg) {
   pg.className = 'page' + (FULL.includes(base) ? ' full' : '');
   pg.dataset.r = base;
   pg.innerHTML = '';
-  if (session && P && kidMode() && ['pricing', 'home', 'profile'].includes(base)) {
-    careNext = base;
+  if (session && P && kidMode() && GROWN.includes(base)) {
+    careNext = base + (arg ? '-' + arg : '');
     base = 'care';
     arg = '';
     pg.dataset.r = 'care';

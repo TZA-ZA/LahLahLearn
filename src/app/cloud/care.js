@@ -2,9 +2,9 @@ import { set_KIDS } from '../billing/prices.js';
 import { careDraw } from '../care/overview.js';
 import { CU, portalGet, setCareTab, set_CU } from '../care/portal.js';
 import { CLOUD, cloudApplyPlan, cloudHelps, cloudLive } from './client.js';
-import { cloudSignOut } from './sign-in.js';
+import { cloudAfterLogin, cloudSignOut } from './sign-in.js';
 import { cloudDB, cloudUseFamily, cthrow } from './storage.js';
-import { $, $$, esc, lsGet, toast } from '../core/dom.js';
+import { $, $$, esc, lsDel, lsGet, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { flush, loadAll, normG } from '../core/progress.js';
 import { go } from '../core/router.js';
@@ -202,7 +202,7 @@ function pageHelping() {
         ? `<div class="stack" style="gap:10px">${list.map(x => `<button class="card flat row" style="justify-content:space-between;text-align:left;padding:18px 20px" data-hk="${esc(x.fid)}|${esc(x.cid)}"><span class="stack" style="gap:2px"><b>${esc(x.name || tr('Child'))}</b><span class="muted small">${roleTxt[x.role] || esc(x.role)}</span></span>${ic('arrow', 18)}</button>`).join('')}</div>`
         : `<div class="card flat stack" style="gap:8px;padding:22px"><b>${tr('No children yet')}</b><p class="muted" style="margin:0">${tr('When a parent invites you to their Care Circle, open the link in the email and the child will appear here.')}</p></div>`
     }
-    <div class="row" style="gap:10px">${CLOUD.fam ? `<button class="btn" data-go="dashboard">${tr('Back to my family')}</button>` : ''}<button class="btn ghost" id="hlOut">${ic('out', 16)} ${tr('Log out')}</button></div></div>`;
+    <div class="row" style="gap:10px">${CLOUD.fam ? `<button class="btn" data-go="dashboard">${tr('Back to my family')}</button>` : `<button class="btn" id="hlOwn">${tr('Add a child of my own')}</button>`}<button class="btn ghost" id="hlOut">${ic('out', 16)} ${tr('Log out')}</button></div></div>`;
   $$('[data-hk]').forEach(
     b =>
       (b.onclick = () => {
@@ -210,6 +210,19 @@ function pageHelping() {
         helperOpen(f, c);
       }),
   );
+  const own = $('#hlOwn');
+  if (own)
+    own.onclick = async () => {
+      own.disabled = true;
+      lsDel('lll.as');
+      const r = await CLOUD.sb.rpc('ensure_family', { p_name: null, p_display_name: null });
+      if (r.error) {
+        own.disabled = false;
+        toast(tr('Something went wrong. Please try again.'));
+        return;
+      }
+      cloudAfterLogin({}).catch(() => toast(tr('Something went wrong. Please try again.')));
+    };
   $('#hlOut').onclick = async () => {
     await cloudSignOut();
     go('welcome');

@@ -1,4 +1,4 @@
-import { lsSet } from '../core/dom.js';
+import { lsGet, lsSet } from '../core/dom.js';
 import { P, mode } from '../core/state.js';
 
 export let CFG, CLOUD;
@@ -45,6 +45,11 @@ export async function cloudContext() {
 }
 
 export const cloudHelps = () => ((CLOUD.ctx && CLOUD.ctx.memberships) || []).filter(m => m.role !== 'parent');
+
+/* School staff, teachers and therapists use the app without a child of their own.
+   'lll.as' is the page they chose before logging in: 'school' or 'chat'. */
+export const cloudWorks = () =>
+  !!(CLOUD.ctx && ((CLOUD.ctx.schools || []).length || CLOUD.ctx.therapist)) || ['school', 'chat'].includes(lsGet('lll.as'));
 
 export function cloudApplyPlan() {
   const f = CLOUD.fam;

@@ -1,0 +1,107 @@
+/* Shared by messages, finding help, guides and school */
+.gu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.gu-plain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  padding-block: 8px 40px;
+}
+.gu-nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1.5px solid var(--line);
+}
+.gu-nav button {
+  flex: none;
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: 600 0.98rem var(--f-b);
+}
+.gu-nav [aria-current] {
+  border-color: var(--brand);
+  color: var(--ink);
+}
+.gu-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 22px;
+  background: var(--surf);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.gu-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.gu-top p {
+  color: var(--muted);
+}
+.gu-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.gu-code {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 14px;
+  background: var(--surf2);
+  font: 700 1.45rem/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+}
+.gu-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 12px 18px;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 32%, transparent);
+  border-radius: 18px;
+  line-height: 1.5;
+}
+.gu-example p {
+  flex: 1 1 320px;
+}
+@media (max-width: 1020px) {
+  .gu-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* one sheet of paper, for printing a child's page or a guide */
+@media print {
+  html.gu-print body > *:not(.gu-paper-host) {
+    display: none !important;
+  }
+  html.gu-print .gu-paper-host {
+    position: static;
+    padding: 0;
+    background: none;
+  }
+}
+.gu-paper-host {
+  display: none;
+}
+@media print {
+  .gu-paper-host {
+    display: block;
+    color: #000;
+  }
+}

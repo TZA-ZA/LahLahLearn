@@ -1,0 +1,26 @@
+import { addWords } from '../kit/i18n';
+
+addWords({
+  'For grown-ups': ['Untuk orang dewasa', '给大人'],
+  Children: ['Anak-anak', '孩子'],
+  Messages: ['Mesej', '消息'],
+  School: ['Sekolah', '学校'],
+  Guides: ['Panduan', '指南'],
+  'Find help': ['Cari bantuan', '寻找帮助'],
+  Print: ['Cetak', '打印'],
+  Save: ['Simpan', '保存'],
+  Cancel: ['Batal', '取消'],
+  Remove: ['Buang', '移除'],
+  Copy: ['Salin', '复制'],
+  Copied: ['Disalin', '已复制'],
+  Name: ['Nama', '名字'],
+  Today: ['Hari ini', '今天'],
+  Yesterday: ['Semalam', '昨天'],
+  Teacher: ['Guru', '老师'],
+  Parent: ['Ibu bapa', '家长'],
+  Therapist: ['Ahli terapi', '治疗师'],
+  'Log in': ['Log masuk', '登录'],
+  'Make a free account': ['Buat akaun percuma', '免费注册'],
+  Saved: ['Disimpan', '已保存'],
+  All: ['Semua', '全部'],
+});

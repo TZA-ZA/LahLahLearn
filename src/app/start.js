@@ -7,7 +7,7 @@ import { $, $$, lsSet, todayStr } from './core/dom.js';
 import { greetPending, greetShow, setGreetPending } from './core/greeting.js';
 import { ic } from './core/icons.js';
 import { initStore, loadAll, minsToday } from './core/progress.js';
-import { chrome, go, kidMode, kidPrev, route } from './core/router.js';
+import { GROWN, chrome, go, kidMode, kidPrev, route } from './core/router.js';
 import { R, cur } from './core/routes.js';
 import { G, P, session, setSession } from './core/state.js';
 import { applyA11y, themeSync } from './core/theme.js';
@@ -107,7 +107,7 @@ export function init() {
         if (kidPrev !== null && k !== kidPrev) {
           chrome();
           if (k && cur === 'care') R.care();
-          else if (k && ['pricing', 'home', 'profile'].includes(cur)) go('dashboard');
+          else if (k && GROWN.includes(cur)) go('dashboard');
         }
       } catch (e) {}
     }, 4000);

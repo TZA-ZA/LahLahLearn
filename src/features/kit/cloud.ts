@@ -1,6 +1,6 @@
 /* Talking to our database. Every table is protected there; this file only makes calls short and errors friendly. */
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { CLOUD, cloudInit, cloudLive } from '../../app/cloud/client.js';
+import { CLOUD, cloudInit } from '../../app/cloud/client.js';
 import { t } from './i18n';
 
 export class Offline extends Error {}
@@ -12,8 +12,8 @@ export interface Family {
   children: { id: string; name: string }[];
 }
 
-/** The database for a signed-in family, or null when the app is running without an account. */
-export const cloud = (): SupabaseClient | null => (cloudLive() ? (CLOUD.sb as SupabaseClient) : null);
+/** The database for anybody who is signed in: a family, a teacher or a therapist. Null when the app is running without an account. */
+export const cloud = (): SupabaseClient | null => (CLOUD.on && CLOUD.user && CLOUD.sb ? (CLOUD.sb as SupabaseClient) : null);
 export const userId = (): string | null => (CLOUD.user?.id as string | undefined) ?? null;
 export const family = (): Family | null => (CLOUD.fam as Family | undefined) ?? null;
 

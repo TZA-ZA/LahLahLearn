@@ -667,6 +667,17 @@ begin
   return cid;
 end $$;
 
+-- The whole register in one go: {"child id": "here" | "late" | "away" | "sick"}
+create or replace function public.attendance_save(p_class uuid, p_day date, p_marks jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.runs_class(p_class) then raise exception 'You cannot change this class.'; end if;
+  if p_day > current_date + 1 or p_day < current_date - 60 then raise exception 'That day cannot be changed any more.'; end if;
+  insert into public.attendance (class_id, child_id, day, status, marked_by)
+  select p_class, k.child_id, p_day, m.value, auth.uid() from jsonb_each_text(p_marks) m join public.class_children k on k.class_id = p_class and k.child_id = m.key
+  on conflict (class_id, child_id, day) do update set status = excluded.status, marked_by = excluded.marked_by;
+end $$;
+
 create or replace function public.class_code(p_class uuid, p_new boolean default false) returns text
 language plpgsql security definer set search_path = public as $$
 declare c text;
@@ -779,6 +790,148 @@ language sql stable security definer set search_path = public as $$
   from public.care_threads t where public.in_thread(t.id)
 $$;
 
+-- ================================================================ therapists who offer help online
+
+-- Anyone can ask to be listed. Families only ever see people our team has checked (name, registration body and number).
+create table public.therapists (
+  user_id     uuid primary key references auth.users(id) on delete cascade,
+  name        text not null check (char_length(name) between 2 and 80),
+  title       text not null check (char_length(title) between 2 and 80),
+  services    text[] not null check (cardinality(services) between 1 and 7 and services <@ array['assess','speech','ot','physio','early','psych','learn']),
+  languages   text[] not null check (cardinality(languages) between 1 and 6 and languages <@ array['en','ms','zh','ta','my','sign']),
+  country     text not null default 'MY' check (country ~ '^[A-Z]{2}$'),
+  town        text not null default '' check (char_length(town) <= 60),
+  about       text not null default '' check (char_length(about) <= 600),
+  reg_body    text not null check (char_length(reg_body) between 2 and 120),
+  reg_no      text not null check (char_length(reg_no) between 2 and 40),
+  taking      boolean not null default true,
+  status      text not null default 'waiting' check (status in ('waiting', 'checked', 'refused')),
+  checked_by  uuid references auth.users(id) on delete set null,
+  checked_at  timestamptz,
+  created_at  timestamptz not null default now()
+);
+create index therapists_status on public.therapists (status);
+create index therapists_checked_by on public.therapists (checked_by);
+create table public.care_requests (
+  id          uuid primary key default gen_random_uuid(),
+  family_id   uuid not null references public.families(id) on delete cascade,
+  helper      uuid not null references public.therapists(user_id) on delete cascade,
+  note        text not null default '' check (char_length(note) <= 600),
+  status      text not null default 'waiting' check (status in ('waiting', 'yes', 'no')),
+  created_at  timestamptz not null default now(),
+  answered_at timestamptz,
+  unique (family_id, helper)
+);
+create index care_requests_helper on public.care_requests (helper, status);
+alter table public.therapists enable row level security;
+alter table public.care_requests enable row level security;
+revoke all on public.therapists, public.care_requests from anon, authenticated;
+grant select on public.therapists, public.care_requests to authenticated;
+create policy "see your own listing" on public.therapists for select to authenticated using (user_id = auth.uid());
+create policy "see your own requests" on public.care_requests for select to authenticated using (helper = auth.uid() or public.is_parent(family_id));
+
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = public as $$ select coalesce((select is_admin from public.profiles where id = auth.uid()), false) $$;
+
+-- Changing a name, a title or a registration sends the listing back to be checked again.
+create or replace function public.therapist_save(p jsonb) returns text
+language plpgsql security definer set search_path = public as $$
+declare st text; a text[] := array(select jsonb_array_elements_text(coalesce(p->'services', '[]'))); l text[] := array(select jsonb_array_elements_text(coalesce(p->'languages', '[]')));
+begin
+  if auth.uid() is null then raise exception 'Please log in.'; end if;
+  perform public.rate_check('therapist_save', 20, 86400);
+  if (p->>'about') ~* '(https?://|www\.)' then raise exception 'Please leave links out of the text about you.'; end if;
+  insert into public.therapists as t (user_id, name, title, services, languages, country, town, about, reg_body, reg_no, taking)
+  values (auth.uid(), btrim(p->>'name'), btrim(p->>'title'), a, l, coalesce(p->>'country', 'MY'), btrim(coalesce(p->>'town', '')), btrim(coalesce(p->>'about', '')),
+          btrim(p->>'reg_body'), btrim(p->>'reg_no'), coalesce((p->>'taking')::boolean, true))
+  on conflict (user_id) do update set name = excluded.name, title = excluded.title, services = excluded.services, languages = excluded.languages, country = excluded.country,
+    town = excluded.town, about = excluded.about, reg_body = excluded.reg_body, reg_no = excluded.reg_no, taking = excluded.taking,
+    status = case when (t.name, t.title, t.reg_body, t.reg_no) is distinct from (excluded.name, excluded.title, excluded.reg_body, excluded.reg_no) then 'waiting' else t.status end
+  returning status into st;
+  return st;
+end $$;
+
+create or replace function public.therapists_find() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', t.user_id, 'name', t.name, 'title', t.title, 'services', t.services, 'languages', t.languages, 'country', t.country, 'town', t.town,
+      'about', t.about, 'reg_body', t.reg_body, 'reg_no', t.reg_no, 'checked_at', t.checked_at::date) order by t.checked_at desc), '[]'::jsonb)
+  from public.therapists t where t.status = 'checked' and t.taking and auth.uid() is not null
+$$;
+
+create or replace function public.therapist_ask(p_family uuid, p_helper uuid, p_note text default '') returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_parent(p_family) then raise exception 'Only a parent can do this.'; end if;
+  perform public.rate_check('therapist_ask', 6, 86400);
+  if not exists (select 1 from public.therapists where user_id = p_helper and status = 'checked' and taking) then raise exception 'This person is not taking new families now.'; end if;
+  insert into public.care_requests (family_id, helper, note) values (p_family, p_helper, btrim(coalesce(p_note, '')))
+  on conflict (family_id, helper) do update set note = excluded.note, status = 'waiting', created_at = now(), answered_at = null where public.care_requests.status = 'no';
+end $$;
+
+-- Saying yes puts the therapist into the family's Care Circle and opens the chat.
+create or replace function public.care_request_answer(p_id uuid, p_yes boolean) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare r public.care_requests%rowtype; tid uuid;
+begin
+  select * into r from public.care_requests where id = p_id and helper = auth.uid() and status = 'waiting' for update;
+  if r.id is null then raise exception 'This request is not open any more.'; end if;
+  if not exists (select 1 from public.therapists where user_id = auth.uid() and status = 'checked') then raise exception 'Your listing has to be checked first.'; end if;
+  update public.care_requests set status = case when p_yes then 'yes' else 'no' end, answered_at = now() where id = p_id;
+  if not p_yes then return null; end if;
+  insert into public.family_members (family_id, user_id, role, display_name, email)
+  select r.family_id, auth.uid(), 'therapist', t.name, (select email from public.profiles where id = auth.uid()) from public.therapists t where t.user_id = auth.uid()
+  on conflict do nothing;
+  insert into public.care_threads (family_id, helper) values (r.family_id, auth.uid()) on conflict (family_id, helper) do update set last_at = now() returning id into tid;
+  return tid;
+end $$;
+
+create or replace function public.care_requests_open() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'family', coalesce(nullif(f.name, ''), 'Family'), 'note', r.note, 'at', r.created_at) order by r.created_at), '[]'::jsonb)
+  from public.care_requests r join public.families f on f.id = r.family_id where r.helper = auth.uid() and r.status = 'waiting'
+$$;
+
+create or replace function public.therapists_waiting() returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Only our team can see this.'; end if;
+  return coalesce((select jsonb_agg(to_jsonb(t) || jsonb_build_object('email', (select email from public.profiles where id = t.user_id)) order by t.created_at) from public.therapists t where t.status = 'waiting'), '[]'::jsonb);
+end $$;
+create or replace function public.therapist_check(p_user uuid, p_ok boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Only our team can do this.'; end if;
+  update public.therapists set status = case when p_ok then 'checked' else 'refused' end, checked_by = auth.uid(), checked_at = now() where user_id = p_user;
+  perform public.log_security('therapist_check', jsonb_build_object('user', p_user, 'ok', p_ok));
+end $$;
+
+-- What the app loads at login, now with the schools a person works in, so a teacher or therapist does not need a child profile.
+create or replace function public.my_context() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'user_id', auth.uid(),
+    'email', (select email from public.profiles where id = auth.uid()),
+    'is_admin', public.is_admin(),
+    'therapist', (select t.status from public.therapists t where t.user_id = auth.uid()),
+    'schools', coalesce((select jsonb_agg(jsonb_build_object('id', s.id, 'name', s.name, 'country', s.country, 'town', s.town, 'role', m.role, 'approved', m.approved) order by m.created_at)
+      from public.school_members m join public.schools s on s.id = m.school_id where m.user_id = auth.uid()), '[]'::jsonb),
+    'memberships', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'family_id', f.id, 'role', m.role, 'owner', f.owner_id = auth.uid(),
+        'family_name', f.name, 'plan', public.effective_plan(f), 'plan_status', f.plan_status,
+        'features', f.features,
+        'trial_started_at', f.trial_started_at, 'trial_ends_at', f.trial_ends_at,
+        'billing_cycle', f.billing_cycle, 'paid_children', f.paid_children,
+        'current_period_end', f.current_period_end, 'cancel_at_period_end', f.cancel_at_period_end,
+        'has_subscription', f.stripe_subscription_id is not null,
+        'children', coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'name', c.display_name) order by c.created_at)
+                              from public.children c where c.family_id = f.id), '[]'::jsonb))
+        order by (m.role = 'parent') desc, m.created_at)
+      from public.family_members m join public.families f on f.id = m.family_id
+      where m.user_id = auth.uid()), '[]'::jsonb)
+  )
+$$;
+
 do $$ begin
   if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
     alter publication supabase_realtime add table public.care_messages;
@@ -800,8 +953,10 @@ grant execute on function
   public.challenge_now(), public.challenge_by_code(text), public.challenge_host(text, text, date, date, text), public.challenge_cancel(uuid), public.challenge_mine(), public.challenge_board(uuid),
   public.school_role(uuid), public.class_school(uuid), public.runs_class(uuid), public.family_in_class(uuid), public.family_in_school(uuid), public.teaches_child(text),
   public.support_save(text, jsonb), public.school_create(text, text, text, text), public.school_join(text, text), public.school_approve(uuid, uuid, boolean, text), public.school_codes(uuid, boolean),
-  public.class_save(uuid, uuid, text, uuid, boolean), public.class_code(uuid, boolean), public.class_join(text, text, boolean), public.class_progress(uuid),
-  public.in_thread(uuid), public.care_open(uuid, uuid), public.care_read(uuid), public.care_inbox()
+  public.class_save(uuid, uuid, text, uuid, boolean), public.attendance_save(uuid, date, jsonb), public.class_code(uuid, boolean), public.class_join(text, text, boolean), public.class_progress(uuid),
+  public.in_thread(uuid), public.care_open(uuid, uuid), public.care_read(uuid), public.care_inbox(),
+  public.is_admin(), public.therapist_save(jsonb), public.therapists_find(), public.therapist_ask(uuid, uuid, text), public.care_request_answer(uuid, boolean), public.care_requests_open(),
+  public.therapists_waiting(), public.therapist_check(uuid, boolean), public.my_context()
 to authenticated;
 -- visitors can see the world challenge and its board, and the treasure and launch list as before
 grant execute on function public.challenge_now(), public.challenge_board(uuid) to anon;

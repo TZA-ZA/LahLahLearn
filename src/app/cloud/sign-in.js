@@ -2,12 +2,12 @@ import { OB } from '../account/onboarding.js';
 import { consentOk, emailGate } from '../account/sign-in.js';
 import { KIDS, set_KIDS } from '../billing/prices.js';
 import { setPinFetched, setPinLoading, set_CU } from '../care/portal.js';
-import { CFG, CLOUD, cloudApplyPlan, cloudContext, cloudHelps } from './client.js';
+import { CFG, CLOUD, cloudApplyPlan, cloudContext, cloudHelps, cloudWorks } from './client.js';
 import { cloudClearLocal, cloudUseFamily } from './storage.js';
 import { $, $$, esc, lsDel, lsGet, lsSet, set_DEV_DONE, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { flush, loadAll, save } from '../core/progress.js';
-import { go } from '../core/router.js';
+import { go, setCareNext } from '../core/router.js';
 import { R } from '../core/routes.js';
 import { P, setMode, setSession, set_DB, set_G, set_P, set_UID } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
@@ -38,13 +38,14 @@ export async function cloudAfterLogin(o = {}) {
     else if (d.reason !== 'already_used') toast(tr('This invite link is not valid.'));
     await cloudContext();
   }
+  const as = lsGet('lll.as');
   if (!CLOUD.fam) {
-    if (cloudHelps().length && (!o.reg || joined)) {
+    if ((cloudHelps().length && (!o.reg || joined)) || cloudWorks()) {
       CLOUD.helperOnly = true;
       setMode('local');
       setSession(true);
       lsSet('ll1.session', '1');
-      go('helping');
+      go(as || (cloudHelps().length ? 'helping' : CLOUD.ctx.therapist ? 'chat' : 'school'));
       return;
     }
     const r = await CLOUD.sb.rpc('ensure_family', { p_name: null, p_display_name: null });
@@ -60,7 +61,23 @@ export async function cloudAfterLogin(o = {}) {
     lsSet('ll1.session', '1');
     save(true);
     applyA11y();
+    if (as) {
+      // they came to log in from the school or messages page: take them back there, after the parent PIN
+      lsDel('lll.as');
+      setCareNext(as);
+      go('care');
+      return;
+    }
     go(KIDS && KIDS.list.length > 1 ? 'who' : 'dashboard');
+    return;
+  }
+  if (cloudWorks()) {
+    // a teacher, school office or therapist account that has an empty family from an earlier visit
+    CLOUD.helperOnly = true;
+    setMode('local');
+    setSession(true);
+    lsSet('ll1.session', '1');
+    go(as || (CLOUD.ctx.therapist ? 'chat' : 'school'));
     return;
   }
   setSession(false);
@@ -85,6 +102,7 @@ export async function cloudSignOut() {
   CLOUD.view = null;
   CLOUD.care = null;
   CLOUD.helperOnly = false;
+  lsDel('lll.as');
   set_P(null);
   set_G(null);
   set_KIDS(null);

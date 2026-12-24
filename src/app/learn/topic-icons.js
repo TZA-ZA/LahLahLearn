@@ -185,8 +185,10 @@ export function dashPic(o) {
     <span class="hp-fl" role="img" aria-label="${o.stk} days in a row">${o.cwk.map(d => `<i class="${d.on ? 'on' : ''}${d.today ? ' now' : ''}">${ic('flame', 26)}</i>`).join('')}</span>
     ${o.cOpen ? `<button class="hp-chest" id="chestBtn" aria-label="Open the treasure chest">${RWI.chest}</button>` : ''}
    </div>
+   <div id="hwStrip"></div>
    <div class="hp-grid">${T.map((t, i) => `<button class="hp-t" style="--c:var(${t[2]});--i:${i}" data-hp="${t[4]}" aria-label="${esc(t[1])}">${t[3]}<span class="lv-cap" aria-hidden="true">${esc(t[1])}</span></button>`).join('')}</div>
   </div>`;
+  dispatchEvent(new Event('dash:ready'));
   const spk = el => {
     try {
       if (P.prefs.voice) say(el.getAttribute('aria-label'));
