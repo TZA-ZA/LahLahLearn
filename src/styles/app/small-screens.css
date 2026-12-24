@@ -1,0 +1,99 @@
+/* Phones: nothing may push the page sideways. */
+html,
+body {
+  overflow-x: clip;
+}
+.seg {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.seg::-webkit-scrollbar {
+  display: none;
+}
+#setseg {
+  display: flex;
+  width: fit-content;
+}
+.pv-toc,
+.pv-toc li a {
+  max-width: 100%;
+}
+.pv-toc li a {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .who-c {
+    display: grid !important;
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    align-content: center;
+    column-gap: 16px;
+    row-gap: 2px;
+    text-align: left;
+  }
+  .who-c > :first-child {
+    grid-row: 1 / span 4;
+    width: 104px;
+    height: auto;
+  }
+  .who-c .pip {
+    height: 104px;
+  }
+  .who-plus {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+@media (max-width: 430px) {
+  .top .logo-img {
+    width: 108px;
+    height: auto;
+  }
+  .rtools {
+    padding: 4px 6px;
+    gap: 0;
+  }
+  .rtools .ibtn {
+    width: 38px;
+    min-width: 38px;
+  }
+  .rtools .calmbtn {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 359px) {
+  .rtools #stylebtn {
+    display: none; /* also in Settings */
+  }
+}
+
+/* icon-only on phones, so it needs a clear touch size */
+.pc-lock {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* the bottom bar: full words, and nothing from the page showing through behind them */
+@media (max-width: 640px) {
+  .dock.on {
+    width: min(400px, calc(100vw - 20px));
+    transform: translate(-50%, 0) !important;
+    background: color-mix(in srgb, var(--surf) 95%, transparent) !important;
+    justify-content: space-between;
+  }
+  .dock.on .dk {
+    flex: 1 1 0;
+    justify-content: center;
+    min-height: 52px;
+  }
+  .dock.on .dk span {
+    max-width: none;
+    overflow: visible;
+    font-size: 0.66rem;
+    letter-spacing: -0.01em;
+  }
+}

@@ -364,7 +364,7 @@ export function careDraw() {
     <button class="pc-lockb" id="pcLock2">${ic('lock', 16)} Lock Care Circle</button></aside>
    <div class="pc-main"><header class="pc-top"><div class="pc-id"><div><h1>${careTab === 'overview' ? `${esc(greetWord())}, ${esc(user.name)}` : tt[1]}</h1><span class="pc-sub">${d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} · ${esc(P.name)}'s learning</span></div></div>
     <div class="pc-acts">${careTab === 'overview' ? `<div class="pg-per pc-per" role="group" aria-label="Period"><i class="pg-pill" aria-hidden="true" style="transform:translateX(${PG_P.findIndex(p => p[0] === PCP.per) * 100}%)"></i>${PG_P.map(([v, l]) => `<button data-p="${v}" aria-pressed="${PCP.per === v}">${l}</button>`).join('')}</div>` : ''}
-     <div class="pc-bw"><button class="pc-bell" id="pcBell" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications">${ic('bell', 20)}<i class="pc-dot tn" hidden></i></button></div><button class="btn sm pc-lock" id="pcLock">${ic('lock', 15)}<span>Lock</span></button></div></header>
+     <div class="pc-bw"><button class="pc-bell" id="pcBell" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications">${ic('bell', 20)}<i class="pc-dot tn" hidden></i></button></div><button class="btn sm pc-lock" id="pcLock" aria-label="Lock Care Circle">${ic('lock', 15)}<span>Lock</span></button></div></header>
     <div id="pcNav"></div><main class="pc-body" id="pcBody"></main></div></div>`;
   $('#pcNav').replaceWith(
     splitNav(PC_TABS, careTab, k => {

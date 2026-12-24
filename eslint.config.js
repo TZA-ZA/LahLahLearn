@@ -19,8 +19,12 @@ export default ts.config(
   },
   ...ts.configs.strict.map(c => ({ ...c, files: ['src/**/*.{ts,tsx}', 'tests/**/*.ts', 'vite.config.ts'] })),
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'tests/**/*.ts'],
     plugins: { 'react-hooks': hooks },
-    rules: { ...hooks.configs.recommended.rules, '@typescript-eslint/no-non-null-assertion': 'off' },
+    rules: {
+      ...hooks.configs.recommended.rules,
+      '@typescript-eslint/no-non-null-assertion': 'off',
+      '@typescript-eslint/no-dynamic-delete': 'off',
+    },
   },
 );

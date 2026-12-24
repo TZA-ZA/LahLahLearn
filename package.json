@@ -18,6 +18,7 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,js,css}\""
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.21",
     "@supabase/supabase-js": "^2.121.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

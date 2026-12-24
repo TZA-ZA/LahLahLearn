@@ -362,23 +362,11 @@ function emoScene(id) {
   $('#page').innerHTML = growShell(
     S.t,
     'learn-grow-emo',
-    `<ol class="gr-ph" id="grph"><li class="on"><i>1</i>Watch</li><li><i>2</i>Feel</li><li><i>3</i>Help</li></ol><div class="gr-stage" id="grst"><div class="gr-chars" id="grch" aria-hidden="true"></div><div class="gr-cap" id="grcap" aria-live="polite"></div><video class="gr-vid" id="grvid" muted playsinline hidden></video></div>
+    `<ol class="gr-ph" id="grph"><li class="on"><i>1</i>Watch</li><li><i>2</i>Feel</li><li><i>3</i>Help</li></ol><div class="gr-stage" id="grst"><div class="gr-chars" id="grch" aria-hidden="true"></div><div class="gr-cap" id="grcap" aria-live="polite"></div></div>
    <div class="gr-seg">${S.sc.map(() => '<i></i>').join('')}</div>
    <div class="row" style="justify-content:center;gap:10px"><button class="btn" id="grp">${ic('pause', 16)} <span id="grpt">Pause</span></button><button class="btn" id="grn">Next ${ic('arrow', 16)}</button></div><p class="dv-away" id="graway" hidden>Paused. Look at the screen to keep watching.</p><div id="grbox"></div>`,
     { e: FACE[S.feel][0], sub: 'Story ' + (EMO_SC.findIndex(x => x.id === S.id) + 1) + ' of ' + EMO_SC.length, c: '--sun' },
   );
-  /* optional real clip: put videos/emo-<id>.mp4 next to this file. It plays instead of the story pictures. */
-  const vd = $('#grvid');
-  vd.onloadeddata = () => {
-    vd.hidden = false;
-    $('#grch').hidden = true;
-    $('#grcap').hidden = true;
-    vd.controls = true;
-    clearInterval(tm);
-    stopSay();
-    vd.onended = quiz;
-  };
-  vd.src = 'videos/emo-' + id + '.mp4';
   const adv = () => {
     if (i < nsc - 1) {
       i++;

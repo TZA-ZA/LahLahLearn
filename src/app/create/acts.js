@@ -244,7 +244,6 @@ function mkShow(k, id) {
     back: 'learn-make-' + k,
     hero: { e: S.e, sub: MK_DESC[k], c: (MK_HUB.find(x => x[0] === k) || [])[4] || '--sun' },
     scenes,
-    video: k === 'dance' || k === 'move' ? '' : 'videos/' + k + '-' + id + '.mp4',
     sing: k === 'sing',
     tune: k === 'sing' ? TUNES[id] : null,
     steps: k === 'sport' || k === 'dance' || k === 'move',

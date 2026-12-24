@@ -65,6 +65,8 @@ export function settingsPanel(host, redraw) {
     mkSeg('setseg', SETTABS, setTab).replace(/data-k=/g, 'data-st=') + '<div id="setbody" class="stack" style="gap:14px"></div>';
   const sg = $('#setseg', host);
   segPill(sg);
+  const open = $('[data-st="' + setTab + '"]', sg);
+  if (open) sg.scrollLeft = open.offsetLeft - (sg.clientWidth - open.offsetWidth) / 2;
   $$('button', sg).forEach(
     b =>
       (b.onclick = () => {

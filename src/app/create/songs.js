@@ -599,7 +599,7 @@ export function sceneShow(o) {
   $('#page').innerHTML = growShell(
     o.title,
     o.back,
-    `<div class="gr-stage" id="grst"><div class="gr-chars" id="grch" aria-hidden="true"></div><div class="gr-cap" id="grcap" aria-live="polite"></div><div class="gr-cnt" id="grcnt" aria-hidden="true"></div><video class="gr-vid" id="grvid" muted playsinline hidden></video></div><div class="gr-seg">${sc.map(() => '<i></i>').join('')}</div>
+    `<div class="gr-stage" id="grst"><div class="gr-chars" id="grch" aria-hidden="true"></div><div class="gr-cap" id="grcap" aria-live="polite"></div><div class="gr-cnt" id="grcnt" aria-hidden="true"></div></div><div class="gr-seg">${sc.map(() => '<i></i>').join('')}</div>
    <div class="row" style="justify-content:center;gap:10px"><button class="btn" id="grpv">${ic('arrow', 16).replace('<svg', '<svg style="transform:rotate(180deg)"')} Back</button><button class="btn" id="grp">${ic('pause', 16)} <span id="grpt">Pause</span></button><button class="btn" id="grn">Next ${ic('arrow', 16)}</button>${o.tune ? `<button class="btn" id="grmu" aria-pressed="${TUNE_ON}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg> <span>Music ${TUNE_ON ? 'on' : 'off'}</span></button>` : ''}</div><p class="dv-away" id="graway" hidden>Paused. Look at the screen to keep going.</p><div id="grbox"></div>`,
     o.hero,
   );
@@ -691,20 +691,6 @@ export function sceneShow(o) {
       if (TUNE_ON && playing && !fin) tn();
       else stopTune();
     };
-  }
-  if (o.video) {
-    const vd = $('#grvid');
-    vd.onloadeddata = () => {
-      vd.hidden = false;
-      $('#grch').hidden = true;
-      $('#grcap').hidden = true;
-      vd.controls = true;
-      clearInterval(tm);
-      stopSay();
-      stopTune();
-      vd.onended = end;
-    };
-    vd.src = o.video;
   }
   tm = setInterval(() => {
     if (fin || calmOpen) return;
