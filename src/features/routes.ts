@@ -25,6 +25,9 @@ export function addRoutes(): void {
   pages.chat = lazyPage(() => import('./chat/ChatPage'));
   titles.chat = 'Messages - LahLahLearn';
 
+  pages.places = lazyPage(() => import('./places/PlacesPage'));
+  titles.places = 'Find a therapist or centre near you - LahLahLearn';
+
   // unread messages, next to "Messages" in the Care Circle
   addEventListener('care:frame', () => {
     if (cloud()) void import('./chat/unread').then(m => m.showUnread()).catch(() => undefined);
