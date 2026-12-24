@@ -1,10 +1,11 @@
 import { store } from '../../features/kit/app';
+import { relay } from '../../features/together/journey';
 import { WEAR_KEY, wearing } from '../../features/wardrobe/wear';
 import { nfyAdd } from '../care/alerts.js';
 import { CLOUD, cloudLive } from '../cloud/client.js';
 import { $, toast } from '../core/dom.js';
 import { flush, save, saveT, today } from '../core/progress.js';
-import { R } from '../core/routes.js';
+import { R, teardowns } from '../core/routes.js';
 import { G, P, session } from '../core/state.js';
 import { award, touchDay } from '../family/stars.js';
 import { tr } from '../i18n/translate.js';
@@ -157,6 +158,7 @@ function pageJourney() {
   $('#page').innerHTML =
     `<div class="jr-wrap"><iframe id="jrF" aria-label="3D Journey" src="journey/index.html" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
    <button class="lpx-back jr-back" data-go="myworld" aria-label="Back to My World">${BACK_SVG}</button></div>`;
+  teardowns.push(relay($('#jrF')));
   setTimeout(() => {
     try {
       $('#jrF').focus();

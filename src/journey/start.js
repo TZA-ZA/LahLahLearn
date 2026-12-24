@@ -7,6 +7,7 @@ import { S, SAVE_KEY, lsSet, needXP, save } from './core/save.js';
 import { fmBuddyShots } from './intro/film-shots.js';
 import { introPage, welcome } from './intro/pages.js';
 import { setupInput } from './player/input.js';
+import { setupFriends } from './player/friends.js';
 import { makePlayer, rideBtn } from './player/player.js';
 import { openQuests, questInit } from './quests/daily.js';
 import { buildPieces, buildTreasure } from './quests/treasure.js';
@@ -149,6 +150,7 @@ function buildWorld() {
   buildPieces();
   zoneGroups();
   makePlayer();
+  setupFriends();
   setupInput();
   questInit();
   applyMode(true);

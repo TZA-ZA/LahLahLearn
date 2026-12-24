@@ -620,3 +620,30 @@ export function buddy3D(T, kind, srgb = true) {
   }
   return { root, body, ears, fx, walk, torso, head: top, waving, extras };
 }
+
+/** One moment of standing or walking. `u` is what pipMesh and buddy3D give back; `wa` eases between the two. */
+export function stride(u, t, dt, moving, calm) {
+  const W = t * (calm ? 10 : 12);
+  u.wa = (u.wa || 0) + ((moving ? (calm ? 0.85 : 1) : 0) - (u.wa || 0)) * Math.min(1, dt * 12);
+  const a = u.wa;
+  u.body.position.y = 0.8 + (moving && !calm ? Math.abs(Math.sin(W)) * 0.1 : 0);
+  u.ears.forEach((e, i) => {
+    e.rotation.x = moving ? Math.sin(W + i) * 0.18 - 0.12 : 0;
+  });
+  u.body.rotation.z = Math.sin(W) * 0.07 * a;
+  u.body.rotation.x = 0.09 * a;
+  (u.walk || []).forEach(w => {
+    const ph = w.s > 0 ? 0 : Math.PI,
+      sw = Math.sin(W + ph),
+      lift = Math.max(0, Math.cos(W + ph));
+    if (w.k === 'arm') {
+      w.m.position.z = w.z - sw * 0.22 * a;
+      w.m.position.y = w.y + lift * 0.08 * a;
+    } else {
+      w.m.position.z = w.z + sw * 0.34 * a;
+      w.m.position.y = w.y + lift * 0.24 * a;
+      w.m.rotation.x = -sw * 0.6 * a;
+    }
+  });
+  if (u.fx) u.fx(t, moving, calm);
+}

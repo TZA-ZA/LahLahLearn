@@ -1,4 +1,6 @@
+import { stride } from '../../shared/buddies.js';
 import { dress } from '../../shared/outfits';
+import { friendsIn } from '../../features/together/scene';
 import { wearing } from '../../features/wardrobe/wear';
 import { openCalm } from '../calm/session.js';
 import { buddy } from '../core/buddy.js';
@@ -307,6 +309,15 @@ export function islandBuild(T) {
           c2.closePath();
           c2.fill();
         });
+        friends.places().forEach(f => {
+          c2.fillStyle = '#4d8fe0';
+          c2.strokeStyle = '#fff';
+          c2.lineWidth = 1.8;
+          c2.beginPath();
+          c2.arc(X(f.x), Z(f.z), 5, 0, 6.2832);
+          c2.fill();
+          c2.stroke();
+        });
         const px = X(me2.position.x),
           pz = Z(me2.position.z);
         c2.save();
@@ -614,6 +625,15 @@ export function islandBuild(T) {
       }
     });
   }
+  /* friends who play together with this child */
+  let going = false;
+  const friends = friendsIn(
+    T,
+    scene,
+    () => ({ x: me.position.x, y: me.position.y, z: me.position.z, h: me.rotation.y, go: going }),
+    { srgb: false, finish: x3Shade },
+  );
+  S.rt.push((dt, t) => friends.step(dt, t, calmMotion()));
   const st = $('#islst');
   if (st) st.textContent = found;
 
@@ -1098,42 +1118,9 @@ export function islandBuild(T) {
       }
     }
     me.position.y = jh;
-    const u = me.userData;
-    {
-      /* the legs always walk while moving - even with reduced motion (OS setting or Calm motion) the buddy used to just glide, which looked like floating. Calm mode keeps a smaller, slower step with no bounce */ const wk =
-          moving && !air,
-        W = t * (calm ? 10 : 12);
-      u.wa = (u.wa || 0) + ((wk ? (calm ? 0.85 : 1) : 0) - (u.wa || 0)) * Math.min(1, dt * 12);
-      const a = u.wa;
-      if (wk) {
-        const b = Math.abs(Math.sin(W));
-        u.body.position.y = 0.8 + (calm ? 0 : b * 0.1);
-        u.ears.forEach((e, i) => {
-          e.rotation.x = Math.sin(W + i) * 0.18 - 0.12;
-        });
-      } else {
-        u.body.position.y = 0.8;
-        u.ears.forEach(e => {
-          e.rotation.x = 0;
-        });
-      }
-      u.body.rotation.z = Math.sin(W) * 0.07 * a;
-      u.body.rotation.x = 0.09 * a;
-      (u.walk || []).forEach(w => {
-        const ph = w.s > 0 ? 0 : Math.PI,
-          sw = Math.sin(W + ph),
-          lift = Math.max(0, Math.cos(W + ph));
-        if (w.k === 'arm') {
-          w.m.position.z = w.z - sw * 0.22 * a;
-          w.m.position.y = w.y + lift * 0.08 * a;
-        } else {
-          w.m.position.z = w.z + sw * 0.34 * a;
-          w.m.position.y = w.y + lift * 0.24 * a;
-          w.m.rotation.x = -sw * 0.6 * a;
-        }
-      });
-    }
-    if (u.fx) u.fx(t, moving, calm);
+    /* the legs always walk while moving, also with reduced motion: gliding looked like floating */
+    stride(me.userData, t, dt, moving && !air, calm);
+    going = moving;
     sh.position.x = me.position.x;
     sh.position.z = me.position.z;
     {
@@ -1292,6 +1279,7 @@ export function islandBuild(T) {
   S.dispose = () => {
     S.dead = true;
     cancelAnimationFrame(raf);
+    friends.dispose();
     removeEventListener('keydown', kd);
     removeEventListener('keyup', ku);
     removeEventListener('resize', fit);

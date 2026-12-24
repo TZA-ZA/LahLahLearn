@@ -337,6 +337,12 @@ const PIX = {
   '☕': '2615',
 };
 
+/** The picture file for an emoji, or '' when there is none. */
+export const pixOf = e => {
+  const f = PIX[e] || PIX[String(e).replace(/\uFE0F/g, '')];
+  return f ? 'assets/pics/' + f + '.webp' : '';
+};
+
 function pixify(root) {
   if (!root || !pixSeg) return;
   const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {

@@ -166,8 +166,9 @@ const VIEW: Record<Slot, Record<Kind, [y: number, far: number, turn: number]>> =
   face: { pip: [1, 2.7, -0.2], fox: [1.32, 3.4, -0.18], cloud: [1.82, 3.4, -0.15] },
 };
 
-export function picture(T: THREE, kind: Kind, item: Item): Promise<string> {
-  const key = kind + item.id;
+/** Draws one buddy in its clothes, once; the same picture is used again after that. */
+function shoot(T: THREE, kind: Kind, wear: Wear, [y, far, turn]: [number, number, number], px: number): Promise<string> {
+  const key = [kind, px, turn, ...Object.entries(wear).flat()].join();
   const had = made.get(key);
   if (had) return Promise.resolve(had);
   const job = line.then(async () => {
@@ -176,15 +177,14 @@ export function picture(T: THREE, kind: Kind, item: Item): Promise<string> {
     await new Promise(r => setTimeout(r, 0));
     if (!small) {
       const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-      r.setSize(200, 200, false);
       const scene = new T.Scene();
       lights(T, scene);
       small = { r, scene, cam: new T.PerspectiveCamera(26, 1, 0.1, 40) };
     }
+    small.r.setSize(px, px, false);
     const { root, parts } = makeBuddy(T, kind);
     parts.fx?.(1, false, true);
-    dress(T, kind, parts, { [item.slot]: item.id }, false);
-    const [y, far, turn] = VIEW[item.slot][kind];
+    dress(T, kind, parts, wear, false);
     root.rotation.y = turn;
     small.scene.add(root);
     small.cam.position.set(0, y + 0.3, far);
@@ -199,3 +199,10 @@ export function picture(T: THREE, kind: Kind, item: Item): Promise<string> {
   line = job.catch(() => undefined);
   return job;
 }
+
+/** A small picture of one thing from the wardrobe, worn by this buddy. */
+export const picture = (T: THREE, kind: Kind, item: Item): Promise<string> => shoot(T, kind, { [item.slot]: item.id }, VIEW[item.slot][kind], 200);
+
+const WHOLE: Record<Kind, [number, number, number]> = { pip: [0.98, 5.3, -0.22], fox: [1.06, 6, -0.2], cloud: [1.4, 6.6, -0.18] };
+/** The whole buddy with everything it is wearing. */
+export const portrait = (T: THREE, kind: Kind, wear: Wear, px = 320): Promise<string> => shoot(T, kind, wear, WHOLE[kind], px);

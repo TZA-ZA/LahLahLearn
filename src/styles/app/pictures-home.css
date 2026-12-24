@@ -3489,3 +3489,54 @@ body.noanim .lpx {
   stroke-linecap: round;
   stroke-dasharray: 0.1 15;
 }
+
+.hp-pic {
+  display: block;
+  width: min(84%, 280px);
+  height: auto;
+  margin: 0 auto 26px;
+  transition: transform 0.35s var(--ease);
+}
+.hp-t:hover .hp-pic,
+.hp-doors button:hover .hp-pic {
+  transform: translateY(-4px) scale(1.03);
+}
+.hp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hp-doors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.hp-doors button {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 2px;
+  padding: 14px 12px 18px;
+  border: 0;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--surf) 90%, transparent);
+  color: var(--ink);
+  text-align: center;
+}
+.hp-doors .hp-pic {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.hp-doors b {
+  font: 600 1.12rem/1.2 var(--f-d);
+}
+.hp-doors span {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+@media (max-width: 860px) {
+  .hp-doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

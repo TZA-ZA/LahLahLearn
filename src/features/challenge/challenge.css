@@ -1,0 +1,358 @@
+/* World challenge. The map is the one bright thing on the page; everything else stays plain. */
+.ch {
+  --sea: #0e4a5c;
+  --lit: #ffd34d;
+}
+.ch-top,
+.ch-end {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 52px);
+}
+.ch-say {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+.ch-say > p {
+  max-width: 46ch;
+  line-height: 1.55;
+}
+.fx .ch-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ch-when span {
+  color: var(--ink);
+}
+.fx .ch-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 1.35rem/1.2 var(--f-d);
+}
+.ch-age {
+  gap: 8px;
+}
+.ch-mine {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ch-mine div {
+  display: grid;
+  gap: 3px;
+}
+.ch-mine b {
+  font: 600 1.2rem/1.2 var(--f-d);
+}
+.ch-mine small {
+  color: var(--muted);
+}
+.ch-map {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--sea);
+}
+.ch-map figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 4px 24px 20px;
+  color: #dff1f3;
+  line-height: 1.5;
+}
+.ch-ex {
+  justify-self: start;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: #fff;
+  color: #12303a;
+  font-size: 0.86rem;
+}
+.wm {
+  display: block;
+  width: 100%;
+  padding: 18px 14px 0;
+}
+.wm-land {
+  fill: #5d98a5;
+}
+.wm-on {
+  fill: var(--lit);
+  animation: wm-on 0.7s both;
+}
+.wm-home {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wm-ring 2.6s var(--ease) infinite;
+}
+@keyframes wm-on {
+  from {
+    fill: #5d98a5;
+  }
+}
+@keyframes wm-ring {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.ch-ribbon {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.ch-ribbon b {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  padding-right: 4px;
+  color: #7a4a06;
+  font: 700 1.7rem/1 var(--f-d);
+}
+
+.ch-board {
+  display: grid;
+  gap: 14px;
+}
+.fx .ch-board ol {
+  display: grid;
+  gap: 0 48px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ch-board li {
+  min-width: 0;
+}
+.ch-board ol li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(40px, 1fr) auto 7.2em;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: var(--edge);
+}
+.ch-board ol li.me b {
+  color: var(--brand);
+}
+.ch-board ol span:last-child {
+  text-align: right;
+}
+.ch-bar {
+  height: 10px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.ch-bar i {
+  display: block;
+  height: 100%;
+  min-width: 10px;
+  border-radius: 9px;
+  background: var(--sun);
+}
+.fx .ch-new {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ch-new li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ch-new small {
+  color: var(--muted);
+}
+.ch-link {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ch-school {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap) clamp(20px, 4vw, 52px);
+}
+.ch-school > * {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+}
+.fx .ch-code {
+  width: 9.5em;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+.ch-who {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(520px, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+.ch-who p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+.ch-who .fx-field {
+  width: 100%;
+  text-align: left;
+}
+.ch-nick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ch-nick div {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+.ch-nick b {
+  font: 700 1.7rem/1.1 var(--f-d);
+}
+.ch-nick .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ch-bar-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.ch-bar-top .btn {
+  justify-self: start;
+}
+.ch-end {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.ch-end .ch-map {
+  grid-column: 1 / -1;
+}
+.ch-end .wm {
+  max-height: 52vh;
+  padding-bottom: 14px;
+}
+.ch-prize {
+  position: relative;
+}
+.ch-prize .ch-ribbon {
+  position: absolute;
+  right: -14px;
+  bottom: 0;
+}
+
+.ch-host {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: 18px;
+}
+.ch-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ch-host .fx-stack {
+  align-content: start;
+  gap: 16px;
+}
+.ch-own {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: var(--edge);
+}
+.ch-own div:first-child {
+  display: grid;
+  gap: 2px;
+}
+.ch-own small {
+  color: var(--muted);
+}
+.ch-own strong {
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--sun);
+  color: #2c2408;
+  font: 700 1.35rem/1 var(--f-d);
+  letter-spacing: 0.1em;
+  user-select: all;
+}
+.ch-own .fx-row {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 860px) {
+  .ch-top,
+  .ch-end,
+  .ch-school,
+  .ch-host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fx .ch-board ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ch-map {
+    border-radius: 24px;
+  }
+  .ch-end {
+    justify-items: center;
+    text-align: center;
+  }
+  .ch-end .ch-say {
+    justify-items: center;
+  }
+  .ch-end .ch-map {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .ch-board ol li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+  .ch-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .ch-board ol span:last-child {
+    display: none;
+  }
+}

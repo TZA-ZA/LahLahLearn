@@ -21,6 +21,15 @@ export function Back({ to, children }: { to: string; children?: ReactNode }) {
   );
 }
 
+/** While a child is busy with a question, the footer and the bottom bar step aside. */
+export function useQuiet(on: boolean): void {
+  useEffect(() => {
+    document.documentElement.classList.toggle('fx-quiet', on);
+    if (on) window.scrollTo({ top: 0 });
+    return () => document.documentElement.classList.remove('fx-quiet');
+  }, [on]);
+}
+
 export interface Option<K extends string> {
   id: K;
   label: ReactNode;

@@ -1,7 +1,6 @@
 // End-to-end tests for the edge functions against the local stack (supabase/tests/local/start.sh).
 // Run: node supabase/tests/functions.test.mjs   (needs @supabase/supabase-js installed; see supabase/tests/package.json)
 import { createClient } from "@supabase/supabase-js";
-import crypto from "node:crypto";
 
 const URL = process.env.GW ?? "http://127.0.0.1:54321";
 const { anon } = await (await fetch(`${URL}/__keys`)).json();
@@ -80,45 +79,72 @@ const S = await login("stranger@example.com");
 r = await invoke(S.sb, "checkup", { appointment_id: appt.id });
 check("stranger cannot trigger check-up emails", r.status === 403);
 
-// ---- billing
-await resetCalls();
-r = await invoke(A.sb, "billing", { action: "checkout", family_id: fam, children: 2, cycle: "year", return_url: "http://127.0.0.1:8768/index.html" });
-check("checkout url returned", r.data?.url?.startsWith("https://checkout.stripe.test"), r);
-c = await calls();
-check("right price looked up", c.some((x) => decodeURIComponent(x.url).includes("lookup_keys[]=family_2_year")));
-const sess = c.find((x) => x.url.endsWith("checkout/sessions"));
-const sessBody = new URLSearchParams(sess?.body ?? "");
-check("session tied to the family", sessBody.get("client_reference_id") === fam && sessBody.get("subscription_data[metadata][family_id]") === fam);
-check("return url kept", sessBody.get("success_url") === "http://127.0.0.1:8768/index.html#billing-success");
-r = await invoke(T.sb, "billing", { action: "checkout", family_id: fam, children: 1, cycle: "month" });
-check("teacher cannot buy for the family", r.status === 403);
-const { data: fRow } = await A.sb.from("families").select("plan, plan_status").eq("id", fam).single();
-check("plan unchanged until Stripe confirms", fRow.plan === "free");
-
-// ---- webhook
-const signed = (payload, secret = "whsec_test", t = Math.floor(Date.now() / 1000)) =>
-  `t=${t},v1=${crypto.createHmac("sha256", secret).update(`${t}.${payload}`).digest("hex")}`;
-const hook = (evt, sig) => { const p = JSON.stringify(evt); return fetch(`${URL}/functions/v1/stripe-webhook`, { method: "POST", body: p, headers: { "stripe-signature": sig ?? signed(p) } }); };
-const sub = { id: "sub_1", customer: "cus_test1", status: "active", cancel_at_period_end: false, metadata: { family_id: fam, children: "2" },
-  items: { data: [{ current_period_end: Math.floor(Date.now() / 1000) + 365 * 864e2, price: { lookup_key: "family_2_year", recurring: { interval: "year" } } }] } };
-await fetch(`${URL}/__sub`, { method: "POST", body: JSON.stringify(sub) });
-let w = await hook({ id: "evt_1", type: "checkout.session.completed", data: { object: { client_reference_id: fam, customer: "cus_test1", subscription: "sub_1" } } });
-check("webhook accepted", w.status === 200);
-let { data: f2 } = await A.sb.from("families").select("plan, plan_status, paid_children, billing_cycle, current_period_end").eq("id", fam).single();
-check("family plan active after checkout", f2.plan === "family" && f2.plan_status === "active" && f2.paid_children === 2 && f2.billing_cycle === "year" && f2.current_period_end, f2);
-w = await hook({ id: "evt_1", type: "checkout.session.completed", data: { object: {} } });
-check("duplicate event ignored", (await w.json()).duplicate === true);
-w = await hook({ id: "evt_2", type: "customer.subscription.updated", data: { object: sub } }, signed("{}"));
-check("bad signature refused", w.status === 400);
-w = await hook({ id: "evt_3", type: "customer.subscription.updated", data: { object: sub } }, signed(JSON.stringify({ id: "evt_3", type: "customer.subscription.updated", data: { object: sub } }), "whsec_test", Math.floor(Date.now() / 1000) - 3600));
-check("old signature refused", w.status === 400);
-w = await hook({ id: "evt_4", type: "customer.subscription.deleted", data: { object: { ...sub, status: "canceled" } } });
-({ data: f2 } = await A.sb.from("families").select("plan, plan_status").eq("id", fam).single());
-check("cancelled subscription drops to free", f2.plan === "free" && f2.plan_status === "canceled", f2);
+// ---- payments are switched off
+r = await invoke(A.sb, "billing", { action: "checkout", family_id: fam, children: 2, cycle: "year" });
+check("nothing can be bought", r.status === 410, r);
 const { data: ctx } = await A.sb.rpc("my_context");
-check("my_context reports the plan", ctx.memberships[0].plan === "free");
+check("my_context reports the plan", ctx.memberships[0].plan === "free", ctx);
+
+// ---- competitions: the server marks the answers itself
+const { makeSet } = await import("../functions/_shared/questions.ts");
+const { data: week } = await A.sb.rpc("challenge_now");
+check("this week's challenge is open", week?.open === true && week.kind === "world", week);
+const set = makeSet(week.seed, week.topic, 2);
+const entry = { competition_id: week.id, child_id: "kAisha1", level: 2, nickname: "Happy Tiger", country: "MY", answers: set.map((q, i) => (i < 7 ? q.answer : (q.answer + 1) % q.options.length)) };
+r = await invoke(A.sb, "challenge", { ...entry, stars: 10 });
+check("the score comes from the answers, not from what the app says", r.data?.stars === 7 && r.data?.first === true, r);
+r = await invoke(A.sb, "challenge", { ...entry, answers: set.map((q) => q.answer) });
+check("a second try keeps the first result", r.data?.stars === 7 && r.data?.first === false, r);
+for (const [why, bad] of Object.entries({ "a made-up nickname": { nickname: "Aisha Test" }, "a country that is not a code": { country: "Malaysia" }, "too few answers": { answers: [1, 2] }, "answers that are not numbers": { answers: Array(10).fill("0") }, "no such competition": { competition_id: "00000000-0000-0000-0000-000000000000" } })) {
+  r = await invoke(A.sb, "challenge", { ...entry, ...bad });
+  check(`refused: ${why}`, r.status >= 400 && r.status < 500, r);
+}
+r = await invoke(S.sb, "challenge", entry);
+check("nobody can enter someone else's child", r.status === 403, r);
+r = await invoke(createClient(URL, anon, { auth: { persistSession: false } }), "challenge", entry);
+check("visitors cannot send an entry", r.status === 401, r);
+const { data: board } = await createClient(URL, anon, { auth: { persistSession: false } }).rpc("challenge_board", { p_id: week.id });
+check("the board counts the country", board?.countries?.[0]?.country === "MY" && board.children === 1, board);
+
+// ---- play rooms over a real socket
+const B = await login("ben@example.com");
+const { data: famB } = await B.sb.rpc("ensure_family", { p_name: "Ben's family" });
+await B.sb.from("children").insert({ id: "kBella1", family_id: famB, display_name: "Bella" });
+const { data: code } = await A.sb.rpc("friend_code_new", { p_child: "kAisha1" });
+const { data: used } = await B.sb.rpc("friend_code_use", { p_child: "kBella1", p_code: code.code });
+check("a friend code joins two families", used?.ok === true, used);
+const { data: room } = await A.sb.rpc("room_open", { p_child: "kAisha1", p_mode: "world" });
+await B.sb.rpc("room_join", { p_room: room.id, p_child: "kBella1" });
+const join = (sb, topic, opts = {}, changes) => new Promise((done) => {
+  const got = [];
+  let ch = sb.channel(topic, { config: { private: true, broadcast: { self: false }, ...opts } }).on("broadcast", { event: "*" }, (m) => got.push(m));
+  if (changes) ch = ch.on("postgres_changes", changes, (m) => got.push(m));
+  ch.subscribe((status, err) => { if (status === "SUBSCRIBED" || status === "CHANNEL_ERROR" || status === "TIMED_OUT") done({ ch, got, status, err }); });
+});
+const wait = (ms) => new Promise((z) => setTimeout(z, ms));
+for (const x of [A, B, S]) await x.sb.realtime.setAuth();
+const ra = await join(A.sb, "room:" + room.id), rb = await join(B.sb, "room:" + room.id), rs = await join(S.sb, "room:" + room.id);
+check("both friends get into the room", ra.status === "SUBSCRIBED" && rb.status === "SUBSCRIBED", [ra.status, rb.status]);
+check("a stranger does not", rs.status !== "SUBSCRIBED", rs.status);
+await ra.ch.send({ type: "broadcast", event: "pos", payload: { x: 1, z: 2 } }); await wait(400);
+check("a move arrives at the friend", rb.got[0]?.payload?.x === 1, rb.got);
+check("and not at the sender or a stranger", ra.got.length === 0 && rs.got.length === 0);
+
+// ---- chat with a therapist
+const { data: thread, error: thErr } = await A.sb.rpc("care_open", { p_family: fam, p_helper: R.user.id });
+check("a parent opens a chat with their therapist", !!thread, thErr);
+await R.sb.realtime.setAuth();
+const listen = { event: "INSERT", schema: "public", table: "care_messages", filter: `thread_id=eq.${thread}` };
+const rr = await join(R.sb, "care", { private: false }, listen), rx = await join(S.sb, "care", { private: false }, listen);
+await A.sb.from("care_messages").insert({ thread_id: thread, body: "Aisha slept well this week." }); await wait(700);
+check("the message reaches the therapist at once", rr.got.some((m) => m.new?.body === "Aisha slept well this week."), rr.got);
+check("and nobody else", rx.got.length === 0, rx.got);
+for (const x of [A, B, R, S]) await x.sb.removeAllChannels();
 
 // ---- Pip
+r = await invoke(A.sb, "pip-chat", { family_id: fam, message: "hello" });
+check("the free plan has no Pip credits", r.data?.credits_out === true, r);
+await A.sb.rpc("demo_set_plan", { p_family: fam, p_plan: "family" });
 await resetCalls();
 r = await invoke(A.sb, "pip-chat", { family_id: fam, message: "I like trains", history: [{ role: "assistant", content: "Hi!" }, { role: "user", content: "hello" }, { role: "user", content: "again" }] });
 check("Pip replies", r.data?.reply?.includes("train"), r);

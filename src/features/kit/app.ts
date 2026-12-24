@@ -2,10 +2,11 @@
 import { $, lsGet, lsSet, REDUCED, toast, todayStr } from '../../app/core/dom.js';
 import { ic } from '../../app/core/icons.js';
 import { save as saveApp, today } from '../../app/core/progress.js';
-import { go } from '../../app/core/router.js';
+import { go, kidMode, setCareNext } from '../../app/core/router.js';
 import * as state from '../../app/core/state.js';
 import { award, gmAdd, recordAnswer, touchDay } from '../../app/family/stars.js';
 import * as lang from '../../app/i18n/translate.js';
+import { sfxStar } from '../../app/sound/effects.js';
 import { hear, say } from '../../app/voice/say.js';
 
 export type Lang = 'en' | 'ms' | 'zh';
@@ -57,6 +58,24 @@ export const store = {
     lsSet(key, JSON.stringify(value));
   },
 };
+/** Open a page that is only for grown-ups. In a child's view the PIN is asked first. */
+export function goGrownUp(route: string): void {
+  if (!signedIn() || !kidMode()) return go(route);
+  setCareNext(route);
+  go('care');
+}
+/** A small bell sound, higher for higher numbers. It follows the app's sound switch. */
+export const chime = (n = 1, big = false): void => {
+  try {
+    sfxStar(n, big);
+  } catch {
+    /* no sound on this device */
+  }
+};
+/** Read a sentence out loud by itself, only when the child has voice switched on. */
+export const sayIfOn = (text: string): void => {
+  if (child()?.prefs?.voice) say(text);
+};
 export const icon = (name: string, size = 20): string => ic(name, size) as string;
 
-export { $, award, gmAdd, go, hear, recordAnswer, REDUCED, say, toast, today, todayStr, touchDay };
+export { $, award, gmAdd, go, hear, kidMode, recordAnswer, REDUCED, say, toast, today, todayStr, touchDay };

@@ -4,7 +4,7 @@ import { buddy, buddySVG } from '../core/buddy.js';
 import { $, $$, esc, lsGet, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { leftTxt, monthPts, save, today } from '../core/progress.js';
-import { go, kidMode } from '../core/router.js';
+import { go } from '../core/router.js';
 import { R } from '../core/routes.js';
 import { G, P } from '../core/state.js';
 import { isDark } from '../core/theme.js';
@@ -129,11 +129,32 @@ export function hpGoTo() {
   }
 }
 
+const tilePic = n => `<img class="hp-pic" src="assets/img/tile-${n}.webp" width="280" height="190" alt="" loading="lazy" draggable="false">`;
+
+/* The newer things to do, as a row of pictures on the words home page */
+export const newDoors = () =>
+  `<nav class="hp-doors" aria-label="More to do">${[
+    ['wardrobe', 'dress', 'Dress up', 'Clothes from around the world'],
+    ['friends', 'together', 'Play together', 'With a friend, in 3D or in a quiz'],
+    ['challenge', 'challenge', 'World challenge', 'Ten questions every week'],
+    ['clips', 'clips', 'Clips', 'Short videos to learn from'],
+  ]
+    .map(([go, pic, n, d]) => `<button data-go="${go}">${tilePic(pic)}<b>${n}</b><span>${d}</span></button>`)
+    .join('')}</nav>`;
+
 export function dashPic(o) {
   const pct = Math.min(100, Math.round((o.mt / o.goalMin) * 100)),
     C = 2 * Math.PI * 104;
   const T = [
-    feat('world') ? ['world', 'My World', '--kb', `<span class="hpi hp-globe">${ic('globe', 74)}</span>`, 'go:myworld'] : null,
+    feat('world')
+      ? [
+          'world',
+          'My World',
+          '--kb',
+          '<span class="hp-scene hp-photo"><img src="assets/img/world3d.webp" alt="" loading="lazy"></span>',
+          'go:myworld',
+        ]
+      : null,
     [
       'story',
       'Story time',
@@ -144,11 +165,12 @@ export function dashPic(o) {
     !feat('calm')
       ? null
       : ['calm', 'Calm break', '--brand2', `<span class="hp-breath"><i></i><i></i><b>${ic('heart', 40)}</b></span>`, 'calm'],
-    !feat('draw') || kidMode()
-      ? null
-      : ['draw', 'Draw', '--sun', `<span class="hpi hp-pal">${ic('palette', 72)}</span>`, 'go:learn-make-draw'],
-    ['friends', 'Friends', '--sun', `<span class="hpi hp-book">${ic('users', 70)}</span>`, 'go:community'],
-    ['fame', 'Leaderboard', '--brand', `<span class="hpi hp-cup">${ic('trophy', 70)}</span>`, 'go:together'],
+    ['dress', 'Dress up', '--sun', tilePic('dress'), 'go:wardrobe'],
+    ['together', 'Play together', '--kb', tilePic('together'), 'go:friends'],
+    ['signs', 'Hand signs', '--brand2', tilePic('signs'), 'go:signs'],
+    ['clips', 'Clips', '--sun', tilePic('clips'), 'go:clips'],
+    ['challenge', 'World challenge', '--kb', tilePic('challenge'), 'go:challenge'],
+    ['fame', 'Leaderboard', '--brand2', tilePic('fame'), 'go:together'],
   ].filter(Boolean);
   $('#page').innerHTML = `<div class="wrap hp lv-s">
    <section class="hp-sky">

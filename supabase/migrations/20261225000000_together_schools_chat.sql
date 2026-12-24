@@ -125,9 +125,11 @@ create index friendships_family_b on public.friendships (family_b);
 alter table public.friendships enable row level security;
 revoke all on public.friendships from anon, authenticated;
 
+-- brothers and sisters on one account are friends without a code
 create or replace function public.are_friends(x text, y text) returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.friendships where child_a = least(x, y) and child_b = greatest(x, y))
+      or (x <> y and public.child_family(x) = public.child_family(y))
 $$;
 
 -- A parent makes a code for one child. It works once, for two days.
@@ -268,12 +270,20 @@ language plpgsql stable security definer set search_path = public as $$
 begin
   if not public.is_member(public.child_family(p_child)) then raise exception 'This child is not on your account.'; end if;
   return coalesce((
-    select jsonb_agg(public.child_card(q.friend) || jsonb_build_object('since', q.created_at, 'room',
+    select jsonb_agg(public.child_card(q.friend) || jsonb_build_object('since', q.created_at, 'family', q.family, 'room',
       (select jsonb_build_object('id', r.id, 'mode', r.mode, 'topic', r.topic) from public.play_room_members m join public.play_rooms r on r.id = m.room_id
         where m.child_id = q.friend and r.closed_at is null and m.last_seen > now() - interval '90 seconds' limit 1)) order by q.created_at)
-    from (select case when child_a = p_child then child_b else child_a end as friend, created_at
-          from public.friendships where p_child in (child_a, child_b)) q), '[]'::jsonb);
+    from (select case when child_a = p_child then child_b else child_a end as friend, created_at, false as family
+          from public.friendships where p_child in (child_a, child_b)
+          union all
+          select c.id, c.created_at, true from public.children c where c.family_id = public.child_family(p_child) and c.id <> p_child) q), '[]'::jsonb);
 end $$;
+
+-- Who is in the room now. Names and clothes always come from here, never from another player's device.
+create or replace function public.room_now(p_room uuid) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select case when public.in_room(p_room) then public.room_json(p_room) end
+$$;
 
 -- Realtime: only people in the room can listen or send on its private channel.
 do $$ begin
@@ -338,6 +348,8 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- This week's world challenge. The same for everyone; a new one starts every Monday (UTC).
+-- Topic and seed come from the week number alone, so the app can work them out by itself when it is offline
+-- (src/features/challenge/week.ts has the same two lines).
 create or replace function public.challenge_now() returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare w text := to_char(now() at time zone 'utc', 'IYYY-"W"IW'); d date := date_trunc('week', now() at time zone 'utc')::date; c public.competitions%rowtype;
@@ -346,7 +358,7 @@ begin
   select * into c from public.competitions where week = w;
   if c.id is null then
     insert into public.competitions (kind, week, title, topic, seed, starts_on, ends_on)
-    values ('world', w, 'World challenge', topics[1 + (extract(week from d)::int % 7)], abs(hashtext('lll' || w)) % 2147483646 + 1, d, d + 6)
+    values ('world', w, 'World challenge', topics[1 + (extract(week from d)::int % 7)], to_char(d, 'IYYYIW')::int, d, d + 6)
     on conflict (week) do nothing;
     select * into c from public.competitions where week = w;
   end if;
@@ -784,7 +796,7 @@ revoke all on function public.log_security(text, jsonb), public.caller_key(), pu
   public.care_message_guard() from authenticated;
 grant execute on function
   public.friend_code_new(text), public.friend_code_use(text, text), public.friend_remove(text, text), public.friends_list(text),
-  public.room_open(text, text, text, integer), public.room_join(uuid, text), public.room_beat(uuid, text), public.room_leave(uuid, text), public.in_room(uuid),
+  public.room_open(text, text, text, integer), public.room_join(uuid, text), public.room_beat(uuid, text), public.room_leave(uuid, text), public.in_room(uuid), public.room_now(uuid),
   public.challenge_now(), public.challenge_by_code(text), public.challenge_host(text, text, date, date, text), public.challenge_cancel(uuid), public.challenge_mine(), public.challenge_board(uuid),
   public.school_role(uuid), public.class_school(uuid), public.runs_class(uuid), public.family_in_class(uuid), public.family_in_school(uuid), public.teaches_child(text),
   public.support_save(text, jsonb), public.school_create(text, text, text, text), public.school_join(text, text), public.school_approve(uuid, uuid, boolean, text), public.school_codes(uuid, boolean),

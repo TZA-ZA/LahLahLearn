@@ -1,3 +1,4 @@
+import { friendPlaces } from '../player/friends.js';
 import { CH } from '../challenges/pieces.js';
 import { $, TAU, clamp } from '../core/helpers.js';
 import { S, nextStop } from '../core/save.js';
@@ -167,6 +168,16 @@ export function drawMini() {
       x.fill();
       x.stroke();
     });
+  friendPlaces().forEach(f => {
+    const [a, b] = tr(f.x, f.z);
+    x.fillStyle = '#4d8fe0';
+    x.strokeStyle = '#fff';
+    x.lineWidth = 2;
+    x.beginPath();
+    x.arc(clamp(a, 8, s - 8), clamp(b, 8, s - 8), 5.5, 0, TAU);
+    x.fill();
+    x.stroke();
+  });
   x.save();
   x.translate(s / 2, s / 2);
   x.rotate(-(PL.face - CAM.yaw) + Math.PI);

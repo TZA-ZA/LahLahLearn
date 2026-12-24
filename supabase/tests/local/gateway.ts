@@ -2,8 +2,10 @@
 //   /rest/v1/*      -> PostgREST (real, against the real migration)
 //   /auth/v1/*      -> a tiny fake auth server (email + 6-digit code "12345678", JWTs signed with the test secret)
 //   /functions/v1/* -> our real edge function handlers, in-process
-// Outbound calls to Stripe, Resend and Anthropic are intercepted and recorded at GET /__calls.
+//   /realtime/v1/*  -> a small Realtime server that asks the real database who may join
+// Outbound calls to Resend and Anthropic are intercepted and recorded at GET /__calls.
 import postgres from "npm:postgres@3.4.4";
+import { newMessages, realtime } from "./realtime.ts";
 
 const PORT = Number(Deno.env.get("GW_PORT") ?? 54321);
 const PGREST = Deno.env.get("PGREST_URL") ?? "http://127.0.0.1:3010";
@@ -33,7 +35,7 @@ const SERVICE = await sign({ role: "service_role", iss: "supabase", exp: 4102444
 const SITE = Deno.env.get("SITE_URL") ?? "http://127.0.0.1:8768/";
 Object.entries({
   SUPABASE_URL: `http://127.0.0.1:${PORT}`, SUPABASE_ANON_KEY: ANON, SUPABASE_SERVICE_ROLE_KEY: SERVICE,
-  SITE_URL: SITE, STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_test", RESEND_API_KEY: "re_test",
+  SITE_URL: SITE, RESEND_API_KEY: "re_test",
   EMAIL_FROM: "LahLahLearn <hello@lahlahlearn.test>", ANTHROPIC_API_KEY: "sk-ant-test", CRON_SECRET: "cron-test",
   ADMIN_EMAILS: "admin@lahlahlearn.test", AI_DAILY_LIMIT: "3",
 }).forEach(([k, v]) => Deno.env.set(k, v));
@@ -41,22 +43,11 @@ Object.entries({
 // ---- outbound mocks
 const calls: { url: string; method: string; body: string }[] = [];
 const realFetch = globalThis.fetch;
-const subs: Record<string, any> = {};
 globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
   const method = init?.method ?? "GET";
   const body = typeof init?.body === "string" ? init.body : "";
   const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
-  if (url.startsWith("https://api.stripe.com/")) {
-    calls.push({ url, method, body });
-    const path = url.slice("https://api.stripe.com/v1/".length).split("?")[0];
-    if (path === "prices") return J({ data: [{ id: "price_" + (decodeURIComponent(url).match(/lookup_keys\[\]=([^&]+)/)?.[1] ?? "x") }] });
-    if (path === "customers") return J({ id: "cus_test1" });
-    if (path === "checkout/sessions") return J({ id: "cs_test1", url: "https://checkout.stripe.test/cs_test1" });
-    if (path === "billing_portal/sessions") return J({ id: "bps_1", url: "https://billing.stripe.test/p/1" });
-    if (path.startsWith("subscriptions/")) return J(subs[path.split("/")[1]] ?? { id: path.split("/")[1], status: "canceled" });
-    return J({ error: { message: "unmocked " + path } }, 400);
-  }
   if (url.startsWith("https://api.resend.com/")) { calls.push({ url, method, body }); return J({ id: "email_" + calls.length }); }
   if (url.startsWith("https://api.anthropic.com/")) {
     calls.push({ url, method, body });
@@ -66,9 +57,14 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
 };
 
 // ---- functions
-const fnNames = ["invite", "billing", "stripe-webhook", "weekly-report", "checkup", "pip-chat", "admin-stats", "delete-account"];
 const fns: Record<string, (r: Request) => Promise<Response>> = {};
-for (const n of fnNames) fns[n] = (await import(`../../functions/${n}/handler.ts`)).handler;
+for (const d of Deno.readDirSync(new URL("../../functions/", import.meta.url))) {
+  if (!d.isDirectory || d.name.startsWith("_")) continue;
+  try { Deno.statSync(new URL(`../../functions/${d.name}/handler.ts`, import.meta.url)); } catch { continue; }
+  fns[d.name] = (await import(`../../functions/${d.name}/handler.ts`)).handler;
+}
+// payments are switched off: these two only refuse
+for (const n of ["billing", "stripe-webhook"]) fns[n] = async () => J({ error: "Payments are switched off." }, 410);
 
 // ---- fake auth
 const codes: Record<string, string> = {};
@@ -153,7 +149,7 @@ Deno.serve({ port: PORT, onListen: () => console.log(`gateway on ${PORT}`) }, as
   if (u.pathname === "/__calls") return J(calls);
   if (u.pathname === "/__reset_calls") { calls.length = 0; return J({}); }
   if (u.pathname === "/__sign") return J({ token: await sign(await req.json()) });
-  if (u.pathname === "/__sub" && req.method === "POST") { const s = await req.json(); subs[s.id] = s; return J({}); }
+  if (u.pathname.startsWith("/realtime/v1/websocket")) return realtime(req, sql, verify);
   if (u.pathname.startsWith("/auth/v1")) return authRoute(req, u.pathname.slice(8));
   if (u.pathname.startsWith("/functions/v1/")) {
     const name = u.pathname.slice(14).split("/")[0];
@@ -169,6 +165,7 @@ Deno.serve({ port: PORT, onListen: () => console.log(`gateway on ${PORT}`) }, as
     const r = await realFetch(target, { method: req.method, headers: h, body: ["GET", "HEAD"].includes(req.method) ? undefined : await req.arrayBuffer() });
     const rh = new Headers(r.headers); Object.entries(cors).forEach(([k, v]) => rh.set(k, v)); rh.delete("content-encoding");
     const buf = await r.arrayBuffer();
+    if (req.method === "POST" && u.pathname.endsWith("/care_messages") && r.ok) newMessages(sql).catch(console.error);
     return new Response([204, 304].includes(r.status) ? null : buf, { status: r.status, headers: rh });
   }
   return J({ msg: "not found" }, 404);

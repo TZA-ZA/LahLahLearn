@@ -9,4 +9,8 @@ const titles = PAGE_TITLE as Record<string, string>;
 export function addRoutes(): void {
   pages.wardrobe = lazyPage(() => import('./wardrobe/WardrobePage'));
   titles.wardrobe = 'Dress up - LahLahLearn';
+  pages.challenge = lazyPage(() => import('./challenge/ChallengePage'));
+  titles.challenge = 'World challenge - LahLahLearn';
+  pages.friends = lazyPage(() => import('./together/TogetherPage'));
+  titles.friends = 'Play together - LahLahLearn';
 }

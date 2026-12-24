@@ -46,8 +46,23 @@
   place-items: center;
   flex: none;
 }
+.fx-back {
+  justify-self: start;
+  width: fit-content;
+}
 .fx-back .fx-ic {
   transform: rotate(180deg);
+}
+html.fx-quiet #dock,
+html.fx-quiet footer {
+  display: none;
+}
+/* a plain sheet for reading, so words never sit on top of the scenery */
+.fx-sheet {
+  padding: clamp(18px, 2.6vw, 30px);
+  border: var(--edge);
+  border-radius: 28px;
+  background: linear-gradient(var(--surf), var(--surf)), var(--bg);
 }
 .fx .flip {
   transform: rotate(180deg);
@@ -56,6 +71,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
+}
+.fx-stack > .btn {
+  justify-self: start;
 }
 .fx-row {
   display: flex;
@@ -241,6 +259,9 @@ html[data-theme='dark'] .fx-err {
   box-shadow: 0 30px 80px -20px rgba(10, 30, 20, 0.5);
   outline: none;
 }
+.fx-dialog > h2 {
+  margin: 0 48px 14px 0;
+}
 .fx-dialog.wide {
   width: min(1040px, 100%);
 }
@@ -323,4 +344,14 @@ html.fx-lock {
   aspect-ratio: 1;
   margin-inline: auto;
   border-radius: 28px;
+}
+
+.fx-portrait {
+  display: inline-block;
+  flex: none;
+}
+.fx-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }

@@ -131,7 +131,7 @@ export function emit(type, detail) {
     window.dispatchEvent(new CustomEvent('lahlah-journey', { detail: d }));
   } catch (e) {}
   try {
-    if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ source: 'lahlah-journey' }, d), '*');
+    if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ source: 'lahlah-journey' }, d), location.origin);
   } catch (e) {}
 }
 
