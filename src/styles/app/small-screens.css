@@ -90,10 +90,35 @@ body {
     justify-content: center;
     min-height: 52px;
   }
+  .dock.on .dk {
+    min-width: 0;
+    padding-inline: 2px;
+  }
   .dock.on .dk span {
     max-width: none;
     overflow: visible;
     font-size: 0.66rem;
+    line-height: 1.12;
     letter-spacing: -0.01em;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* tablets: the menu gives up its last words when there is no room, so the buttons on the right always stay */
+@media (min-width: 641px) and (max-width: 1020px) {
+  .top .bar,
+  body.guest .top .bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 10px;
+  }
+  .top .bar > .navlinks {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-height: calc(44px + 2 * 4px);
+    overflow: hidden;
+  }
+  .rtools .calmbtn span:last-child {
+    display: none;
   }
 }

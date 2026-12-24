@@ -3,11 +3,14 @@ import { R, teardowns } from '../app/core/routes.js';
 import { PAGE_TITLE } from '../app/core/router.js';
 import { cloud } from './kit/cloud';
 import { lazyPage } from './kit/lazy';
+import { startOffline } from './offline/start';
 
 const pages = R as Record<string, (arg: string) => void>;
 const titles = PAGE_TITLE as Record<string, string>;
 
 export function addRoutes(): void {
+  startOffline();
+
   pages.wardrobe = lazyPage(() => import('./wardrobe/WardrobePage'));
   titles.wardrobe = 'Dress up - LahLahLearn';
   pages.challenge = lazyPage(() => import('./challenge/ChallengePage'));

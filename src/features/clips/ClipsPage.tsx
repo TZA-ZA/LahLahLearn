@@ -6,6 +6,7 @@ import { mountPage } from '../kit/mount';
 import { Pic } from '../kit/Pic';
 import { Back, Dialog, Icon, Tabs, Toggle } from '../kit/ui';
 import type { Level } from '../questions';
+import { useHere } from '../offline/here';
 import { pictureOf, signLang } from '../signs/library';
 import { type Clip, clipById, clipSet, LETTERS } from './library';
 import { partnerClips, partnersOn, setPartners } from './partners';
@@ -231,11 +232,13 @@ function Clips({ settings }: { settings: boolean }) {
   const [kept, setKept] = useState(savedIds);
   const limit = perDay();
   const left = Math.max(0, limit - watched);
-  const next = useMemo(() => clipSet(todayStr(), watched, level(), signLang()), [watched]);
+  // without internet, a sign that was never packed would be an empty frame
+  const signs = useHere(`signs-${signLang()}`);
+  const next = useMemo(() => clipSet(todayStr(), watched, level(), signLang()).filter(c => signs || c.k !== 'sign'), [watched, signs]);
 
   const start = async () => {
     const list = next.slice();
-    if (partnersOn()) {
+    if (partnersOn() && navigator.onLine) {
       const p = await partnerClips();
       const pick = p[(watched + new Date().getDate()) % Math.max(1, p.length)];
       if (pick) list.splice(4, 0, { k: 'partner', id: 'partner-' + pick.youtube, youtube: pick.youtube, title: pick.title, channel: pick.channel });

@@ -1,0 +1,92 @@
+/* a small sign when there is no internet */
+.net-pill {
+  position: fixed;
+  z-index: 900;
+  left: calc(env(safe-area-inset-left, 0px) + 18px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+  display: flex;
+  align-items: center;
+  max-width: calc(92vw / var(--z, 1));
+  padding: 0;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 999px;
+  background: var(--surf);
+  color: var(--ink);
+  font-family: var(--f-b);
+  text-align: left;
+  cursor: pointer;
+  animation: net-in 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.net-pill i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--warn);
+}
+.net-pill.back i {
+  color: var(--good);
+}
+.net-pill span {
+  display: grid;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  white-space: nowrap;
+  transition:
+    max-width 0.32s cubic-bezier(0.2, 0.8, 0.3, 1),
+    opacity 0.2s;
+}
+.net-pill.open span {
+  max-width: 420px;
+  padding-right: 20px;
+  opacity: 1;
+}
+.net-pill b {
+  font: 600 0.98rem/1.25 var(--f-d);
+}
+.net-pill small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+.net-pill:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+/* the Journey fills the whole screen and works without internet */
+.jr-full .net-pill {
+  display: none;
+}
+@keyframes net-in {
+  from {
+    opacity: 0;
+    transform: translateY(70%);
+  }
+}
+@media (max-width: 520px) {
+  .net-pill {
+    left: 12px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+  }
+  .net-pill.open small {
+    white-space: normal;
+  }
+  .net-pill.open {
+    border-radius: 24px;
+  }
+  .net-pill.open span {
+    padding: 8px 18px 8px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .net-pill,
+  .net-pill span {
+    animation: none;
+    transition: none;
+  }
+}

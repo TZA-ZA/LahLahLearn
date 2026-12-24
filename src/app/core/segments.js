@@ -12,6 +12,12 @@ export function segPill(seg) {
       pl.style.height = on.offsetHeight + 'px';
       pl.style.bottom = 'auto';
     }
+    /* on a phone the bar scrolls: the chosen tab must be in sight */
+    if (on && seg.scrollWidth > seg.clientWidth) {
+      const a = on.getBoundingClientRect(),
+        b = seg.getBoundingClientRect();
+      if (a.left < b.left + 8 || a.right > b.right - 8) seg.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
+    }
   };
   set();
   /* keep the highlight under the chosen tab when fonts load, words get translated or the bar resizes */

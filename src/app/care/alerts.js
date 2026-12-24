@@ -120,7 +120,7 @@ export async function nfyPush(n, who) {
     requireInteraction: big,
     renotify: big,
     vibrate: big ? [300, 120, 300, 120, 300] : [120],
-    data: { url: '/#care' },
+    data: { url: '#care' },
   };
   try {
     const r = navigator.serviceWorker && (await navigator.serviceWorker.getRegistration());

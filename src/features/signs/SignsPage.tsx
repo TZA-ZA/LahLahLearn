@@ -18,6 +18,8 @@ import {
   signLang,
   type SignLang,
 } from './library';
+import { useHere } from '../offline/here';
+import { NotHere } from '../offline/NotHere';
 import { SignLearn } from './SignLearn';
 import './signs.css';
 import './strings';
@@ -71,6 +73,7 @@ function SignsPage({ first }: { first: Group }) {
   const [lang, setLang] = useState(signLang);
   const [open, setOpen] = useState<string | null>(null);
   const [marks, setMarks] = useState(0);
+  const here = useHere(`signs-${lang}`);
   const ids = useMemo(() => signIds(first), [first]);
   const l = SIGN_LANGS.find(x => x.id === lang)!;
   const mine = learned(lang);
@@ -111,11 +114,14 @@ function SignsPage({ first }: { first: Group }) {
           </p>
         )}
       </div>
-      <div className={'sg-grid ' + first}>
-        {ids.map(id => (
-          <Card key={id} lang={lang} id={id} done={!!mine[id]} onOpen={setOpen} />
-        ))}
-      </div>
+      <NotHere pack={`signs-${lang}`} />
+      {here && (
+        <div className={'sg-grid ' + first}>
+          {ids.map(id => (
+            <Card key={id} lang={lang} id={id} done={!!mine[id]} onOpen={setOpen} />
+          ))}
+        </div>
+      )}
       <p className="sg-src">
         {t(l.source)}{' '}
         <a href={l.link} target="_blank" rel="noreferrer noopener">

@@ -1,8 +1,9 @@
 /* Camera helpers. Pictures are read on this device and dropped straight away.
-   The library is pinned to the last release that sends no usage data to its maker, and it is served from our own site. */
+   The library is pinned to the last release that sends no usage data to its maker. The library and the models it
+   needs are served from our own site, so nobody else learns that a camera was switched on. */
 import type { FaceLandmarker, HandLandmarker, PoseLandmarker } from '@mediapipe/tasks-vision';
 
-const MODELS = 'https://storage.googleapis.com/mediapipe-models/';
+const model = (name: string): string => new URL(`vision/models/${name}.task`, document.baseURI).href;
 const load = async () => {
   const v = await import('@mediapipe/tasks-vision');
   return { v, files: await v.FilesetResolver.forVisionTasks(new URL('vision', document.baseURI).href) };
@@ -29,7 +30,7 @@ export async function handModel(numHands = 1): Promise<HandLandmarker> {
   const { v, files } = await library();
   return eitherChip(delegate =>
     v.HandLandmarker.createFromOptions(files, {
-      baseOptions: { modelAssetPath: MODELS + 'hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate },
+      baseOptions: { modelAssetPath: model('hand_landmarker'), delegate },
       runningMode: 'VIDEO',
       numHands,
       minHandDetectionConfidence: 0.55,
@@ -43,7 +44,7 @@ export async function faceModel(numFaces = 2): Promise<FaceLandmarker> {
   const { v, files } = await library();
   return eitherChip(delegate =>
     v.FaceLandmarker.createFromOptions(files, {
-      baseOptions: { modelAssetPath: MODELS + 'face_landmarker/face_landmarker/float16/1/face_landmarker.task', delegate },
+      baseOptions: { modelAssetPath: model('face_landmarker'), delegate },
       runningMode: 'VIDEO',
       numFaces,
       minFaceDetectionConfidence: 0.55,
@@ -55,12 +56,11 @@ export async function faceModel(numFaces = 2): Promise<FaceLandmarker> {
   );
 }
 
-export type PoseSize = 'lite' | 'full' | 'heavy';
-export async function poseModel(size: PoseSize = 'full', numPoses = 2): Promise<PoseLandmarker> {
+export async function poseModel(numPoses = 2): Promise<PoseLandmarker> {
   const { v, files } = await library();
   return eitherChip(delegate =>
     v.PoseLandmarker.createFromOptions(files, {
-      baseOptions: { modelAssetPath: `${MODELS}pose_landmarker/pose_landmarker_${size}/float16/1/pose_landmarker_${size}.task`, delegate },
+      baseOptions: { modelAssetPath: model('pose_landmarker_full'), delegate },
       runningMode: 'VIDEO',
       numPoses,
       minPoseDetectionConfidence: 0.55,

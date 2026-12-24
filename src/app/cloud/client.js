@@ -18,7 +18,8 @@ export const cloudAway = () => away;
 export const cloudStarted = () => (starting = false);
 const waitFor = ms => new Promise(r => setTimeout(r, ms, null));
 
-const reachable = () =>
+const reachable = async () =>
+  !CFG.supabaseUrl ||
   fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/health', {
     headers: { apikey: CFG.supabaseAnonKey },
     cache: 'no-store',

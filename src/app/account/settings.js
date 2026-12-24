@@ -39,6 +39,7 @@ const SETTABS = [
   ['kids', 'Children'],
   ['helpers', 'Helpers'],
   ['learn', 'Learning'],
+  ['offline', 'Offline'],
   ['account', 'Account'],
 ];
 
@@ -65,8 +66,6 @@ export function settingsPanel(host, redraw) {
     mkSeg('setseg', SETTABS, setTab).replace(/data-k=/g, 'data-st=') + '<div id="setbody" class="stack" style="gap:14px"></div>';
   const sg = $('#setseg', host);
   segPill(sg);
-  const open = $('[data-st="' + setTab + '"]', sg);
-  if (open) sg.scrollLeft = open.offsetLeft - (sg.clientWidth - open.offsetWidth) / 2;
   $$('button', sg).forEach(
     b =>
       (b.onclick = () => {
@@ -75,9 +74,13 @@ export function settingsPanel(host, redraw) {
         redraw();
       }),
   );
-  ({ comfort: setComfort, time: setTime, safety: setSafety, kids: setKids, helpers: setHelpers, learn: setLearn, account: setAccount })[
+  ({ comfort: setComfort, time: setTime, safety: setSafety, kids: setKids, helpers: setHelpers, learn: setLearn, offline: setOffline, account: setAccount })[
     setTab
   ]($('#setbody', host));
+}
+
+function setOffline(box) {
+  import('../../features/offline/OfflineTab').then(m => box.isConnected && m.show(box));
 }
 
 function pageHelpers() {

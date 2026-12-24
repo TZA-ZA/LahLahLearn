@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.sw.json",
     "lint": "eslint src tests vite.config.ts",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
