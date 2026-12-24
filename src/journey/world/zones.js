@@ -144,10 +144,16 @@ export const ZONES = [
 
 export const NZ = ZONES.length;
 
-/* every island is bigger than before (more room between things); the sea gaps grow only a little */
+/* every island is bigger than drawn above (more room between things); the sea gaps grow only a little */
 export const WSC = 1.42;
 
 const WSR = 1.55;
+
+/* done here and not in an init(): everything below is worked out from the full-size islands */
+for (const Z of ZONES) {
+  Z.c = [Z.c[0] * WSC, Z.c[1] * WSC];
+  Z.r = Math.round(Z.r * WSR * 10) / 10;
+}
 
 export const WEXT = ZONES.reduce(
   (e, Z) => ({
@@ -230,10 +236,3 @@ export const TRANS = [0, 1, 2, 3, 4, 5, 6].map(k => {
 });
 
 export const CASTLE_POS = [ZONES[7].c[0] - 4 * WSR, ZONES[7].c[1] - 9 * WSR];
-
-export function init() {
-  ZONES.forEach(Z => {
-    Z.c = [Z.c[0] * WSC, Z.c[1] * WSC];
-    Z.r = Math.round(Z.r * WSR * 10) / 10;
-  });
-}

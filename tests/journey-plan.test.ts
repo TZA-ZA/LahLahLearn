@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { init as language } from '../src/journey/core/language.js';
 import { init as helpers } from '../src/journey/core/helpers.js';
-import { NZ, ZONES, init as zones } from '../src/journey/world/zones.js';
+import { CASTLE_POS, NZ, TRANS, ZONES } from '../src/journey/world/zones.js';
 import { N_STOPS, PLAN, STOPS, init as stops } from '../src/journey/world/stops-plan.js';
 
 describe('the plan of the 3D Journey', () => {
   language();
   helpers();
-  zones();
   stops();
 
   it('counts every stop, also before the list is filled', () => {
@@ -23,6 +22,17 @@ describe('the plan of the 3D Journey', () => {
       expect(here).toHaveLength(5);
       expect(here.filter((s: { last?: boolean }) => s.last)).toHaveLength(1);
     }
+  });
+
+  it('starts and ends every crossing on the shore of its two islands', () => {
+    TRANS.forEach((t: { A: number[]; B: number[] }, k: number) => {
+      const from = ZONES[k]!,
+        to = ZONES[k + 1]!;
+      expect(Math.hypot(t.A[0]! - from.c[0]!, t.A[1]! - from.c[1]!)).toBeCloseTo(from.r - 1.5, 3);
+      expect(Math.hypot(t.B[0]! - to.c[0]!, t.B[1]! - to.c[1]!)).toBeCloseTo(to.r - 1.5, 3);
+    });
+    const last = ZONES[NZ - 1]!;
+    expect(Math.hypot(CASTLE_POS[0]! - last.c[0]!, CASTLE_POS[1]! - last.c[1]!)).toBeLessThan(last.r);
   });
 
   it('keeps stops apart, so two signs never stand in the same place', () => {

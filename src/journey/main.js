@@ -1,7 +1,6 @@
 import '../styles/journey/index.css';
 import { init as coreLanguage } from './core/language.js';
 import { init as coreHelpers } from './core/helpers.js';
-import { init as worldZones } from './world/zones.js';
 import { init as worldStopsPlan } from './world/stops-plan.js';
 import { init as shopStickers } from './shop/stickers.js';
 import { init as coreSave } from './core/save.js';
@@ -19,7 +18,6 @@ import { init as start } from './start.js';
 for (const run of [
   coreLanguage,
   coreHelpers,
-  worldZones,
   worldStopsPlan,
   shopStickers,
   coreSave,
