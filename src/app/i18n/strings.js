@@ -1,5 +1,6 @@
 import dictionary from './dictionary.json';
 import journeyFar from './journey-far.json';
+import more from './more.json';
 
 export const LANGS = [
   ['en', 'English', 'English', 'EN'],
@@ -8,7 +9,7 @@ export const LANGS = [
 ];
 
 /* English text -> [Bahasa Melayu, Chinese] */
-export const LD = { ...journeyFar, ...dictionary };
+export const LD = { ...journeyFar, ...dictionary, ...more };
 
 /* Sentences with a number or a name inside: a pattern and its two translations */
 export const LP = [

@@ -6,8 +6,7 @@ import { save } from '../core/progress.js';
 import { cur } from '../core/routes.js';
 import { P } from '../core/state.js';
 import { tr } from '../i18n/translate.js';
-import { SW_K } from '../safety/pose.js';
-import { SW, swAsk, swCamCheck, swSync } from '../safety/watch.js';
+import { settingsChanged, watching } from '../../features/watch/start';
 
 export function alertSetHTML(full = true) {
   const on = pushOn(),
@@ -107,32 +106,34 @@ export function safetyHTML() {
      <input class="in sx-mail" data-cte="${i}" type="email" placeholder="Email (optional)" value="${esc(c.e || '')}" aria-label="Contact ${i + 1} email">
      <small class="sf-err" data-cterr="${i}" aria-live="polite"></small></div>`;
   };
-  const sens = SW_K[sf.sens] ? sf.sens : 'normal',
+  const sens = SW_HINT[sf.sens] ? sf.sens : 'normal',
     SN = [
       ['gentle', 'Fewer alerts'],
       ['normal', 'Balanced'],
       ['careful', 'Catch more'],
     ];
   const camOk = !!sf.cam,
-    live = SW.on;
+    camT = CAM[sf.cam === 2 ? 2 : sf.cam ? 1 : 0],
+    live = watching();
   return `<section class="sx" id="swSec" aria-labelledby="swH">
-   <div class="sx-top swp-hero ${on ? 'on' : ''}"><span class="sx-ic" aria-hidden="true">${ic('shield', 26)}</span><div><h3 id="swH">Safety watch</h3><p>If your child falls or lies still, it asks if they are okay, then alerts you.</p></div>
+   <div class="sx-top swp-hero ${on ? 'on' : ''}"><span class="sx-ic" aria-hidden="true">${ic('shield', 26)}</span><div><h3 id="swH">Safety watch</h3><p>If your child falls, lies still or slumps over, it asks if they are okay, then alerts you.</p></div>
     <label class="sx-sw"><input type="checkbox" id="swOn" ${on ? 'checked' : ''} aria-label="Safety watch"><span class="sf-tg" aria-hidden="true"></span><b id="swPill">${on ? 'On' : 'Off'}</b></label>
     <ul class="sx-facts">
-     <li><span class="sx-fi">${ic('user', 16)}</span><span><b>25</b> body points</span></li>
-     <li><span class="sx-fi">${ic('eye', 16)}</span><span><b>10</b> checks a second</span></li>
-     <li class="${camOk ? 'ok' : 'todo'}"><span class="sx-fi">${ic(camOk ? 'check' : 'cam', 16)}</span><span>${camOk ? 'Camera placed well' : 'Camera not checked yet'}</span></li>
+     <li><span class="sx-fi">${ic('user', 16)}</span><span><b>33</b> body points</span></li>
+     <li><span class="sx-fi">${ic('eye', 16)}</span><span>Up to <b>12</b> checks a second</span></li>
+     <li class="${camOk ? 'ok' : 'todo'}"><span class="sx-fi">${ic(camOk ? 'check' : 'cam', 16)}</span><span>${camT}</span></li>
      ${on ? `<li class="${live ? 'ok' : ''}"><span class="sx-fi">${ic(live ? 'check' : 'shield', 16)}</span><span>${live ? 'Watching now' : 'Starts on the child screens'}</span></li>` : ''}
     </ul></div>
    <div class="sx-box"><h4>How it works</h4>
     <ol class="sx-steps">
-     <li><b>1</b><div><strong>Watches</strong><span>Reads head, arms, hips, legs and feet to spot a fall or lying still.</span></div></li>
-     <li><b>2</b><div><strong>Asks</strong><span>Your child sees “Are you okay?” for 20 seconds.</span></div></li>
+     <li><b>1</b><div><strong>Watches</strong><span>Reads 33 points from head to feet, in the picture and in depth, to spot a fall, lying still or slumping over.</span></div></li>
+     <li><b>2</b><div><strong>Asks</strong><span>Your child sees “Are you okay?” for 20 seconds. Getting up and moving about counts as an answer.</span></div></li>
      <li><b>3</b><div><strong>Alerts</strong><span>No answer, or a tap on Help, and the people below are told.</span></div></li>
     </ol></div>
    <div class="sx-box"><h4>How sensitive</h4>
     <div class="sx-seg" role="radiogroup" aria-label="How sensitive">${SN.map(([k, l]) => `<button type="button" role="radio" aria-checked="${k === sens}" class="${k === sens ? 'on' : ''}" data-sxs="${k}">${l}</button>`).join('')}</div>
-    <p class="sx-hint" id="sxSensT">${SW_HINT[sens]}</p></div>
+    <p class="sx-hint" id="sxSensT">${SW_HINT[sens]}</p>
+    <label class="sx-away"><span><b>Tell me when my child leaves the picture</b><small>A fall outside the picture cannot be seen. This helps you notice.</small></span><select class="in" id="swAway">${AWAY.map(([v, l]) => `<option value="${v}"${v === (sf.away || 0) ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
    <div class="sx-box"><h4>Who should we alert?</h4>
     <div class="sx-list">${[0, 1, 2].map(row).join('')}</div>
     ${shown < 3 ? `<button class="sx-add" id="sxAdd" type="button">+ Add another person</button>` : ''}</div>
@@ -143,10 +144,17 @@ export function safetyHTML() {
 }
 
 const SW_HINT = {
-  gentle: 'Asks only after a clear fall, or after 60 seconds lying still.',
+  gentle: 'Asks only after a clear fall, or after 70 seconds lying still.',
   normal: 'Asks after a fall, or after 45 seconds lying still.',
   careful: 'Asks after smaller falls too, or after 30 seconds lying still.',
 };
+const CAM = ['Camera not checked yet', 'Camera sees the whole body', 'Camera sees the upper body only'];
+const AWAY = [
+  [0, 'Never'],
+  [60, 'After 1 minute'],
+  [180, 'After 3 minutes'],
+  [300, 'After 5 minutes'],
+];
 
 export function alertSetBind(sec, redo) {
   const d = $('#alDev', sec);
@@ -179,9 +187,19 @@ export function alertSetBind(sec, redo) {
       }),
   );
   const tr2 = $('#swTry', sec);
-  if (tr2) tr2.onclick = () => swAsk('fall', true);
+  if (tr2) tr2.onclick = () => import('../../features/watch/safety').then(m => m.ask('fall', true));
   const cm = $('#swCam', sec);
-  if (cm) cm.onclick = swCamCheck;
+  if (cm)
+    cm.onclick = () =>
+      import('../../features/watch/CameraCheck').then(m =>
+        m.openCheck(() => {
+          // only the small sign changes, so names and numbers that were just typed stay where they are
+          const li = $('.sx-facts .todo', sec);
+          if (!li || !(P.safety && P.safety.cam)) return;
+          li.className = 'ok';
+          li.innerHTML = `<span class="sx-fi">${ic('check', 16)}</span><span>${tr(CAM[P.safety.cam === 2 ? 2 : 1])}</span>`;
+        }),
+      );
   $$('[data-sxs]', sec).forEach(
     b =>
       (b.onclick = () => {
@@ -278,15 +296,15 @@ export function alertSetBind(sec, redo) {
         contacts: cts,
         cc: cty ? cty.value : 'MY',
         sens: sxs ? sxs.dataset.sxs : 'normal',
+        away: Number($('#swAway', sec).value) || 0,
       });
-      if (SW.S) SW.S.sens = P.safety.sens;
       save(true);
       $('#swMsg', sec).textContent = P.safety.on
         ? cts.length
           ? 'Saved. Safety watch is on.'
           : 'Saved. Add at least one phone number so help can be called.'
         : 'Saved. Safety watch is off.';
-      swSync();
+      settingsChanged();
       setTimeout(() => {
         try {
           (typeof careDraw === 'function' && cur === 'care' ? careDraw : () => {})();

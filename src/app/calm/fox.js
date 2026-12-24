@@ -1,7 +1,7 @@
 import { calmOpen, calmT, setCalmOpen } from '../billing/trial.js';
 import { calmStop, setCalmStop } from './session.js';
 import { $, $$ } from '../core/dom.js';
-import { HS } from '../safety/helpers.js';
+import { rested } from '../../features/watch/bridge';
 import { BGM, bgmOn, bgmWanted } from '../sound/music.js';
 import { stopSay } from '../voice/playback.js';
 
@@ -55,20 +55,8 @@ function calmResume() {
 function calmRelease() {
   document.body.classList.remove('calming');
   setTimeout(calmResume, 300);
-  const n = Date.now(),
-    c = HS.cam,
-    m = HS.mic;
-  c.cool = m.cool = n + 10 * 60000;
-  c.eyes = [];
-  c.yawns = [];
-  c.recent = [];
-  c.tired = false;
-  c.perclos = 0;
-  c.droop = 0;
-  c.mood = [];
-  c.upset = false;
-  m.fast = 0;
-  calmLast = n;
+  rested();
+  calmLast = Date.now();
 }
 
 export function overlayClose() {

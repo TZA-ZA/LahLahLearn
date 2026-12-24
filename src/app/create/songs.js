@@ -9,7 +9,7 @@ import { RIG_SKIN, rigPlay, rigSVG } from './movement.js';
 import { award, starTxt, touchDay } from '../family/stars.js';
 import { growG, growShell } from '../grow/grow.js';
 import { confettiAt } from '../learn/star-rush.js';
-import { HS } from '../safety/helpers.js';
+import { lookingAway } from '../../features/watch/bridge';
 import { sfxCtx, sfxStar } from '../sound/effects.js';
 import { stopSay } from '../voice/playback.js';
 import { say } from '../voice/say.js';
@@ -694,8 +694,7 @@ export function sceneShow(o) {
   }
   tm = setInterval(() => {
     if (fin || calmOpen) return;
-    const c = HS.cam,
-      aw = c.on && (c.state === 'away' || c.state === 'drift');
+    const aw = lookingAway();
     if (aw) {
       if (!away) away = Date.now();
       if (playing && Date.now() - away > 3500) {

@@ -12,7 +12,7 @@ import { award, recordAnswer, starTxt, touchDay } from '../family/stars.js';
 import { DISL_L, EMO_SC, INT_L, LIFE, LIKE_L, TALK_SC, TALK_ST, TALK_STEPS, intWord } from './scenes.js';
 import { FACE, nmStory } from './story-names.js';
 import { confettiAt } from '../learn/star-rush.js';
-import { HS } from '../safety/helpers.js';
+import { lookingAway } from '../../features/watch/bridge';
 import { sfxPop, sfxStar } from '../sound/effects.js';
 import { stopSay } from '../voice/playback.js';
 import { hear, say } from '../voice/say.js';
@@ -394,8 +394,7 @@ function emoScene(id) {
   };
   tm = setInterval(() => {
     if (phase !== 'watch' || calmOpen) return;
-    const c = HS.cam,
-      aw = c.on && (c.state === 'away' || c.state === 'drift');
+    const aw = lookingAway();
     if (aw) {
       if (!away) away = Date.now();
       if (playing && Date.now() - away > 3500) {

@@ -21,7 +21,6 @@ import { tilesMode } from '../learn/topic-icons.js';
 import { aiCfg, aiReady, aiSave } from '../pip/config.js';
 import { planName } from '../pip/credits.js';
 import { aiSetBind, aiSetHTML } from '../pip/model-settings.js';
-import { setHelpers } from '../safety/helpers.js';
 import { sfxPop, uiSndOn } from '../sound/effects.js';
 import { musOn, musSync } from '../sound/music.js';
 import { VOX, VOXL, voxGet, voxSave } from '../voice/config.js';
@@ -84,6 +83,10 @@ export function settingsPanel(host, redraw) {
     offline: setOffline,
     account: setAccount,
   })[setTab]($('#setbody', host));
+}
+
+function setHelpers(box) {
+  import('../../features/watch/LiveCheck').then(m => box.isConnected && m.show(box));
 }
 
 function setOffline(box) {

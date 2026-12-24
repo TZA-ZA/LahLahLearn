@@ -8,7 +8,7 @@ import { R } from '../core/routes.js';
 import { G, P, SKN } from '../core/state.js';
 import { satVal } from '../core/theme.js';
 import { curName } from '../learn/course-state.js';
-import { breathAvg, focusPct, restOffers } from '../safety/helpers.js';
+import { breathAvg, focusPct, restOffers } from '../../features/watch/bridge';
 import { WTOP } from '../world/goals-data.js';
 
 export const ev = k => (k === 'talk' ? G.speaks : G.st[k] ? G.st[k][0] : 0);

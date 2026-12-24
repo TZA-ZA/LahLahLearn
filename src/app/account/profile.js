@@ -17,7 +17,6 @@ import { ageLabel, kidAdd, kidBud, kidSwitch, kidsSync } from '../family/childre
 import { tr } from '../i18n/translate.js';
 import { planName } from '../pip/credits.js';
 import { aiOwnBind, aiOwnHTML } from '../pip/model-settings.js';
-import { setHsRefresh } from '../safety/helpers.js';
 
 function pageWho() {
   if (!KIDS || !P) {
@@ -267,7 +266,6 @@ function confirmDelete(done) {
 }
 
 function pageProfile() {
-  setHsRefresh(null);
   $('#page').innerHTML = `<div class="wrap stack" style="gap:20px;max-width:820px">
    <div class="row" style="flex-wrap:nowrap;gap:16px"><span class="av" style="width:60px;height:60px;font-size:1.5rem">${esc(P.name[0].toUpperCase())}</span><div class="stack" style="gap:2px"><h2>Settings</h2><span class="muted">${esc(P.name)} · ${planName()} plan · ${G.pts} stars</span></div></div>
    <div id="setpanel" class="stack" style="gap:14px"></div></div>`;

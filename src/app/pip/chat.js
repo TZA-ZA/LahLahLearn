@@ -11,7 +11,7 @@ import { KS_REPLY, ksCheck, ksClean } from './kind-words.js';
 import { pipScripted } from './local-answers.js';
 import { memAnswer, memBind, memGet, memPanelHTML, memRemember } from './memory.js';
 import { AI_THINK, aiLoader } from './voice-input.js';
-import { nudge } from '../safety/helpers.js';
+import { nudge } from '../../features/watch/bridge';
 import { pipSay } from '../voice/moods.js';
 
 /* Typing-pause / delete-rate fatigue tracker: feeds the EXISTING nudge()/autoCalm() pipeline */

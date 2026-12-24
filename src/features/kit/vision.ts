@@ -56,11 +56,12 @@ export async function faceModel(numFaces = 2): Promise<FaceLandmarker> {
   );
 }
 
-export async function poseModel(numPoses = 2): Promise<PoseLandmarker> {
+/** `quick` is a smaller model for slow devices: about twice as fast and a little less exact. */
+export async function poseModel(numPoses = 2, quick = false): Promise<PoseLandmarker> {
   const { v, files } = await library();
   return eitherChip(delegate =>
     v.PoseLandmarker.createFromOptions(files, {
-      baseOptions: { modelAssetPath: model('pose_landmarker_full'), delegate },
+      baseOptions: { modelAssetPath: model(quick ? 'pose_landmarker_lite' : 'pose_landmarker_full'), delegate },
       runningMode: 'VIDEO',
       numPoses,
       minPoseDetectionConfidence: 0.55,
@@ -71,24 +72,36 @@ export async function poseModel(numPoses = 2): Promise<PoseLandmarker> {
 }
 
 export type CameraProblem = 'blocked' | 'none' | 'busy';
+/** Cameras that are running. A phone can lose the first picture when the same camera is opened twice, so a second screen gets a copy of it. */
+const running = new Set<MediaStream>();
+const alive = (s: MediaStream): boolean => s.getVideoTracks().some(t => t.readyState === 'live');
+
 export async function openCamera(video: HTMLVideoElement, want: MediaTrackConstraints = {}): Promise<MediaStream> {
   if (!navigator.mediaDevices?.getUserMedia) throw 'none' satisfies CameraProblem;
-  let stream: MediaStream;
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 }, ...want },
-    });
-  } catch (e) {
-    const n = (e as DOMException).name;
-    throw (
-      n === 'NotAllowedError' || n === 'SecurityError' ? 'blocked' : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'none' : 'busy'
-    ) satisfies CameraProblem;
-  }
+  for (const s of running) if (!alive(s)) running.delete(s);
+  let stream = [...running][0]?.clone();
+  if (!stream || !alive(stream))
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        // more dots on a face that is far away; the browser picks something smaller when the camera has less
+        video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 24 }, ...want },
+      });
+    } catch (e) {
+      const n = (e as DOMException).name;
+      throw (
+        n === 'NotAllowedError' || n === 'SecurityError' ? 'blocked' : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'none' : 'busy'
+      ) satisfies CameraProblem;
+    }
+  running.add(stream);
   video.srcObject = stream;
   video.muted = true;
   video.playsInline = true;
   await video.play();
   return stream;
 }
-export const closeCamera = (stream: MediaStream | null | undefined): void => stream?.getTracks().forEach(t => t.stop());
+export const closeCamera = (stream: MediaStream | null | undefined): void => {
+  if (!stream) return;
+  stream.getTracks().forEach(t => t.stop());
+  running.delete(stream);
+};

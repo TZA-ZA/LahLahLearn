@@ -41,7 +41,7 @@ import { init as world3dGames } from './world3d/games.js';
 import { init as soundMusic } from './sound/music.js';
 import { init as soundEffects } from './sound/effects.js';
 import { init as world3dExplore } from './world3d/explore.js';
-import { init as safetyWatch } from './safety/watch.js';
+import { init as safetyWatch } from '../features/watch/start';
 import { init as worldGoalsData } from './world/goals-data.js';
 import { init as worldGoals } from './world/goals.js';
 import { init as careReports } from './care/reports.js';

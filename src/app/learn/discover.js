@@ -9,7 +9,7 @@ import { G, session } from '../core/state.js';
 import { award, starTxt, touchDay } from '../family/stars.js';
 import { tr } from '../i18n/translate.js';
 import { LSN2 } from './ask.js';
-import { HS } from '../safety/helpers.js';
+import { lookingAway } from '../../features/watch/bridge';
 import { FSP } from '../signs/data.js';
 import { openSign } from '../signs/page.js';
 import { sfxPop } from '../sound/effects.js';
@@ -469,8 +469,7 @@ export function discoverStart(id) {
   };
   const wTick = () => {
     if (!wOn) return;
-    const c = HS.cam,
-      away = c.on && (c.state === 'away' || c.state === 'drift'),
+    const away = lookingAway(),
       tooMany = calmOpen;
     if (tooMany) return;
     if (away) {

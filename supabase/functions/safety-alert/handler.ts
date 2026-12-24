@@ -1,4 +1,4 @@
-// POST { family_id, child_id, kind: "fall" | "still" | "help" | "okay", answered?: boolean } -> { sent, to }
+// POST { family_id, child_id, kind: "fall" | "still" | "slump" | "away" | "help" | "okay", answered?: boolean } -> { sent, to }
 // Safety watch on a child's device asks for help: email the family's grown-ups and the emergency contacts saved in
 // that child's profile. Only addresses the family saved are used (never ones sent in the request), a few alerts in 10 minutes at most.
 import { HttpError, isEmail, json, readJson, serveJson } from "../_shared/http.ts";
@@ -8,7 +8,9 @@ import { esc } from "../_shared/http.ts";
 
 const WHAT: Record<string, string> = {
   fall: "may have fallen",
-  still: "has been lying very still on the floor",
+  still: "has been lying very still",
+  slump: "has been slumped over without moving",
+  away: "has been out of the camera's view for a while",
   help: "pressed the Help button",
 };
 

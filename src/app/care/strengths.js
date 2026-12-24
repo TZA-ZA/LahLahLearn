@@ -6,7 +6,7 @@ import { flush, save } from '../core/progress.js';
 import { G, LVNAME, P, SKN, UID, lvlOf } from '../core/state.js';
 import { tr } from '../i18n/translate.js';
 import { mpAction } from '../motion/primitives.js';
-import { focusPct, restOffers } from '../safety/helpers.js';
+import { focusPct, restOffers } from '../../features/watch/bridge';
 
 function skillRank() {
   const o = Object.keys(SKN)

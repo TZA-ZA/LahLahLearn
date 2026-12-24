@@ -18,7 +18,7 @@ import { arcSVG } from '../learn/topic-icons.js';
 import { guideSync, mpEnhance } from '../motion/primitives.js';
 import { aiCfg, curArg, fromIsl, setCurArg, setFromIsl } from '../pip/config.js';
 import { PLAN_N } from '../pip/credits.js';
-import { HS, camStop, hsUpdate, micStop } from '../safety/helpers.js';
+import { helperChip, stopHelpers } from '../../features/watch/bridge';
 import { musSync } from '../sound/music.js';
 import { studyUI } from '../together/leaderboard.js';
 import { JR_ON, jrKeep, set_JR_ON } from '../world/journey-bridge.js';
@@ -245,11 +245,8 @@ export function chrome() {
   setSync();
   updateClock();
   musSync();
-  if (!session && (HS.cam.on || HS.mic.on)) {
-    camStop();
-    micStop();
-  }
-  hsUpdate();
+  if (!session) stopHelpers();
+  helperChip();
 }
 
 function resolve() {
