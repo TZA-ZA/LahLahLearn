@@ -149,7 +149,7 @@
 .pc-per .pg-pill {
   background: var(--brand);
 }
-.pc-per button[aria-pressed="true"] {
+.pc-per button[aria-pressed='true'] {
   color: var(--on-brand);
 }
 .pc-ov {
@@ -787,8 +787,8 @@
     gap: 10px;
   }
   .pc-no,
-  .pc-tr [data-l="Answers"],
-  .pc-tr [data-l="Accuracy"] {
+  .pc-tr [data-l='Answers'],
+  .pc-tr [data-l='Accuracy'] {
     display: none;
   }
   .pc-mb {

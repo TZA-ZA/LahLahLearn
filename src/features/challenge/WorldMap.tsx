@@ -39,12 +39,19 @@ export function WorldMap({ lit, home }: { lit: string[]; home?: string }) {
   const land = useMemo(() => dots(Object.values(LAND).flat(), 0.3), []);
   const on = lit.filter(c => LAND[c]);
   const at = home && LAND[home] ? centre(LAND[home]) : null;
-  const label = on.length ? t('Lit up on the map: {list}', { list: on.map(countryName).join(', ') }) : t('A map of the world. No country is lit up yet.');
+  const label = on.length
+    ? t('Lit up on the map: {list}', { list: on.map(countryName).join(', ') })
+    : t('A map of the world. No country is lit up yet.');
   return (
     <svg className="wm" viewBox={`0 0 ${world.cols} ${world.rows}`} role="img" aria-label={label}>
       <path className="wm-land" d={land} />
       {on.map((c, i) => (
-        <path key={c} className="wm-on" style={{ animationDelay: `${Math.min(i, 24) * 60}ms` }} d={dots(LAND[c]!, LAND[c]!.length < 5 ? 0.7 : 0.42)} />
+        <path
+          key={c}
+          className="wm-on"
+          style={{ animationDelay: `${Math.min(i, 24) * 60}ms` }}
+          d={dots(LAND[c]!, LAND[c]!.length < 5 ? 0.7 : 0.42)}
+        />
       ))}
       {at && <circle className="wm-home" cx={at[0]} cy={at[1]} r={2.6} />}
     </svg>

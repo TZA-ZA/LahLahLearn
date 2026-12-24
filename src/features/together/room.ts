@@ -67,7 +67,14 @@ export function cleanMsg(m: unknown): Msg | null {
   }
   if (x.t === 'pos') {
     if (![x.x, x.z, x.h].every(v => typeof v === 'number' && Number.isFinite(v))) return null;
-    return { t: 'pos', x: x.x as number, y: typeof x.y === 'number' && Number.isFinite(x.y) ? x.y : undefined, z: x.z as number, h: x.h as number, go: !!x.go };
+    return {
+      t: 'pos',
+      x: x.x as number,
+      y: typeof x.y === 'number' && Number.isFinite(x.y) ? x.y : undefined,
+      z: x.z as number,
+      h: x.h as number,
+      go: !!x.go,
+    };
   }
   const q = int(x.q, 99);
   if (q === null) return null;
@@ -145,7 +152,11 @@ export class Room {
   }
   keepAlive(): void {
     clearInterval(this.beat);
-    if (!this.practice) this.beat = window.setInterval(() => void rpc('room_beat', { p_room: this.info.id, p_child: this.me.id }).catch(() => undefined), 40000);
+    if (!this.practice)
+      this.beat = window.setInterval(
+        () => void rpc('room_beat', { p_room: this.info.id, p_child: this.me.id }).catch(() => undefined),
+        40000,
+      );
   }
   close(): void {
     clearInterval(this.beat);
@@ -203,7 +214,9 @@ async function connect(r: Room): Promise<void> {
     send: m => void ch.send({ type: 'broadcast', event: 'm', payload: { from: r.me.id, m } }),
     close: () => void sb.removeChannel(ch),
   };
-  ch.on('broadcast', { event: 'm' }, p => r.receive(String((p.payload as { from?: unknown })?.from ?? ''), (p.payload as { m?: unknown })?.m))
+  ch.on('broadcast', { event: 'm' }, p =>
+    r.receive(String((p.payload as { from?: unknown })?.from ?? ''), (p.payload as { m?: unknown })?.m),
+  )
     .on('presence', { event: 'sync' }, () => r.setHere(Object.keys(ch.presenceState())))
     .subscribe(s => {
       if (s === 'SUBSCRIBED') {

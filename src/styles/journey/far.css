@@ -1,0 +1,344 @@
+/* The second chapter: chapter buttons on the map, new kinds of questions and the rocket's countdown. */
+
+/* choose a chapter */
+.mchap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 2px 0 12px;
+}
+.mchap button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 6px 14px;
+  text-align: left;
+  font-family: var(--f);
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid rgba(59, 44, 34, 0.28);
+  border-radius: var(--r2);
+  cursor: pointer;
+}
+.mchap button.on {
+  background: #d8f5e3;
+  border-color: var(--mintd);
+}
+.mchap button.shut {
+  color: var(--ink2);
+}
+.mchap i {
+  font-style: normal;
+  font-family: var(--emo);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.mchap span {
+  display: grid;
+  line-height: 1.15;
+}
+.mchap b {
+  font-size: 1.05rem;
+}
+.mchap small {
+  font-size: 0.86rem;
+  color: var(--ink2);
+}
+
+/* four new islands */
+.nisl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+.nisl span {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+.nisl i {
+  width: 74px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font: normal 2.3rem var(--emo);
+  background: radial-gradient(circle at 50% 38%, var(--g) 62%, var(--e) 64%);
+  border: 4px solid #f6e4b4;
+  border-radius: 50%;
+}
+
+/* questions */
+.qs .gone {
+  opacity: 0.24;
+  filter: grayscale(1);
+  text-decoration: line-through;
+}
+.qs .mnys {
+  gap: 8px;
+  align-items: center;
+}
+.mny,
+.clk {
+  display: block;
+  max-width: 100%;
+}
+.slots.words {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.slots.words i {
+  width: auto;
+  min-width: 78px;
+  padding: 0 12px;
+  height: 52px;
+  font-size: 1.5rem;
+}
+.qo .wrd {
+  font: 700 1.6rem/1.15 var(--f);
+  color: var(--ink);
+  padding: 4px 8px;
+}
+.qo:has(.wrd) button {
+  min-height: 74px;
+}
+.rule {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.rule svg {
+  display: block;
+}
+.rule .blk {
+  display: flex;
+}
+.rule .blk i {
+  width: 34px;
+  height: 26px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: #ffd35c;
+}
+.rule .blk i:nth-child(2n) {
+  background: #7fd0f0;
+}
+.qs .side {
+  gap: 18px;
+  font-size: 3.4rem;
+}
+.qs .side span {
+  width: 74px;
+  text-align: center;
+}
+.hsgn {
+  width: min(250px, 58vw);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--r2);
+  background: #eaf6ef;
+}
+.hsgn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* times and prices are longer than one number */
+.qo .num.long {
+  font-size: clamp(1.35rem, 6.4vw, 2.4rem);
+}
+
+/* while a game is on, its own bar is enough */
+body:has(#chud:not([hidden])) #roamb {
+  display: none;
+}
+
+/* a phone held sideways: the question on the left, the answers on the right, nothing below the edge */
+@media (max-height: 520px) and (min-width: 560px) {
+  .card.quiz {
+    width: min(920px, 100%);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 18px;
+    align-content: start;
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+  .card.quiz > .x {
+    z-index: 2;
+  }
+  .card.quiz > .qh {
+    grid-column: 1 / -1;
+    padding-right: 48px;
+  }
+  .card.quiz > .qp {
+    grid-column: 1;
+    margin: 6px 0 2px;
+    font-size: 1.25rem;
+  }
+  .card.quiz > .rl {
+    grid-column: 1 / -1;
+  }
+  .card.quiz > .qs {
+    grid-column: 1;
+    margin: 2px 0 6px;
+    font-size: 1.9rem;
+    align-self: start;
+  }
+  .card.quiz > .jx {
+    grid-column: 1;
+    align-self: start;
+    font-size: 0.95rem;
+  }
+  .card.quiz > .qo {
+    grid-column: 2;
+    grid-row: 2 / 5;
+    align-self: center;
+    gap: 9px;
+  }
+  .card.quiz > .qo button {
+    min-height: 74px;
+  }
+  .card.quiz .qo .num {
+    font-size: 2.1rem;
+  }
+  .card.quiz .qo .num.long {
+    font-size: 1.5rem;
+  }
+  .card.quiz .qo:has(button:nth-child(4)) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .card.quiz .qo:has(button:nth-child(5)) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .card.quiz .qo svg:not(.mny) {
+    max-height: 66px;
+    width: auto;
+  }
+}
+
+/* how close the bone is */
+.heat {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  margin-left: 8px;
+  height: 24px;
+}
+.heat i {
+  width: 7px;
+  height: 30%;
+  border-radius: 3px;
+  background: rgba(59, 44, 34, 0.2);
+}
+.heat i:nth-child(2) {
+  height: 47%;
+}
+.heat i:nth-child(3) {
+  height: 65%;
+}
+.heat i:nth-child(4) {
+  height: 82%;
+}
+.heat i:nth-child(5) {
+  height: 100%;
+}
+.heat i.on {
+  background: #ff7a2e;
+}
+
+/* five, four, three, two, one */
+.rk-count {
+  position: fixed;
+  inset: auto 0 max(24px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+body:has(.rk-count) #jcard {
+  visibility: hidden;
+}
+.rk-count p {
+  margin: 0;
+  padding: 6px 18px;
+  font: 700 1.15rem var(--f);
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+}
+.rk-count div {
+  display: flex;
+  gap: clamp(8px, 2vw, 16px);
+  pointer-events: auto;
+}
+.rk-count .btn {
+  width: clamp(56px, 15vw, 88px);
+  height: clamp(56px, 15vw, 88px);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font: 700 clamp(1.7rem, 6vw, 2.8rem) var(--f);
+}
+.rk-count .btn:disabled {
+  background: #d8f5e3;
+  opacity: 0.55;
+}
+.rk-count .no {
+  animation: shake 0.4s;
+}
+.gentle .rk-count .no {
+  animation: none;
+}
+
+@media (max-width: 560px) {
+  .mchap button {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  .mchap small {
+    font-size: 0.78rem;
+  }
+  .nisl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nisl i {
+    width: 60px;
+    font-size: 1.9rem;
+  }
+  .clk {
+    width: 150px;
+    height: 150px;
+  }
+  .slots.words i {
+    min-width: 58px;
+    height: 44px;
+    font-size: 1.25rem;
+  }
+  .qo .wrd {
+    font-size: 1.3rem;
+  }
+  .qs .side {
+    gap: 6px;
+    font-size: 2.6rem;
+  }
+  .qs .side span {
+    width: 58px;
+  }
+}
+@media (max-height: 520px) {
+  .clk {
+    width: 128px;
+    height: 128px;
+  }
+  .hsgn {
+    width: 132px;
+  }
+}

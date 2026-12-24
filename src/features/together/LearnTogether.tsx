@@ -170,7 +170,13 @@ export function LearnTogether({ room }: { room: Room }) {
           <Jar stars={stars} of={N * Math.max(2, team.length)} />
           <ul className="tg-seats">
             {team.map(c => (
-              <Seat key={c.id} card={c} me={c.id === room.me.id} done={c.id === room.me.id ? mine : got[c.id]?.[q] !== undefined} bubble={bubbles[c.id]} />
+              <Seat
+                key={c.id}
+                card={c}
+                me={c.id === room.me.id}
+                done={c.id === room.me.id ? mine : got[c.id]?.[q] !== undefined}
+                bubble={bubbles[c.id]}
+              />
             ))}
           </ul>
           <Reactions onPick={e => room.react(e)} />

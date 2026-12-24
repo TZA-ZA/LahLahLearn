@@ -94,7 +94,7 @@ body.carepro #bgfx {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
-.pc-bell[aria-expanded="true"] {
+.pc-bell[aria-expanded='true'] {
   background: var(--surf2);
   border-color: var(--brand);
 }
@@ -467,7 +467,7 @@ body.carepro #bgfx {
   font-size: 0.9rem;
 }
 .pc-tl li:not(:last-child)::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 5.5px;
   top: 16px;
@@ -573,7 +573,7 @@ body.carepro #bgfx {
   border-radius: 9px;
   cursor: pointer;
 }
-.pg-tabs button[aria-pressed="true"] {
+.pg-tabs button[aria-pressed='true'] {
   background: var(--surf);
   color: var(--ink);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
@@ -592,7 +592,7 @@ body.carepro #bgfx {
   border-radius: 999px;
   font-variant-numeric: tabular-nums;
 }
-.pg-per button[aria-pressed="true"] {
+.pg-per button[aria-pressed='true'] {
   color: var(--ink);
 }
 .pg-pill {
@@ -907,7 +907,7 @@ body.carepro #bgfx {
   border-radius: 50%;
   flex: none;
 }
-.sk-lg button[aria-pressed="true"],
+.sk-lg button[aria-pressed='true'],
 .sk-lg button:hover {
   background: var(--surf2);
   color: var(--ink);
@@ -935,7 +935,7 @@ body.carepro #bgfx {
   opacity: 1;
   transform: none;
 }
-html[data-theme="dark"] .nf-pop {
+html[data-theme='dark'] .nf-pop {
   background: var(--bg2);
 }
 .nf-hd {
@@ -1004,7 +1004,7 @@ html[data-theme="dark"] .nf-pop {
   user-select: none;
   cursor: default;
 }
-html[data-theme="dark"] .nf-c {
+html[data-theme='dark'] .nf-c {
   background: var(--surf2);
 }
 .nf-c:focus-visible {
@@ -1023,24 +1023,24 @@ html[data-theme="dark"] .nf-c {
   color: #fff;
   background: var(--brand);
 }
-.nf-c[data-k="out"] .nf-i {
+.nf-c[data-k='out'] .nf-i {
   background: #8a7a5c;
 }
-.nf-c[data-k="time"] .nf-i {
+.nf-c[data-k='time'] .nf-i {
   background: var(--sky2, #4f9fd6);
 }
-.nf-c[data-k="test"] .nf-i,
-.nf-c[data-k="streak"] .nf-i {
+.nf-c[data-k='test'] .nf-i,
+.nf-c[data-k='streak'] .nf-i {
   background: #d39a1c;
 }
-.nf-c[data-k="calm"] .nf-i {
+.nf-c[data-k='calm'] .nf-i {
   background: var(--coral);
 }
-.nf-c[data-k="limit"] .nf-i,
-.nf-c[data-k="story"] .nf-i {
+.nf-c[data-k='limit'] .nf-i,
+.nf-c[data-k='story'] .nf-i {
   background: #8b74cf;
 }
-.nf-c[data-k="game"] .nf-i {
+.nf-c[data-k='game'] .nf-i {
   background: #33a99c;
 }
 .nf-tx {

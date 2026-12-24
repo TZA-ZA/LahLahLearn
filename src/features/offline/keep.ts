@@ -84,7 +84,8 @@ export function forget(kid?: string): void {
   dispatchEvent(new Event('sync:change'));
 }
 
-const join = (part: Part, base: Obj | null, mine: Obj, theirs: Obj): Obj => (part === 'p' ? mergeProfile : mergeProgress)(base, mine, theirs);
+const join = (part: Part, base: Obj | null, mine: Obj, theirs: Obj): Obj =>
+  (part === 'p' ? mergeProfile : mergeProgress)(base, mine, theirs);
 
 /** Something came from the account. Learning from this device that was not sent yet is added to it. */
 export function received(kid: string, part: Part, theirs: Obj, at: string, here: Obj | null): Obj {

@@ -14,6 +14,7 @@ function cleanChallenge() {
   const c = CH;
   if (!c) return;
   c.objs.forEach(o => scene.remove(o));
+  if (c.clean) c.clean();
   W.arena.visible = false;
   CAM.runner = null;
   set_CH(null);

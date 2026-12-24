@@ -17,7 +17,8 @@ import { sfx, speak } from '../sound/audio.js';
 import { T } from '../three/core.js';
 import { banner, enqueue, flash, hideOv, setAfterQueue, showOv, toast } from '../ui/messages.js';
 import { N_STOPS } from '../world/stops-plan.js';
-import { CASTLE_POS, START, TRANS, ZONES } from '../world/zones.js';
+import { CASTLE_POS, ROCKET_POS, START, TRANS, ZONES } from '../world/zones.js';
+import { liftOff } from '../far/landmarks';
 
 export function buildTransScene(k, done) {
   const b = TRANS[k],
@@ -100,7 +101,13 @@ export function magicUp(lv, done) {
   }
   enqueue(d2 => {
     showOv(
-      `<div class="card reward magic"><small class="kick">${ICON('sparkle', 18)} World Magic ${lv} / 8</small><div class="burst">${pic(M[1], 72)}</div><h2>${esc(M[0])}</h2><div class="mbar">${Array.from({ length: 8 }, (_, k) => `<i class="${k < lv ? 'on' : ''}"></i>`).join('')}</div><p class="mut w2only">${esc(M[2])} have come to the islands. Keep going to make the world even more amazing!</p><div class="rowc"><button class="btn go" data-focus id="mgOk">Wow!</button></div></div>`,
+      `<div class="card reward magic"><small class="kick">${ICON('sparkle', 18)} World Magic ${lv} / ${MAGIC.length - 1}</small><div class="burst">${pic(M[1], 72)}</div><h2>${esc(M[0])}</h2><div class="mbar">${MAGIC.slice(
+        1,
+      )
+        .map((_, k) => `<i class="${k < lv ? 'on' : ''}"></i>`)
+        .join(
+          '',
+        )}</div><p class="mut w2only">${esc(M[2])} have come to the islands. Keep going to make the world even more amazing!</p><div class="rowc"><button class="btn go" data-focus id="mgOk">Wow!</button></div></div>`,
     );
     speak(M[0]);
     $('#mgOk').onclick = () => {
@@ -115,24 +122,48 @@ export function magicUp(lv, done) {
   }, 1800);
 }
 
-export function journeyComplete(done) {
+/* the castle is the end of chapter 1: fireworks, the trophy, and then the way over the rainbow */
+export function castleReached(done) {
   PL.frozen = true;
   const [cx, cz] = CASTLE_POS;
   camCut(new T.Vector3(cx + 6, 10, cz + 26), new T.Vector3(cx, 5, cz), 2);
   fireworks(cx, cz);
   sfx('fanfare');
-  banner('Journey ' + S.round + ' complete!', 'You reached the Rainbow Castle', 3200);
-  speak('You did it! You finished the whole journey!');
+  if (MODE().pops > 0) banner('Chapter 1 complete!', 'You reached the Rainbow Castle', 3200);
+  speak('You did it! You reached the Rainbow Castle!');
   giveSticker('x-journey');
   setTimeout(() => fireworks(cx, cz), 2600);
   setTimeout(() => {
     camRelease();
     PL.frozen = false;
+    if (giveItem('d-trophy')) revealItem('d-trophy', 'You won the Star Trophy!');
+    revealCoins(S.round > 1 ? 60 : 120, 'Chapter 1 complete!', 'Four more islands wait beyond the rainbow.');
+    emit('chapter-complete', { chapter: 1, round: S.round });
+    save();
+    done();
+  }, 5200);
+}
+
+export function journeyComplete(done) {
+  PL.frozen = true;
+  const [cx, cz] = ROCKET_POS;
+  camCut(new T.Vector3(cx + 9, 9, cz + 24), new T.Vector3(cx, 8, cz), 2);
+  fireworks(cx, cz);
+  setTimeout(liftOff, 700);
+  sfx('fanfare');
+  banner('Journey ' + S.round + ' complete!', 'You reached Moon Harbour', 3200);
+  speak('You did it! You finished the whole journey!');
+  giveSticker('x-moon');
+  setTimeout(() => fireworks(cx, cz), 2600);
+  setTimeout(() => {
+    camRelease();
+    PL.frozen = false;
     S.journeys++;
-    const won = giveItem('d-trophy');
+    const won = giveItem('t-comet');
     emit('journey-complete', { round: S.round });
     S.round++;
     S.done = {};
+    S.chap = 0;
     save();
     for (let i = 0; i < N_STOPS; i++) drawStopSign(i);
     enqueue(d =>
@@ -141,7 +172,7 @@ export function journeyComplete(done) {
         d();
       }),
     );
-    if (won) revealItem('d-trophy', 'You won the Star Trophy!');
+    if (won) revealItem('t-comet', 'You won the comet trail!');
     revealCoins(S.round > 2 ? 80 : 150, 'Journey bonus!', 'Journey ' + S.round + ' starts now. The games get a little trickier!');
     revealCoins(5, 'Journey bonus!', 'Gems for something special!', true);
     setAfterQueue(() => {

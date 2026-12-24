@@ -24,6 +24,10 @@ export function init() {
     ['a-unicorn', 'Unicorn', '🦄', 'friends'],
     ['a-duck', 'Duck family', '🦆', 'friends'],
     ['a-rabbit', 'Hoppy rabbit', '🐇', 'friends'],
+    ['a-buffalo', 'Water buffalo', '🐃', 'friends'],
+    ['a-orangutan', 'Orangutan', '🦧', 'friends'],
+    ['a-camel', 'Camel', '🐪', 'friends'],
+    ['a-alien', 'Moon friend', '👽', 'friends'],
     ['f-orange', 'Clownfish', '🐠', 'sea'],
     ['f-blue', 'Blue fish', '🐟', 'sea'],
     ['f-yellow', 'Sunny fish', '🐡', 'sea'],
@@ -45,7 +49,8 @@ export function init() {
     ['x-shop', 'Dress up', '👗', 'badges'],
     ['x-quest', 'Quest hero', '📜', 'badges'],
     ['x-week', '7 days of gifts', '📅', 'badges'],
-    ['x-journey', 'Journey done', '🏆', 'badges'],
+    ['x-journey', 'Rainbow Castle', '🏆', 'badges'],
+    ['x-moon', 'Rocket pilot', '🚀', 'badges'],
     ['x-onepiece', 'Lost Starlight Crown', '👑', 'badges'],
   ];
   STK = Object.fromEntries(STICKERS.map(s => [s[0], s]));

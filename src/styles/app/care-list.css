@@ -6,35 +6,35 @@ body.carepro #bgfx {
 body.carepro .cc-tabs {
   display: none !important;
 }
-body.carepro #page[data-r="care"] .cc-hero {
+body.carepro #page[data-r='care'] .cc-hero {
   background: var(--surf) !important;
   color: var(--ink) !important;
   border: 1px solid var(--line) !important;
   box-shadow: none !important;
   padding: 20px 24px !important;
 }
-body.carepro #page[data-r="care"] .cc-hero::after,
-body.carepro #page[data-r="care"] .cc-hero::before {
+body.carepro #page[data-r='care'] .cc-hero::after,
+body.carepro #page[data-r='care'] .cc-hero::before {
   display: none !important;
 }
-body.carepro #page[data-r="care"] .cc-hero h2,
-body.carepro #page[data-r="care"] .cc-hero .stack {
+body.carepro #page[data-r='care'] .cc-hero h2,
+body.carepro #page[data-r='care'] .cc-hero .stack {
   color: var(--ink) !important;
 }
-body.carepro #page[data-r="care"] .cc-hero .muted {
+body.carepro #page[data-r='care'] .cc-hero .muted {
   color: var(--muted) !important;
 }
-body.carepro #page[data-r="care"] .cc-hero .btn {
+body.carepro #page[data-r='care'] .cc-hero .btn {
   background: transparent !important;
   color: var(--ink) !important;
   border: 1px solid var(--line) !important;
   backdrop-filter: none !important;
 }
-body.carepro #page[data-r="care"] .cc-hero .btn:hover {
+body.carepro #page[data-r='care'] .cc-hero .btn:hover {
   background: var(--surf2) !important;
 }
-body.carepro #page[data-r="care"] .cc-hero .chip,
-body.carepro #page[data-r="care"] .cc-hero [class*="chip"] {
+body.carepro #page[data-r='care'] .cc-hero .chip,
+body.carepro #page[data-r='care'] .cc-hero [class*='chip'] {
   background: var(--surf2) !important;
   color: var(--ink) !important;
   border: 0 !important;
@@ -121,7 +121,7 @@ body.carepro .cc-body .dh-m {
   body.carepro .cc-who > .btn {
     flex: 0 0 auto;
   }
-  body.carepro #page[data-r="care"] .cc-hero h2 {
+  body.carepro #page[data-r='care'] .cc-hero h2 {
     font-size: 1.45rem !important;
     line-height: 1.15;
   }
@@ -252,17 +252,17 @@ body.cloud #aicard {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
-html[data-theme="dark"] .pcr-in,
-html[data-theme="dark"] .pcr-p,
-html[data-theme="dark"] .pcr-cost li {
+html[data-theme='dark'] .pcr-in,
+html[data-theme='dark'] .pcr-p,
+html[data-theme='dark'] .pcr-cost li {
   background: var(--surf);
 }
-html[data-theme="dark"] .pcr-pr,
-html[data-theme="dark"] .pcr-n,
-html[data-theme="dark"] .pcr-cost li {
+html[data-theme='dark'] .pcr-pr,
+html[data-theme='dark'] .pcr-n,
+html[data-theme='dark'] .pcr-cost li {
   color: var(--ink);
 }
-html[data-theme="dark"] .pcr-b {
+html[data-theme='dark'] .pcr-b {
   background: var(--surf2);
   color: var(--ink);
 }

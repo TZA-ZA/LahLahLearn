@@ -44,7 +44,22 @@ export const NO_FILTER: Filter = { kind: '', runs: '', help: '', within: 0, save
 interface Raw {
   checked: string;
   sources: Record<string, [string, string]>;
-  places: { n: string; k: Kind; t?: Type; s: Runs; st: string; a: string; p?: string; e?: string; h?: string; sv: Help[]; y: number; x: number; ap?: 1; src: string[] }[];
+  places: {
+    n: string;
+    k: Kind;
+    t?: Type;
+    s: Runs;
+    st: string;
+    a: string;
+    p?: string;
+    e?: string;
+    h?: string;
+    sv: Help[];
+    y: number;
+    x: number;
+    ap?: 1;
+    src: string[];
+  }[];
 }
 interface RawClinics {
   source: [string, string];
@@ -176,12 +191,19 @@ export function search(places: readonly Place[], f: Filter, from: Spot | null, s
     if (far !== null && f.within && far > f.within) continue;
     out.push({ place, km: far, ask: has === 'ask' });
   }
-  return out.sort((a, b) => Number(a.ask) - Number(b.ask) || (a.km ?? 0) - (b.km ?? 0) || a.place.state.localeCompare(b.place.state) || a.place.name.localeCompare(b.place.name));
+  return out.sort(
+    (a, b) =>
+      Number(a.ask) - Number(b.ask) ||
+      (a.km ?? 0) - (b.km ?? 0) ||
+      a.place.state.localeCompare(b.place.state) ||
+      a.place.name.localeCompare(b.place.name),
+  );
 }
 
 /** Directions by name and address, so the map app finds the building itself. */
 export const directions = (p: Place): string =>
-  'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(p.kind === 'live' ? `${p.lat},${p.lon}` : `${p.name}, ${p.address}, Malaysia`);
+  'https://www.google.com/maps/dir/?api=1&destination=' +
+  encodeURIComponent(p.kind === 'live' ? `${p.lat},${p.lon}` : `${p.name}, ${p.address}, Malaysia`);
 export const tel = (phone: string): string => {
   const d = phone.replace(/[^\d+]/g, '');
   return 'tel:' + (d.startsWith('0') ? '+60' + d.slice(1) : d);

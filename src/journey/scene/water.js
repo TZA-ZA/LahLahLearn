@@ -2,8 +2,11 @@ import { causticMat } from './caustics.js';
 import { T, UT, W, add, basic, camera, lam, scene, setWaterMat, waterMat } from '../three/core.js';
 import { WC, Y_W, ZONES } from '../world/zones.js';
 
+/* the sea only needs to know the islands near the camera, however many there are */
+const NEAR = 8;
+
 /* ================= water ================= */
-const ISL_GLSL = `uniform vec4 uIsl[8];
+const ISL_GLSL = `uniform vec4 uIsl[${NEAR}];
 float hIsl(vec2 p,vec4 I){
  float d=length(p-I.xy)-I.z;
  if(d<=0.0)return 0.0;
@@ -13,7 +16,7 @@ float hIsl(vec2 p,vec4 I){
  float u2=clamp((d-4.5-sh)/10.0,0.0,1.0);
  return -I.w-(6.0-I.w)*u2;
 }
-float terr(vec2 p){float h=-6.0;for(int i=0;i<8;i++){h=max(h,hIsl(p,uIsl[i]));}return h;}
+float terr(vec2 p){float h=-6.0;for(int i=0;i<${NEAR};i++){h=max(h,hIsl(p,uIsl[i]));}return h;}
 `;
 
 const WATER_VS =
@@ -69,7 +72,7 @@ export function buildWater() {
     new T.ShaderMaterial({
       uniforms: {
         uT: UT,
-        uIsl: { value: ZONES.map(Z => new T.Vector4(Z.c[0], Z.c[1], Z.r, Z.deep)) },
+        uIsl: { value: ZONES.slice(0, NEAR).map(Z => new T.Vector4(Z.c[0], Z.c[1], Z.r, Z.deep)) },
         uShallow: { value: new T.Color('#5fe3df') },
         uDeep: { value: new T.Color('#1f7fcf') },
         uFoam: { value: new T.Color('#ffffff') },
@@ -111,8 +114,21 @@ export function buildWater() {
 }
 
 /* the sea surface and the seabed travel with the camera in whole steps, so the waves stay put and the mesh stays fine near you */
+let seaFrom = [1e9, 1e9];
+
+function nearIslands(c) {
+  if (!waterMat || !waterMat.uniforms || Math.hypot(c.x - seaFrom[0], c.z - seaFrom[1]) < 12) return;
+  seaFrom = [c.x, c.z];
+  const far = Z => Math.hypot(Z.c[0] - c.x, Z.c[1] - c.z) - Z.r;
+  ZONES.slice()
+    .sort((a, b) => far(a) - far(b))
+    .slice(0, NEAR)
+    .forEach((Z, i) => waterMat.uniforms.uIsl.value[i].set(Z.c[0], Z.c[1], Z.r, Z.deep));
+}
+
 export function followSea() {
   const c = camera.position;
+  nearIslands(c);
   if (W.water) {
     W.water.position.set(Math.round(c.x / 2.5) * 2.5, Y_W, Math.round(c.z / 2.5) * 2.5);
     if (W.water2) W.water2.position.copy(W.water.position);

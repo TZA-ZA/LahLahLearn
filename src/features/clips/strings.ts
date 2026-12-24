@@ -15,7 +15,10 @@ addWords({
     '六段可以学习的短片：一个手语、一个小故事、一个动作，还有更多。',
   ],
   'That was a set!': ['Satu set sudah selesai!', '一组看完了！'],
-  'That is all for today. New clips come tomorrow.': ['Itu sahaja untuk hari ini. Klip baharu akan datang esok.', '今天看完了，明天有新的短片。'],
+  'That is all for today. New clips come tomorrow.': [
+    'Itu sahaja untuk hari ini. Klip baharu akan datang esok.',
+    '今天看完了，明天有新的短片。',
+  ],
   'Time to stand up, stretch and look out of the window. Then you can choose.': [
     'Masa untuk berdiri, regangkan badan dan lihat ke luar tingkap. Kemudian kamu boleh pilih.',
     '站起来伸个懒腰，看看窗外。然后你可以选择。',
@@ -85,7 +88,10 @@ addWords({
   'Now that flower can turn into fruit.': ['Kini bunga itu boleh menjadi buah.', '这样，那朵花就能结出果子。'],
   'How soap works': ['Bagaimana sabun berfungsi', '肥皂是怎样起作用的'],
   'Wet your hands.': ['Basahkan tangan kamu.', '把手弄湿。'],
-  'Rub with soap while you sing one slow song.': ['Gosok dengan sabun sambil menyanyi satu lagu perlahan.', '一边唱一首慢歌，一边用肥皂搓手。'],
+  'Rub with soap while you sing one slow song.': [
+    'Gosok dengan sabun sambil menyanyi satu lagu perlahan.',
+    '一边唱一首慢歌，一边用肥皂搓手。',
+  ],
   'The bubbles lift dirt and germs away.': ['Buih mengangkat kotoran dan kuman.', '泡泡把脏东西和细菌带走。'],
   'Rinse and dry. All clean.': ['Bilas dan keringkan. Sudah bersih.', '冲干净，擦干。干净了。'],
   'What sleep does': ['Apa gunanya tidur', '睡觉有什么用'],

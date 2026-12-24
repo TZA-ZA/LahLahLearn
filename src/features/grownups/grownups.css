@@ -63,7 +63,12 @@
   border: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent);
   border-radius: 14px;
   background: var(--surf2);
-  font: 700 1.45rem/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font:
+    700 1.45rem/1.2 ui-monospace,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    monospace;
   letter-spacing: 0.12em;
 }
 .gu-example {

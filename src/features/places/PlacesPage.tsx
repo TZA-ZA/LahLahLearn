@@ -96,7 +96,10 @@ function PlacesPage() {
         .then(setClinics)
         .catch(() => undefined);
   }, [from, f.kind, clinics.length]);
-  const first = useMemo(() => (from && clinics.length && !f.kind && !f.saved ? search(clinics, NO_FILTER, from, [])[0] : undefined), [clinics, from, f.kind, f.saved]);
+  const first = useMemo(
+    () => (from && clinics.length && !f.kind && !f.saved ? search(clinics, NO_FILTER, from, [])[0] : undefined),
+    [clinics, from, f.kind, f.saved],
+  );
 
   const found = useMemo(() => {
     if (f.kind === 'clinic') return search(clinics, f, from, saved);
@@ -120,7 +123,9 @@ function PlacesPage() {
     const i = found.findIndex(x => x.place.id === open);
     const n = requestAnimationFrame(() => {
       if (i >= show) setShow(i + 4);
-      requestAnimationFrame(() => rows.current?.querySelector('[data-open="true"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+      requestAnimationFrame(() =>
+        rows.current?.querySelector('[data-open="true"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }),
+      );
     });
     return () => cancelAnimationFrame(n);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when another place is opened
@@ -154,7 +159,13 @@ function PlacesPage() {
     <>
       <Where from={from} onStart={start} />
       <div className="pl-filters" role="group" aria-label={t('Filters')}>
-        <Choose label={t('Kind of place')} any={t('Every kind of place')} value={f.kind} list={KINDS.filter(k => k.id !== 'live' || extra.length)} onChange={kind => setF({ ...f, kind })} />
+        <Choose
+          label={t('Kind of place')}
+          any={t('Every kind of place')}
+          value={f.kind}
+          list={KINDS.filter(k => k.id !== 'live' || extra.length)}
+          onChange={kind => setF({ ...f, kind })}
+        />
         <Choose label={t('Help you need')} any={t('Any help')} value={f.help} list={HELPS} onChange={help => setF({ ...f, help })} />
         <Choose label={t('Run by')} any={t('Run by anyone')} value={f.runs} list={RUNS} onChange={runs => setF({ ...f, runs })} />
         <label className={f.within ? 'on' : ''}>
@@ -224,13 +235,26 @@ function PlacesPage() {
               <section className="pl-first" aria-label={t('A good first step')}>
                 <small>{t('A good first step')}</small>
                 <b>{first.place.name}</b>
-                <p>{t('Your nearest government clinic, {far}. They check how children grow and develop, and can send you to a hospital.', { far: far(first.km!) })}</p>
+                <p>
+                  {t('Your nearest government clinic, {far}. They check how children grow and develop, and can send you to a hospital.', {
+                    far: far(first.km!),
+                  })}
+                </p>
                 <Reach p={first.place} />
               </section>
             )}
             <ul ref={rows} className="pl-list">
               {(!wide && view === 'map' ? found.filter(x => x.place.id === open) : found.slice(0, show)).map(x => (
-                <Row key={x.place.id} x={x} open={x.place.id === open} saved={saved.includes(x.place.name)} help={f.help} onOpen={() => setOpen(open === x.place.id ? '' : x.place.id)} onKeep={() => keep(x.place.name)} onAsk={() => setAsk(true)} />
+                <Row
+                  key={x.place.id}
+                  x={x}
+                  open={x.place.id === open}
+                  saved={saved.includes(x.place.name)}
+                  help={f.help}
+                  onOpen={() => setOpen(open === x.place.id ? '' : x.place.id)}
+                  onKeep={() => keep(x.place.name)}
+                  onAsk={() => setAsk(true)}
+                />
               ))}
             </ul>
             {found.length > show && view === 'list' && (
@@ -243,7 +267,11 @@ function PlacesPage() {
                 <button className="btn" disabled={busy} onClick={() => void look()}>
                   <Icon name="search" size={17} /> {busy ? t('Looking') : t('Look for more on the live map')}
                 </button>
-                <p className="fx-small">{t('This asks OpenStreetMap for therapy places within 12 km. It gets your rough position and nothing else. We have not checked what it finds.')}</p>
+                <p className="fx-small">
+                  {t(
+                    'This asks OpenStreetMap for therapy places within 12 km. It gets your rough position and nothing else. We have not checked what it finds.',
+                  )}
+                </p>
               </div>
             )}
           </div>
@@ -260,9 +288,16 @@ function PlacesPage() {
       </div>
       {data.data && (
         <p className="fx-small pl-note">
-          {t('Call before you go. Addresses and phone numbers come from the Ministry of Health’s open data and the pages named with each place, read on {day}. Where only the postcode is known, the distance says “about”. No place pays to be here.', {
-            day: new Date(data.data.checked + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' }),
-          })}
+          {t(
+            'Call before you go. Addresses and phone numbers come from the Ministry of Health’s open data and the pages named with each place, read on {day}. Where only the postcode is known, the distance says “about”. No place pays to be here.',
+            {
+              day: new Date(data.data.checked + 'T12:00:00').toLocaleDateString(locale(), {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              }),
+            },
+          )}
         </p>
       )}
       {ask && (
@@ -279,7 +314,19 @@ function PlacesPage() {
   );
 }
 
-function Choose<T extends string>({ label, any, value, list, onChange }: { label: string; any: string; value: T | ''; list: { id: T; name: string }[]; onChange: (v: T | '') => void }) {
+function Choose<T extends string>({
+  label,
+  any,
+  value,
+  list,
+  onChange,
+}: {
+  label: string;
+  any: string;
+  value: T | '';
+  list: { id: T; name: string }[];
+  onChange: (v: T | '') => void;
+}) {
   return (
     <label className={value ? 'on' : ''}>
       <span className="fx-sr">{label}</span>
@@ -323,11 +370,19 @@ function Where({ from, onStart }: { from: Spot | null; onStart: (s: Spot | null)
       p => {
         setAsking(false);
         // two decimals are about a kilometre: enough to sort a list, and all that is kept on this device
-        choose({ lat: Math.round(p.coords.latitude * 100) / 100, lon: Math.round(p.coords.longitude * 100) / 100, label: t('where you are') });
+        choose({
+          lat: Math.round(p.coords.latitude * 100) / 100,
+          lon: Math.round(p.coords.longitude * 100) / 100,
+          label: t('where you are'),
+        });
       },
       e => {
         setAsking(false);
-        toast(e.code === 1 ? t('Location is switched off for this site. Type your town or postcode.') : t('Your position could not be found. Type your town or postcode.'));
+        toast(
+          e.code === 1
+            ? t('Location is switched off for this site. Type your town or postcode.')
+            : t('Your position could not be found. Type your town or postcode.'),
+        );
       },
       { maximumAge: 600000, timeout: 12000 },
     );
@@ -397,7 +452,15 @@ function Where({ from, onStart }: { from: Spot | null; onStart: (s: Spot | null)
 
 /* ---------- one place ---------- */
 
-function Row(props: { x: Found; open: boolean; saved: boolean; help: Help | ''; onOpen: () => void; onKeep: () => void; onAsk: () => void }) {
+function Row(props: {
+  x: Found;
+  open: boolean;
+  saved: boolean;
+  help: Help | '';
+  onOpen: () => void;
+  onKeep: () => void;
+  onAsk: () => void;
+}) {
   const { x, open, saved, help, onOpen, onKeep, onAsk } = props;
   const p = x.place;
   return (
@@ -483,5 +546,10 @@ function Reach({ p }: { p: Place }) {
 }
 
 export function open(): void {
-  openGrown('places', t('Find help'), t('Real hospitals, clinics and centres for check-ups, therapy and learning support.'), <PlacesPage />);
+  openGrown(
+    'places',
+    t('Find help'),
+    t('Real hospitals, clinics and centres for check-ups, therapy and learning support.'),
+    <PlacesPage />,
+  );
 }

@@ -30,7 +30,13 @@ const things = (): Thing[] => {
   const boy = (voxGet() as unknown as { kokoro: { voice: string } }).kokoro.voice.startsWith('am_');
   const signs = [...SIGNS].sort((a, b) => Number(b.id.endsWith(language())) - Number(a.id.endsWith(language())));
   return [
-    { id: boy ? 'boy' : 'girl', name: 'Pip’s recorded voice', hint: 'Questions, stories and letter sounds read aloud', icon: 'vol', colour: '#a9d8a0' },
+    {
+      id: boy ? 'boy' : 'girl',
+      name: 'Pip’s recorded voice',
+      hint: 'Questions, stories and letter sounds read aloud',
+      icon: 'vol',
+      colour: '#a9d8a0',
+    },
     signs[0]!,
     { id: 'music', name: 'Music', hint: 'The quiet tunes in the background', icon: 'play', colour: '#f6cf6b' },
     { id: 'camera', name: 'Camera helpers', hint: 'For practising signs and the safety watch', icon: 'eye', colour: '#c3b1e8' },
@@ -81,7 +87,8 @@ export function OfflineTab() {
     try {
       await save(id, { signal: stop.signal, onStep: v => setPart(p => ({ ...p, [id]: v })) });
     } catch {
-      if (!stop.signal.aborted) toast(navigator.onLine ? t('That stopped half-way. Press again to go on.') : t('There is no internet connection right now.'));
+      if (!stop.signal.aborted)
+        toast(navigator.onLine ? t('That stopped half-way. Press again to go on.') : t('There is no internet connection right now.'));
     }
     stops.current.delete(id);
     setPart(p => Object.fromEntries(Object.entries(p).filter(([k]) => k !== id)));
@@ -113,7 +120,11 @@ export function OfflineTab() {
       <section className="card off-trip">
         <div className="off-say">
           <h2>{t('Pack for a trip')}</h2>
-          <p>{t('In the car, on a plane or anywhere without internet, your child can go on learning. Stars and progress are saved on this device and sent to your account later.')}</p>
+          <p>
+            {t(
+              'In the car, on a plane or anywhere without internet, your child can go on learning. Stars and progress are saved on this device and sent to your account later.',
+            )}
+          </p>
           {wait > 0 && (
             <p className="off-wait">
               <Icon name="cloud" size={18} />
@@ -126,7 +137,11 @@ export function OfflineTab() {
             </p>
           )}
         </div>
-        <div className="off-case" role="img" aria-label={t('In the suitcase: {list}', { list: [t('Lessons and stories'), ...packed.map(x => t(x.name))].join(', ') })}>
+        <div
+          className="off-case"
+          role="img"
+          aria-label={t('In the suitcase: {list}', { list: [t('Lessons and stories'), ...packed.map(x => t(x.name))].join(', ') })}
+        >
           <div className="off-lid" />
           <div className="off-in">
             {packed.toReversed().map(x => (
@@ -166,7 +181,9 @@ export function OfflineTab() {
             onUnpack={() => void unpack(x.id)}
           />
         ))}
-        {used !== null && <p className="fx-small">{t('LahLahLearn uses {n} on this device. Use Wi-Fi for the bigger things.', { n: mb(used) })}</p>}
+        {used !== null && (
+          <p className="fx-small">{t('LahLahLearn uses {n} on this device. Use Wi-Fi for the bigger things.', { n: mb(used) })}</p>
+        )}
       </section>
 
       <section className="card fx-stack">

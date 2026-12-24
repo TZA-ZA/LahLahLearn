@@ -77,7 +77,17 @@ export function Code({ value, label, onNew }: { value: string | null; label: str
 }
 
 /** A button that asks once more before it does something that cannot be taken back. */
-export function Sure({ children, ask, onYes, danger }: { children: string; ask: string; onYes: () => Promise<void> | void; danger?: boolean }) {
+export function Sure({
+  children,
+  ask,
+  onYes,
+  danger,
+}: {
+  children: string;
+  ask: string;
+  onYes: () => Promise<void> | void;
+  danger?: boolean;
+}) {
   const [sure, setSure] = useState(false);
   const [busy, setBusy] = useState(false);
   if (!sure)

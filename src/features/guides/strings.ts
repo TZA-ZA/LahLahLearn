@@ -26,10 +26,11 @@ addWords({
     'Ditulis dengan perkataan kami sendiri, berpandukan nasihat awam ini:',
     '由我们用自己的话写成，参考了以下公开建议：',
   ],
-  'These guides are general. Someone who knows your child, like a therapist or a doctor, comes first. In danger, call the emergency number: 999 in Malaysia.': [
-    'Panduan ini bersifat umum. Orang yang mengenali anak anda, seperti ahli terapi atau doktor, perlu didahulukan. Jika ada bahaya, hubungi nombor kecemasan: 999 di Malaysia.',
-    '这些指南只提供一般建议。请以了解孩子的治疗师或医生的意见为先。遇到危险请拨打紧急电话：马来西亚是 999。',
-  ],
+  'These guides are general. Someone who knows your child, like a therapist or a doctor, comes first. In danger, call the emergency number: 999 in Malaysia.':
+    [
+      'Panduan ini bersifat umum. Orang yang mengenali anak anda, seperti ahli terapi atau doktor, perlu didahulukan. Jika ada bahaya, hubungi nombor kecemasan: 999 di Malaysia.',
+      '这些指南只提供一般建议。请以了解孩子的治疗师或医生的意见为先。遇到危险请拨打紧急电话：马来西亚是 999。',
+    ],
   'Practise feelings when it is calm': ['Berlatih perasaan semasa tenang', '平静时练习认识情绪'],
   'Short clips to move along with': ['Klip pendek untuk bergerak bersama', '可以跟着动的短片'],
   'Learn hand signs together': ['Belajar isyarat tangan bersama', '一起学手语'],

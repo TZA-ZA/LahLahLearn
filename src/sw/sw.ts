@@ -132,7 +132,9 @@ async function page(e: FetchEvent, path: string): Promise<Response> {
     r = await (kept ? Promise.race([net, after(3500, null)]) : net);
   if (r && (r.ok || r.type === 'opaqueredirect' || !kept)) return r;
   if (kept) return kept;
-  return (await net) ?? new Response(NOT_HERE.replace('./', base.href), { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  return (
+    (await net) ?? new Response(NOT_HERE.replace('./', base.href), { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } })
+  );
 }
 
 self.addEventListener('fetch', e => {

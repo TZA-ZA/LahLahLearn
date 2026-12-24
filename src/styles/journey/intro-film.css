@@ -550,7 +550,7 @@
   text-align: left;
 }
 .fm-seg::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -904,15 +904,13 @@
   height: 40%;
   background: repeating-radial-gradient(circle at 50% 100%, #8fd47a 0 30%, #7cc468 30% 31%);
   background:
-    radial-gradient(60% 100% at 25% 100%, #9bdc86 99%, transparent),
-    radial-gradient(60% 100% at 75% 100%, #8fd47a 99%, transparent);
+    radial-gradient(60% 100% at 25% 100%, #9bdc86 99%, transparent), radial-gradient(60% 100% at 75% 100%, #8fd47a 99%, transparent);
 }
 .fm-hill.h2 {
   bottom: 14%;
   height: 26%;
   background:
-    radial-gradient(40% 100% at 20% 100%, #6fbf5c 99%, transparent),
-    radial-gradient(40% 100% at 60% 100%, #6fbf5c 99%, transparent),
+    radial-gradient(40% 100% at 20% 100%, #6fbf5c 99%, transparent), radial-gradient(40% 100% at 60% 100%, #6fbf5c 99%, transparent),
     radial-gradient(40% 100% at 95% 100%, #6fbf5c 99%, transparent);
 }
 .s2.on .fm-hill.h1 {

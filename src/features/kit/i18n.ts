@@ -35,11 +35,17 @@ addWords({
   'Try again': ['Cuba lagi', '再试一次'],
   'Something went wrong on this page.': ['Ada masalah pada halaman ini.', '这个页面出了点问题。'],
   'This page could not load.': ['Halaman ini tidak dapat dimuatkan.', '这个页面无法加载。'],
-  'Check your internet connection, then try again.': ['Semak sambungan internet anda, kemudian cuba lagi.', '请检查网络连接，然后再试一次。'],
+  'Check your internet connection, then try again.': [
+    'Semak sambungan internet anda, kemudian cuba lagi.',
+    '请检查网络连接，然后再试一次。',
+  ],
   'Please log in to use this.': ['Sila log masuk untuk menggunakan ini.', '请先登录再使用。'],
   'There is no internet connection right now.': ['Tiada sambungan internet sekarang.', '现在没有网络连接。'],
   'That did not work. Please try again in a moment.': ['Itu tidak berjaya. Sila cuba sebentar lagi.', '没有成功，请稍后再试。'],
-  'That is a lot at once. Please wait a little and try again.': ['Terlalu banyak sekali gus. Sila tunggu sebentar dan cuba lagi.', '操作太频繁了，请稍等一下再试。'],
+  'That is a lot at once. Please wait a little and try again.': [
+    'Terlalu banyak sekali gus. Sila tunggu sebentar dan cuba lagi.',
+    '操作太频繁了，请稍等一下再试。',
+  ],
 });
 
 export const locale = (): string => ({ en: 'en-GB', ms: 'ms-MY', zh: 'zh-Hans' })[language()];

@@ -143,7 +143,12 @@ function Feed({ clips, onEnd, onClose }: { clips: Clip[]; onEnd: (() => void) | 
           <Icon name="refresh" size={24} />
         </button>
         {canKeep && (
-          <button className={kept.includes(now.id) ? 'on' : ''} aria-pressed={kept.includes(now.id)} aria-label={t('Keep this clip')} onClick={() => keep(now)}>
+          <button
+            className={kept.includes(now.id) ? 'on' : ''}
+            aria-pressed={kept.includes(now.id)}
+            aria-label={t('Keep this clip')}
+            onClick={() => keep(now)}
+          >
             <Icon name="heart" size={24} />
           </button>
         )}
@@ -152,7 +157,11 @@ function Feed({ clips, onEnd, onClose }: { clips: Clip[]; onEnd: (() => void) | 
         <button aria-label={t('Clip before')} disabled={!at} onClick={() => to(at - 1)}>
           <Icon name="arrow" size={26} className="up" />
         </button>
-        <button className="next" aria-label={at < last ? t('Next clip') : t('Finish')} onClick={() => (at < last ? to(at + 1) : onEnd ? onEnd() : onClose())}>
+        <button
+          className="next"
+          aria-label={at < last ? t('Next clip') : t('Finish')}
+          onClick={() => (at < last ? to(at + 1) : onEnd ? onEnd() : onClose())}
+        >
           <Icon name={at < last ? 'arrow' : 'check'} size={28} className={at < last ? 'down' : ''} />
         </button>
       </div>
@@ -170,7 +179,14 @@ function Thumb({ c }: { c: Clip }) {
         <Pic e={LETTERS[c.ch]![1]} size={44} />
       </span>
     );
-  const e = c.k === 'story' ? c.frames[c.frames.length - 1]!.pics[0]! : c.k === 'breathe' ? '🌸' : c.k === 'word' || c.k === 'move' || c.k === 'face' ? c.pic : '⭐';
+  const e =
+    c.k === 'story'
+      ? c.frames[c.frames.length - 1]!.pics[0]!
+      : c.k === 'breathe'
+        ? '🌸'
+        : c.k === 'word' || c.k === 'move' || c.k === 'face'
+          ? c.pic
+          : '⭐';
   return (
     <span className="cl-th">
       <Pic e={e} size={74} />
@@ -241,7 +257,8 @@ function Clips({ settings }: { settings: boolean }) {
     if (partnersOn() && navigator.onLine) {
       const p = await partnerClips();
       const pick = p[(watched + new Date().getDate()) % Math.max(1, p.length)];
-      if (pick) list.splice(4, 0, { k: 'partner', id: 'partner-' + pick.youtube, youtube: pick.youtube, title: pick.title, channel: pick.channel });
+      if (pick)
+        list.splice(4, 0, { k: 'partner', id: 'partner-' + pick.youtube, youtube: pick.youtube, title: pick.title, channel: pick.channel });
     }
     setOne(false);
     setDone(false);

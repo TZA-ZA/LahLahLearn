@@ -188,7 +188,7 @@ function x3Decor(S, R, y0, ok, reg) {
   /* a few soft round bushes */
   {
     const BC = dark ? ['#3a8a74', '#46997f', '#3d8f8f'] : ['#6cc58c', '#7fd29a', '#5fba8c'],
-      bu = pick(Math.round(5 * A), 4, R - 2.5),
+      bu = pick(Math.min(44, Math.round(5 * A)), 4, R - 2.5),
       m = new T.InstancedMesh(
         new T.SphereGeometry(0.6, 22, 16),
         new T.MeshLambertMaterial({ color: 0xffffff, emissive: p.tree2 }),
@@ -213,7 +213,7 @@ function x3Decor(S, R, y0, ok, reg) {
   }
   /* butterflies (daytime, open island only so they don't distract in games) */
   if (!dark && R > 24) {
-    const n = Math.round(2 + 2 * A),
+    const n = Math.min(12, Math.round(2 + 2 * A)),
       cols = ['#ff9fcb', '#ffd34d', '#9ad7ff', '#c9a7ff', '#ffffff'],
       bf = [];
     for (let i = 0; i < n; i++) {
@@ -421,6 +421,7 @@ export function x3World(
     treeMax = 16,
     ok = () => true,
     reg = null,
+    tex = null,
   } = {},
 ) {
   const T = S.T,
@@ -430,7 +431,10 @@ export function x3World(
       if (reg) reg(f);
     };
   /* ground island */
-  const gnd = new T.Mesh(new T.CircleGeometry(R, 72), new T.MeshLambertMaterial({ map: x3GroundTex(T, p, { ring, spokes, wedge }) }));
+  const gnd = new T.Mesh(
+    new T.CircleGeometry(R, 72),
+    new T.MeshLambertMaterial({ map: tex || x3GroundTex(T, p, { ring, spokes, wedge }) }),
+  );
   gnd.rotation.x = -Math.PI / 2;
   gnd.position.y = y0;
   gnd.userData = { ns: 1, rs: 1 };
@@ -474,7 +478,7 @@ export function x3World(
     m.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
     cl.add(m);
   };
-  const cn = Math.round(R * 1.15);
+  const cn = Math.min(48, Math.round(R * 1.15));
   for (let i = 0; i < cn; i++)
     mkc(
       (i / cn) * 6.2832 + Math.random() * 0.25,

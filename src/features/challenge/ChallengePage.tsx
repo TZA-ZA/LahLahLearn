@@ -34,7 +34,7 @@ const AGES: { id: `${Level}`; label: string }[] = [
   { id: '2', label: '5 to 6' },
   { id: '3', label: '7 to 8' },
 ];
-const levelOf = (): Level => ({ '3-4': 1, '5-6': 2, '7-8': 3 })[child()?.age ?? ''] as Level | undefined ?? 2;
+const levelOf = (): Level => (({ '3-4': 1, '5-6': 2, '7-8': 3 })[child()?.age ?? ''] as Level | undefined) ?? 2;
 
 /** Only ever shown after someone asks for it, and always with a label. */
 const EXAMPLE: Board = {
@@ -59,7 +59,19 @@ const EXAMPLE: Board = {
   latest: [],
 };
 
-function Lobby({ c, data, setData, onPlay, onCode }: { c: Competition; data: Board | null; setData: (b: Board) => void; onPlay: (l: Level) => void; onCode: (c: Competition) => void }) {
+function Lobby({
+  c,
+  data,
+  setData,
+  onPlay,
+  onCode,
+}: {
+  c: Competition;
+  data: Board | null;
+  setData: (b: Board) => void;
+  onPlay: (l: Level) => void;
+  onCode: (c: Competition) => void;
+}) {
   const [level, setLevel] = useState<Level>(levelOf);
   const [code, setCode] = useState('');
   const [err, setErr] = useState('');
@@ -111,7 +123,12 @@ function Lobby({ c, data, setData, onPlay, onCode }: { c: Competition; data: Boa
           ) : (
             <div className="fx-stack ch-age">
               <span className="fx-small">{t('How old is the player?')}</span>
-              <Tabs label={t('How old is the player?')} value={`${level}`} options={AGES.map(a => ({ ...a, label: t(a.label) }))} onChange={v => setLevel(+v as Level)} />
+              <Tabs
+                label={t('How old is the player?')}
+                value={`${level}`}
+                options={AGES.map(a => ({ ...a, label: t(a.label) }))}
+                onChange={v => setLevel(+v as Level)}
+              />
             </div>
           )}
           <div className="fx-row">
@@ -281,7 +298,19 @@ function Who({ onReady, onBack }: { onReady: (nick: string, country: string) => 
   );
 }
 
-function End({ c, entry, again, data, onHome }: { c: Competition; entry: Entry; again: number | null; data: Board | null; onHome: () => void }) {
+function End({
+  c,
+  entry,
+  again,
+  data,
+  onHome,
+}: {
+  c: Competition;
+  entry: Entry;
+  again: number | null;
+  data: Board | null;
+  onHome: () => void;
+}) {
   const lit = [...(data?.countries.map(x => x.country) ?? []), entry.country];
   const stars = again ?? entry.stars;
   return (
@@ -327,7 +356,11 @@ function End({ c, entry, again, data, onHome }: { c: Competition; entry: Entry; 
   );
 }
 
-type View = { at: 'lobby' } | { at: 'who'; level: Level } | { at: 'play'; level: Level; nick: string; country: string } | { at: 'end'; again: number | null };
+type View =
+  | { at: 'lobby' }
+  | { at: 'who'; level: Level }
+  | { at: 'play'; level: Level; nick: string; country: string }
+  | { at: 'end'; again: number | null };
 
 function Challenge({ code, host }: { code: string; host: boolean }) {
   const [c, setC] = useState<Competition>(() => worldWeek());
@@ -400,7 +433,12 @@ function Challenge({ code, host }: { code: string; host: boolean }) {
           }}
         />
       )}
-      {view.at === 'who' && <Who onReady={(nick, country) => setView({ at: 'play', level: view.level, nick, country })} onBack={() => setView({ at: 'lobby' })} />}
+      {view.at === 'who' && (
+        <Who
+          onReady={(nick, country) => setView({ at: 'play', level: view.level, nick, country })}
+          onBack={() => setView({ at: 'lobby' })}
+        />
+      )}
       {view.at === 'play' && (
         <>
           <div className="ch-bar-top">

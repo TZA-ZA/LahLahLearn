@@ -1,5 +1,6 @@
 import { esc, pick, ri, shuffle } from '../core/helpers.js';
 import { MODE } from '../core/play-styles.js';
+import { FAR_LESSONS } from '../far/lessons';
 
 /* ================= learning quizzes ================= */
 const COUNT_E = {
@@ -127,7 +128,7 @@ const SPELL4 = [
   ['🌳', 'TREE'],
   ['🐻', 'BEAR'],
   ['🦁', 'LION'],
-  ['🎈', 'KITE'],
+  ['🪁', 'KITE'],
 ];
 
 const SPELL_DINO = [
@@ -526,4 +527,5 @@ export const QZ = {
       opts: shuffle([k].concat(others)).map(f => ({ h: labBtn(f[0], f[1]), ok: f === k })),
     };
   },
+  ...FAR_LESSONS,
 };

@@ -16,7 +16,16 @@ import type { Api, Klass, Mark, Person, Plan, Pupil } from './types';
 
 type Tab = 'today' | 'children' | 'homework' | 'notices';
 const SKILLS = SKN as Record<string, string>;
-const GUIDE: Record<string, string> = { quiet: 'autism', warn: 'autism', cards: 'autism', move: 'adhd', steps: 'adhd', time: 'dyslexia', face: 'hearing', signs: 'hearing' };
+const GUIDE: Record<string, string> = {
+  quiet: 'autism',
+  warn: 'autism',
+  cards: 'autism',
+  move: 'adhd',
+  steps: 'adhd',
+  time: 'dyslexia',
+  face: 'hearing',
+  signs: 'hearing',
+};
 
 export function ClassRoom(props: { api: Api; klass: Klass; people: Person[]; me: string; staff: boolean; onChanged: () => Promise<void> }) {
   const { api, klass, me, staff, onChanged } = props;
@@ -59,7 +68,9 @@ export function ClassRoom(props: { api: Api; klass: Klass; people: Person[]; me:
         </Empty>
       ) : (
         <>
-          {tab === 'today' && pupils.data && <Today api={api} klass={klass} pupils={pupils.data} plans={plans.data ?? {}} onOpen={setOpen} />}
+          {tab === 'today' && pupils.data && (
+            <Today api={api} klass={klass} pupils={pupils.data} plans={plans.data ?? {}} onOpen={setOpen} />
+          )}
           {tab === 'children' && pupils.data && <Children pupils={pupils.data} plans={plans.data ?? {}} onOpen={setOpen} />}
           {tab === 'homework' && pupils.data && <Homework api={api} klass={klass} pupils={pupils.data} />}
         </>
@@ -77,14 +88,28 @@ export function ClassRoom(props: { api: Api; klass: Klass; people: Person[]; me:
           }}
         />
       )}
-      {codes && <ClassSettings api={api} klass={klass} people={props.people} staff={staff} onClose={() => setCodes(false)} onChanged={onChanged} />}
+      {codes && (
+        <ClassSettings api={api} klass={klass} people={props.people} staff={staff} onClose={() => setCodes(false)} onChanged={onChanged} />
+      )}
     </>
   );
 }
 
 /* ---------- the register ---------- */
 
-function Today({ api, klass, pupils, plans, onOpen }: { api: Api; klass: Klass; pupils: Pupil[]; plans: Record<string, Plan>; onOpen: (p: Pupil) => void }) {
+function Today({
+  api,
+  klass,
+  pupils,
+  plans,
+  onOpen,
+}: {
+  api: Api;
+  klass: Klass;
+  pupils: Pupil[];
+  plans: Record<string, Plan>;
+  onOpen: (p: Pupil) => void;
+}) {
   const [day, setDay] = useState(dayKey());
   const reg = useLoad(() => api.register([klass.id], ago(75)), 'reg' + klass.id);
   const [mine, setMine] = useState<Record<string, Mark>>({});
@@ -161,7 +186,11 @@ function Today({ api, klass, pupils, plans, onOpen }: { api: Api; klass: Klass; 
                   <Tags plan={plans[p.id]} size={24} />
                 </span>
               </button>
-              <span className="sc-past" role="img" aria-label={past.map(d => niceDay(d) + ': ' + (at(p.id, d) ? markName(at(p.id, d)!) : t('not marked'))).join(', ')}>
+              <span
+                className="sc-past"
+                role="img"
+                aria-label={past.map(d => niceDay(d) + ': ' + (at(p.id, d) ? markName(at(p.id, d)!) : t('not marked'))).join(', ')}
+              >
                 {past.map(d => {
                   const x = at(p.id, d);
                   return (
@@ -173,7 +202,13 @@ function Today({ api, klass, pupils, plans, onOpen }: { api: Api; klass: Klass; 
               </span>
               <span className="sc-marks" role="radiogroup" aria-label={p.name}>
                 {MARKS.map(x => (
-                  <button key={x.id} role="radio" aria-checked={m === x.id} className={'m-' + x.id} onClick={() => void put({ [p.id]: x.id })}>
+                  <button
+                    key={x.id}
+                    role="radio"
+                    aria-checked={m === x.id}
+                    className={'m-' + x.id}
+                    onClick={() => void put({ [p.id]: x.id })}
+                  >
                     <Sign mark={x.id} />
                     {t(x.name)}
                   </button>
@@ -201,7 +236,11 @@ type Sort = 'name' | 'days' | 'minutes' | 'last';
 function Children({ pupils, plans, onOpen }: { pupils: Pupil[]; plans: Record<string, Plan>; onOpen: (p: Pupil) => void }) {
   const [sort, setSort] = useState<Sort>('name');
   const list = [...pupils].sort((a, b) =>
-    sort === 'name' ? a.name.localeCompare(b.name) : sort === 'last' ? (a.last ?? '').localeCompare(b.last ?? '') : (a[sort] ?? -1) - (b[sort] ?? -1),
+    sort === 'name'
+      ? a.name.localeCompare(b.name)
+      : sort === 'last'
+        ? (a.last ?? '').localeCompare(b.last ?? '')
+        : (a[sort] ?? -1) - (b[sort] ?? -1),
   );
   const quiet = pupils.filter(p => p.share && (p.last ?? '') < ago(3));
   const head = (id: Sort, name: string) => (
@@ -289,7 +328,14 @@ export function Skills({ mastery }: { mastery: Record<string, number> }) {
   );
 }
 
-function ChildDialog(props: { api: Api; klass: Klass; pupil: Pupil; plan: Plan | undefined; onClose: () => void; onChanged: () => Promise<void> }) {
+function ChildDialog(props: {
+  api: Api;
+  klass: Klass;
+  pupil: Pupil;
+  plan: Plan | undefined;
+  onClose: () => void;
+  onChanged: () => Promise<void>;
+}) {
   const { api, klass, pupil: p, plan, onClose, onChanged } = props;
   const [page, setPage] = useState(false);
   const signs = Object.values(p.signs ?? {}).reduce((n, l) => n + Object.keys(l).length, 0);
@@ -396,13 +442,21 @@ function Homework({ api, klass, pupils }: { api: Api; klass: Klass; pupils: Pupi
                 </div>
                 {h.note && <p>{h.note}</p>}
                 <div className="sc-done">
-                  <i role="meter" aria-label={t('Done')} aria-valuemin={0} aria-valuemax={pupils.length} aria-valuenow={pupils.length - left.length}>
+                  <i
+                    role="meter"
+                    aria-label={t('Done')}
+                    aria-valuemin={0}
+                    aria-valuemax={pupils.length}
+                    aria-valuenow={pupils.length - left.length}
+                  >
                     <u style={{ width: ((pupils.length - left.length) / Math.max(1, pupils.length)) * 100 + '%' }} />
                   </i>
                   <b className="tn">{t('{n} of {all}', { n: pupils.length - left.length, all: pupils.length })}</b>
                 </div>
                 <div className="gu-top">
-                  <small>{left.length ? t('Not yet: {names}', { names: left.map(p => p.name).join(', ') }) : t('Everyone has done it.')}</small>
+                  <small>
+                    {left.length ? t('Not yet: {names}', { names: left.map(p => p.name).join(', ') }) : t('Everyone has done it.')}
+                  </small>
                   <Sure
                     ask={t('It disappears for the children too.')}
                     onYes={async () => {
@@ -477,7 +531,14 @@ function Homework({ api, klass, pupils }: { api: Api; klass: Klass; pupils: Pupi
 
 /* ---------- code, name and teacher ---------- */
 
-function ClassSettings(props: { api: Api; klass: Klass; people: Person[]; staff: boolean; onClose: () => void; onChanged: () => Promise<void> }) {
+function ClassSettings(props: {
+  api: Api;
+  klass: Klass;
+  people: Person[];
+  staff: boolean;
+  onClose: () => void;
+  onChanged: () => Promise<void>;
+}) {
   const { api, klass, people, staff, onClose, onChanged } = props;
   const code = useLoad(() => api.classCode(klass.id), 'code' + klass.id);
   const [name, setName] = useState(klass.name);
@@ -508,7 +569,9 @@ function ClassSettings(props: { api: Api; klass: Klass; people: Person[]; staff:
             }}
           />
           {code.err && <p className="fx-err">{code.err}</p>}
-          <p className="fx-small">{t('Parents open School in their Care Circle and type this code. They choose whether you can see their child’s progress.')}</p>
+          <p className="fx-small">
+            {t('Parents open School in their Care Circle and type this code. They choose whether you can see their child’s progress.')}
+          </p>
         </div>
         <form
           className="fx-stack"

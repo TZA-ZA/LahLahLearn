@@ -132,7 +132,10 @@ export function PlanDialog(props: {
         <div>
           <h2>{label}</h2>
           <p className="fx-small">
-            {t('Write it the way {name} would say it. Parents and teachers can both add to this page. A few words in each box are enough.', { name: child.name })}
+            {t(
+              'Write it the way {name} would say it. Parents and teachers can both add to this page. A few words in each box are enough.',
+              { name: child.name },
+            )}
           </p>
         </div>
         <label className="fx-field">

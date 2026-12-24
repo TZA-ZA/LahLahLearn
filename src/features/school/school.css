@@ -465,7 +465,12 @@ html[data-theme='dark'] .sc-ok .fx-ic {
 }
 .fx-field .sc-codein {
   max-width: 280px;
-  font: 700 1.35rem/1.3 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font:
+    700 1.35rem/1.3 ui-monospace,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    monospace;
   letter-spacing: 0.14em;
 }
 

@@ -20,7 +20,7 @@ export function buildButterflies(N) {
         return p;
       });
     scene.add(g);
-    const Z = ZONES[[0, 0, 0, 1, 7, 7, 6, 4, 0, 1, 2, 3, 5, 4][i % 14]];
+    const Z = ZONES[[0, 0, 0, 1, 7, 7, 6, 4, 0, 1, 2, 3, 5, 4, 8, 8, 9, 9][i % 18]];
     bf.push({
       g,
       w,
@@ -77,6 +77,11 @@ export function zoneGroups() {
     ),
   );
   scene.children.slice().forEach(o => {
+    /* plants that grow on one island only go with that island */
+    if (o.userData.zone != null) {
+      W.zg[o.userData.zone].add(o);
+      return;
+    }
     if (skip.has(o) || o.isLight || o.isInstancedMesh || W.zg.includes(o) || o.isPoints || o.isLineSegments) return;
     if (o.geometry) {
       if (o.geometry.type === 'LatheGeometry') return;

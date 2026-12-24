@@ -95,7 +95,12 @@ export async function helpers(): Promise<Helper[]> {
   const f = family();
   if (!f) return [];
   return got<Helper[]>(
-    await db().from('family_members').select('user_id,role,display_name').eq('family_id', f.family_id).in('role', ['therapist', 'teacher']).order('created_at'),
+    await db()
+      .from('family_members')
+      .select('user_id,role,display_name')
+      .eq('family_id', f.family_id)
+      .in('role', ['therapist', 'teacher'])
+      .order('created_at'),
   );
 }
 
@@ -111,7 +116,11 @@ export const requests = () => rpc<{ id: string; family: string; note: string; at
 export const answer = (p_id: string, p_yes: boolean) => rpc<string | null>('care_request_answer', { p_id, p_yes });
 export async function listing(): Promise<Listing | null> {
   return got<Listing | null>(
-    await db().from('therapists').select('name,title,services,languages,country,town,about,reg_body,reg_no,taking,status').eq('user_id', userId()!).maybeSingle(),
+    await db()
+      .from('therapists')
+      .select('name,title,services,languages,country,town,about,reg_body,reg_no,taking,status')
+      .eq('user_id', userId()!)
+      .maybeSingle(),
   );
 }
 export const saveListing = (p: Omit<Listing, 'status'>) => rpc<Listing['status']>('therapist_save', { p });
@@ -137,8 +146,18 @@ export async function book(when: string, who: string, helper: string, mode: Visi
   if (!f || !c) throw new Offline();
   const r = await db()
     .from('appointments')
-    .insert({ child_id: c.kid, family_id: f.family_id, starts_at: when, therapist_user_id: helper, therapist_name: who, mode, note: '', booked_by_name: '' });
-  if (r.error) throw new Error(/duplicate|unique/i.test(r.error.message) ? 'That time was just booked. Please pick another.' : r.error.message);
+    .insert({
+      child_id: c.kid,
+      family_id: f.family_id,
+      starts_at: when,
+      therapist_user_id: helper,
+      therapist_name: who,
+      mode,
+      note: '',
+      booked_by_name: '',
+    });
+  if (r.error)
+    throw new Error(/duplicate|unique/i.test(r.error.message) ? 'That time was just booked. Please pick another.' : r.error.message);
 }
 
 /** The last seven days of the child who is learning on this device */

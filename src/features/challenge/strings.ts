@@ -47,11 +47,17 @@ addWords({
   '{n} stars': ['{n} bintang', '{n} 颗星星'],
   'New ribbons': ['Reben terbaharu', '最新的奖章'],
   'Back to the real map': ['Kembali ke peta sebenar', '回到真实地图'],
-  'Want to see how it looks when many children take part?': ['Mahu lihat rupanya apabila ramai kanak-kanak menyertai?', '想看看很多孩子参加时的样子吗？'],
+  'Want to see how it looks when many children take part?': [
+    'Mahu lihat rupanya apabila ramai kanak-kanak menyertai?',
+    '想看看很多孩子参加时的样子吗？',
+  ],
   'Show an example': ['Tunjukkan contoh', '看示例'],
   'Got a code from your teacher?': ['Ada kod daripada guru?', '老师给了你代码吗？'],
   'Competition code': ['Kod pertandingan', '比赛代码'],
-  'No competition has that code. Check it with your teacher.': ['Tiada pertandingan dengan kod itu. Semak dengan guru kamu.', '没有这个代码的比赛，请和老师核对一下。'],
+  'No competition has that code. Check it with your teacher.': [
+    'Tiada pertandingan dengan kod itu. Semak dengan guru kamu.',
+    '没有这个代码的比赛，请和老师核对一下。',
+  ],
   'Hold your own': ['Anjurkan sendiri', '自己办一场'],
   'Schools, teachers and families can hold a competition for their own group, with a private code.': [
     'Sekolah, guru dan keluarga boleh menganjurkan pertandingan untuk kumpulan sendiri dengan kod peribadi.',
@@ -90,7 +96,10 @@ addWords({
     'Peranti ini berfungsi tanpa akaun internet. Log masuk dengan e-mel untuk menyediakannya.',
     '这台设备目前没有连接账号。请用电子邮箱登录后再设置。',
   ],
-  'Log in or make a free account, then come back here.': ['Log masuk atau buat akaun percuma, kemudian kembali ke sini.', '请先登录或注册免费账号，再回到这里。'],
+  'Log in or make a free account, then come back here.': [
+    'Log masuk atau buat akaun percuma, kemudian kembali ke sini.',
+    '请先登录或注册免费账号，再回到这里。',
+  ],
   'Reading week': ['Minggu membaca', '阅读周'],
   'First day': ['Hari pertama', '开始日期'],
   'Held by': ['Dianjurkan oleh', '主办方'],
@@ -101,7 +110,10 @@ addWords({
   'Make the code': ['Buat kod', '生成代码'],
   'Your competitions': ['Pertandingan anda', '你的比赛'],
   'None yet': ['Belum ada', '还没有'],
-  'Make one, then share its code or link with families.': ['Buat satu, kemudian kongsi kod atau pautannya dengan keluarga.', '先建一场，再把代码或链接发给家长。'],
+  'Make one, then share its code or link with families.': [
+    'Buat satu, kemudian kongsi kod atau pautannya dengan keluarga.',
+    '先建一场，再把代码或链接发给家长。',
+  ],
   'Copy link': ['Salin pautan', '复制链接'],
   'Link copied': ['Pautan disalin', '链接已复制'],
   'See results': ['Lihat keputusan', '看结果'],

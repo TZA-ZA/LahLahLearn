@@ -15,7 +15,7 @@
   pointer-events: none;
 }
 .introp::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -254,7 +254,7 @@
   left: 0;
   top: 0;
   font-size: 38px;
-  offset-path: path("M20 90 C 120 10, 220 110, 320 50 S 520 20, 600 70");
+  offset-path: path('M20 90 C 120 10, 220 110, 320 50 S 520 20, 600 70');
   offset-rotate: 0deg;
 }
 .reel .sc.on .road .car {
@@ -579,7 +579,7 @@
   transform: scale(calc(0.8 + (var(--k) * 7 % 5) * 0.1));
 }
 .fm-trees i::before {
-  content: "";
+  content: '';
   position: absolute;
   left: -60%;
   right: -60%;
@@ -660,8 +660,8 @@
     transform: translateY(-6px);
   }
 }
-.fm[data-ch="2"] .fm-sub,
-.fm[data-ch="6"] .fm-sub {
+.fm[data-ch='2'] .fm-sub,
+.fm[data-ch='6'] .fm-sub {
   bottom: auto;
   top: 9%;
 }
@@ -706,14 +706,14 @@
   opacity: 1;
   transform: translateX(-50%);
 }
-.fm[data-ch="1"] .fm-sub {
+.fm[data-ch='1'] .fm-sub {
   bottom: auto;
   top: 9%;
 }
-.fm[data-ch="0"] .fm-buds {
+.fm[data-ch='0'] .fm-buds {
   bottom: 11%;
 }
-.fm[data-ch="0"] .fm-sub {
+.fm[data-ch='0'] .fm-sub {
   bottom: auto;
   top: 36%;
 }

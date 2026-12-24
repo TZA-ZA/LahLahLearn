@@ -105,8 +105,8 @@
 }
 /* ===== Read Along: clear font, larger spaced text, cream cards, dark text ===== */
 .rd {
-  --f: "Lexend", "Verdana", "Trebuchet MS", "OpenMojiColor", system-ui, sans-serif;
-  --hand: "Lexend", "Verdana", sans-serif;
+  --f: 'Lexend', 'Verdana', 'Trebuchet MS', 'OpenMojiColor', system-ui, sans-serif;
+  --hand: 'Lexend', 'Verdana', sans-serif;
 }
 .rd .card,
 .rd #panel,
@@ -367,7 +367,7 @@
   position: relative;
 }
 .is-ring::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 12px;
   border-radius: 50%;
@@ -529,7 +529,7 @@
   padding: 1px 7px;
 }
 .spd #spdG2::before {
-  content: "G";
+  content: 'G';
 }
 .spd i {
   position: absolute;

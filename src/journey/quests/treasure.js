@@ -14,7 +14,7 @@ import { EMOJI_FONT, T, add, canvasTex, glowTex, scene, sprite, std } from '../t
 import { TIME } from '../three/loop.js';
 import { addCoins, addGems } from '../ui/hud.js';
 import { enqueue, hideOv, modalOpen, showOv, toast } from '../ui/messages.js';
-import { NZ, WSC, ZONES, terrainH } from '../world/zones.js';
+import { CASTLE, WSC, ZONES, terrainH } from '../world/zones.js';
 
 /* ================= The Lost Starlight Crown =================
    One golden chest under the sea near the castle. It can only be opened once you reach the last island.
@@ -22,7 +22,7 @@ import { NZ, WSC, ZONES, terrainH } from '../world/zones.js';
 export const OP = { x: 0, y: -4, z: 0, m: null, beam: null, sp: null, st: null, asked: 0, told: 0, wait: 0 };
 
 export function buildTreasure() {
-  const zi = NZ - 1,
+  const zi = CASTLE,
     Z = ZONES[zi],
     p = zoneSpot(zi, { water: 1, hmin: -4.4, hmax: -2.6, d0: Z.r + 6, d1: Z.r + 28, clear: 3 });
   OP.x = p[0];
@@ -226,7 +226,7 @@ function guardian() {
   $('#gdGo').onclick = () => {
     hideOv();
     runQuiz(
-      { t: pick(['count', 'bigger', 'shapes']), zone: NZ - 1, idx: -1, i: '🐉', n: 'Crown Guardian', label: 'The last challenge', hard: 2 },
+      { t: pick(['count', 'bigger', 'shapes']), zone: CASTLE, idx: -1, i: '🐉', n: 'Crown Guardian', label: 'The last challenge', hard: 2 },
       stars => {
         if (stars >= 2) opFound();
         else {
@@ -264,7 +264,7 @@ export function updTreasure(P, em) {
     OP.sp.material.opacity = 0;
     return;
   }
-  const can = em >= NZ - 1,
+  const can = em >= CASTLE,
     won = S.treasure && S.treasure.won,
     gone = opGone();
   const A = crownArea(),
@@ -278,7 +278,7 @@ export function updTreasure(P, em) {
     if (!can) {
       if (!OP.told) {
         OP.told = 1;
-        toast('💎 The Lost Starlight Crown! It opens when you reach the last island.', 4200);
+        toast('💎 The Lost Starlight Crown! It opens when you reach the castle.', 4200);
         sfx('tick');
       }
       return;

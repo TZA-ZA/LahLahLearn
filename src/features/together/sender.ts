@@ -7,7 +7,8 @@ export class Sender {
   tick(dt: number, p: Place): Place | null {
     this.wait += dt;
     const l = this.last;
-    const moved = !l || Math.hypot(l.x - p.x, l.z - p.z) > 0.03 || Math.abs(l.y - p.y) > 0.05 || Math.abs(l.h - p.h) > 0.15 || l.go !== p.go;
+    const moved =
+      !l || Math.hypot(l.x - p.x, l.z - p.z) > 0.03 || Math.abs(l.y - p.y) > 0.05 || Math.abs(l.h - p.h) > 0.15 || l.go !== p.go;
     if (this.wait < (moved ? 0.2 : 3)) return null;
     this.wait = 0;
     const r = (n: number) => Math.round(n * 100) / 100;

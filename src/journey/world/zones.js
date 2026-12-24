@@ -140,7 +140,79 @@ export const ZONES = [
     grass: '#b49ae8',
     baby: 'unicorn',
   },
+  /* the second chapter: beyond the rainbow */
+  {
+    id: 'kampung',
+    name: 'Kampung Bay',
+    icon: '🪁',
+    c: [10, -436],
+    r: 26,
+    deep: 6,
+    ground: '#93d06f',
+    edge: '#7fbd5d',
+    sand: '#f1dfae',
+    path: '#f0dcab',
+    pathB: '#cfae72',
+    stone: '#f08a34',
+    plat: 'stump',
+    grass: '#6fb74f',
+    baby: 'buffalo',
+  },
+  {
+    id: 'forest',
+    name: 'Hornbill Forest',
+    icon: '🦜',
+    c: [66, -492],
+    r: 27,
+    deep: 6,
+    ground: '#57a860',
+    edge: '#458f4f',
+    sand: '#d8c592',
+    path: '#d6bd90',
+    pathB: '#a58a5c',
+    stone: '#1f9e8f',
+    plat: 'rock',
+    grass: '#3f8f4b',
+    baby: 'orangutan',
+  },
+  {
+    id: 'dunes',
+    name: 'Golden Dunes',
+    icon: '🐪',
+    c: [8, -548],
+    r: 26,
+    deep: 6,
+    ground: '#f3cf86',
+    edge: '#e8bd6c',
+    sand: '#f5dca4',
+    path: '#fff0cc',
+    pathB: '#d6ac69',
+    stone: '#e8673c',
+    plat: 'sandstone',
+    baby: 'camel',
+  },
+  {
+    id: 'moon',
+    name: 'Moon Harbour',
+    icon: '🚀',
+    c: [-52, -602],
+    r: 25,
+    deep: 6,
+    ground: '#c6c3dc',
+    edge: '#aeaacb',
+    sand: '#dedbee',
+    path: '#f3f1ff',
+    pathB: '#958fc0',
+    stone: '#7a57c9',
+    plat: 'saucer',
+    baby: 'alien',
+  },
 ];
+
+/* chapter 1 ends at the castle, chapter 2 at the rocket */
+export const CASTLE = 7;
+
+export const MOON = 11;
 
 export const NZ = ZONES.length;
 
@@ -217,7 +289,7 @@ export const zoneNear = (x, z) => {
 
 export const START = [-3 * WSR, 21 * WSR];
 
-export const TRANS = [0, 1, 2, 3, 4, 5, 6].map(k => {
+export const TRANS = ZONES.slice(1).map((_, k) => {
   const a = ZONES[k],
     b = ZONES[k + 1],
     dx = b.c[0] - a.c[0],
@@ -235,4 +307,6 @@ export const TRANS = [0, 1, 2, 3, 4, 5, 6].map(k => {
   };
 });
 
-export const CASTLE_POS = [ZONES[7].c[0] - 4 * WSR, ZONES[7].c[1] - 9 * WSR];
+export const CASTLE_POS = [ZONES[CASTLE].c[0] - 4 * WSR, ZONES[CASTLE].c[1] - 9 * WSR];
+
+export const ROCKET_POS = [ZONES[MOON].c[0] - 4 * WSR, ZONES[MOON].c[1] - 9 * WSR];

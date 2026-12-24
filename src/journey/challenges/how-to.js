@@ -31,6 +31,11 @@ const HOWTO = {
   music: 'Listen to the tune, then step on the stones in the same order.',
   sled: 'Steer left and right to collect the coins.',
   party: 'Catch the rainbow stars.',
+  kites: 'Run and steer your kite through the rings in the sky.',
+  plant: 'Walk over every square to plant the rice.',
+  dig: 'Dig in the sand. The sound gets faster when you are close.',
+  stars: 'Walk to the stars in number order to draw a picture.',
+  rocket: 'Count down, then steer the rocket through the stars.',
   memory: 'Turn over two cards to find a pair.',
 };
 
@@ -148,7 +153,7 @@ function gameIntro(st, go) {
       : (st.t === 'lantern' || st.t === 'eggs') && MODE().short
         ? 'Find the lights close by.'
         : HOWTO[st.t] || '';
-  showOv(`<div class="card intro" role="dialog" aria-modal="true"><div class="plan"><span class="pnow"><i>${st.i}</i><small>Now</small></span><b>${ICON('arrow', 30)}</b><span><i>${ICON('star', 46)}</i><small>Star</small></span><b>${ICON('arrow', 30)}</b><span><i>${st.idx + 1 < N_STOPS ? nx.i : '🏰'}</i><small>Next</small></span></div>
+  showOv(`<div class="card intro" role="dialog" aria-modal="true"><div class="plan"><span class="pnow"><i>${st.i}</i><small>Now</small></span><b>${ICON('arrow', 30)}</b><span><i>${ICON('star', 46)}</i><small>Star</small></span><b>${ICON('arrow', 30)}</b><span><i>${st.idx + 1 < N_STOPS ? nx.i : '🏆'}</i><small>Next</small></span></div>
   <h2 class="w1up">${esc(stopName(st))}${gv ? `<span class="gl">${ICON('leaf', 16)} Gentle</span>` : ''}</h2>${learn ? '' : demoHTML(st.t)}<p class="rl2 w1up" id="rl">${esc(how)}</p><div class="rowc"><button class="btn go" data-focus id="inGo" aria-label="Start">${ICON('play', 28)}<span class="lb">Start</span></button><button class="btn" id="inNo" aria-label="Not now">${ICON('x', 22)}<span class="lb">Not now</span></button></div></div>`);
   const t = stopName(st) + '. ' + how + ' No hurry.';
   if (MODE().read) speakHL(t, $('#rl'));

@@ -39,7 +39,7 @@
   box-shadow: 0 4px 0 rgba(59, 44, 34, 0.9);
 }
 #bub::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 50%;
   bottom: -13px;
@@ -212,7 +212,7 @@
   opacity: 1;
 }
 #uw::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: repeating-radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.07) 0 18px, transparent 18px 46px);

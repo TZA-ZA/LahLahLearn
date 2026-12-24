@@ -37,12 +37,12 @@ body.carepro .gr-sh h3 {
   margin: 2px 0 2px;
   font-size: clamp(1.4rem, calc(2.2vw / var(--z, 1)), 1.8rem);
 }
-.cc[data-tab="settings"] .gr-sec > .stack {
+.cc[data-tab='settings'] .gr-sec > .stack {
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px 18px !important;
 }
-.cc[data-tab="settings"] .gr-sec > .stack > label {
+.cc[data-tab='settings'] .gr-sec > .stack > label {
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;

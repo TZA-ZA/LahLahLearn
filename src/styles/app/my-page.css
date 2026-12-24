@@ -6,7 +6,7 @@
   --cloud: #ffffff;
   --kpoff: rgba(31, 43, 34, 0.14);
 }
-html[data-theme="dark"] {
+html[data-theme='dark'] {
   --sky: linear-gradient(180deg, #1a2a21 0, #2b4435 100%);
   --hill1: #35624c;
   --hill2: #2c5340;
@@ -14,7 +14,7 @@ html[data-theme="dark"] {
   --kpoff: rgba(255, 255, 255, 0.18);
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) {
+  html:not([data-theme='light']) {
     --sky: linear-gradient(180deg, #1a2a21 0, #2b4435 100%);
     --hill1: #35624c;
     --hill2: #2c5340;
@@ -37,7 +37,7 @@ html[data-theme="dark"] {
   letter-spacing: -0.02em;
   font-size: clamp(1.9rem, calc(4.4vw / var(--z, 1)), 3.05rem);
 }
-.dsky-txt h2 span[style*="--b:2ms"] {
+.dsky-txt h2 span[style*='--b:2ms'] {
   font-size: 0.8em;
 }
 .dsky-txt .row {
@@ -488,16 +488,16 @@ body:not(.noanim) .kp-here.on {
   bottom: calc(100% - 8px);
 }
 /* tiles */
-html[data-style="candy"] .kp-t,
-html[data-style="candy"] .kp-card {
+html[data-style='candy'] .kp-t,
+html[data-style='candy'] .kp-card {
   box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14);
 }
-html[data-style="candy"] .kp-card,
-html[data-style="candy"] .kp-map {
+html[data-style='candy'] .kp-card,
+html[data-style='candy'] .kp-map {
   border-width: 2px;
 }
-html[data-style="lagoon"] .kp-card,
-html[data-style="meadow"] .kp-card {
+html[data-style='lagoon'] .kp-card,
+html[data-style='meadow'] .kp-card {
   backdrop-filter: blur(10px);
 }
 /* chest */
@@ -508,11 +508,7 @@ html[data-style="meadow"] .kp-card {
   gap: 18px;
   padding: 18px 24px;
   border-radius: calc(var(--r) * 1.2);
-  background: linear-gradient(
-    120deg,
-    color-mix(in srgb, var(--sun) 38%, var(--surf)),
-    color-mix(in srgb, var(--sun) 18%, var(--surf))
-  );
+  background: linear-gradient(120deg, color-mix(in srgb, var(--sun) 38%, var(--surf)), color-mix(in srgb, var(--sun) 18%, var(--surf)));
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
 }

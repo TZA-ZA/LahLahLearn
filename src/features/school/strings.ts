@@ -3,7 +3,10 @@ import '../grownups/strings';
 
 addWords({
   /* the page */
-  'Classes, homework, notices and what helps each child.': ['Kelas, kerja rumah, notis dan apa yang membantu setiap anak.', '班级、作业、通知，以及对每个孩子有帮助的做法。'],
+  'Classes, homework, notices and what helps each child.': [
+    'Kelas, kerja rumah, notis dan apa yang membantu setiap anak.',
+    '班级、作业、通知，以及对每个孩子有帮助的做法。',
+  ],
   'One place for the office, teachers and parents to look after the same child.': [
     'Satu tempat untuk pejabat sekolah, guru dan ibu bapa menjaga anak yang sama.',
     '学校办公室、老师和家长在同一个地方一起照顾同一个孩子。',
@@ -42,7 +45,10 @@ addWords({
   'The teacher can see progress and what helps': ['Guru boleh lihat kemajuan dan apa yang membantu', '老师可以看到学习进度和有帮助的做法'],
   'Join your school': ['Sertai sekolah anda', '加入您的学校'],
   'Teacher code': ['Kod guru', '老师代码'],
-  'Eight letters and numbers from the school office.': ['Lapan huruf dan nombor daripada pejabat sekolah.', '学校办公室给的八位字母和数字。'],
+  'Eight letters and numbers from the school office.': [
+    'Lapan huruf dan nombor daripada pejabat sekolah.',
+    '学校办公室给的八位字母和数字。',
+  ],
   'Set up your school': ['Sediakan sekolah anda', '创建您的学校'],
   'Set up the school': ['Sediakan sekolah', '创建学校'],
   'School name': ['Nama sekolah', '学校名称'],
@@ -56,8 +62,14 @@ addWords({
     '打开示例学校，看看老师、办公室和家长各自能看到什么。不需要账号。',
   ],
   'Open the example school': ['Buka sekolah contoh', '打开示例学校'],
-  'That code is not right. Please ask the teacher again.': ['Kod itu tidak betul. Sila tanya guru sekali lagi.', '代码不对，请再问问老师。'],
-  'That code is not right. Please ask the school office again.': ['Kod itu tidak betul. Sila tanya pejabat sekolah sekali lagi.', '代码不对，请再问问学校办公室。'],
+  'That code is not right. Please ask the teacher again.': [
+    'Kod itu tidak betul. Sila tanya guru sekali lagi.',
+    '代码不对，请再问问老师。',
+  ],
+  'That code is not right. Please ask the school office again.': [
+    'Kod itu tidak betul. Sila tanya pejabat sekolah sekali lagi.',
+    '代码不对，请再问问学校办公室。',
+  ],
   'This class is full.': ['Kelas ini sudah penuh.', '这个班级已经满了。'],
   'Only a parent can do this.': ['Hanya ibu bapa boleh buat ini.', '只有家长可以这样做。'],
   'Only school staff can do this.': ['Hanya kakitangan sekolah boleh buat ini.', '只有学校职员可以这样做。'],
@@ -66,7 +78,10 @@ addWords({
 
   /* codes and marks */
   'New code': ['Kod baharu', '换新代码'],
-  'New code made. The old one no longer works.': ['Kod baharu sudah dibuat. Kod lama tidak boleh digunakan lagi.', '新代码已生成，旧代码不能再用了。'],
+  'New code made. The old one no longer works.': [
+    'Kod baharu sudah dibuat. Kod lama tidak boleh digunakan lagi.',
+    '新代码已生成，旧代码不能再用了。',
+  ],
   Here: ['Hadir', '到了'],
   Late: ['Lewat', '迟到'],
   Away: ['Tidak hadir', '缺席'],
@@ -151,7 +166,10 @@ addWords({
   Sent: ['Dihantar', '已发送'],
   Send: ['Hantar', '发送'],
   'No notices yet': ['Belum ada notis', '还没有通知'],
-  'The first one could be hello, and how to reach you.': ['Yang pertama boleh jadi salam perkenalan dan cara menghubungi anda.', '第一条可以打个招呼，告诉大家怎么联系您。'],
+  'The first one could be hello, and how to reach you.': [
+    'Yang pertama boleh jadi salam perkenalan dan cara menghubungi anda.',
+    '第一条可以打个招呼，告诉大家怎么联系您。',
+  ],
   'To the whole school': ['Kepada seluruh sekolah', '发给全校'],
   'Read by {n} of {all} families': ['Dibaca oleh {n} daripada {all} keluarga', '{all} 个家庭中 {n} 个已读'],
   'Read by {n}': ['Dibaca oleh {n}', '{n} 人已读'],
@@ -173,7 +191,10 @@ addWords({
   '{name} would like to join as a teacher.': ['{name} ingin menyertai sebagai guru.', '{name}想以老师身份加入。'],
   'New class': ['Kelas baharu', '新班级'],
   'No classes yet': ['Belum ada kelas', '还没有班级'],
-  'Make the first class, then give its code to the parents.': ['Buat kelas pertama, kemudian beri kodnya kepada ibu bapa.', '先建立第一个班级，再把代码交给家长。'],
+  'Make the first class, then give its code to the parents.': [
+    'Buat kelas pertama, kemudian beri kodnya kepada ibu bapa.',
+    '先建立第一个班级，再把代码交给家长。',
+  ],
   Class: ['Kelas', '班级'],
   Families: ['Keluarga', '家庭'],
   Open: ['Buka', '打开'],
@@ -190,10 +211,11 @@ addWords({
   'As office staff': ['Sebagai kakitangan pejabat', '作为办公室职员'],
   No: ['Tidak', '不'],
   '{name} loses every class here.': ['{name} kehilangan semua kelas di sini.', '{name}将失去这里所有的班级。'],
-  'Teachers open School, choose “I am a teacher” and type this code. Nobody gets in until you say yes here. Do not give it to parents: each class has its own code for them.': [
-    'Guru buka Sekolah, pilih “Saya guru” dan taip kod ini. Tiada sesiapa boleh masuk sehingga anda bersetuju di sini. Jangan beri kepada ibu bapa: setiap kelas ada kod sendiri untuk mereka.',
-    '老师打开“学校”，选择“我是老师”，然后输入这个代码。在您同意之前没有人能进入。请不要给家长：每个班级有给家长用的代码。',
-  ],
+  'Teachers open School, choose “I am a teacher” and type this code. Nobody gets in until you say yes here. Do not give it to parents: each class has its own code for them.':
+    [
+      'Guru buka Sekolah, pilih “Saya guru” dan taip kod ini. Tiada sesiapa boleh masuk sehingga anda bersetuju di sini. Jangan beri kepada ibu bapa: setiap kelas ada kod sendiri untuk mereka.',
+      '老师打开“学校”，选择“我是老师”，然后输入这个代码。在您同意之前没有人能进入。请不要给家长：每个班级有给家长用的代码。',
+    ],
   'Make your first class': ['Buat kelas pertama anda', '建立您的第一个班级'],
   'Bright Stars': ['Bintang Cerah', '亮亮星班'],
   'Little Turtles': ['Penyu Kecil', '小海龟班'],
@@ -204,10 +226,11 @@ addWords({
   Start: ['Mula', '开始'],
   'Nothing from the school yet.': ['Belum ada notis daripada sekolah.', '学校还没有发通知。'],
   New: ['Baharu', '新'],
-  'One page for the teacher: what your child loves, what is hard, and what works at home. It takes five minutes and helps from the first day.': [
-    'Satu halaman untuk guru: apa yang anak anda suka, apa yang sukar, dan apa yang berkesan di rumah. Lima minit sahaja, dan membantu dari hari pertama.',
-    '给老师的一页纸：孩子喜欢什么、什么比较难、在家里什么办法有用。只要五分钟，从第一天起就有帮助。',
-  ],
+  'One page for the teacher: what your child loves, what is hard, and what works at home. It takes five minutes and helps from the first day.':
+    [
+      'Satu halaman untuk guru: apa yang anak anda suka, apa yang sukar, dan apa yang berkesan di rumah. Lima minit sahaja, dan membantu dari hari pertama.',
+      '给老师的一页纸：孩子喜欢什么、什么比较难、在家里什么办法有用。只要五分钟，从第一天起就有帮助。',
+    ],
   'Write it': ['Tulis', '开始写'],
   'Read, change or print': ['Baca, ubah atau cetak', '阅读、修改或打印'],
   Attendance: ['Kehadiran', '出勤'],
@@ -232,7 +255,10 @@ addWords({
   ],
   'The first thing to know': ['Perkara pertama yang perlu tahu', '最先要知道的事'],
   'Say what comes next, before it happens.': ['Beritahu apa yang akan berlaku, sebelum ia berlaku.', '事情发生之前，先说接下来要做什么。'],
-  'One line. Teachers see it next to the name every morning.': ['Satu baris. Guru melihatnya di sebelah nama setiap pagi.', '一句话。老师每天早上都会在名字旁边看到。'],
+  'One line. Teachers see it next to the name every morning.': [
+    'Satu baris. Guru melihatnya di sebelah nama setiap pagi.',
+    '一句话。老师每天早上都会在名字旁边看到。',
+  ],
   'What helps': ['Apa yang membantu', '什么有帮助'],
   'Let me see your face': ['Biar saya nampak muka anda', '让我看到你的脸'],
   'Picture cards': ['Kad gambar', '图片卡'],
@@ -252,20 +278,47 @@ addWords({
   'What helps me': ['Apa yang membantu saya', '什么对我有帮助'],
   'What you do at home that works.': ['Apa yang anda buat di rumah dan berkesan.', '在家里有用的做法。'],
   'How I say yes, no and stop': ['Cara saya kata ya, tidak dan berhenti', '我怎样表示“要”“不要”和“停”'],
-  'Words, signs, pictures, or something people could miss.': ['Perkataan, isyarat, gambar, atau sesuatu yang orang mungkin terlepas pandang.', '说话、手语、图片，或者别人可能没注意到的动作。'],
+  'Words, signs, pictures, or something people could miss.': [
+    'Perkataan, isyarat, gambar, atau sesuatu yang orang mungkin terlepas pandang.',
+    '说话、手语、图片，或者别人可能没注意到的动作。',
+  ],
   'When I am upset': ['Apabila saya sedih atau marah', '当我难过或生气时'],
-  'What it looks like, and what to do and not to do.': ['Bagaimana rupanya, dan apa yang patut dan tidak patut dibuat.', '会有什么表现，应该做什么、不应该做什么。'],
+  'What it looks like, and what to do and not to do.': [
+    'Bagaimana rupanya, dan apa yang patut dan tidak patut dibuat.',
+    '会有什么表现，应该做什么、不应该做什么。',
+  ],
 
   /* the example school */
-  'Signs and speaks. Face her when you talk.': ['Guna isyarat dan bercakap. Pandang dia apabila bercakap.', '会手语也会说话。说话时请面对她。'],
-  'Cats, drawing and being the one who hands out the books.': ['Kucing, melukis dan menjadi orang yang mengedarkan buku.', '猫、画画，还有帮忙发书。'],
+  'Signs and speaks. Face her when you talk.': [
+    'Guna isyarat dan bercakap. Pandang dia apabila bercakap.',
+    '会手语也会说话。说话时请面对她。',
+  ],
+  'Cats, drawing and being the one who hands out the books.': [
+    'Kucing, melukis dan menjadi orang yang mengedarkan buku.',
+    '猫、画画，还有帮忙发书。',
+  ],
   'Noisy rooms and people talking at the same time.': ['Bilik bising dan orang bercakap serentak.', '吵闹的房间，还有很多人同时说话。'],
-  'Tap her desk before you speak. Write key words on the board.': ['Ketuk mejanya sebelum bercakap. Tulis kata kunci di papan.', '说话前轻敲她的桌子。把关键词写在黑板上。'],
-  'She signs “stop” with a flat hand. A nod means she followed.': ['Dia buat isyarat “berhenti” dengan tapak tangan rata. Angguk bermaksud dia faham.', '她用平掌表示“停”。点头表示她听懂了。'],
-  'She goes quiet. Sit next to her and ask with a picture card.': ['Dia menjadi senyap. Duduk di sebelahnya dan tanya dengan kad gambar.', '她会变得很安静。坐到她旁边，用图片卡问她。'],
+  'Tap her desk before you speak. Write key words on the board.': [
+    'Ketuk mejanya sebelum bercakap. Tulis kata kunci di papan.',
+    '说话前轻敲她的桌子。把关键词写在黑板上。',
+  ],
+  'She signs “stop” with a flat hand. A nod means she followed.': [
+    'Dia buat isyarat “berhenti” dengan tapak tangan rata. Angguk bermaksud dia faham.',
+    '她用平掌表示“停”。点头表示她听懂了。',
+  ],
+  'She goes quiet. Sit next to her and ask with a picture card.': [
+    'Dia menjadi senyap. Duduk di sebelahnya dan tanya dengan kad gambar.',
+    '她会变得很安静。坐到她旁边，用图片卡问她。',
+  ],
   'Trains, maps and counting anything.': ['Kereta api, peta dan mengira apa sahaja.', '火车、地图，还有数各种东西。'],
-  'A sudden change of plan and the school bell.': ['Perubahan rancangan secara tiba-tiba dan loceng sekolah.', '突然改变计划，还有学校的铃声。'],
-  'Show the day in pictures. Give a two minute warning.': ['Tunjukkan jadual hari dengan gambar. Beri amaran dua minit lebih awal.', '用图片展示一天的安排，提前两分钟提醒。'],
+  'A sudden change of plan and the school bell.': [
+    'Perubahan rancangan secara tiba-tiba dan loceng sekolah.',
+    '突然改变计划，还有学校的铃声。',
+  ],
+  'Show the day in pictures. Give a two minute warning.': [
+    'Tunjukkan jadual hari dengan gambar. Beri amaran dua minit lebih awal.',
+    '用图片展示一天的安排，提前两分钟提醒。',
+  ],
   'He turns away when it is too much.': ['Dia berpaling apabila terlalu banyak.', '受不了的时候，他会转过身去。'],
   'He rocks and hums. Let him. Take him to the reading corner when he is ready.': [
     'Dia menggoyangkan badan dan berdengung. Biarkan. Bawa dia ke sudut bacaan apabila dia bersedia.',
@@ -274,16 +327,34 @@ addWords({
   'Let him listen first, then read.': ['Biar dia dengar dahulu, kemudian baca.', '先让他听，再让他读。'],
   'Stories read out loud and building bricks.': ['Cerita yang dibaca kuat dan blok binaan.', '听人读故事，还有搭积木。'],
   'Long texts and reading in front of the class.': ['Teks panjang dan membaca di hadapan kelas.', '长文章，还有在全班面前朗读。'],
-  'Big print, a ruler under the line and extra time.': ['Huruf besar, pembaris di bawah baris dan masa tambahan.', '大字、用尺子压在行下面，还有多一点时间。'],
-  'He tells you, if you ask when nobody is listening.': ['Dia akan beritahu jika anda tanya ketika tiada orang lain mendengar.', '没有别人在听的时候问他，他会告诉您。'],
-  'He makes jokes to get out of reading. Offer to read together.': ['Dia berjenaka untuk mengelak membaca. Ajak dia baca bersama.', '他会开玩笑来逃避朗读。可以提议一起读。'],
+  'Big print, a ruler under the line and extra time.': [
+    'Huruf besar, pembaris di bawah baris dan masa tambahan.',
+    '大字、用尺子压在行下面，还有多一点时间。',
+  ],
+  'He tells you, if you ask when nobody is listening.': [
+    'Dia akan beritahu jika anda tanya ketika tiada orang lain mendengar.',
+    '没有别人在听的时候问他，他会告诉您。',
+  ],
+  'He makes jokes to get out of reading. Offer to read together.': [
+    'Dia berjenaka untuk mengelak membaca. Ajak dia baca bersama.',
+    '他会开玩笑来逃避朗读。可以提议一起读。',
+  ],
   'Give him a job that lets him move.': ['Beri dia tugas yang membolehkannya bergerak.', '给他一个可以走动的任务。'],
   'Football, helping and loud laughing.': ['Bola sepak, membantu dan ketawa kuat.', '足球、帮忙，还有大声笑。'],
   'Sitting still for longer than ten minutes.': ['Duduk diam lebih daripada sepuluh minit.', '安静坐着超过十分钟。'],
-  'One instruction at a time. A break after each task.': ['Satu arahan pada satu masa. Rehat selepas setiap tugas.', '一次只说一个指令。每个任务后休息一下。'],
+  'One instruction at a time. A break after each task.': [
+    'Satu arahan pada satu masa. Rehat selepas setiap tugas.',
+    '一次只说一个指令。每个任务后休息一下。',
+  ],
   'He taps the table when he needs a break.': ['Dia mengetuk meja apabila perlu berehat.', '需要休息时，他会敲桌子。'],
-  'He runs. Do not chase, walk with him and count steps.': ['Dia lari. Jangan kejar, berjalan bersamanya dan kira langkah.', '他会跑。不要追，陪他走，一起数步子。'],
-  'Do it together and talk about one feeling from today.': ['Buat bersama dan bercakap tentang satu perasaan hari ini.', '一起做，再聊聊今天的一种心情。'],
+  'He runs. Do not chase, walk with him and count steps.': [
+    'Dia lari. Jangan kejar, berjalan bersamanya dan kira langkah.',
+    '他会跑。不要追，陪他走，一起数步子。',
+  ],
+  'Do it together and talk about one feeling from today.': [
+    'Buat bersama dan bercakap tentang satu perasaan hari ini.',
+    '一起做，再聊聊今天的一种心情。',
+  ],
   'Learn “help” and “stop” this week.': ['Belajar “tolong” dan “berhenti” minggu ini.', '这周学“帮忙”和“停”。'],
   'Sports day is on Friday': ['Hari sukan pada hari Jumaat', '星期五是运动会'],
   'It will be loud from 9 to 11. The library stays open and quiet all morning for any child who needs it.': [

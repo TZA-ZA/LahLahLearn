@@ -2,6 +2,8 @@ import { TAU, pick, rand, ri, srand } from '../core/helpers.js';
 import { buildBoats, buildLighthouse, lilyPads, underwaterLife } from './boats.js';
 import { decorMesh } from './garden.js';
 import { buildCastle, buildCupcakes, buildHut, buildIgloo, buildShip, buildVolcano } from './landmarks.js';
+import { farLandmarks } from '../far/landmarks';
+import { farPlants } from '../far/plants';
 import { T, W, add, aoGeo, basic, blobTex, canvasTex, inst, lam, scene, shadowed, starShape, std, swayMat } from '../three/core.js';
 import { collider, reserve, scatter } from '../three/paths.js';
 import { terrainH } from '../world/zones.js';
@@ -101,7 +103,7 @@ function treesPine(list, snowy) {
     );
 }
 
-function treesPalm(list, big) {
+export function treesPalm(list, big) {
   list.forEach(p => {
     reserve(p[0], p[1], 1.1);
     collider(p[0], p[1], 0.5);
@@ -176,7 +178,7 @@ export function flowers(zis) {
   hd.castShadow = false;
 }
 
-function bushes(list, cols) {
+export function bushes(list, cols) {
   list.forEach(p => {
     collider(p[0], p[1], 0.6);
     W.blobs.push([p[0], p[1], 1.15]);
@@ -188,7 +190,7 @@ function bushes(list, cols) {
   });
 }
 
-function rocks(list, cols, s) {
+export function rocks(list, cols, s) {
   list.forEach(p => {
     collider(p[0], p[1], 0.5 * (s || 1));
     W.blobs.push([p[0], p[1], 0.95 * (s || 1)]);
@@ -212,6 +214,7 @@ export function buildLandmarks() {
   buildIgloo();
   buildCupcakes();
   buildHut();
+  farLandmarks();
 }
 
 export function buildDecor() {
@@ -438,11 +441,14 @@ export function buildDecor() {
       o.scale.set(1, 0.55, 1);
     },
   );
+  farPlants();
   flowers([
     [0, 70],
     [1, 17],
     [6, 17],
     [7, 30],
+    [8, 34],
+    [9, 16],
   ]);
   underwaterLife();
   lilyPads();

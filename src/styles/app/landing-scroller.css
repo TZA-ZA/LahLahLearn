@@ -91,7 +91,7 @@
 }
 .lp-mg::before,
 .lp-mg::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   bottom: 0;
@@ -378,7 +378,7 @@ body.noanim .ab-fp img {
   z-index: 4;
 }
 .pl-rb::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;

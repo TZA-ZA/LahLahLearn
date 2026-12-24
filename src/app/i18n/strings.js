@@ -1,4 +1,5 @@
 import dictionary from './dictionary.json';
+import journeyFar from './journey-far.json';
 
 export const LANGS = [
   ['en', 'English', 'English', 'EN'],
@@ -7,10 +8,17 @@ export const LANGS = [
 ];
 
 /* English text -> [Bahasa Melayu, Chinese] */
-export const LD = dictionary;
+export const LD = { ...journeyFar, ...dictionary };
 
 /* Sentences with a number or a name inside: a pattern and its two translations */
 export const LP = [
+  /* the second chapter of the 3D Journey */
+  [/^(\d+) plus (\d+)\.$/, '$1 campur $2.', '$1加$2。'],
+  [/^(\d+) take away (\d+)\.$/, '$1 tolak $2.', '$1减$2。'],
+  [/^Start with (\d+)\.$/, 'Mulakan dengan $1.', '从$1开始。'],
+  [/^Look for number (\d+)\.$/, 'Cari nombor $1.', '找数字$1。'],
+  [/^Which one rhymes with (.+)\?$/, 'Yang mana berima dengan $1?', '哪一个和“$1”押韵？'],
+  [/^The snake is as long as (\d+) blocks\.$/, 'Ular itu sepanjang $1 blok.', '这条蛇有$1块积木长。'],
   [
     /^Video stays on this device and is never recorded\. It can miss a fall, so it does not replace a grown-up nearby\. Emergency: (\d+)\.$/,
     'Video kekal di peranti ini dan tidak pernah dirakam. Ia boleh terlepas kejadian jatuh, jadi ia tidak menggantikan orang dewasa berdekatan. Kecemasan: $1.',

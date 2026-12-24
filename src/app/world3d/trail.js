@@ -102,7 +102,7 @@ export function islandStart() {
   $('#page').innerHTML =
     `<div class="x3stage" id="x3st"><div class="x3v" id="x3v"><div class="x3load" id="x3load">Loading the island…</div></div>
    <div class="x3hud isltop"><div class="isl-l"><button class="btn sm glass x3back" data-go="myworld"><span style="display:inline-flex;transform:rotate(180deg)">${ic('arrow', 15)}</span> My World</button><button class="isl-ib glass" id="bgmbtn"></button><button class="isl-ib glass" id="buddybtn"></button><button class="isl-ib glass" id="wtbtn"></button><button class="isl-ib glass" id="decobtn"></button></div><div class="isl-c"></div><div class="islstars" id="islstw" aria-live="polite">${ic('star', 26)}<span class="isls-t"><span><b id="islst">0</b> / 5</span><small>Stars found</small></span></div></div>
-   <div class="x3hud islprompt" id="islp" aria-live="polite"></div>
+   <div id="islp" aria-live="polite"></div>
    <div class="x3hud decop glass" id="decop" role="dialog" aria-label="Decorate my world" hidden></div>
    <div class="x3hud islmap" id="islmapw"><canvas id="islmap" role="img" aria-label="Map of the island. The arrow is you."></canvas><button class="islmap-b" id="islmapb" aria-label="Make the map bigger" aria-expanded="false">${ic('globe', 16)}</button></div>
    <div class="x3hud islhint"><div class="glass small muted" style="padding:8px 14px">WASD or arrow keys to walk · <kbd class="kcap">Space</kbd> to jump · <kbd class="kcap">E</kbd> to go in · <kbd class="kcap">M</kbd> for the map · Click the ground to go there</div></div>
@@ -266,13 +266,14 @@ export function islandStart() {
       S.dispose();
     }
   });
-  loadThree()
-    .then(T => {
+  Promise.all([loadThree(), import('../../features/meadow')])
+    .then(([T, M]) => {
       if (tok !== X3tok || cur !== 'explore') return;
       const ld = $('#x3load');
       if (ld) ld.remove();
       try {
-        S = islandBuild(T);
+        S = islandBuild(T, M);
+        if (import.meta.env.DEV) window.__isl = S;
       } catch (e) {
         console.error(e);
         x3Fail();

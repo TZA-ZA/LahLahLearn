@@ -95,7 +95,9 @@ export function FriendSettings({ list, onClose, onChange }: { list: Friend[]; on
     <Dialog label={t('Friends of {name}', { name: firstName() })} onClose={onClose} wide>
       <h2>{t('Friends of {name}', { name: firstName() })}</h2>
       <p className="fx-small">
-        {t('Friends see a first name, a buddy and its clothes. They can send six pictures and nothing else: no words, no photos, no voice.')}
+        {t(
+          'Friends see a first name, a buddy and its clothes. They can send six pictures and nothing else: no words, no photos, no voice.',
+        )}
       </p>
       <Toggle
         on={on}
@@ -117,7 +119,10 @@ export function FriendSettings({ list, onClose, onChange }: { list: Friend[]; on
             {code ? (
               <strong className="tg-code">{code.slice(0, 4) + ' ' + code.slice(4)}</strong>
             ) : (
-              <button className="btn" onClick={() => void run(async () => setCode((await rpc<{ code: string }>('friend_code_new', { p_child: kid })).code))}>
+              <button
+                className="btn"
+                onClick={() => void run(async () => setCode((await rpc<{ code: string }>('friend_code_new', { p_child: kid })).code))}
+              >
                 {t('Make a code')}
               </button>
             )}

@@ -8,7 +8,8 @@ export function ponyMesh(it) {
     b = new T.Group();
   g.add(b);
   const st = it.style,
-    sc = st === 'horse' ? 1.12 : st === 'unicorn' ? 1.05 : 0.9,
+    camel = st === 'camel',
+    sc = st === 'horse' || camel ? 1.12 : st === 'unicorn' ? 1.05 : 0.9,
     col = it.col,
     M = c => std(c, { roughness: 0.55 }),
     body = M(col),
@@ -45,10 +46,16 @@ export function ponyMesh(it) {
     );
     h.rotation.x = 0.5;
   }
-  for (let i = 0; i < 9; i++) {
-    const t = i / 8;
-    add(new T.SphereGeometry(0.12 - 0.03 * t, 10, 8), M(mc(i)), 0, 2.4 - t * 0.75 + (i % 2) * 0.04, 1.06 - t * 0.62, b);
-  }
+  if (camel) {
+    /* two humps with the seat between them, and a woolly top */
+    [0.62, -0.72].forEach(z => add(new T.SphereGeometry(0.36, 18, 14), body, 0, 1.78, z, b).scale.set(0.85, 1.15, 0.9));
+    [0.62, -0.72].forEach(z => add(new T.SphereGeometry(0.2, 14, 10), M(it.mane), 0, 2.08, z, b).scale.set(0.85, 0.8, 0.9));
+    add(new T.SphereGeometry(0.16, 12, 8), M(it.mane), 0, 0.26, -0.04, hd);
+  } else
+    for (let i = 0; i < 9; i++) {
+      const t = i / 8;
+      add(new T.SphereGeometry(0.12 - 0.03 * t, 10, 8), M(mc(i)), 0, 2.4 - t * 0.75 + (i % 2) * 0.04, 1.06 - t * 0.62, b);
+    }
   const tl = new T.CatmullRomCurve3([
     new T.Vector3(0, 1.42, -1.02),
     new T.Vector3(0, 1.3, -1.32),

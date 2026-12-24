@@ -2,7 +2,10 @@ import { addWords } from '../kit/i18n';
 import '../school/strings';
 
 addWords({
-  'Write with the therapists and teachers who support your child.': ['Berbual dengan ahli terapi dan guru yang menyokong anak anda.', '和支持孩子的治疗师、老师互相写消息。'],
+  'Write with the therapists and teachers who support your child.': [
+    'Berbual dengan ahli terapi dan guru yang menyokong anak anda.',
+    '和支持孩子的治疗师、老师互相写消息。',
+  ],
   'Messages need an account': ['Mesej memerlukan akaun', '发消息需要账号'],
   'Log in or make a free account': ['Log masuk atau buat akaun percuma', '登录或免费注册'],
   'With an account you can write to the therapists and teachers of your child, and they can answer from their own phone.': [
@@ -18,7 +21,10 @@ addWords({
   'Find a therapist online': ['Cari ahli terapi dalam talian', '在线寻找治疗师'],
   'Invite someone by email': ['Jemput melalui e-mel', '用邮件邀请'],
   'My listing': ['Senarai saya', '我的资料'],
-  'Choose someone on the left to read and write.': ['Pilih seseorang di sebelah kiri untuk membaca dan menulis.', '在左边选择一个人，开始阅读和回复。'],
+  'Choose someone on the left to read and write.': [
+    'Pilih seseorang di sebelah kiri untuk membaca dan menulis.',
+    '在左边选择一个人，开始阅读和回复。',
+  ],
   'Not for emergencies. In danger call 999 in Malaysia. For worries about a child’s safety, Talian Kasih answers day and night on 15999.': [
     'Bukan untuk kecemasan. Jika ada bahaya, hubungi 999 di Malaysia. Jika bimbang tentang keselamatan anak, Talian Kasih menjawab siang dan malam di 15999.',
     '不适用于紧急情况。遇到危险请拨打马来西亚 999。担心孩子的安全，可以拨打 Talian Kasih 15999，日夜都有人接听。',
@@ -34,20 +40,29 @@ addWords({
     'Keluarga boleh menjemput anda ke Care Circle melalui e-mel. Selepas itu anda boleh saling menulis di sini.',
     '家庭可以用邮件邀请您加入他们的 Care Circle，之后就能在这里互相写消息。',
   ],
-  'People our team has checked, who answer families here.': ['Orang yang telah disemak oleh pasukan kami dan menjawab keluarga di sini.', '经过我们团队核实、在这里回答家长的专业人员。'],
+  'People our team has checked, who answer families here.': [
+    'Orang yang telah disemak oleh pasukan kami dan menjawab keluarga di sini.',
+    '经过我们团队核实、在这里回答家长的专业人员。',
+  ],
   'Invite your own therapist or teacher': ['Jemput ahli terapi atau guru anda sendiri', '邀请您自己的治疗师或老师'],
   'They get a link by email and write to you from their own phone or computer.': [
     'Mereka mendapat pautan melalui e-mel dan menulis kepada anda dari telefon atau komputer sendiri.',
     '他们会收到邮件里的链接，用自己的手机或电脑给您写消息。',
   ],
   'Find a place near you': ['Cari tempat berdekatan', '寻找附近的机构'],
-  'Hospitals and centres with address and phone number.': ['Hospital dan pusat dengan alamat dan nombor telefon.', '医院和中心，附地址和电话。'],
+  'Hospitals and centres with address and phone number.': [
+    'Hospital dan pusat dengan alamat dan nombor telefon.',
+    '医院和中心，附地址和电话。',
+  ],
   'Open the video call': ['Buka panggilan video', '打开视频通话'],
   'Both parents and {name} can read this.': ['Kedua-dua ibu bapa dan {name} boleh membaca ini.', '父母双方和{name}都能看到。'],
   'The parents of this family can read this.': ['Ibu bapa keluarga ini boleh membaca ini.', '这个家庭的父母能看到。'],
   Report: ['Lapor', '举报'],
   'Earlier messages': ['Mesej terdahulu', '更早的消息'],
-  'Say hello, and what you would like to talk about.': ['Ucapkan helo, dan beritahu apa yang ingin dibincangkan.', '打个招呼，说说想聊什么。'],
+  'Say hello, and what you would like to talk about.': [
+    'Ucapkan helo, dan beritahu apa yang ingin dibincangkan.',
+    '打个招呼，说说想聊什么。',
+  ],
   Sending: ['Menghantar', '发送中'],
   'Not sent. Tap to try again.': ['Tidak dihantar. Ketik untuk cuba lagi.', '没有发出，点一下重试。'],
   Seen: ['Dilihat', '已读'],
@@ -68,12 +83,16 @@ addWords({
     'Untuk panggilan video, hantar pautan Google Meet, Zoom atau Teams sebagai mesej. Pautan lain hanya dipaparkan sebagai teks untuk menghalang laman penipuan.',
     '要视频通话，请用消息发送 Google Meet、Zoom 或 Teams 链接。其他链接只显示为文字，以防诈骗网页。',
   ],
-  'That time was just booked. Please pick another.': ['Masa itu baru sahaja ditempah. Sila pilih yang lain.', '那个时间刚被预约，请换一个。'],
-  'Report a problem': ['Lapor masalah', '报告问题'],
-  'Tell us if someone asks for money, passwords or private photos, or writes something that worries you. You can remove a person from your Care Circle at any time, under Care team.': [
-    'Beritahu kami jika seseorang meminta wang, kata laluan atau gambar peribadi, atau menulis sesuatu yang membimbangkan anda. Anda boleh mengeluarkan seseorang daripada Care Circle pada bila-bila masa, di bawah Pasukan penjagaan.',
-    '如果有人索要金钱、密码或私人照片，或写了让您担心的内容，请告诉我们。您可以随时在“照护团队”里把某人移出 Care Circle。',
+  'That time was just booked. Please pick another.': [
+    'Masa itu baru sahaja ditempah. Sila pilih yang lain.',
+    '那个时间刚被预约，请换一个。',
   ],
+  'Report a problem': ['Lapor masalah', '报告问题'],
+  'Tell us if someone asks for money, passwords or private photos, or writes something that worries you. You can remove a person from your Care Circle at any time, under Care team.':
+    [
+      'Beritahu kami jika seseorang meminta wang, kata laluan atau gambar peribadi, atau menulis sesuatu yang membimbangkan anda. Anda boleh mengeluarkan seseorang daripada Care Circle pada bila-bila masa, di bawah Pasukan penjagaan.',
+      '如果有人索要金钱、密码或私人照片，或写了让您担心的内容，请告诉我们。您可以随时在“照护团队”里把某人移出 Care Circle。',
+    ],
   'What happened?': ['Apa yang berlaku?', '发生了什么事？'],
   'Send to the LahLahLearn team': ['Hantar kepada pasukan LahLahLearn', '发送给 LahLahLearn 团队'],
   'Thank you. Our team will look at it.': ['Terima kasih. Pasukan kami akan menyemaknya.', '谢谢，我们的团队会查看。'],
@@ -97,25 +116,33 @@ addWords({
   'Feelings and behaviour (psychology)': ['Perasaan dan tingkah laku (psikologi)', '情绪与行为（心理）'],
   'Reading and learning help': ['Bantuan membaca dan belajar', '阅读与学习辅导'],
   'No therapist has joined yet': ['Belum ada ahli terapi yang menyertai', '还没有治疗师加入'],
-  'We check the registration of everyone before families can see them, and the first ones are still to come. Until then, a hospital or centre near you can help today.': [
-    'Kami menyemak pendaftaran setiap orang sebelum keluarga boleh melihat mereka, dan yang pertama masih belum tiba. Buat masa ini, hospital atau pusat berdekatan boleh membantu hari ini.',
-    '家庭看到任何人之前，我们都会先核实注册资格，目前还没有第一位加入。在此之前，附近的医院或中心今天就能帮忙。',
-  ],
+  'We check the registration of everyone before families can see them, and the first ones are still to come. Until then, a hospital or centre near you can help today.':
+    [
+      'Kami menyemak pendaftaran setiap orang sebelum keluarga boleh melihat mereka, dan yang pertama masih belum tiba. Buat masa ini, hospital atau pusat berdekatan boleh membantu hari ini.',
+      '家庭看到任何人之前，我们都会先核实注册资格，目前还没有第一位加入。在此之前，附近的医院或中心今天就能帮忙。',
+    ],
   'Nobody fits that choice': ['Tiada yang sesuai dengan pilihan itu', '没有符合条件的人'],
   'Try another language or kind of help.': ['Cuba bahasa atau jenis bantuan lain.', '换一种语言或帮助类型试试。'],
   'Speaks {languages}.': ['Bertutur {languages}.', '会说{languages}。'],
-  'Registration checked by our team on {day}: {body}, {no}': ['Pendaftaran disemak oleh pasukan kami pada {day}: {body}, {no}', '我们的团队于{day}核实注册：{body}，{no}'],
+  'Registration checked by our team on {day}: {body}, {no}': [
+    'Pendaftaran disemak oleh pasukan kami pada {day}: {body}, {no}',
+    '我们的团队于{day}核实注册：{body}，{no}',
+  ],
   'Waiting for an answer': ['Menunggu jawapan', '等待回复'],
   'Ask to chat': ['Minta berbual', '请求聊天'],
   'Ask again': ['Tanya lagi', '再问一次'],
   'Ask {name} to chat': ['Minta berbual dengan {name}', '请求与{name}聊天'],
   'Sent. You will see the answer here.': ['Dihantar. Jawapan akan muncul di sini.', '已发送，回复会显示在这里。'],
   'What is it about?': ['Tentang apa?', '想聊什么？'],
-  'My son is four and says about ten words.': ['Anak lelaki saya empat tahun dan menyebut kira-kira sepuluh perkataan.', '我儿子四岁，大约会说十个词。'],
-  'If {name} says yes, they join your Care Circle: they can read {child}’s progress and your shared notes, and you can write to each other. Talk about fees before you start. You can remove them at any time.': [
-    'Jika {name} bersetuju, mereka menyertai Care Circle anda: mereka boleh membaca kemajuan {child} dan nota kongsi anda, dan anda boleh saling menulis. Bincang bayaran sebelum bermula. Anda boleh mengeluarkan mereka pada bila-bila masa.',
-    '如果{name}同意，就会加入您的 Care Circle：可以看到{child}的进度和共享笔记，你们可以互相写消息。开始前请先谈好费用。您可以随时移除对方。',
+  'My son is four and says about ten words.': [
+    'Anak lelaki saya empat tahun dan menyebut kira-kira sepuluh perkataan.',
+    '我儿子四岁，大约会说十个词。',
   ],
+  'If {name} says yes, they join your Care Circle: they can read {child}’s progress and your shared notes, and you can write to each other. Talk about fees before you start. You can remove them at any time.':
+    [
+      'Jika {name} bersetuju, mereka menyertai Care Circle anda: mereka boleh membaca kemajuan {child} dan nota kongsi anda, dan anda boleh saling menulis. Bincang bayaran sebelum bermula. Anda boleh mengeluarkan mereka pada bila-bila masa.',
+      '如果{name}同意，就会加入您的 Care Circle：可以看到{child}的进度和共享笔记，你们可以互相写消息。开始前请先谈好费用。您可以随时移除对方。',
+    ],
   'This person is not taking new families now.': ['Orang ini tidak menerima keluarga baharu sekarang.', '这位治疗师目前不接收新的家庭。'],
   'This request is not open any more.': ['Permintaan ini sudah ditutup.', '这个请求已经结束了。'],
   'Your listing has to be checked first.': ['Senarai anda perlu disemak dahulu.', '您的资料需要先通过核实。'],
@@ -126,24 +153,37 @@ addWords({
   'Families can find you.': ['Keluarga boleh mencari anda.', '家庭可以找到您了。'],
   'Our team is checking your registration.': ['Pasukan kami sedang menyemak pendaftaran anda.', '我们的团队正在核实您的注册。'],
   'We could not confirm your registration.': ['Kami tidak dapat mengesahkan pendaftaran anda.', '我们无法确认您的注册。'],
-  'We may write to you by email. Families see you after that.': ['Kami mungkin menghubungi anda melalui e-mel. Selepas itu keluarga boleh melihat anda.', '我们可能会发邮件给您。核实之后，家庭就能看到您。'],
+  'We may write to you by email. Families see you after that.': [
+    'Kami mungkin menghubungi anda melalui e-mel. Selepas itu keluarga boleh melihat anda.',
+    '我们可能会发邮件给您。核实之后，家庭就能看到您。',
+  ],
   'Please check the number and send it again.': ['Sila semak nombor dan hantar semula.', '请检查号码后重新提交。'],
   'Offer help to families here': ['Tawarkan bantuan kepada keluarga di sini', '在这里为家庭提供帮助'],
-  'For registered therapists, psychologists and special needs teachers. A family asks you first and you decide. You agree on fees with them yourself.': [
-    'Untuk ahli terapi, ahli psikologi dan guru pendidikan khas berdaftar. Keluarga bertanya dahulu dan anda membuat keputusan. Bayaran dipersetujui antara anda dan mereka.',
-    '适合已注册的治疗师、心理师和特教老师。家庭先提出请求，由您决定是否接受。费用由您和家庭自行商定。',
-  ],
+  'For registered therapists, psychologists and special needs teachers. A family asks you first and you decide. You agree on fees with them yourself.':
+    [
+      'Untuk ahli terapi, ahli psikologi dan guru pendidikan khas berdaftar. Keluarga bertanya dahulu dan anda membuat keputusan. Bayaran dipersetujui antara anda dan mereka.',
+      '适合已注册的治疗师、心理师和特教老师。家庭先提出请求，由您决定是否接受。费用由您和家庭自行商定。',
+    ],
   'Your name': ['Nama anda', '您的姓名'],
   'Your profession': ['Profesion anda', '您的职业'],
   'Speech and language therapist': ['Ahli terapi pertuturan dan bahasa', '言语治疗师'],
   'How you help': ['Cara anda membantu', '您提供的帮助'],
   'Languages you work in': ['Bahasa yang anda gunakan', '您使用的语言'],
   'About you': ['Tentang anda', '关于您'],
-  'Who you work with and what a first chat with you is like.': ['Siapa yang anda bantu dan bagaimana perbualan pertama dengan anda.', '您服务的对象，以及第一次和您聊天会是怎样的。'],
+  'Who you work with and what a first chat with you is like.': [
+    'Siapa yang anda bantu dan bagaimana perbualan pertama dengan anda.',
+    '您服务的对象，以及第一次和您聊天会是怎样的。',
+  ],
   'Registered with': ['Berdaftar dengan', '注册机构'],
   'Registration number': ['Nombor pendaftaran', '注册号码'],
-  'Families can see it, so they can check it too.': ['Keluarga boleh melihatnya supaya mereka juga boleh menyemak.', '家庭能看到，也可以自己核实。'],
+  'Families can see it, so they can check it too.': [
+    'Keluarga boleh melihatnya supaya mereka juga boleh menyemak.',
+    '家庭能看到，也可以自己核实。',
+  ],
   'I can take new families': ['Saya boleh menerima keluarga baharu', '我可以接收新的家庭'],
-  'Switch it off when you are full. Your chats go on.': ['Matikan apabila anda sudah penuh. Perbualan anda diteruskan.', '名额满了就关闭，已有的聊天不受影响。'],
+  'Switch it off when you are full. Your chats go on.': [
+    'Matikan apabila anda sudah penuh. Perbualan anda diteruskan.',
+    '名额满了就关闭，已有的聊天不受影响。',
+  ],
   'Send to be checked': ['Hantar untuk disemak', '提交核实'],
 });

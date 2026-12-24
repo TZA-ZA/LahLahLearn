@@ -9,7 +9,7 @@
   --sccloud: #fff;
   --sccloudo: 0.95;
 }
-html[data-theme="dark"] {
+html[data-theme='dark'] {
   --scsky: linear-gradient(180deg, #0f1540 0, #1b2358 55%, #26346a 100%);
   --schill1: #2a5a45;
   --schill2: #22493a;
@@ -20,7 +20,7 @@ html[data-theme="dark"] {
   --sccloudo: 0.14;
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) {
+  html:not([data-theme='light']) {
     --scsky: linear-gradient(180deg, #0f1540 0, #1b2358 55%, #26346a 100%);
     --schill1: #2a5a45;
     --schill2: #22493a;
@@ -40,33 +40,33 @@ html[data-theme="dark"] {
   overflow: hidden;
   background: var(--scsky);
 }
-html[data-style="sunmoon"] body.scene #scenefx {
+html[data-style='sunmoon'] body.scene #scenefx {
   display: block;
 }
-html[data-style="sunmoon"] body.scene #bgfx {
+html[data-style='sunmoon'] body.scene #bgfx {
   display: none;
 }
-html[data-style="sunmoon"] body.scene .dsky-orb:not(.sc-orb) {
+html[data-style='sunmoon'] body.scene .dsky-orb:not(.sc-orb) {
   display: none;
 }
-html[data-style="sunmoon"] body.scene .dsky {
+html[data-style='sunmoon'] body.scene .dsky {
   background: rgba(255, 255, 255, 0.3);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
-html[data-style="sunmoon"][data-theme="dark"] body.scene .dsky {
+html[data-style='sunmoon'][data-theme='dark'] body.scene .dsky {
   background: rgba(24, 18, 70, 0.38);
 }
 @media (prefers-color-scheme: dark) {
-  html[data-style="sunmoon"]:not([data-theme="light"]) body.scene .dsky {
+  html[data-style='sunmoon']:not([data-theme='light']) body.scene .dsky {
     background: rgba(24, 18, 70, 0.38);
   }
 }
-html[data-style="sunmoon"] body.scene .foot {
+html[data-style='sunmoon'] body.scene .foot {
   border-top: 0;
   padding-top: 14px;
 }
-html[data-style="sunmoon"] body.scene .foot > .wrap:not(.ft) {
+html[data-style='sunmoon'] body.scene .foot > .wrap:not(.ft) {
   width: fit-content;
   max-width: calc(100% - 24px);
   padding: 8px 18px;
@@ -76,11 +76,11 @@ html[data-style="sunmoon"] body.scene .foot > .wrap:not(.ft) {
   backdrop-filter: blur(8px);
   color: var(--ink);
 }
-html[data-style="sunmoon"] body.scene .foot {
+html[data-style='sunmoon'] body.scene .foot {
   padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
 }
-html[data-style="sunmoon"] body.scene .dsky-sky,
-html[data-style="sunmoon"] body.scene .dsky-hill {
+html[data-style='sunmoon'] body.scene .dsky-sky,
+html[data-style='sunmoon'] body.scene .dsky-hill {
   display: none;
 }
 .sc-orb {
@@ -121,7 +121,7 @@ html[data-style="sunmoon"] body.scene .dsky-hill {
 }
 .sc-cl::before,
 .sc-cl::after {
-  content: "";
+  content: '';
   position: absolute;
   background: inherit;
   border-radius: 50%;
@@ -196,7 +196,7 @@ body:not(.noanim) .sc-cl.c {
   background: linear-gradient(var(--scgrass), var(--scgrass2));
 }
 .sc-grass::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -207,7 +207,7 @@ body:not(.noanim) .sc-cl.c {
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/11px 100%;
 }
 .sc-grass::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background:
@@ -239,7 +239,7 @@ body:not(.noanim) .sc-cl.c {
   right: calc(2vw / var(--z, 1));
   width: 58px;
 }
-html[data-theme="dark"] .sc-an {
+html[data-theme='dark'] .sc-an {
   filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35)) brightness(0.92);
 }
 @media (max-width: 760px) {

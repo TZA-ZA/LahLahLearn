@@ -70,7 +70,9 @@
   min-height: 116px;
   padding: 14px 16px 16px;
   border-radius: 10px 10px 22px 22px;
-  background: linear-gradient(#a65a34, #a65a34) bottom / 100% 12px no-repeat, #c97d50;
+  background:
+    linear-gradient(#a65a34, #a65a34) bottom / 100% 12px no-repeat,
+    #c97d50;
   box-shadow: inset 0 9px 0 -2px rgb(0 0 0 / 14%);
 }
 .off-in i {

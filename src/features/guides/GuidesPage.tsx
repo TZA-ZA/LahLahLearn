@@ -46,7 +46,8 @@ function GuidesPage({ arg }: { arg: string }) {
     setOpen(id);
     history.replaceState(null, '', '#guides-' + id);
     // on a phone the text is below the list
-    if (matchMedia('(max-width: 900px)').matches) requestAnimationFrame(() => detail.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    if (matchMedia('(max-width: 900px)').matches)
+      requestAnimationFrame(() => detail.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
   useEffect(() => store.set('ll.guide', where), [where]);
   const list = found?.s ?? SITUATIONS;
@@ -54,7 +55,12 @@ function GuidesPage({ arg }: { arg: string }) {
   return (
     <>
       <div className="gu-top">
-        <Tabs<Where> label={t('Where are you?')} value={where} onChange={setWhere} options={PLACES.map(p => ({ id: p.id, label: t(p.name), icon: p.icon }))} />
+        <Tabs<Where>
+          label={t('Where are you?')}
+          value={where}
+          onChange={setWhere}
+          options={PLACES.map(p => ({ id: p.id, label: t(p.name), icon: p.icon }))}
+        />
         <label className="gd-find">
           <Icon name="search" size={18} />
           <span className="fx-sr">{t('Search the guides')}</span>
@@ -159,7 +165,9 @@ function GuidesPage({ arg }: { arg: string }) {
         </div>
       </div>
       <p className="fx-small gd-note">
-        {t('These guides are general. Someone who knows your child, like a therapist or a doctor, comes first. In danger, call the emergency number: 999 in Malaysia.')}
+        {t(
+          'These guides are general. Someone who knows your child, like a therapist or a doctor, comes first. In danger, call the emergency number: 999 in Malaysia.',
+        )}
       </p>
     </>
   );
@@ -191,5 +199,10 @@ function Foot({ from, children, onPrint }: { from: readonly string[]; children?:
 }
 
 export function open(arg: string): void {
-  openGrown('guides', t('Guides'), t('What to do when it happens, for home, the classroom and everyone else at school.'), <GuidesPage arg={arg} />);
+  openGrown(
+    'guides',
+    t('Guides'),
+    t('What to do when it happens, for home, the classroom and everyone else at school.'),
+    <GuidesPage arg={arg} />,
+  );
 }

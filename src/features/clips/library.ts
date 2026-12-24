@@ -157,7 +157,7 @@ const FACES: Omit<Extract<Clip, { k: 'face' }>, 'k'>[] = [
 const COUNTS = ['🍎', '🐟', '🦋', '🎈', '🚗', '🌸', '🐞', '🍪'];
 
 const SIGNS = [...signIds('words'), ...signIds('feel')];
-const take = <T,>(r: () => number, a: readonly T[]): T => a[Math.floor(r() * a.length)]!;
+const take = <T>(r: () => number, a: readonly T[]): T => a[Math.floor(r() * a.length)]!;
 export const SET = 6;
 
 /** Six clips for this day and this round: always a mix, never the same six two days running. */

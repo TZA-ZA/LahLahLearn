@@ -16,6 +16,7 @@ import {
   updSort,
 } from './play.js';
 import { TAU, rand } from '../core/helpers.js';
+import { startFar } from '../far/games';
 import { MODE } from '../core/play-styles.js';
 import { diff } from '../core/save.js';
 import { PL } from '../player/player.js';
@@ -23,7 +24,7 @@ import { babyMesh, coinMesh } from '../scene/collectibles.js';
 import { STAR_GEO, T, W, add, basic, canvasTex, glowTex, rr, scene, shadowed, sprite, std } from '../three/core.js';
 import { say } from '../ui/messages.js';
 import { jcard } from '../ui/stop-card.js';
-import { Y_W, ZONES, terrainH } from '../world/zones.js';
+import { MOON, Y_W, ZONES, terrainH } from '../world/zones.js';
 
 export function startChallenge(st) {
   const [cx, cz] = st.pos,
@@ -48,13 +49,23 @@ export function startChallenge(st) {
       av.push(p);
       const m = keep(coinMesh());
       m.scale.setScalar(1.25);
-      const y = water ? Y_W + 0.55 : k % 4 === 3 ? 1.9 : 1;
+      /* on the moon a jump goes much higher, so some coins hang high up */
+      const moon = st.zone === MOON,
+        y = water ? Y_W + 0.55 : moon ? [1, 2.7, 3.9][k % 3] : k % 4 === 3 ? 1.9 : 1;
       m.position.set(p[0], y, p[1]);
       c.items.push({ m, x: p[0], y, z: p[1], on: true });
     }
     c.upd = updGrab;
     c.rate = () => byTime(c, 24, 45);
-    say(water ? 'Swim and grab the coins!' : 'Grab all the coins! Some need a jump!', 3200, true);
+    say(
+      water
+        ? 'Swim and grab the coins!'
+        : st.zone === MOON
+          ? 'Jump high! You are light on the moon.'
+          : 'Grab all the coins! Some need a jump!',
+      3200,
+      true,
+    );
   }
   if (st.t === 'balloons') {
     c.need = NI(8);
@@ -94,13 +105,15 @@ export function startChallenge(st) {
           ? ['#5a4a48', '#6a5a50', '#5a4a48', '#6a5a50', '#5a4a48']
           : st.zone === 4
             ? ['#ff5c8a', '#ffd84d', '#7bd389', '#6ec6ff', '#c792ea']
-            : ['#ef5350', '#ff8a65', '#ba68c8', '#ef5350', '#ffb74d'];
+            : st.zone === 9
+              ? ['#4fa958', '#6cc267', '#439b50', '#7fcf6f', '#5cb562']
+              : ['#ef5350', '#ff8a65', '#ba68c8', '#ef5350', '#ffb74d'];
     pl.forEach(([x, z, top], k) => {
       const g = keep(new T.Group());
       g.position.set(x, 0, z);
       add(
         new T.CylinderGeometry(0.4, 0.55, top, 12),
-        std(st.zone === 6 ? '#3a302e' : st.zone === 5 ? '#e8f6ff' : '#fff3e0'),
+        std(st.zone === 6 ? '#3a302e' : st.zone === 5 ? '#e8f6ff' : st.zone === 9 ? '#8a6a4a' : '#fff3e0'),
         0,
         top / 2,
         0,
@@ -217,7 +230,9 @@ export function startChallenge(st) {
           : 'Walk to each flag, one by one.'
         : water
           ? 'Swim through the rings! Beat the turtle!'
-          : 'Race to every flag! Can you beat the crab?',
+          : st.zone === 10
+            ? 'Race to every flag! Can you beat the camel?'
+            : 'Race to every flag! Can you beat the crab?',
       3600,
       true,
     );
@@ -373,6 +388,7 @@ export function startChallenge(st) {
   if (st.t === 'sled') {
     startSled(c);
   }
+  startFar(c, keep);
   chud();
   jcard(true);
 }

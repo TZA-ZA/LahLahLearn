@@ -4,6 +4,7 @@ import { T, W, add, basic, canvasTex, shadowed, std } from '../three/core.js';
 import { Y_W, terrainH } from '../world/zones.js';
 
 /* ================= action games in the 3D world ================= */
+/** the game that is being played now @type {any} */
 export let CH = null;
 
 export const NI = n => Math.max(3, Math.round(n * MODE().items));

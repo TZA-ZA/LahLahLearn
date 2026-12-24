@@ -6,6 +6,7 @@ import { buildAurora, buildBalloons, buildBirds, buildFlies, buildRain, buildRay
 import { buildButterflies } from './butterflies.js';
 import { buildGrass, grassClear, grassOn } from './grass.js';
 import { flowers } from './plants.js';
+import { farMagic } from '../far/sky';
 import { W, renderer, scene, sunL, waterMat } from '../three/core.js';
 
 /* ================= World Magic: the world gets richer as the journey goes on ================= */
@@ -19,6 +20,10 @@ export const MAGIC = [
   ['Rain and rainbows!', '🌈', 'Rain showers and rainbows'],
   ['Balloons and sky lights!', '🎈', 'Hot-air balloons and northern lights'],
   ['Super sparkle world!', '✨', 'Sparkles everywhere and sharper shadows'],
+  ['Kites in the sky!', '🪁', 'Moon kites over every island'],
+  ['Lanterns on the water!', '🏮', 'Little lantern boats that glow at night'],
+  ['Planets at night!', '🪐', 'Big planets in the night sky'],
+  ['The comet is here!', '☄️', 'A comet that crosses the sky'],
 ];
 
 export const GFX = () => {
@@ -52,8 +57,10 @@ export function applyMagic() {
       [6, 25],
       [7, 25],
       [4, 14],
+      [8, 34],
+      [9, 22],
     ]);
-    buildButterflies(14);
+    buildButterflies(18);
   }
   if (m >= 2 && !FX.birds) buildBirds();
   if (m >= 2 && !FX.flies) buildFlies();
@@ -72,6 +79,7 @@ export function applyMagic() {
   if (m >= 7 && !FX.balloons) buildBalloons();
   if (m >= 7 && !FX.aurora) buildAurora();
   if (m >= 8 && !FX.sparkle) buildSparkle();
+  farMagic(m);
   setQuality();
 }
 

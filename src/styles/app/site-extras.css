@@ -67,7 +67,7 @@ body::-webkit-scrollbar {
   display: block;
 }
 .msb::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 50%;
   top: 0;
@@ -177,7 +177,7 @@ body::-webkit-scrollbar {
   color: var(--on-brand);
 }
 .dock.mac .dk.on::after {
-  content: "";
+  content: '';
   position: absolute;
   bottom: -7px;
   left: 50%;

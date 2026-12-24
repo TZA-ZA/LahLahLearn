@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { init as language } from '../src/journey/core/language.js';
 import { init as helpers } from '../src/journey/core/helpers.js';
-import { CASTLE_POS, NZ, TRANS, ZONES } from '../src/journey/world/zones.js';
+import { CASTLE, CASTLE_POS, MOON, NZ, ROCKET_POS, TRANS, ZONES } from '../src/journey/world/zones.js';
 import { N_STOPS, PLAN, STOPS, init as stops } from '../src/journey/world/stops-plan.js';
 
 describe('the plan of the 3D Journey', () => {
@@ -31,8 +31,19 @@ describe('the plan of the 3D Journey', () => {
       expect(Math.hypot(t.A[0]! - from.c[0]!, t.A[1]! - from.c[1]!)).toBeCloseTo(from.r - 1.5, 3);
       expect(Math.hypot(t.B[0]! - to.c[0]!, t.B[1]! - to.c[1]!)).toBeCloseTo(to.r - 1.5, 3);
     });
-    const last = ZONES[NZ - 1]!;
-    expect(Math.hypot(CASTLE_POS[0]! - last.c[0]!, CASTLE_POS[1]! - last.c[1]!)).toBeLessThan(last.r);
+  });
+
+  it('ends each chapter in front of its landmark', () => {
+    expect(MOON).toBe(NZ - 1);
+    for (const [zone, at] of [
+      [CASTLE, CASTLE_POS],
+      [MOON, ROCKET_POS],
+    ] as const) {
+      const isle = ZONES[zone]!,
+        stop = STOPS[zone * 5 + 4] as { pos: number[] };
+      expect(Math.hypot(at[0]! - isle.c[0]!, at[1]! - isle.c[1]!)).toBeLessThan(isle.r);
+      expect(Math.hypot(at[0]! - stop.pos[0]!, at[1]! - stop.pos[1]!)).toBeCloseTo(8.5, 3);
+    }
   });
 
   it('keeps stops apart, so two signs never stand in the same place', () => {

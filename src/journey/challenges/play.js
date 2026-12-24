@@ -56,8 +56,9 @@ export function chud() {
   if (st.t === 'moles') main = `<span class="e">${P('🐹')}</span>${c.got} bopped`;
   if (st.t === 'sort') main = pr(P('🧺'), c.got, c.need);
   if (st.t === 'music')
-    main = `<span class="e">${I('note')}</span>${c.phase === 'demo' ? 'Listen…' : 'Your turn!'} ${c.round + 1}/${c.need}`;
+    main = `<span class="e">${I('note')}</span>${c.phase === 'demo' ? 'Listen…' : 'Your turn!'} ${Math.min(c.round + 1, c.need)}/${c.need}`;
   if (st.t === 'sled') main = `<span class="e">${I('coin')}</span>${c.got} · lap ${Math.min(c.lap + 1, 2)}/2`;
+  if (c.hud) main = c.hud();
   const key = main + t + c.easy;
   if (h.dataset.k === key) return;
   h.dataset.k = key;
@@ -72,7 +73,7 @@ export function updChallenge(dt) {
   if (!c || c.ended) return;
   c.t += dt;
   c.upd(c, dt);
-  if (!c.ended && c.t > (c.st.t === 'lantern' || c.st.t === 'eggs' ? 150 : 70) && !c.easy && c.st.t !== 'sled' && c.st.t !== 'music')
+  if (!c.ended && c.t > (c.st.t === 'lantern' || c.st.t === 'eggs' ? 150 : 70) && !c.easy && !['sled', 'music', 'rocket'].includes(c.st.t))
     c.easy = true;
   chud();
 }
@@ -434,6 +435,8 @@ export function newMusicRound(c) {
   c.demoI = 0;
 }
 
+const padUnder = (c, P) => c.pads.findIndex(p => Math.hypot(p.x - P.x, p.z - P.z) < 1.05 && P.y < 0.6);
+
 export function updMusic(c, dt) {
   const P = PL;
   c.pads.forEach(p => {
@@ -452,15 +455,14 @@ export function updMusic(c, dt) {
     }
     if (c.demoI >= c.seq.length && c.demoT > c.seq.length * 0.75 + 0.2) {
       c.phase = 'play';
-      c.onPad = -1;
+      /* still standing on the last stone? That is not a new step, unless it happens to be the right one */
+      const under = padUnder(c, P);
+      c.onPad = under === c.seq[0] ? -1 : under;
       say('Your turn!', 1500);
     }
     return;
   }
-  let on = -1;
-  c.pads.forEach((p, k) => {
-    if (Math.hypot(p.x - P.x, p.z - P.z) < 1.05 && P.y < 0.6) on = k;
-  });
+  const on = padUnder(c, P);
   if (on !== c.onPad) {
     c.onPad = on;
     if (on >= 0) {
@@ -583,6 +585,10 @@ export function startSled(c) {
 
 export function runnerSteer(d) {
   if (!CH || !CH.runner || !d) return;
+  if (CH.steer) {
+    CH.steer(d);
+    return;
+  }
   CH.lane = clamp(CH.lane + d, -1, 1);
   sfx(MODE().calmGames ? 'tick' : 'whoosh');
 }

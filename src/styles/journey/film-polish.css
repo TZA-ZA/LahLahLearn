@@ -243,8 +243,8 @@
   background: none !important;
   border-radius: 50%;
   font:
-    700 36px/1 "Barlow",
-    "Segoe UI",
+    700 36px/1 'Barlow',
+    'Segoe UI',
     system-ui,
     sans-serif !important;
   color: #fff !important;
@@ -284,8 +284,8 @@
 .sp2 .sp2-d b {
   position: static !important;
   font:
-    600 21px/1 "Barlow",
-    "Segoe UI",
+    600 21px/1 'Barlow',
+    'Segoe UI',
     system-ui,
     sans-serif !important;
   font-variant-numeric: tabular-nums;

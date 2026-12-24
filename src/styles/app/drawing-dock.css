@@ -97,8 +97,8 @@
   background: var(--surf2);
   color: var(--ink);
 }
-.td-b[aria-pressed="true"],
-.td-b[aria-pressed="true"]:hover {
+.td-b[aria-pressed='true'],
+.td-b[aria-pressed='true']:hover {
   color: var(--on-brand);
   background: none;
 }

@@ -24,7 +24,7 @@ body.has-sidx .msb {
   align-items: flex-end;
 }
 .sidx-tr::before {
-  content: "";
+  content: '';
   position: absolute;
   right: 3px;
   top: 0;

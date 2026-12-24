@@ -655,7 +655,7 @@ body.calming .guidepop {
   position: relative;
 }
 .pgl-steps::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 16.6%;
   right: 16.6%;
@@ -849,7 +849,7 @@ body.calming .guidepop {
   border: 1px dashed var(--line);
 }
 #grst .gr-chars.rigon,
-#grst[class*="mv-"] .gr-chars.rigon {
+#grst[class*='mv-'] .gr-chars.rigon {
   animation: none !important;
   transform: none !important;
 }
@@ -987,7 +987,7 @@ body:not(.noanim) .gr-chars:not(.gin) {
   display: block;
 }
 .gr-seg i::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   width: var(--w, 0);
@@ -1560,7 +1560,7 @@ body.calming .combo-pop {
   padding: 10px 0;
 }
 .gr-tl li:not(:last-child)::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 17px;
   top: calc(50% + 18px);
@@ -1842,7 +1842,7 @@ body.calming .combo-pop {
   min-height: 40px;
 }
 .dr-b.on,
-.dr-b[aria-pressed="true"] {
+.dr-b[aria-pressed='true'] {
   background: var(--brand);
   color: var(--on, #fff);
 }

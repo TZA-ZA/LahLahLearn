@@ -35,7 +35,7 @@
   .foot .sp {
     display: none;
   }
-  main:has(#foot:not([style*="none"])) #page {
+  main:has(#foot:not([style*='none'])) #page {
     padding-bottom: 12px;
   }
 }
@@ -68,7 +68,7 @@
   font: 700 0.95rem var(--f-d);
   cursor: pointer;
 }
-.lv-sw button[aria-checked="true"] {
+.lv-sw button[aria-checked='true'] {
   background: var(--brand);
   color: #fff;
 }
@@ -308,7 +308,7 @@ body.noanim .lv-s * {
   cursor: pointer;
   flex: none;
 }
-.snd-tg[aria-pressed="false"] {
+.snd-tg[aria-pressed='false'] {
   color: var(--muted);
   background: color-mix(in srgb, var(--coral) 14%, var(--surf));
 }
@@ -373,7 +373,7 @@ body.noanim .lv-s * {
   color: var(--muted);
   cursor: pointer;
 }
-.px-aitg button[aria-pressed="true"] {
+.px-aitg button[aria-pressed='true'] {
   background: var(--brand);
   color: #fff;
 }

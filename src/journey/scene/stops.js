@@ -5,7 +5,7 @@ import { woodMat } from './path.js';
 import { EMOJI_FONT, T, W, add, basic, camera, canvasTex, rr, scene, shadowed, starPath, std } from '../three/core.js';
 import { collider, reserve } from '../three/paths.js';
 import { STOPS } from '../world/stops-plan.js';
-import { NZ, START, TRANS, ZONES, terrainH } from '../world/zones.js';
+import { CASTLE, NZ, START, TRANS, ZONES, terrainH } from '../world/zones.js';
 
 /* ================= stops ================= */
 export function drawStopSign(i) {
@@ -67,7 +67,7 @@ export function drawStopSign(i) {
   x.stroke();
   x.fillStyle = '#fff';
   x.font = `800 ${i >= 9 ? 32 : 38}px Fredoka,OpenMojiColor,system-ui,sans-serif`;
-  x.fillText(st.last && st.zone === NZ - 1 ? '★' : String(i + 1), 46, 49);
+  x.fillText(st.last && (st.zone === CASTLE || st.zone === NZ - 1) ? '★' : String(i + 1), 46, 49);
   s.tex.needsUpdate = true;
   s.ring.material.color.set(done ? '#ffc21a' : nx ? '#ffffff' : '#b9c2bd');
 }
@@ -119,7 +119,7 @@ export function buildStops() {
       c.font = `800 ${i >= 9 ? 56 : 70}px Fredoka,OpenMojiColor,system-ui,sans-serif`;
       c.textAlign = 'center';
       c.textBaseline = 'middle';
-      c.fillText(st.last && st.zone === NZ - 1 ? '★' : String(i + 1), 64, 70);
+      c.fillText(st.last && (st.zone === CASTLE || st.zone === NZ - 1) ? '★' : String(i + 1), 64, 70);
     });
     const disk = add(new T.CircleGeometry(1.1, 40), basic(0xffffff, { map: nt, transparent: true }), 0, top + 0.02, 0, g);
     disk.rotation.x = -Math.PI / 2;
@@ -133,7 +133,7 @@ export function buildStops() {
     shadowed(g, true, true);
     W.stops.push({ g, ring, sign: sg, tex, ph: Math.random() * 6 });
     W.plats.push({ x, z, r: st.raft ? 2.4 : 2.3, top, kind: st.raft ? 'raft' : 'stone' });
-    reserve(x, z, st.t === 'sled' ? 14.5 : 5.4);
+    reserve(x, z, st.t === 'sled' ? 14.5 : st.t === 'plant' ? 9.5 : 5.4);
     drawStopSign(i);
   });
   const bt = canvasTex(16, 128, x => {
@@ -184,7 +184,7 @@ function signBoard(x, z, ang, text, icon) {
     c.textAlign = 'left';
     c.fillText(text, 128, 96);
   });
-  const b = add(new T.BoxGeometry(3.6, 1.2, 0.16), [wm, wm, wm, wm, basic(0xffffff, { map: tx }), wm], 0, 2.3, 0, g);
+  const b = add(new T.BoxGeometry(3.6, 1.2, 0.16), [wm, wm, wm, wm, basic(0xffffff, { map: tx }), wm], 0, 2.3, 0.18, g);
   b.castShadow = true;
   collider(x, z, 0.4);
   reserve(x, z, 1.4);

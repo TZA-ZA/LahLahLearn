@@ -8,7 +8,19 @@ import { niceDay, Sure } from './bits';
 import type { Api, Klass } from './types';
 
 /** Writing to families, and seeing how many have read it. Without a class the notice goes to the whole school. */
-export function Notices({ api, school, klass, by, families }: { api: Api; school: string; klass: Klass | null; by: string; families: number | null }) {
+export function Notices({
+  api,
+  school,
+  klass,
+  by,
+  families,
+}: {
+  api: Api;
+  school: string;
+  klass: Klass | null;
+  by: string;
+  families: number | null;
+}) {
   const { data, err, again } = useLoad(() => api.notices(school, klass?.id ?? null), 'notices' + school + (klass?.id ?? ''));
   const [f, setF] = useState({ title: '', body: '' });
   const [wrong, setWrong] = useState('');
@@ -31,7 +43,11 @@ export function Notices({ api, school, klass, by, families }: { api: Api; school
                 <small>
                   {n.by_name}
                   {klass && !n.class_id && ' · ' + t('To the whole school')}
-                  {(n.mine || !klass) && ' · ' + (families ? t('Read by {n} of {all} families', { n: Math.min(n.reads, families), all: families }) : t('Read by {n}', { n: n.reads }))}
+                  {(n.mine || !klass) &&
+                    ' · ' +
+                      (families
+                        ? t('Read by {n} of {all} families', { n: Math.min(n.reads, families), all: families })
+                        : t('Read by {n}', { n: n.reads }))}
                 </small>
                 {n.mine && (
                   <Sure
@@ -75,7 +91,9 @@ export function Notices({ api, school, klass, by, families }: { api: Api; school
         <label className="fx-field">
           {t('Message')}
           <textarea rows={6} maxLength={2000} value={f.body} onChange={e => setF({ ...f, body: e.target.value })} />
-          <small>{t('Say early what will be different: a trip, a loud day, a new face. It gives families time to prepare their child.')}</small>
+          <small>
+            {t('Say early what will be different: a trip, a loud day, a new face. It gives families time to prepare their child.')}
+          </small>
         </label>
         {wrong && (
           <p className="fx-err" role="alert">

@@ -58,7 +58,7 @@ function pageMyworld() {
     [
       'journey',
       '3D Journey',
-      'Travel across 8 islands: drive, row a boat, swim and dive, with learning games at 40 stops.',
+      'Travel across 12 islands: drive, row a boat, swim, dive and fly a rocket, with learning games at 60 stops.',
       `<img src="assets/img/journey.webp" alt="" loading="lazy" width="960" height="497">`,
       '#2f7fc4',
     ],

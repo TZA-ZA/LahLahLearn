@@ -21,20 +21,27 @@ addWords({
     'Pusat kesihatan mental komuniti Kementerian Kesihatan. Tanya apa yang mereka tawarkan untuk anak dan ibu bapa.',
     '卫生部的社区心理健康中心。请询问他们为孩子和家长提供什么服务。',
   ],
-  'A government hospital with specialist doctors. Ask for the children’s clinic (paediatrics). They can check your child and send you on to therapy.': [
-    'Hospital kerajaan dengan doktor pakar. Minta klinik kanak-kanak (pediatrik). Mereka boleh memeriksa anak anda dan merujuk anda ke terapi.',
-    '有专科医生的政府医院。请询问儿科门诊，他们可以检查孩子，并转介到合适的治疗。',
-  ],
+  'A government hospital with specialist doctors. Ask for the children’s clinic (paediatrics). They can check your child and send you on to therapy.':
+    [
+      'Hospital kerajaan dengan doktor pakar. Minta klinik kanak-kanak (pediatrik). Mereka boleh memeriksa anak anda dan merujuk anda ke terapi.',
+      '有专科医生的政府医院。请询问儿科门诊，他们可以检查孩子，并转介到合适的治疗。',
+    ],
   'A teaching hospital. Ask for the children’s clinic (paediatrics). They can check your child and send you on to therapy.': [
     'Hospital pengajar. Minta klinik kanak-kanak (pediatrik). Mereka boleh memeriksa anak anda dan merujuk anda ke terapi.',
     '教学医院。请询问儿科门诊，他们可以检查孩子，并转介到合适的治疗。',
   ],
-  'A hospital for women and children. Ask for the children’s clinic (paediatrics).': ['Hospital untuk wanita dan kanak-kanak. Minta klinik kanak-kanak (pediatrik).', '妇女儿童医院。请询问儿科门诊。'],
+  'A hospital for women and children. Ask for the children’s clinic (paediatrics).': [
+    'Hospital untuk wanita dan kanak-kanak. Minta klinik kanak-kanak (pediatrik).',
+    '妇女儿童医院。请询问儿科门诊。',
+  ],
   'A district hospital without specialists. They can see your child first and send you to a bigger one.': [
     'Hospital daerah tanpa pakar. Mereka boleh memeriksa anak anda dahulu dan merujuk anda ke hospital yang lebih besar.',
     '没有专科医生的县医院。可以先看孩子，再转介到更大的医院。',
   ],
-  'A hospital for mental health. Ask what they offer for children and teenagers.': ['Hospital kesihatan mental. Tanya apa yang mereka tawarkan untuk kanak-kanak dan remaja.', '精神健康医院。请询问为儿童和青少年提供的服务。'],
+  'A hospital for mental health. Ask what they offer for children and teenagers.': [
+    'Hospital kesihatan mental. Tanya apa yang mereka tawarkan untuk kanak-kanak dan remaja.',
+    '精神健康医院。请询问为儿童和青少年提供的服务。',
+  ],
   'A rehabilitation hospital with physiotherapy and occupational therapy. Ask from which age they see children.': [
     'Hospital rehabilitasi dengan fisioterapi dan terapi cara kerja. Tanya dari umur berapa mereka menerima kanak-kanak.',
     '康复医院，提供物理治疗和职能治疗。请询问几岁以上的孩子可以看诊。',
@@ -82,29 +89,37 @@ addWords({
   'under 1 km': ['bawah 1 km', '1 公里内'],
   'about {n} km': ['kira-kira {n} km', '约 {n} 公里'],
   'Our own list covers Malaysia so far.': ['Senarai kami setakat ini meliputi Malaysia.', '我们的名单目前只包括马来西亚。'],
-  'For where you are, look on the live map below.': ['Untuk kawasan anda, cari pada peta langsung di bawah.', '您所在的地区，请用下面的实时地图查找。'],
+  'For where you are, look on the live map below.': [
+    'Untuk kawasan anda, cari pada peta langsung di bawah.',
+    '您所在的地区，请用下面的实时地图查找。',
+  ],
   'Nothing fits all of that': ['Tiada yang memenuhi semua itu', '没有符合全部条件的地点'],
   'Try a longer distance or another kind of help.': ['Cuba jarak lebih jauh atau jenis bantuan lain.', '试试更远的距离或其他帮助类型。'],
   'Show more': ['Tunjuk lagi', '显示更多'],
   Looking: ['Mencari', '查找中'],
   'Look for more on the live map': ['Cari lagi pada peta langsung', '在实时地图上查找更多'],
-  'This asks OpenStreetMap for therapy places within 12 km. It gets your rough position and nothing else. We have not checked what it finds.': [
-    'Ini bertanya kepada OpenStreetMap tentang tempat terapi dalam 12 km. Ia hanya mendapat kedudukan kasar anda. Kami belum menyemak hasilnya.',
-    '这会向 OpenStreetMap 查询 12 公里内的治疗机构。它只会得到您的大概位置。查到的结果我们没有核实。',
-  ],
+  'This asks OpenStreetMap for therapy places within 12 km. It gets your rough position and nothing else. We have not checked what it finds.':
+    [
+      'Ini bertanya kepada OpenStreetMap tentang tempat terapi dalam 12 km. Ia hanya mendapat kedudukan kasar anda. Kami belum menyemak hasilnya.',
+      '这会向 OpenStreetMap 查询 12 公里内的治疗机构。它只会得到您的大概位置。查到的结果我们没有核实。',
+    ],
   '{n} more places found': ['{n} lagi tempat dijumpai', '又找到 {n} 个地点'],
   'The live map has nothing more here.': ['Peta langsung tiada tempat lain di sini.', '实时地图在这里没有更多结果。'],
-  'The live map is busy. Please try again in a minute.': ['Peta langsung sedang sibuk. Sila cuba sebentar lagi.', '实时地图正忙，请过一分钟再试。'],
+  'The live map is busy. Please try again in a minute.': [
+    'Peta langsung sedang sibuk. Sila cuba sebentar lagi.',
+    '实时地图正忙，请过一分钟再试。',
+  ],
   'Prefer to write first?': ['Lebih suka menulis dahulu?', '想先用文字聊聊？'],
   'In Messages you can invite your own therapist or ask one who works online.': [
     'Dalam Mesej, anda boleh menjemput ahli terapi sendiri atau bertanya kepada yang bekerja dalam talian.',
     '在“消息”里，您可以邀请自己的治疗师，或询问在线的治疗师。',
   ],
   'Therapists online': ['Ahli terapi dalam talian', '在线治疗师'],
-  'Call before you go. Addresses and phone numbers come from the Ministry of Health’s open data and the pages named with each place, read on {day}. Where only the postcode is known, the distance says “about”. No place pays to be here.': [
-    'Telefon sebelum pergi. Alamat dan nombor telefon diambil daripada data terbuka Kementerian Kesihatan dan laman yang dinamakan pada setiap tempat, dibaca pada {day}. Jika hanya poskod diketahui, jarak ditulis “kira-kira”. Tiada tempat yang membayar untuk berada di sini.',
-    '去之前请先打电话。地址和电话来自卫生部的公开数据和每个地点注明的网页，读取于{day}。只知道邮政编码的地点，距离会写“约”。没有任何机构付费列在这里。',
-  ],
+  'Call before you go. Addresses and phone numbers come from the Ministry of Health’s open data and the pages named with each place, read on {day}. Where only the postcode is known, the distance says “about”. No place pays to be here.':
+    [
+      'Telefon sebelum pergi. Alamat dan nombor telefon diambil daripada data terbuka Kementerian Kesihatan dan laman yang dinamakan pada setiap tempat, dibaca pada {day}. Jika hanya poskod diketahui, jarak ditulis “kira-kira”. Tiada tempat yang membayar untuk berada di sini.',
+      '去之前请先打电话。地址和电话来自卫生部的公开数据和每个地点注明的网页，读取于{day}。只知道邮政编码的地点，距离会写“约”。没有任何机构付费列在这里。',
+    ],
   'Good questions for the phone': ['Soalan yang baik semasa menelefon', '打电话时可以问'],
   'Do you see children of this age?': ['Adakah anda menerima anak seumur ini?', '你们看这个年龄的孩子吗？'],
   'Do we need a letter from a doctor first?': ['Adakah kami perlu surat doktor dahulu?', '需要先有医生的转介信吗？'],
@@ -115,9 +130,18 @@ addWords({
   'Your town or postcode': ['Bandar atau poskod anda', '您的城镇或邮政编码'],
   'Near me': ['Dekat saya', '我附近'],
   'where you are': ['lokasi anda', '您的位置'],
-  'This device cannot tell where it is. Type your town.': ['Peranti ini tidak dapat mengesan lokasi. Taip bandar anda.', '这台设备无法定位，请输入城镇。'],
-  'Location is switched off for this site. Type your town or postcode.': ['Lokasi dimatikan untuk laman ini. Taip bandar atau poskod anda.', '本网站的定位已关闭，请输入城镇或邮政编码。'],
-  'Your position could not be found. Type your town or postcode.': ['Lokasi anda tidak ditemui. Taip bandar atau poskod anda.', '找不到您的位置，请输入城镇或邮政编码。'],
+  'This device cannot tell where it is. Type your town.': [
+    'Peranti ini tidak dapat mengesan lokasi. Taip bandar anda.',
+    '这台设备无法定位，请输入城镇。',
+  ],
+  'Location is switched off for this site. Type your town or postcode.': [
+    'Lokasi dimatikan untuk laman ini. Taip bandar atau poskod anda.',
+    '本网站的定位已关闭，请输入城镇或邮政编码。',
+  ],
+  'Your position could not be found. Type your town or postcode.': [
+    'Lokasi anda tidak ditemui. Taip bandar atau poskod anda.',
+    '找不到您的位置，请输入城镇或邮政编码。',
+  ],
   'Ask if they offer this: {help}': ['Tanya sama ada mereka menawarkan: {help}', '请询问是否提供：{help}'],
   Directions: ['Arah', '路线'],
   Email: ['E-mel', '电邮'],

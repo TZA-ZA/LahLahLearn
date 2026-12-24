@@ -78,10 +78,14 @@ export function Directory({ team, onBack, onChanged }: { team: api.Helper[]; onB
               </button>
             }
           >
-            {t('We check the registration of everyone before families can see them, and the first ones are still to come. Until then, a hospital or centre near you can help today.')}
+            {t(
+              'We check the registration of everyone before families can see them, and the first ones are still to come. Until then, a hospital or centre near you can help today.',
+            )}
           </Empty>
         )}
-        {all.length > 0 && !shown.length && <Empty title={t('Nobody fits that choice')}>{t('Try another language or kind of help.')}</Empty>}
+        {all.length > 0 && !shown.length && (
+          <Empty title={t('Nobody fits that choice')}>{t('Try another language or kind of help.')}</Empty>
+        )}
         <ul className="ct-people">
           {shown.map(p => {
             const asked = list.data!.asks.find(a => a.helper === p.id);
@@ -99,10 +103,16 @@ export function Directory({ team, onBack, onChanged }: { team: api.Helper[]; onB
                   </p>
                   {p.about && <p className="ct-about">{p.about}</p>}
                   <p className="fx-small">
-                    {p.services.map(serviceName).join(', ')}. {t('Speaks {languages}.', { languages: p.languages.map(l => t(SPEAKS.find(s => s.id === l)!.label)).join(', ') })}
+                    {p.services.map(serviceName).join(', ')}.{' '}
+                    {t('Speaks {languages}.', { languages: p.languages.map(l => t(SPEAKS.find(s => s.id === l)!.label)).join(', ') })}
                   </p>
                   <p className="fx-small">
-                    <Icon name="check" size={14} /> {t('Registration checked by our team on {day}: {body}, {no}', { day: new Date(p.checked_at).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' }), body: p.reg_body, no: p.reg_no })}
+                    <Icon name="check" size={14} />{' '}
+                    {t('Registration checked by our team on {day}: {body}, {no}', {
+                      day: new Date(p.checked_at).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' }),
+                      body: p.reg_body,
+                      no: p.reg_no,
+                    })}
                   </p>
                 </div>
                 {mine ? (
@@ -160,13 +170,23 @@ function AskDialog({ who, onClose, onDone }: { who: Therapist; onClose: () => vo
       >
         <label className="fx-field">
           {t('What is it about?')}
-          <textarea rows={4} maxLength={600} value={note} placeholder={t('My son is four and says about ten words.')} onChange={e => setNote(e.target.value)} data-autofocus />
+          <textarea
+            rows={4}
+            maxLength={600}
+            value={note}
+            placeholder={t('My son is four and says about ten words.')}
+            onChange={e => setNote(e.target.value)}
+            data-autofocus
+          />
         </label>
         <p className="fx-small">
-          {t('If {name} says yes, they join your Care Circle: they can read {child}’s progress and your shared notes, and you can write to each other. Talk about fees before you start. You can remove them at any time.', {
-            name: who.name,
-            child: firstName() || t('your child'),
-          })}
+          {t(
+            'If {name} says yes, they join your Care Circle: they can read {child}’s progress and your shared notes, and you can write to each other. Talk about fees before you start. You can remove them at any time.',
+            {
+              name: who.name,
+              child: firstName() || t('your child'),
+            },
+          )}
         </p>
         {err && (
           <p className="fx-err" role="alert">
@@ -221,7 +241,18 @@ export function Requests({ onYes }: { onYes: (thread: string) => Promise<void> }
   );
 }
 
-const BLANK: Omit<api.Listing, 'status'> = { name: '', title: '', services: [], languages: ['en'], country: 'MY', town: '', about: '', reg_body: '', reg_no: '', taking: true };
+const BLANK: Omit<api.Listing, 'status'> = {
+  name: '',
+  title: '',
+  services: [],
+  languages: ['en'],
+  country: 'MY',
+  town: '',
+  about: '',
+  reg_body: '',
+  reg_no: '',
+  taking: true,
+};
 
 export function Listing({ onBack }: { onBack: () => void }) {
   const mine = useLoad(async () => ({ listing: await api.listing() }), 'listing');
@@ -241,7 +272,13 @@ function Form({ first, status, onBack }: { first: Omit<api.Listing, 'status'>; s
     const list = f[k] as string[];
     setF({ ...f, [k]: list.includes(id) ? list.filter(x => x !== id) : [...list, id] });
   };
-  const ok = f.name.trim().length > 1 && f.title.trim().length > 1 && f.services.length && f.languages.length && f.reg_body.trim().length > 1 && f.reg_no.trim().length > 1;
+  const ok =
+    f.name.trim().length > 1 &&
+    f.title.trim().length > 1 &&
+    f.services.length &&
+    f.languages.length &&
+    f.reg_body.trim().length > 1 &&
+    f.reg_no.trim().length > 1;
   return (
     <>
       <button className="btn sm ghost fx-back" onClick={onBack}>
@@ -250,8 +287,18 @@ function Form({ first, status, onBack }: { first: Omit<api.Listing, 'status'>; s
       {now && (
         <div className="gu-example" role="status">
           <p>
-            <b>{now === 'checked' ? t('Families can find you.') : now === 'waiting' ? t('Our team is checking your registration.') : t('We could not confirm your registration.')}</b>{' '}
-            {now === 'waiting' ? t('We may write to you by email. Families see you after that.') : now === 'refused' ? t('Please check the number and send it again.') : ''}
+            <b>
+              {now === 'checked'
+                ? t('Families can find you.')
+                : now === 'waiting'
+                  ? t('Our team is checking your registration.')
+                  : t('We could not confirm your registration.')}
+            </b>{' '}
+            {now === 'waiting'
+              ? t('We may write to you by email. Families see you after that.')
+              : now === 'refused'
+                ? t('Please check the number and send it again.')
+                : ''}
           </p>
         </div>
       )}
@@ -262,7 +309,15 @@ function Form({ first, status, onBack }: { first: Omit<api.Listing, 'status'>; s
           setErr('');
           setBusy(true);
           try {
-            setNow(await api.saveListing({ ...f, name: f.name.trim(), title: f.title.trim(), reg_body: f.reg_body.trim(), reg_no: f.reg_no.trim() }));
+            setNow(
+              await api.saveListing({
+                ...f,
+                name: f.name.trim(),
+                title: f.title.trim(),
+                reg_body: f.reg_body.trim(),
+                reg_no: f.reg_no.trim(),
+              }),
+            );
             await cloudContext();
             toast(t('Saved'));
           } catch (x) {
@@ -273,7 +328,9 @@ function Form({ first, status, onBack }: { first: Omit<api.Listing, 'status'>; s
       >
         <h2>{t('Offer help to families here')}</h2>
         <p className="fx-small">
-          {t('For registered therapists, psychologists and special needs teachers. A family asks you first and you decide. You agree on fees with them yourself.')}
+          {t(
+            'For registered therapists, psychologists and special needs teachers. A family asks you first and you decide. You agree on fees with them yourself.',
+          )}
         </p>
         <div className="sc-pair">
           <label className="fx-field">
@@ -282,11 +339,26 @@ function Form({ first, status, onBack }: { first: Omit<api.Listing, 'status'>; s
           </label>
           <label className="fx-field">
             {t('Your profession')}
-            <input value={f.title} maxLength={80} placeholder={t('Speech and language therapist')} onChange={e => setF({ ...f, title: e.target.value })} />
+            <input
+              value={f.title}
+              maxLength={80}
+              placeholder={t('Speech and language therapist')}
+              onChange={e => setF({ ...f, title: e.target.value })}
+            />
           </label>
         </div>
-        <Choice label={t('How you help')} list={SERVICES.map(s => ({ id: s.id, text: t(s.name) }))} on={f.services} flip={id => flip('services', id as Service)} />
-        <Choice label={t('Languages you work in')} list={SPEAKS.map(s => ({ id: s.id, text: t(s.label) }))} on={f.languages} flip={id => flip('languages', id as Speaks)} />
+        <Choice
+          label={t('How you help')}
+          list={SERVICES.map(s => ({ id: s.id, text: t(s.name) }))}
+          on={f.services}
+          flip={id => flip('services', id as Service)}
+        />
+        <Choice
+          label={t('Languages you work in')}
+          list={SPEAKS.map(s => ({ id: s.id, text: t(s.label) }))}
+          on={f.languages}
+          flip={id => flip('languages', id as Speaks)}
+        />
         <label className="fx-field">
           {t('Town')}
           <input value={f.town} maxLength={60} onChange={e => setF({ ...f, town: e.target.value })} />
@@ -299,7 +371,12 @@ function Form({ first, status, onBack }: { first: Omit<api.Listing, 'status'>; s
         <div className="sc-pair">
           <label className="fx-field">
             {t('Registered with')}
-            <input value={f.reg_body} maxLength={120} placeholder="Allied Health Professions Council, Malaysia" onChange={e => setF({ ...f, reg_body: e.target.value })} />
+            <input
+              value={f.reg_body}
+              maxLength={120}
+              placeholder="Allied Health Professions Council, Malaysia"
+              onChange={e => setF({ ...f, reg_body: e.target.value })}
+            />
           </label>
           <label className="fx-field">
             {t('Registration number')}
@@ -323,7 +400,17 @@ function Form({ first, status, onBack }: { first: Omit<api.Listing, 'status'>; s
   );
 }
 
-function Choice({ label, list, on, flip }: { label: string; list: { id: string; text: string }[]; on: string[]; flip: (id: string) => void }) {
+function Choice({
+  label,
+  list,
+  on,
+  flip,
+}: {
+  label: string;
+  list: { id: string; text: string }[];
+  on: string[];
+  flip: (id: string) => void;
+}) {
   return (
     <fieldset className="sc-pick ct-pick">
       <legend>{label}</legend>

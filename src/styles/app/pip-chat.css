@@ -25,7 +25,7 @@
   cursor: pointer;
 }
 .tp-model:hover,
-.tp-model[aria-expanded="true"] {
+.tp-model[aria-expanded='true'] {
   border-color: var(--brand);
 }
 .tp-mp {
@@ -77,7 +77,7 @@
   font-weight: 700;
   color: var(--muted);
 }
-.tp-mp button[aria-checked="true"] {
+.tp-mp button[aria-checked='true'] {
   border-color: var(--brand);
   background: color-mix(in srgb, var(--brand) 12%, var(--surf));
 }
@@ -115,7 +115,7 @@
   font: 600 0.82rem var(--f-b);
   cursor: pointer;
 }
-.tp-memb[aria-expanded="true"] {
+.tp-memb[aria-expanded='true'] {
   background: var(--brand);
   color: var(--on-brand);
   border-color: var(--brand);
@@ -178,14 +178,7 @@
 }
 .ai-shim {
   font-weight: 600;
-  background: linear-gradient(
-    90deg,
-    var(--muted) 0%,
-    var(--muted) 35%,
-    var(--ink) 50%,
-    var(--muted) 65%,
-    var(--muted) 100%
-  );
+  background: linear-gradient(90deg, var(--muted) 0%, var(--muted) 35%, var(--ink) 50%, var(--muted) 65%, var(--muted) 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -253,7 +246,7 @@
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 90%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 15%, #000 90%, transparent);
 }
-.vr[data-m="review"] .vr-wave {
+.vr[data-m='review'] .vr-wave {
   -webkit-mask-image: none;
   mask-image: none;
 }
@@ -272,7 +265,7 @@
   transform: scaleY(0.12);
   transition: transform 128ms;
 }
-.vr[data-m="review"] .vr-row i {
+.vr[data-m='review'] .vr-row i {
   background: color-mix(in srgb, var(--brand) 55%, transparent);
   transition: transform 800ms cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -291,7 +284,7 @@
   background: #e5484d;
   opacity: 0;
 }
-.vr[data-m="rec"] .vr-dot {
+.vr[data-m='rec'] .vr-dot {
   opacity: 1;
   animation: aiB 1920ms infinite;
 }
@@ -307,7 +300,7 @@
   display: none;
   gap: 8px;
 }
-.vr[data-m="review"] .vr-acts {
+.vr[data-m='review'] .vr-acts {
   display: flex;
 }
 .mm {
@@ -360,10 +353,10 @@
   background: #fff;
   transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.mm-sw[aria-checked="true"] i {
+.mm-sw[aria-checked='true'] i {
   background: var(--brand);
 }
-.mm-sw[aria-checked="true"] u {
+.mm-sw[aria-checked='true'] u {
   transform: translateX(12px);
 }
 .mm-body.off {
@@ -527,7 +520,7 @@
   text-align: left;
   cursor: pointer;
 }
-.ai-models button[aria-checked="true"] {
+.ai-models button[aria-checked='true'] {
   border-color: var(--brand);
   box-shadow: 0 0 0 1px var(--brand);
   background: color-mix(in srgb, var(--brand) 7%, var(--surf));

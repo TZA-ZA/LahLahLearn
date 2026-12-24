@@ -7,7 +7,8 @@ import { FX } from './magic.js';
 import { underwaterAudio } from '../sound/audio.js';
 import { T, W, ambL, camera, hemiL, scene, skyMat, sunL, waterMat } from '../three/core.js';
 import { TIME } from '../three/loop.js';
-import { WC, Y_W, ZONES, zoneAt } from '../world/zones.js';
+import { farNight, farSky } from '../far/sky';
+import { MOON, WC, WEXT, Y_W, ZONES, zoneAt } from '../world/zones.js';
 
 let WX;
 
@@ -179,8 +180,16 @@ function blendPal(out, list) {
 
 const SKYP = {};
 
+const CLOUD = {};
+
 export function updSky(dt) {
-  const TW = todTarget();
+  const TW = todTarget(),
+    /* near the moon the sky is always full of stars */
+    mk = farNight(PL && PL.x, PL && PL.z, MOON);
+  if (mk > 0) {
+    for (const k in TW) TW[k] *= 1 - mk;
+    TW.night += mk;
+  }
   for (const k in DN.w) DN.w[k] += (TW[k] - DN.w[k]) * Math.min(1, dt * (DN.snap ? 60 : MODE().gentle ? 0.6 : 1.4));
   DN.snap = 0;
   if (S.magic >= 6 && MODE().weather) {
@@ -263,6 +272,16 @@ export function updSky(dt) {
     u.uFogN.value = scene.fog.near;
     u.uFogF.value = scene.fog.far;
   }
+  if (W.clouds) {
+    /* clouds take the colour of the light: rosy in the evening, blue grey at night */
+    const c = CLOUD.c || (CLOUD.c = new T.Color());
+    c.setRGB(1, 1, 1).lerp(toCol('#ffc9b0'), w.sunset * 0.75 + w.sunrise * 0.6);
+    c.lerp(toCol('#46548c'), night * 0.9);
+    W.clouds.forEach(q => {
+      q.sp.material.color.copy(c);
+      q.sp.material.opacity = 0.95 - night * 0.35;
+    });
+  }
   if (W.moon) {
     W.moon.visible = night > 0.2;
     W.moon.material.opacity = night;
@@ -301,7 +320,7 @@ export function updSky(dt) {
     });
   if (FX.flies) {
     const zb = zoneAt(PL.x, PL.z, -3),
-      a = MODE().life ? Math.max(night, zb === 1 ? 0.55 : zb === 6 ? 0.35 : 0) : 0,
+      a = MODE().life ? Math.max(night, zb === 1 || zb === 9 ? 0.55 : zb === 6 ? 0.35 : 0) : 0,
       ps = FX.flies.geometry.attributes.position;
     FX.flies.material.opacity = a;
     if (a > 0.01) {
@@ -318,7 +337,7 @@ export function updSky(dt) {
     }
   }
   if (FX.leafs) {
-    const inW = zoneAt(PL.x, PL.z, -2) === 1 && !!MODE().life;
+    const inW = [1, 9].includes(zoneAt(PL.x, PL.z, -2)) && !!MODE().life;
     FX.leafs.forEach(l => {
       if (!inW) {
         l.s.visible = false;
@@ -368,7 +387,11 @@ export function updSky(dt) {
   if (FX.balloons)
     FX.balloons.forEach((b, i) => {
       b.a += dt * b.sp;
-      b.g.position.set(WC[0] + Math.cos(b.a) * b.r * 0.7, b.h + Math.sin(TIME * 0.3 + i) * 2, WC[1] + Math.sin(b.a) * b.r * 1.3);
+      b.g.position.set(
+        WC[0] + Math.cos(b.a) * b.r * 0.7,
+        b.h + Math.sin(TIME * 0.3 + i) * 2,
+        WC[1] + (Math.sin(b.a) * (WEXT.z1 - WEXT.z0)) / 2,
+      );
       b.g.visible = !!MODE().life;
     });
   if (FX.aurora)
@@ -392,6 +415,7 @@ export function updSky(dt) {
     FX.sparkle.material.opacity = 0.4 + Math.sin(TIME * 2.2) * 0.3;
     FX.sparkle.rotation.y = TIME * 0.05;
   }
+  farSky(dt, TIME, night, cx, cz, mk);
   const inSnow = Math.hypot(PL.x - ZONES[5].c[0], PL.z - ZONES[5].c[1]) < ZONES[5].r + 14;
   if (inSnow && !FX.snow) buildSnow();
   if (FX.snow) {

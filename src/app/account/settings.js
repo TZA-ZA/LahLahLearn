@@ -74,9 +74,16 @@ export function settingsPanel(host, redraw) {
         redraw();
       }),
   );
-  ({ comfort: setComfort, time: setTime, safety: setSafety, kids: setKids, helpers: setHelpers, learn: setLearn, offline: setOffline, account: setAccount })[
-    setTab
-  ]($('#setbody', host));
+  ({
+    comfort: setComfort,
+    time: setTime,
+    safety: setSafety,
+    kids: setKids,
+    helpers: setHelpers,
+    learn: setLearn,
+    offline: setOffline,
+    account: setAccount,
+  })[setTab]($('#setbody', host));
 }
 
 function setOffline(box) {

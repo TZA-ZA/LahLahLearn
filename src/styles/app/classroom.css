@@ -23,8 +23,8 @@
   width: 100%;
   align-self: stretch;
 }
-html[data-theme="dark"] .skl,
-html[data-theme="dark"] .tc {
+html[data-theme='dark'] .skl,
+html[data-theme='dark'] .tc {
   --paper: color-mix(in srgb, var(--surf) 92%, #fff3);
 }
 .sk-cls {
@@ -135,7 +135,7 @@ html[data-theme="dark"] .tc {
   min-height: 200px;
 }
 .sk-chalk::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 24px;
   right: 24px;
@@ -244,15 +244,14 @@ html[data-theme="dark"] .tc {
   color: var(--ink);
   cursor: pointer;
   background:
-    repeating-linear-gradient(to bottom, transparent 0 25px, color-mix(in srgb, var(--lc) 12%, transparent) 25px 26px),
-    var(--paper);
+    repeating-linear-gradient(to bottom, transparent 0 25px, color-mix(in srgb, var(--lc) 12%, transparent) 25px 26px), var(--paper);
   box-shadow: 0 12px 24px -20px rgba(40, 30, 10, 0.5);
   transition:
     transform 240ms,
     box-shadow 320ms;
 }
 .sk-nb::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   top: 0;
@@ -362,7 +361,7 @@ html[data-theme="dark"] .tc {
 }
 /* card: a light runs round the edge in LahLahLearn green; tap to flip and read about the person */
 @property --tma {
-  syntax: "<angle>";
+  syntax: '<angle>';
   inherits: false;
   initial-value: 0deg;
 }
@@ -375,7 +374,7 @@ html[data-theme="dark"] .tc {
   box-shadow: var(--shadow);
 }
 .tm-c::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -2px;
   border-radius: 24px;

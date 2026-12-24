@@ -201,7 +201,8 @@ function shoot(T: THREE, kind: Kind, wear: Wear, [y, far, turn]: [number, number
 }
 
 /** A small picture of one thing from the wardrobe, worn by this buddy. */
-export const picture = (T: THREE, kind: Kind, item: Item): Promise<string> => shoot(T, kind, { [item.slot]: item.id }, VIEW[item.slot][kind], 200);
+export const picture = (T: THREE, kind: Kind, item: Item): Promise<string> =>
+  shoot(T, kind, { [item.slot]: item.id }, VIEW[item.slot][kind], 200);
 
 const WHOLE: Record<Kind, [number, number, number]> = { pip: [0.98, 5.3, -0.22], fox: [1.06, 6, -0.2], cloud: [1.4, 6.6, -0.18] };
 /** The whole buddy with everything it is wearing. */

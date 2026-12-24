@@ -57,7 +57,16 @@ function SignScene({ c, on }: P<'sign'>) {
     <>
       <p className="cl-over">{t('Can you make this sign?')}</p>
       <h2 className="cl-title">{s.word}</h2>
-      <video ref={v} className="cl-sign" src={clipOf(c.lang, c.sign)} poster={pictureOf(c.lang, c.sign)} muted loop playsInline preload={on ? 'auto' : 'none'} />
+      <video
+        ref={v}
+        className="cl-sign"
+        src={clipOf(c.lang, c.sign)}
+        poster={pictureOf(c.lang, c.sign)}
+        muted
+        loop
+        playsInline
+        preload={on ? 'auto' : 'none'}
+      />
       <ol className="cl-steps">
         {s.steps.map((x, i) => (
           <li key={i}>{x}</li>

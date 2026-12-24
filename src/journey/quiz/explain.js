@@ -58,6 +58,8 @@ export const plainT = h =>
     .trim();
 
 export function jxExplain(t, cur, pickedT, rightT) {
+  /* newer questions bring their own explanation */
+  if (cur.x) return cur.x;
   const P = plainT(cur.p),
     num = x => +x;
   let why = '',

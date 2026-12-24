@@ -293,7 +293,7 @@
   place-items: center;
   cursor: pointer;
 }
-.bk-nb[aria-disabled="true"] {
+.bk-nb[aria-disabled='true'] {
   opacity: 0.35;
   cursor: default;
 }

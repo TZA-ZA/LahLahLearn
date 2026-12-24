@@ -272,7 +272,7 @@
   animation: bump 0.5s;
 }
 .qo button.ok::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -7px;
   border: 3px solid var(--mintd);
@@ -425,7 +425,7 @@
   position: relative;
 }
 .burst::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%23ffe28a' stroke='%233b2c22' stroke-width='1.6' stroke-linejoin='round'><path d='M50 4 56 30 74 9 66 34 92 24 72 42 98 50 72 58 92 76 66 66 74 91 56 70 50 96 44 70 26 91 34 66 8 76 28 58 2 50 28 42 8 24 34 34 26 9 44 30Z'/></g><circle cx='50' cy='50' r='24' fill='%23fffaf0' stroke='%233b2c22' stroke-width='1.6'/></svg>")
@@ -537,7 +537,7 @@
   width: min(820px, 100%);
 }
 .mscroll {
-  height: min(64dvh, 760px);
+  height: clamp(190px, calc(100dvh - 410px), 760px);
   overflow: auto;
   margin: 8px auto 0;
   border-radius: var(--r2);

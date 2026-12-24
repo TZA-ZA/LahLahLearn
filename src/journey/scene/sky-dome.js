@@ -1,6 +1,6 @@
 import { TAU, rand } from '../core/helpers.js';
 import { T, UT, W, canvasTex, scene, setSkyMat, skyMat, sprite } from '../three/core.js';
-import { WC, WSC } from '../world/zones.js';
+import { WC, WEXT, WSC } from '../world/zones.js';
 
 /* ================= sky ================= */
 const SKY_FS = `uniform vec3 uTop;uniform vec3 uHor;uniform vec3 uBot;uniform vec3 uSunDir;uniform vec3 uSunCol;uniform float uNight;uniform float uT;
@@ -63,13 +63,17 @@ export function buildSky() {
     }),
   );
   W.clouds = [];
-  for (let i = 0; i < 34; i++) {
+  for (let i = 0; i < 48; i++) {
     const sp = new T.Sprite(new T.SpriteMaterial({ map: cl[i % 3], transparent: true, depthWrite: false, fog: false, opacity: 0.95 }));
     const s = rand(40, 80);
     sp.scale.set(s, s / 2, 1);
     const a = rand(0, TAU),
       r = rand(120, 330) * WSC;
-    sp.position.set(WC[0] + Math.cos(a) * r * 0.7, rand(40, 85), WC[1] + Math.sin(a) * r * 1.1);
+    sp.position.set(
+      WC[0] + Math.cos(a) * r * 0.7,
+      rand(40, 85),
+      WC[1] + ((Math.sin(a) * r) / (330 * WSC)) * ((WEXT.z1 - WEXT.z0) / 2 + 190),
+    );
     sp.renderOrder = -5;
     scene.add(sp);
     W.clouds.push({ sp, x0: sp.position.x, ph: rand(0, TAU) });

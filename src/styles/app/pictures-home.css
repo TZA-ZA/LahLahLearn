@@ -57,7 +57,7 @@ body.pics #topnav .tl {
 }
 .hp-cl::before,
 .hp-cl::after {
-  content: "";
+  content: '';
   position: absolute;
   background: #fff;
   border-radius: 50%;
@@ -609,7 +609,7 @@ body.noanim .hp {
   transition: background 320ms;
 }
 .es-sw::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 3px;
   left: 3px;
@@ -664,7 +664,7 @@ body.noanim .hp {
   font: 600 1rem var(--f-d);
   cursor: pointer;
 }
-.es-kid[aria-pressed="true"] {
+.es-kid[aria-pressed='true'] {
   background: #e3c88f;
   color: var(--px-pine);
   border-color: #e3c88f;
@@ -852,7 +852,7 @@ body.noanim .hp {
   color: var(--muted);
   cursor: pointer;
 }
-.ptest-b button[aria-checked="true"] {
+.ptest-b button[aria-checked='true'] {
   background: var(--brand);
   color: #fff;
 }
@@ -991,7 +991,7 @@ body.noanim .hp {
   flex: none;
 }
 .sw-in::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 3px;
   left: 3px;
@@ -1203,7 +1203,7 @@ body.noanim .hp {
   color: var(--muted);
   cursor: pointer;
 }
-.cm-tabs button[aria-selected="true"] {
+.cm-tabs button[aria-selected='true'] {
   background: var(--brand);
   color: #fff;
 }
@@ -1262,7 +1262,7 @@ body.noanim .hp {
   cursor: pointer;
   text-align: center;
 }
-.cm-stks button[aria-checked="true"] {
+.cm-stks button[aria-checked='true'] {
   border-color: var(--brand);
   background: color-mix(in srgb, var(--brand) 12%, var(--surf));
   color: var(--brand);
@@ -1280,8 +1280,8 @@ body.noanim .hp {
   cursor: pointer;
   padding: 2px;
 }
-.cm-stars button[aria-checked="true"],
-.cm-stars button:has(~ button[aria-checked="true"]) {
+.cm-stars button[aria-checked='true'],
+.cm-stars button:has(~ button[aria-checked='true']) {
   color: #f2b72e;
 }
 .cm-list {
@@ -1885,7 +1885,7 @@ body.jr-full #ptBadge {
 }
 .sf-hero::before,
 .sf-hero::after {
-  content: "";
+  content: '';
   position: absolute;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.07);
@@ -2041,7 +2041,7 @@ body.jr-full #ptBadge {
   transition: background 480ms;
 }
 .sf-tg::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 5px;
   top: 5px;
@@ -2085,7 +2085,7 @@ body.jr-full #ptBadge {
   box-shadow: 0 10px 24px -20px rgba(0, 0, 0, 0.35);
 }
 .sf-fl:not(:last-child)::after {
-  content: "";
+  content: '';
   position: absolute;
   right: -14px;
   top: 50%;
@@ -2302,7 +2302,7 @@ body.jr-full #ptBadge {
   background: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #3f86d8));
 }
 .cm-hero::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: auto -40px -80px auto;
   width: 280px;
@@ -2390,12 +2390,12 @@ body.jr-full #ptBadge {
   color: var(--muted);
   font-weight: 500;
 }
-.cm-tabs button[aria-selected="true"] {
+.cm-tabs button[aria-selected='true'] {
   border-color: var(--brand) !important;
   background: color-mix(in srgb, var(--brand) 8%, var(--surf)) !important;
   box-shadow: 0 10px 24px -16px var(--brand);
 }
-.cm-tabs button[aria-selected="true"] > svg {
+.cm-tabs button[aria-selected='true'] > svg {
   background: var(--brand);
   color: #fff;
 }
@@ -2433,13 +2433,13 @@ body.jr-full #ptBadge {
   color: #fff;
   box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 70%, #000);
 }
-.cm-stks button[aria-checked="true"] {
+.cm-stks button[aria-checked='true'] {
   border-color: var(--c) !important;
   background: color-mix(in srgb, var(--c) 22%, var(--surf)) !important;
   transform: scale(1.04);
 }
-.cm-stks button[aria-checked="true"]::after {
-  content: "✓";
+.cm-stks button[aria-checked='true']::after {
+  content: '✓';
   position: absolute;
   top: 6px;
   right: 8px;
@@ -2477,7 +2477,7 @@ body.jr-full #ptBadge {
 .cm-stars button:hover {
   transform: scale(1.15);
 }
-.cm-stars button[data-on="1"] {
+.cm-stars button[data-on='1'] {
   color: #f2b72e !important;
 }
 .cm-feed {
@@ -2576,7 +2576,7 @@ body.jr-full #ptBadge {
   white-space: pre-wrap;
 }
 .cp-q::before {
-  content: "“";
+  content: '“';
   position: absolute;
   left: -2px;
   top: -14px;
@@ -3131,7 +3131,7 @@ body.noanim .lpx {
 .au2-agh {
   font: 700 0.9rem var(--f-d);
 }
-.au2-ck input[type="checkbox"] {
+.au2-ck input[type='checkbox'] {
   width: 24px !important;
   height: 24px !important;
   border-radius: 7px !important;
@@ -3139,11 +3139,11 @@ body.noanim .lpx {
   background: var(--surf) !important;
   margin-top: 1px !important;
 }
-.au2-ck input[type="checkbox"]::before {
-  content: "" !important;
+.au2-ck input[type='checkbox']::before {
+  content: '' !important;
 }
-.au2-ck input[type="checkbox"]::after {
-  content: "" !important;
+.au2-ck input[type='checkbox']::after {
+  content: '' !important;
   left: 6px !important;
   top: 2px !important;
   width: 7px !important;
@@ -3156,11 +3156,11 @@ body.noanim .lpx {
   transform: rotate(45deg) scale(0) !important;
   transition: transform 240ms !important;
 }
-.au2-ck input[type="checkbox"]:checked {
+.au2-ck input[type='checkbox']:checked {
   background: var(--brand) !important;
   border-color: var(--brand) !important;
 }
-.au2-ck input[type="checkbox"]:checked::after {
+.au2-ck input[type='checkbox']:checked::after {
   transform: rotate(45deg) scale(1) !important;
 }
 .au2-chk {
@@ -3179,7 +3179,7 @@ body.noanim .lpx {
   gap: 6px;
 }
 .au2-chk li::before {
-  content: "";
+  content: '';
   width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -3322,7 +3322,7 @@ body.noanim .lpx {
 }
 .pv-hd h1 {
   margin: 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   font-weight: 400;
   font-size: clamp(2.2rem, calc(4.6vw / var(--z, 1)), 3.2rem);
   letter-spacing: -0.015em;
@@ -3388,7 +3388,7 @@ body.noanim .lpx {
 }
 .pv-s h2 {
   margin: 0 0 14px;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   font-weight: 500;
   font-size: 1.45rem;
   letter-spacing: -0.005em;

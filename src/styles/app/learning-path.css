@@ -47,7 +47,7 @@
   opacity: 1;
 }
 .cmr-st.ok b::after {
-  content: " ✓";
+  content: ' ✓';
   color: var(--brand);
 }
 .cp-ln {

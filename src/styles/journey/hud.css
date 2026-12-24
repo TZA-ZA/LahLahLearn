@@ -120,7 +120,7 @@ h3,
   padding: 1px 6px;
   border: 2px solid var(--ink);
 }
-#bmenu[aria-expanded="true"] {
+#bmenu[aria-expanded='true'] {
   background: #fff0bf var(--grain);
   transform: translateY(2px);
 }
@@ -204,7 +204,7 @@ h3,
   border: 2px solid var(--ink);
 }
 .has::after {
-  content: "";
+  content: '';
   position: absolute;
   top: -6px;
   left: -6px;

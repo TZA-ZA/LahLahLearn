@@ -24,7 +24,8 @@ function day(iso: string): string {
   if (d.toDateString() === new Date(Date.now() - 864e5).toDateString()) return t('Yesterday');
   return d.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
 }
-const when = (iso: string) => new Date(iso).toLocaleString(locale(), { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const when = (iso: string) =>
+  new Date(iso).toLocaleString(locale(), { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
 interface Person {
   key: string;
@@ -73,7 +74,14 @@ function Inbox({ arg }: { arg: string }) {
   if (parent)
     for (const h of team)
       if (!threads.some(x => x.helper === h.user_id && x.family_id === family()!.family_id))
-        people.push({ key: h.user_id, helper: h.user_id, family: family()!.family_id, name: h.display_name || t('Therapist'), role: h.role, thread: null });
+        people.push({
+          key: h.user_id,
+          helper: h.user_id,
+          family: family()!.family_id,
+          name: h.display_name || t('Therapist'),
+          role: h.role,
+          thread: null,
+        });
   const now = people.find(p => p.key === open);
   const therapist = !!(CLOUD.ctx as { therapist?: string } | null)?.therapist;
 
@@ -135,7 +143,12 @@ function Inbox({ arg }: { arg: string }) {
                       <b>{p.name}</b>
                       <small>
                         {p.thread?.last
-                          ? (p.thread.last.mine ? t('You') + ': ' : '') + (p.thread.last.kind === 'text' ? p.thread.last.body : p.thread.last.kind === 'report' ? t('A week in numbers') : t('A time to meet'))
+                          ? (p.thread.last.mine ? t('You') + ': ' : '') +
+                            (p.thread.last.kind === 'text'
+                              ? p.thread.last.body
+                              : p.thread.last.kind === 'report'
+                                ? t('A week in numbers')
+                                : t('A time to meet'))
                           : p.role === 'teacher'
                             ? t('Teacher')
                             : p.role
@@ -167,7 +180,15 @@ function Inbox({ arg }: { arg: string }) {
             </div>
           </nav>
           {now?.thread ? (
-            <Conversation key={now.key} person={now} thread={now.thread} parent={parent} heardRef={heard} onBack={() => setOpen(null)} onRead={() => void again()} />
+            <Conversation
+              key={now.key}
+              person={now}
+              thread={now.thread}
+              parent={parent}
+              heardRef={heard}
+              onBack={() => setOpen(null)}
+              onRead={() => void again()}
+            />
           ) : (
             <div className="ct-none">
               <Icon name="chat" size={40} />
@@ -177,7 +198,9 @@ function Inbox({ arg }: { arg: string }) {
         </div>
       )}
       <p className="fx-small">
-        {t('Not for emergencies. In danger call 999 in Malaysia. For worries about a child’s safety, Talian Kasih answers day and night on 15999.')}
+        {t(
+          'Not for emergencies. In danger call 999 in Malaysia. For worries about a child’s safety, Talian Kasih answers day and night on 15999.',
+        )}
       </p>
     </>
   );
@@ -311,7 +334,17 @@ function Conversation(props: {
 
   const put = async (body: string, kind: api.Kind = 'text', data: Report | Visit | null = null, again?: number) => {
     const id = again ?? nextId();
-    const mine: Local = { id, thread_id: thread.id, sender: me, kind, body, data, created_at: new Date().toISOString(), read_at: null, state: 'sending' };
+    const mine: Local = {
+      id,
+      thread_id: thread.id,
+      sender: me,
+      kind,
+      body,
+      data,
+      created_at: new Date().toISOString(),
+      read_at: null,
+      state: 'sending',
+    };
     stick.current = true;
     setList(l => [...(l ?? []).filter(x => x.id !== id), mine]);
     try {
@@ -341,7 +374,9 @@ function Conversation(props: {
         </button>
         <div>
           <b>{person.name}</b>
-          <small>{parent ? t('Both parents and {name} can read this.', { name: person.name }) : t('The parents of this family can read this.')}</small>
+          <small>
+            {parent ? t('Both parents and {name} can read this.', { name: person.name }) : t('The parents of this family can read this.')}
+          </small>
         </div>
         <button className="btn sm ghost" onClick={() => setHelp(true)}>
           {t('Report')}
@@ -565,12 +600,25 @@ function Suggest({ onClose, onSend }: { onClose: () => void; onSend: (v: Visit) 
         </label>
         <div className="fx-row" role="radiogroup" aria-label={t('Where')}>
           {(['online', 'person'] as const).map(m => (
-            <button key={m} type="button" role="radio" aria-checked={mode === m} className={'btn sm' + (mode === m ? ' pri' : '')} onClick={() => setMode(m)}>
+            <button
+              key={m}
+              type="button"
+              role="radio"
+              aria-checked={mode === m}
+              className={'btn sm' + (mode === m ? ' pri' : '')}
+              onClick={() => setMode(m)}
+            >
               {m === 'online' ? t('Online') : t('In person')}
             </button>
           ))}
         </div>
-        {mode === 'online' && <p className="fx-small">{t('For a video call, send a Google Meet, Zoom or Teams link as a message. Other links are shown as text only, to keep trick pages out.')}</p>}
+        {mode === 'online' && (
+          <p className="fx-small">
+            {t(
+              'For a video call, send a Google Meet, Zoom or Teams link as a message. Other links are shown as text only, to keep trick pages out.',
+            )}
+          </p>
+        )}
         <button className="btn pri" disabled={!at || at < min}>
           {t('Send')}
         </button>
@@ -601,7 +649,9 @@ function Problem({ thread, onClose }: { thread: string; onClose: () => void }) {
         }}
       >
         <p className="fx-small">
-          {t('Tell us if someone asks for money, passwords or private photos, or writes something that worries you. You can remove a person from your Care Circle at any time, under Care team.')}
+          {t(
+            'Tell us if someone asks for money, passwords or private photos, or writes something that worries you. You can remove a person from your Care Circle at any time, under Care team.',
+          )}
         </p>
         <label className="fx-field">
           {t('What happened?')}

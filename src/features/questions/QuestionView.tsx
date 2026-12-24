@@ -16,13 +16,7 @@ export function sentence(q: Question): string {
 }
 
 const optionText = (o: Option, i: number) =>
-  o.n !== undefined
-    ? String(o.n)
-    : o.text
-      ? t(o.text)
-      : o.pic && THINGS[o.pic]
-        ? t(THINGS[o.pic]!.w)
-        : t('Picture {n}', { n: i + 1 });
+  o.n !== undefined ? String(o.n) : o.text ? t(o.text) : o.pic && THINGS[o.pic] ? t(THINGS[o.pic]!.w) : t('Picture {n}', { n: i + 1 });
 
 export interface Props {
   q: Question;
@@ -118,7 +112,12 @@ export function QuestionView({ q, onFirst, onSolved, onNext, nextLabel, after, c
         <div className={'qv-row' + (q.show.length === 1 ? ' one' : '')}>
           {q.show.map((e, i) =>
             e ? (
-              <Pic key={i} e={e} size={q.show!.length === 1 ? 132 : 64} label={THINGS[e] && q.kind !== 'read' ? t(THINGS[e]!.w) : undefined} />
+              <Pic
+                key={i}
+                e={e}
+                size={q.show!.length === 1 ? 132 : 64}
+                label={THINGS[e] && q.kind !== 'read' ? t(THINGS[e]!.w) : undefined}
+              />
             ) : solved ? (
               <Pic key={i} e={q.options[q.answer]!.pic!} size={64} className="qv-fill" />
             ) : (

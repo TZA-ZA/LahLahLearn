@@ -62,7 +62,14 @@ function lists(base: J[] | null, mine: J[], theirs: J[], name: string, counts: b
   return LONGEST[name] ? all.slice(-LONGEST[name]) : all;
 }
 
-function put(base: J | undefined, mine: J | undefined, theirs: J | undefined, name: string, counts: boolean, known: boolean): J | undefined {
+function put(
+  base: J | undefined,
+  mine: J | undefined,
+  theirs: J | undefined,
+  name: string,
+  counts: boolean,
+  known: boolean,
+): J | undefined {
   const isCount = counts || COUNTS.has(name) || name === 'mastery';
   if (!same(mine, theirs)) {
     if (base !== undefined && same(mine, base)) return theirs;
@@ -77,7 +84,8 @@ function put(base: J | undefined, mine: J | undefined, theirs: J | undefined, na
     b = inside(theirs);
   if (a && b) return JSON.stringify(objects(inside(base) ?? {}, a, b, name, !!inside(base)));
   // a day that is new on both devices started at nought
-  if (typeof mine === 'number' && typeof theirs === 'number') return numbers(known && isCount ? (base ?? 0) : base, mine, theirs, name, isCount);
+  if (typeof mine === 'number' && typeof theirs === 'number')
+    return numbers(known && isCount ? (base ?? 0) : base, mine, theirs, name, isCount);
   if (Array.isArray(mine) && Array.isArray(theirs))
     return lists(Array.isArray(base) ? base : known && counts ? mine.map(() => 0) : null, mine, theirs, name, counts);
   if (isObj(mine) && isObj(theirs)) {

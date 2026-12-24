@@ -16,7 +16,7 @@ body.carepro {
   --glass: rgba(255, 255, 255, 0.86);
   background: var(--bg) !important;
 }
-:root[data-theme="dark"] body.carepro {
+:root[data-theme='dark'] body.carepro {
   --brand: #86c9ae;
   --brand2: #4f8e78;
   --on-brand: #0b1712;
@@ -30,7 +30,7 @@ body.carepro {
   --glass: rgba(21, 28, 25, 0.86);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body.carepro {
+  :root:not([data-theme='light']) body.carepro {
     --brand: #86c9ae;
     --brand2: #4f8e78;
     --on-brand: #0b1712;
@@ -47,17 +47,17 @@ body.carepro {
 body.carepro .cc,
 body.carepro .cc .btn {
   font-family:
-    "Lexend",
+    'Lexend',
     system-ui,
     -apple-system,
-    "Segoe UI",
+    'Segoe UI',
     sans-serif;
 }
 body.carepro .cc h1,
 body.carepro .cc h2,
 body.carepro .cc h3,
 body.carepro .cc h4 {
-  font-family: "Lexend", system-ui, sans-serif;
+  font-family: 'Lexend', system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: -0.025em;
 }
@@ -70,7 +70,7 @@ body.carepro .cc-hero {
   box-shadow: 0 30px 60px -36px rgba(8, 20, 14, 0.85);
 }
 body.carepro .cc-hero .chip,
-body.carepro .cc-hero [class*="chip"] {
+body.carepro .cc-hero [class*='chip'] {
   background: rgba(255, 255, 255, 0.1);
   color: #e8efe9;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -108,7 +108,7 @@ body.carepro .cc-tabs {
 .cc-navk {
   padding-inline: 26px;
   font:
-    600 0.68rem/1 "Lexend",
+    600 0.68rem/1 'Lexend',
     system-ui;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -120,7 +120,7 @@ body.carepro .cc-tabs {
   gap: 6px;
   padding-inline: 26px;
   font:
-    500 0.72rem "Lexend",
+    500 0.72rem 'Lexend',
     system-ui;
   color: #7f8b84;
 }
@@ -163,7 +163,7 @@ body.carepro .cc-tabs {
   border-radius: 0;
   text-align: left;
   font:
-    600 var(--ow-fs)/1 "Lexend",
+    600 var(--ow-fs)/1 'Lexend',
     system-ui,
     sans-serif;
   letter-spacing: -0.035em;
@@ -173,7 +173,7 @@ body.carepro .cc-tabs {
   will-change: transform, filter, opacity;
   -webkit-tap-highlight-color: transparent;
 }
-.ow[data-side="right"] .ow-i {
+.ow[data-side='right'] .ow-i {
   justify-content: flex-end;
   padding: 0 var(--ow-in) 0 12px;
   transform-origin: right center;
@@ -194,7 +194,7 @@ body.carepro .cc-tabs {
   pointer-events: none;
 }
 .ow-band::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   top: 22%;
@@ -237,7 +237,7 @@ body.carepro .cc-tabs {
   margin-bottom: 18px;
 }
 .lp-k::before {
-  content: "";
+  content: '';
   width: 28px;
   height: 2px;
   background: currentColor;
@@ -481,7 +481,7 @@ body.carepro .cc-tabs {
     background 480ms;
 }
 .lp-row::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0 -18px;
   background: var(--mint);
@@ -550,17 +550,17 @@ body.carepro .cc-tabs {
 .lp-isl .lp-p {
   color: #27472f;
 }
-:root[data-theme="dark"] .lp-isl h2 {
+:root[data-theme='dark'] .lp-isl h2 {
   color: #f4f1e6;
 }
-:root[data-theme="dark"] .lp-isl .lp-p {
+:root[data-theme='dark'] .lp-isl .lp-p {
   color: #c9d6f0;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .lp-isl h2 {
+  :root:not([data-theme='light']) .lp-isl h2 {
     color: #f4f1e6;
   }
-  :root:not([data-theme="light"]) .lp-isl .lp-p {
+  :root:not([data-theme='light']) .lp-isl .lp-p {
     color: #c9d6f0;
   }
 }
@@ -669,7 +669,7 @@ body.carepro .cc-tabs {
   filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.18));
 }
 .lp-end::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: -40%;
   background: radial-gradient(circle at 50% 120%, rgba(255, 255, 255, 0.25), transparent 55%);

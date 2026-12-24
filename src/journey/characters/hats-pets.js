@@ -38,6 +38,31 @@ export function hatMesh(id) {
       );
     }
   }
+  if (id === 'h-straw') {
+    const st = M('#e8c987', { roughness: 0.85 });
+    add(new T.ConeGeometry(0.5, 0.3, 30), st, 0, 0.12, 0, g);
+    [0.2, 0.33, 0.45].forEach(r => {
+      const q = add(new T.TorusGeometry(r, 0.012, 6, 32), M('#c79f55'), 0, 0.27 - (r / 0.5) * 0.3 + 0.01, 0, g);
+      q.rotation.x = Math.PI / 2;
+    });
+  }
+  if (id === 'h-astro') {
+    add(
+      new T.SphereGeometry(0.6, 26, 18),
+      std('#dff1ff', { transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.1, depthWrite: false }),
+      0,
+      -0.24,
+      0,
+      g,
+    );
+    const r = add(new T.TorusGeometry(0.44, 0.07, 10, 30), M('#ffffff', { roughness: 0.35 }), 0, -0.62, 0, g);
+    r.rotation.x = Math.PI / 2;
+    [-1, 1].forEach(s =>
+      add(new T.CylinderGeometry(0.11, 0.11, 0.1, 16), M('#ff7a4d'), s * 0.6, -0.2, 0, g).rotation.set(0, 0, Math.PI / 2),
+    );
+    add(new T.CylinderGeometry(0.015, 0.015, 0.3, 6), M('#8f8ab8'), 0.3, 0.42, 0, g);
+    add(new T.SphereGeometry(0.05, 10, 8), std('#ff5a5a', { emissive: 0xff2222, emissiveIntensity: 0.5 }), 0.3, 0.59, 0, g);
+  }
   if (id === 'h-cap') {
     add(new T.SphereGeometry(0.32, 20, 12, 0, TAU, 0, Math.PI / 2), M('#4f9bff'), 0, 0, 0, g);
     const br = add(new T.CylinderGeometry(0.2, 0.2, 0.03, 16, 1, false, 0, Math.PI), M('#ffd95a'), 0, 0.01, 0.3, g);
@@ -145,6 +170,27 @@ export function petMesh(id) {
         w,
       );
       m.rotation.x = -Math.PI / 2;
+      wings.push(w);
+    });
+  }
+  if (id === 'p-hornbill') {
+    const bk = M('#23262e');
+    add(new T.SphereGeometry(0.17, 16, 12), bk, 0, 0, 0, g).scale.set(0.9, 0.95, 1.45);
+    add(new T.SphereGeometry(0.12, 14, 10), bk, 0, 0.13, 0.22, g);
+    const bl = add(new T.ConeGeometry(0.055, 0.3, 10), M('#f7b733'), 0, 0.1, 0.42, g);
+    bl.rotation.x = Math.PI / 2 + 0.22;
+    add(new T.SphereGeometry(0.07, 12, 8), M('#f2603c'), 0, 0.22, 0.3, g).scale.set(0.6, 0.6, 1.5);
+    add(new T.SphereGeometry(0.1, 12, 8), M('#ffffff'), 0, -0.08, 0.02, g).scale.set(0.9, 0.8, 1.3);
+    const tl = add(new T.BoxGeometry(0.15, 0.02, 0.32), M('#ffffff'), 0, 0.02, -0.36, g);
+    tl.rotation.x = 0.15;
+    add(new T.BoxGeometry(0.155, 0.022, 0.07), bk, 0, 0.035, -0.4, g).rotation.x = 0.15;
+    [-1, 1].forEach(s => {
+      add(new T.SphereGeometry(0.022, 8, 6), basic('#ffffff'), s * 0.085, 0.17, 0.29, g);
+      add(new T.SphereGeometry(0.012, 6, 6), basic('#111'), s * 0.1, 0.17, 0.3, g);
+      const w = new T.Group();
+      w.position.set(s * 0.12, 0.05, 0);
+      g.add(w);
+      add(new T.SphereGeometry(0.17, 12, 8), bk, s * 0.17, 0, 0, w).scale.set(1.1, 0.12, 0.75);
       wings.push(w);
     });
   }

@@ -33,7 +33,14 @@ function Example({ onLeave }: { onLeave?: () => void }) {
   const api = useMemo(() => exampleSchool(), []);
   const [hat, setHat] = useState<Hat>('teacher');
   const [mine, setMine] = useState<MyClass | null>(null);
-  const school: School = { id: 'example', name: t('Example school'), country: 'MY', town: '', role: hat === 'teacher' ? 'teacher' : 'staff', approved: true };
+  const school: School = {
+    id: 'example',
+    name: t('Example school'),
+    country: 'MY',
+    town: '',
+    role: hat === 'teacher' ? 'teacher' : 'staff',
+    approved: true,
+  };
   return (
     <>
       <div className="gu-example">
@@ -65,7 +72,11 @@ function Example({ onLeave }: { onLeave?: () => void }) {
           { id: 'parent', label: t('As a parent'), icon: 'home' },
         ]}
       />
-      {hat === 'parent' ? mine && <Home api={api} mine={mine} onChanged={async () => undefined} /> : <Inside key={hat} api={api} school={school} meId={hat === 'staff' ? 'me' : 't1'} />}
+      {hat === 'parent' ? (
+        mine && <Home api={api} mine={mine} onChanged={async () => undefined} />
+      ) : (
+        <Inside key={hat} api={api} school={school} meId={hat === 'staff' ? 'me' : 't1'} />
+      )}
     </>
   );
 }
@@ -97,13 +108,30 @@ function Inside({ api, school, meId }: { api: Api; school: School; meId: string 
                 <Icon name="arrow" size={15} /> {t('School office')}
               </button>
             )}
-            <Tabs<string> small label={t('Class')} value={klass.id} onChange={setPick} options={mine.map(c => ({ id: c.id, label: c.name }))} />
+            <Tabs<string>
+              small
+              label={t('Class')}
+              value={klass.id}
+              onChange={setPick}
+              options={mine.map(c => ({ id: c.id, label: c.name }))}
+            />
           </div>
         )}
         <ClassRoom key={klass.id} api={api} klass={klass} people={people.data} me={me} staff={staff} onChanged={again} />
       </>
     );
-  if (staff) return <Office api={api} school={school} people={people.data} classes={classes.data} me={me} onOpen={(k: Klass) => setPick(k.id)} onChanged={again} />;
+  if (staff)
+    return (
+      <Office
+        api={api}
+        school={school}
+        people={people.data}
+        classes={classes.data}
+        me={me}
+        onOpen={(k: Klass) => setPick(k.id)}
+        onChanged={again}
+      />
+    );
   return <FirstClass api={api} school={school} onMade={again} />;
 }
 
@@ -266,7 +294,13 @@ function Start({ onExample, onBack, onDone }: { onExample: () => void; onBack?: 
                 </select>
               </label>
             )}
-            <CodeField label={t('Class code')} hint={t('Six letters and numbers from the teacher.')} value={f.code} n={6} onChange={code => setF({ ...f, code })} />
+            <CodeField
+              label={t('Class code')}
+              hint={t('Six letters and numbers from the teacher.')}
+              value={f.code}
+              n={6}
+              onChange={code => setF({ ...f, code })}
+            />
             <Toggle on={f.share} onChange={share => setF({ ...f, share })} hint={t('You can change this at any time.')}>
               {t('The teacher can see progress and what helps')}
             </Toggle>
@@ -275,7 +309,13 @@ function Start({ onExample, onBack, onDone }: { onExample: () => void; onBack?: 
         {who === 'teacher' && (
           <>
             <h2>{t('Join your school')}</h2>
-            <CodeField label={t('Teacher code')} hint={t('Eight letters and numbers from the school office.')} value={f.code} n={8} onChange={code => setF({ ...f, code })} />
+            <CodeField
+              label={t('Teacher code')}
+              hint={t('Eight letters and numbers from the school office.')}
+              value={f.code}
+              n={8}
+              onChange={code => setF({ ...f, code })}
+            />
             <Me value={f.me} onChange={me => setF({ ...f, me })} />
           </>
         )}
@@ -313,7 +353,14 @@ function Start({ onExample, onBack, onDone }: { onExample: () => void; onBack?: 
         <div className="fx-row">
           <button
             className="btn pri"
-            disabled={busy || (who === 'staff' ? f.name.trim().length < 2 || !f.me.trim() : who === 'teacher' ? clean(f.code).length !== 8 || !f.me.trim() : clean(f.code).length !== 6)}
+            disabled={
+              busy ||
+              (who === 'staff'
+                ? f.name.trim().length < 2 || !f.me.trim()
+                : who === 'teacher'
+                  ? clean(f.code).length !== 8 || !f.me.trim()
+                  : clean(f.code).length !== 6)
+            }
           >
             {who === 'staff' ? t('Set up the school') : t('Join')}
           </button>
@@ -326,7 +373,9 @@ function Start({ onExample, onBack, onDone }: { onExample: () => void; onBack?: 
       </form>
       <section className="gu-box">
         <h2>{t('Look around first')}</h2>
-        <p className="fx-small">{t('Open an example school and see what a teacher, the office and a parent each get. No account needed.')}</p>
+        <p className="fx-small">
+          {t('Open an example school and see what a teacher, the office and a parent each get. No account needed.')}
+        </p>
         <button className="btn" onClick={onExample}>
           {t('Open the example school')}
         </button>
@@ -337,7 +386,19 @@ function Start({ onExample, onBack, onDone }: { onExample: () => void; onBack?: 
 
 const clean = (x: string) => x.replace(/[^A-Za-z0-9]/g, '');
 
-function CodeField({ label, hint, value, n, onChange }: { label: string; hint: string; value: string; n: number; onChange: (v: string) => void }) {
+function CodeField({
+  label,
+  hint,
+  value,
+  n,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  value: string;
+  n: number;
+  onChange: (v: string) => void;
+}) {
   return (
     <label className="fx-field">
       {label}
@@ -366,7 +427,9 @@ export function open(arg: string): void {
   openGrown(
     'school',
     t('School'),
-    signedIn() ? t('Classes, homework, notices and what helps each child.') : t('One place for the office, teachers and parents to look after the same child.'),
+    signedIn()
+      ? t('Classes, homework, notices and what helps each child.')
+      : t('One place for the office, teachers and parents to look after the same child.'),
     <SchoolPage arg={arg} />,
   );
 }

@@ -208,7 +208,7 @@
   transition: transform 0.15s;
 }
 #speedo::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 50%;
   bottom: 2px;

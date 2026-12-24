@@ -52,14 +52,13 @@
   transform: translateY(calc(var(--o, 0) * var(--jy)));
 }
 .jr-s + .jr-s::before {
-  content: "";
+  content: '';
   position: absolute;
   right: calc(50% + var(--jn) / 2 + 4px);
   top: calc(var(--jn) / 2 - 4px);
   width: calc(132px + 18px - var(--jn) - 8px);
   height: 8px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--muted) 45%, transparent) 2.6px, transparent 3.1px)
-    center/10px 8px repeat-x;
+  background: radial-gradient(circle, color-mix(in srgb, var(--muted) 45%, transparent) 2.6px, transparent 3.1px) center/10px 8px repeat-x;
   transform-origin: right center;
   transform: rotate(calc(var(--d, 0) * -7deg));
 }
@@ -111,7 +110,7 @@
   cursor: default;
 }
 .jr-s.now .jr-n::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -9px;
   border-radius: 50%;
@@ -441,42 +440,50 @@ button.jr-ch {
   color: var(--muted);
   font-weight: 600;
 }
+/* today's trail: one slim bar, so the buddy is never behind it */
 .jnbar {
-  left: 50%;
-  bottom: calc(98px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  width: min(440px, calc(100% - 28px));
+  left: 0;
+  right: 0;
+  top: 84px;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  margin-inline: auto;
   pointer-events: auto;
   z-index: 6;
 }
-.jn-c {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px 16px;
-  border-radius: 24px;
-  color: var(--ink);
-}
-.jn-top {
+.tr-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+  min-height: 46px;
+  padding: 5px 6px 5px 18px;
+  border-radius: 999px;
+  color: var(--ink);
 }
-.jn-top b {
-  font: 700 1.08rem var(--f-d);
+.tr-bar b {
+  font: 700 1rem var(--f-d);
+  white-space: nowrap;
+}
+.tr-now {
+  min-width: 0;
+  padding-right: 8px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.tr-bar .btn {
+  flex: none;
 }
 .jn-dots {
   display: flex;
-  gap: 8px;
+  gap: 5px;
 }
 .jn-d {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 2px solid var(--line);
   background: var(--surf);
-  font: 700 0.95rem var(--f-d);
+  font: 700 0.85rem var(--f-d);
   color: var(--muted);
   display: grid;
   place-items: center;
@@ -495,74 +502,57 @@ button.jn-d {
   color: var(--brand);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent);
 }
-.jn-t {
-  margin: 0;
-  font-weight: 600;
-}
-.jn-t small {
-  display: block;
-  color: var(--muted);
-  font-weight: 600;
-  margin-top: 2px;
-}
-.jn-bs {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.jn-bs:empty {
-  display: none;
-}
-.jn-c .btn {
-  align-self: stretch;
-  justify-content: center;
-}
-@media (pointer: coarse), (hover: none), (max-width: 760px) {
+@media (max-width: 1240px) {
   .jnbar {
-    width: min(420px, calc(100% - 300px));
-    min-width: 300px;
+    top: 150px;
   }
 }
 @media (max-width: 620px) {
   .jnbar {
+    top: auto;
     bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-    width: auto;
-    min-width: 0;
     left: 10px;
     right: 70px;
-    transform: none;
+    width: auto;
+    margin: 0;
   }
-  .jn-c {
-    padding: 10px 12px;
-    gap: 6px;
+  .tr-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    padding: 9px 10px 9px 14px;
     border-radius: 20px;
   }
-  .jn-top b {
-    font-size: 0.95rem;
-  }
   .jn-d {
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 26px;
+    font-size: 0.8rem;
   }
-  .jn-c .btn.lg {
-    min-height: 46px;
-    padding: 8px 14px;
-    font-size: 1rem;
+  .tr-now {
+    padding: 0;
+    font-size: 0.92rem;
   }
-  .jn-t {
-    font-size: 0.9rem;
+  .tr-bar .btn {
+    min-height: 42px;
+  }
+  .tr-now:last-child {
+    grid-column: 1 / -1;
   }
   .isljoy {
-    bottom: calc(var(--jnh, 190px) + 104px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(var(--jnh, 100px) + 104px + env(safe-area-inset-bottom, 0px)) !important;
     left: 14px !important;
     width: 104px !important;
     height: 104px !important;
   }
   .isljump {
-    bottom: calc(var(--jnh, 190px) + 108px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(var(--jnh, 100px) + 108px + env(safe-area-inset-bottom, 0px)) !important;
     right: 14px !important;
     width: 84px !important;
     height: 84px !important;
+  }
+  /* one card at a time on a small screen */
+  .x3stage:has(.mw-card) .jnbar {
+    display: none;
   }
 }
 /* My World: decorate panel */
@@ -725,7 +715,7 @@ button.jn-d {
   border-radius: 24px;
   background: radial-gradient(circle at 30% 20%, #fff, transparent 60%), color-mix(in srgb, var(--brand) 9%, #fffaf0);
 }
-html[data-theme="dark"] .tc-vis {
+html[data-theme='dark'] .tc-vis {
   background: color-mix(in srgb, var(--brand) 12%, var(--surf));
 }
 .tc-txt h2 {

@@ -20,7 +20,7 @@ function zsRec(st, cur, ok, rightT) {
 export function runQuiz(st, done) {
   const l = Math.min(3, diff() + (st.hard || 0)),
     R0 = MODE().rounds + (st.hard ? 1 : 0),
-    R = QZ[st.t] === QZ.order || QZ[st.t] === QZ.spell ? Math.min(4, R0) : R0;
+    R = ['order', 'spell', 'sentence'].includes(st.t) ? Math.min(4, R0) : R0;
   let r = 0,
     miss = 0,
     cur = null,
@@ -28,7 +28,7 @@ export function runQuiz(st, done) {
     seqN = 0;
   const optT = o => {
     if (o.t) return String(o.t);
-    let m = /class="num">([^<]+)</.exec(o.h);
+    let m = /class="num[^"]*">([^<]+)</.exec(o.h);
     if (m) return m[1];
     m = /<small>([^<]+)<\/small>/.exec(o.h);
     if (m) return m[1];

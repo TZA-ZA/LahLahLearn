@@ -50,7 +50,7 @@ function reelHTML(final, page) {
 function reelBind(root, final, onGo) {
   const SAY = [
     'The Island Journey!',
-    'Eight islands, forty games!',
+    'Twelve islands, sixty games!',
     'Drive, swim and play all the way to the castle!',
     final ? 'You did it! Here is your trophy!' : 'Get to the end for a big trophy and surprise gifts!',
     final
@@ -109,7 +109,7 @@ export function reelRun(final, onGo) {
    Five short chapters drawn live (sky, islands, the road, the trophy, the Starlight Crown), with a player bar like a real video. */
 export const FM_CH = [
   ['🌅', 'Hello', 6000],
-  ['🏝️', '8 islands', 6500],
+  ['🏝️', '12 islands', 6500],
   ['🚗', 'The road', 6500],
   ['🎮', 'How to play', 12000],
   ['🗺️', 'Map pieces', 10500],
@@ -196,7 +196,7 @@ export function filmHTML() {
 
 export const FM_SUB = [
   'Hello, explorer!',
-  '8 islands. 40 games.',
+  '12 islands. 60 games.',
   'Drive, ride a pony, sail and swim to the castle.',
   [
     'First, do one Learn lesson in the app.',

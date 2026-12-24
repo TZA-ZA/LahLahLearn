@@ -1,11 +1,12 @@
 import { TAU, rand } from '../core/helpers.js';
+import { FAR_KINDS, farBaby } from '../far/creatures';
 import { S, earnedMax } from '../core/save.js';
 import { GARDEN } from './garden.js';
 import { zoneSpot } from './platforms.js';
 import { EMOJI_FONT, T, W, add, basic, canvasTex, glowTex, scene, shadowed, sprite, std } from '../three/core.js';
 import { collider, reserve } from '../three/paths.js';
 import { N_STOPS } from '../world/stops-plan.js';
-import { TRANS, WSC, Y_W, ZONES, terrainH, zoneNear } from '../world/zones.js';
+import { CASTLE, TRANS, WSC, Y_W, ZONES, terrainH, zoneNear } from '../world/zones.js';
 
 /* ================= collectibles ================= */
 export function babyMesh(kind, big) {
@@ -24,7 +25,8 @@ export function babyMesh(kind, big) {
     dino: ['#8bd36b', '#ffd84d'],
     unicorn: ['#ffffff', '#ff9fd8'],
   }[kind] || ['#ffd84d', '#ff9a2e'];
-  if (kind === 'crab') {
+  if (FAR_KINDS.includes(kind)) farBaby(kind, b);
+  else if (kind === 'crab') {
     const bd = add(new T.SphereGeometry(0.34, 14, 10), M(C[0]), 0, 0.3, 0, b);
     bd.scale.set(1.3, 0.6, 1);
     [-1, 1].forEach(q => {
@@ -188,12 +190,13 @@ export function chestMesh() {
 export function buildChests() {
   const gl = glowTex(255, 220, 120),
     list = [];
-  ZONES.forEach((Z, zi) => {
+  const land = (Z, zi) => {
     const p = zoneSpot(zi, { clear: 1.8, pm: 7, d0: Z.r * 0.55 });
     list.push([p[0], p[1], 0]);
     const L = W.spots[zi].ledge;
     list.push([L.x, L.z, L.top]);
-  });
+  };
+  ZONES.forEach((Z, zi) => zi <= CASTLE && land(Z, zi));
   const L3 = ZONES[3].r,
     B2 = ZONES[2].r,
     uw = [
@@ -203,6 +206,8 @@ export function buildChests() {
     ];
   uw.forEach(p => list.push([p[0], p[1], terrainH(p[0], p[1]), 1]));
   W.shipSpot = uw[0];
+  /* chest numbers are saved, so the islands of chapter 2 come after the old ones */
+  ZONES.forEach((Z, zi) => zi > CASTLE && land(Z, zi));
   list.forEach((p, i) => {
     const m = chestMesh();
     m.position.set(p[0], p[2], p[1]);
@@ -302,6 +307,10 @@ export function buildCoins() {
     [-26, -356],
     [30, 40],
     [-34, -30],
+    [-20, -448],
+    [44, -442],
+    [36, -520],
+    [-24, -574],
   ]
     .map(([x, z]) => [x * WSC, z * WSC])
     .forEach(([cx, cz]) => {

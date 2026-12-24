@@ -22,10 +22,13 @@ import { jcard } from '../ui/stop-card.js';
 import { STOPS } from '../world/stops-plan.js';
 import { NZ, START, SWIM_Y, Y_W, terrainH } from '../world/zones.js';
 
+/** the child's character @type {any} */
 export let PL = null;
 
+/** @type {Record<string, any>} */
 export const CAM = { yaw: 0, pitch: 0.5, dist: 12, zoom: 1, pos: null, look: null, ovr: null, close: false, runner: null };
 
+/** @type {{ keys: Record<string, number>, joy: { x: number, y: number }, jump: boolean, dive: boolean, drag: boolean, drift?: boolean }} */
 export const INPUT = { keys: {}, joy: { x: 0, y: 0 }, jump: false, dive: false, drag: false };
 
 export const DIVE_T = () => (gearOn('g-snorkel') ? 22 : 11);

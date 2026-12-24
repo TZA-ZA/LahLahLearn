@@ -326,8 +326,8 @@ export function islLandmark(T, S, L, x, z) {
     });
     top = 3.6;
   }
-  const sp = x3Sprite(S.T, L.n, { w: 420, h: 130, size: 40, bg: S.p.lbl, fg: S.p.lblFg });
-  sp.scale.set(3.2, 0.99, 1);
+  const sp = x3Sprite(S.T, L.n, { w: 560, h: 130, size: 58, bg: S.p.lbl, fg: S.p.lblFg });
+  sp.scale.set(5.4, 1.25, 1);
   sp.position.y = top + 0.8;
   sp.material.depthTest = false;
   sp.renderOrder = 10;

@@ -12,7 +12,15 @@ import type { Api, Klass, Person, Role, School } from './types';
 
 type Tab = 'classes' | 'people' | 'notices';
 
-export function Office(props: { api: Api; school: School; people: Person[]; classes: Klass[]; me: string; onOpen: (k: Klass) => void; onChanged: () => Promise<void> }) {
+export function Office(props: {
+  api: Api;
+  school: School;
+  people: Person[];
+  classes: Klass[];
+  me: string;
+  onOpen: (k: Klass) => void;
+  onChanged: () => Promise<void>;
+}) {
   const { api, school, people, classes, me, onOpen, onChanged } = props;
   const [tab, setTab] = useState<Tab>('classes');
   const waiting = people.filter(p => !p.approved);
@@ -44,11 +52,25 @@ export function Office(props: { api: Api; school: School; people: Person[]; clas
   );
 }
 
-function Classes(props: { api: Api; school: School; people: Person[]; classes: Klass[]; onOpen: (k: Klass) => void; onChanged: () => Promise<void> }) {
+function Classes(props: {
+  api: Api;
+  school: School;
+  people: Person[];
+  classes: Klass[];
+  onOpen: (k: Klass) => void;
+  onChanged: () => Promise<void>;
+}) {
   const { api, school, people, classes, onOpen, onChanged } = props;
   const open = classes.filter(c => !c.archived);
   const today = dayKey();
-  const reg = useLoad(() => api.register(open.map(c => c.id), today), 'today' + open.map(c => c.id).join());
+  const reg = useLoad(
+    () =>
+      api.register(
+        open.map(c => c.id),
+        today,
+      ),
+    'today' + open.map(c => c.id).join(),
+  );
   const fam = useLoad(() => api.families(open.map(c => c.id)), 'count' + open.map(c => c.id).join());
   const [add, setAdd] = useState(false);
   const [f, setF] = useState({ name: '', teacher: '' });
@@ -87,7 +109,9 @@ function Classes(props: { api: Api; school: School; people: Person[]; classes: K
                     <td>
                       <b>{c.name}</b>
                     </td>
-                    <td>{people.find(p => p.user_id === c.teacher_id)?.display_name ?? <span className="sc-private">{t('Nobody yet')}</span>}</td>
+                    <td>
+                      {people.find(p => p.user_id === c.teacher_id)?.display_name ?? <span className="sc-private">{t('Nobody yet')}</span>}
+                    </td>
                     <td className="tn">{fam.data?.[c.id] ?? '–'}</td>
                     {done ? (
                       MARKS.map(m => (
@@ -197,7 +221,9 @@ function People({ api, school, people, onChanged }: { api: Api; school: School; 
                 </span>
                 <span>
                   <b>{p.display_name}</b>
-                  <small>{!p.approved ? t('Wants to join. Do you know this person?') : p.role === 'staff' ? t('School office') : t('Teacher')}</small>
+                  <small>
+                    {!p.approved ? t('Wants to join. Do you know this person?') : p.role === 'staff' ? t('School office') : t('Teacher')}
+                  </small>
                 </span>
                 {!p.approved ? (
                   <span className="fx-row">
@@ -235,7 +261,9 @@ function People({ api, school, people, onChanged }: { api: Api; school: School; 
         />
         {code.err && <p className="fx-err">{code.err}</p>}
         <p className="fx-small">
-          {t('Teachers open School, choose “I am a teacher” and type this code. Nobody gets in until you say yes here. Do not give it to parents: each class has its own code for them.')}
+          {t(
+            'Teachers open School, choose “I am a teacher” and type this code. Nobody gets in until you say yes here. Do not give it to parents: each class has its own code for them.',
+          )}
         </p>
       </section>
     </div>

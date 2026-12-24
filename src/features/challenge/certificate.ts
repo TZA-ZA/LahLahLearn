@@ -63,7 +63,13 @@ export async function drawCertificate(x: { c: Competition; entry: Entry; topic: 
   g.font = `500 42px ${body}`;
   g.fillStyle = '#4a5f53';
   g.fillText(`${x.entry.stars} / ${SET_SIZE} ${t('right on the first try')}`, 700, 690);
-  g.fillText(countryName(x.entry.country) + ', ' + new Date(x.entry.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' }), 700, 752);
+  g.fillText(
+    countryName(x.entry.country) +
+      ', ' +
+      new Date(x.entry.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' }),
+    700,
+    752,
+  );
   try {
     const T = await import('three');
     const pic = await load(await portrait(T, buddy() as Kind, wearing(), 640));

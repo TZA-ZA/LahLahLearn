@@ -20,7 +20,13 @@ export function MapView({ found, from, open, onOpen }: { found: Found[]; from: S
   const draw = useRef<() => void>(() => undefined);
 
   useEffect(() => {
-    const m = L.map(host.current!, { zoomControl: false, attributionControl: true, fadeAnimation: !REDUCED, zoomAnimation: !REDUCED, markerZoomAnimation: !REDUCED }).fitBounds(HOME);
+    const m = L.map(host.current!, {
+      zoomControl: false,
+      attributionControl: true,
+      fadeAnimation: !REDUCED,
+      zoomAnimation: !REDUCED,
+      markerZoomAnimation: !REDUCED,
+    }).fitBounds(HOME);
     m.attributionControl.setPrefix(false);
     L.control.zoom({ position: 'bottomright', zoomInTitle: t('Closer'), zoomOutTitle: t('Further away') }).addTo(m);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -64,15 +70,29 @@ export function MapView({ found, from, open, onOpen }: { found: Found[]; from: S
           one = g.list[0]!.place;
         const mark =
           n > 1
-            ? L.marker(at, { title: t('{n} places', { n }), icon: L.divIcon({ className: 'pl-many', html: `<b>${n}</b>`, iconSize: [42, 42] }) }).on('click', () =>
-                m.fitBounds(L.latLngBounds(g.list.map(f => [f.place.lat, f.place.lon] as [number, number])).pad(0.3), { maxZoom: Math.max(13, z + 2) }),
+            ? L.marker(at, {
+                title: t('{n} places', { n }),
+                icon: L.divIcon({ className: 'pl-many', html: `<b>${n}</b>`, iconSize: [42, 42] }),
+              }).on('click', () =>
+                m.fitBounds(L.latLngBounds(g.list.map(f => [f.place.lat, f.place.lon] as [number, number])).pad(0.3), {
+                  maxZoom: Math.max(13, z + 2),
+                }),
               )
             : L.marker(at, {
                 title: one.name,
                 zIndexOffset: one.id === open ? 900 : 0,
                 icon: L.divIcon({
                   className: 'pl-pin k-' + one.kind + (one.id === open ? ' open' : ''),
-                  html: icon(one.kind === 'hospital' || one.kind === 'clinic' ? 'care' : one.kind === 'learning' ? 'book' : one.kind === 'live' ? 'pin' : 'heart', 17),
+                  html: icon(
+                    one.kind === 'hospital' || one.kind === 'clinic'
+                      ? 'care'
+                      : one.kind === 'learning'
+                        ? 'book'
+                        : one.kind === 'live'
+                          ? 'pin'
+                          : 'heart',
+                    17,
+                  ),
                   iconSize: [34, 34],
                 }),
               }).on('click', () => onOpen(one.id));
@@ -105,7 +125,11 @@ export function MapView({ found, from, open, onOpen }: { found: Found[]; from: S
     me.current?.remove();
     me.current = null;
     if (!from) return;
-    me.current = L.marker([from.lat, from.lon], { title: from.label, interactive: false, icon: L.divIcon({ className: 'pl-me', iconSize: [22, 22] }) }).addTo(m);
+    me.current = L.marker([from.lat, from.lon], {
+      title: from.label,
+      interactive: false,
+      icon: L.divIcon({ className: 'pl-me', iconSize: [22, 22] }),
+    }).addTo(m);
     const pts = now.current.found.slice(0, 6).map(f => [f.place.lat, f.place.lon] as [number, number]);
     m.fitBounds(L.latLngBounds([[from.lat, from.lon], ...pts]).pad(0.2), { maxZoom: 13 });
   }, [from, near]);
@@ -113,7 +137,8 @@ export function MapView({ found, from, open, onOpen }: { found: Found[]; from: S
     const m = map.current,
       p = now.current.found.find(f => f.place.id === open)?.place;
     if (!m || !p) return;
-    if (!m.getBounds().pad(-0.12).contains([p.lat, p.lon]) || m.getZoom() < 10) m.flyTo([p.lat, p.lon], Math.max(12, m.getZoom()), { animate: !REDUCED, duration: 0.8 });
+    if (!m.getBounds().pad(-0.12).contains([p.lat, p.lon]) || m.getZoom() < 10)
+      m.flyTo([p.lat, p.lon], Math.max(12, m.getZoom()), { animate: !REDUCED, duration: 0.8 });
   }, [open]);
 
   return <div ref={host} className="pl-map" role="region" aria-label={t('Map of the places in the list')} />;

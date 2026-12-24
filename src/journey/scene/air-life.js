@@ -202,6 +202,18 @@ export function buildAurora() {
     g.addColorStop(1, 'rgba(150,120,255,0)');
     x.fillStyle = g;
     x.fillRect(0, 0, 256, 64);
+    /* the ribbon fades out at both ends */
+    const e = x.createLinearGradient(0, 0, 256, 0);
+    [
+      [0, 1],
+      [0.28, 0],
+      [0.72, 0],
+      [1, 1],
+    ].forEach(([p, a]) => e.addColorStop(p, `rgba(0,0,0,${a})`));
+    x.globalCompositeOperation = 'destination-out';
+    x.fillStyle = e;
+    x.fillRect(0, 0, 256, 64);
+    x.globalCompositeOperation = 'source-over';
   });
   for (let k = 0; k < 3; k++) {
     const m = new T.Mesh(

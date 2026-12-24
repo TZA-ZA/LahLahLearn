@@ -129,7 +129,8 @@ export function hpGoTo() {
   }
 }
 
-const tilePic = n => `<img class="hp-pic" src="assets/img/tile-${n}.webp" width="280" height="190" alt="" loading="lazy" draggable="false">`;
+const tilePic = n =>
+  `<img class="hp-pic" src="assets/img/tile-${n}.webp" width="280" height="190" alt="" loading="lazy" draggable="false">`;
 
 /* The newer things to do, as a row of pictures on the words home page */
 export const newDoors = () =>

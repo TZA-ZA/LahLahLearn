@@ -22,10 +22,16 @@ addWords({
   'Playing online is switched off': ['Main dalam talian telah dimatikan', '线上一起玩已关闭'],
   'A grown-up can switch it on again.': ['Orang dewasa boleh menghidupkannya semula.', '大人可以重新打开。'],
   'Looking for your friends': ['Mencari kawan kamu', '正在找你的朋友'],
-  'Open a room. Your friends will see it and can join.': ['Buka bilik. Kawan kamu akan nampak dan boleh masuk.', '打开一个房间，朋友看到后就能加入。'],
+  'Open a room. Your friends will see it and can join.': [
+    'Buka bilik. Kawan kamu akan nampak dan boleh masuk.',
+    '打开一个房间，朋友看到后就能加入。',
+  ],
   'What shall we do?': ['Apa yang kita nak buat?', '我们做什么呢？'],
   'Learn together': ['Belajar bersama', '一起学习'],
-  'Answer the same questions and fill one star jar.': ['Jawab soalan yang sama dan isi satu balang bintang.', '回答同样的问题，装满同一个星星罐。'],
+  'Answer the same questions and fill one star jar.': [
+    'Jawab soalan yang sama dan isi satu balang bintang.',
+    '回答同样的问题，装满同一个星星罐。',
+  ],
   '3D World': ['Dunia 3D', '3D 世界'],
   '3D Journey': ['Pengembaraan 3D', '3D 旅程'],
   'Walk around the island side by side.': ['Berjalan di pulau bersama-sama.', '肩并肩在小岛上散步。'],
@@ -49,7 +55,10 @@ addWords({
     '朋友只能看到名字、伙伴和它的衣服，只能发送六种图案，不能发文字、照片或声音。',
   ],
   'Play with friends online': ['Main dengan kawan dalam talian', '和线上朋友一起玩'],
-  'Switch it off to stop all playing with friends online.': ['Matikan untuk menghentikan semua permainan dalam talian.', '关闭后将停止所有线上一起玩。'],
+  'Switch it off to stop all playing with friends online.': [
+    'Matikan untuk menghentikan semua permainan dalam talian.',
+    '关闭后将停止所有线上一起玩。',
+  ],
   'Give a code': ['Beri kod', '给出代码'],
   'Send it to a parent you know. It works once and for two days.': [
     'Hantar kepada ibu bapa yang anda kenal. Kod ini berfungsi sekali sahaja dan selama dua hari.',

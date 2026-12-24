@@ -9,7 +9,7 @@ import { PL, hop, walkToStop } from '../player/player.js';
 import { questAdd } from '../quests/daily.js';
 import { islandSummary } from '../quiz/quiz.js';
 import { giveItem, revealCoins, revealItem } from './items.js';
-import { buildTransScene, journeyComplete, magicUp } from './journey-end.js';
+import { buildTransScene, castleReached, journeyComplete, magicUp } from './journey-end.js';
 import { checkBuddies, giveSticker } from './levels.js';
 import { drawStopSign } from '../scene/stops.js';
 import { ZONE_PRIZE } from '../shop/items.js';
@@ -19,7 +19,7 @@ import { enqueue, hideOv, setAfterQueue, showOv, toast } from '../ui/messages.js
 import { jcard } from '../ui/stop-card.js';
 import { wiggleBreak } from '../ui/wiggle-break.js';
 import { N_STOPS, STOPS } from '../world/stops-plan.js';
-import { NZ, ZONES } from '../world/zones.js';
+import { CASTLE, NZ, ZONES } from '../world/zones.js';
 
 /* ================= finishing a stop ================= */
 export function finishStop(i, stars) {
@@ -102,6 +102,7 @@ export function finishStop(i, stars) {
     };
   });
   if (zoneDone) enqueue(d => islandSummary(st.zone, d));
+  if (zoneDone && st.zone === CASTLE) enqueue(d => castleReached(d));
   if (zoneDone) {
     const prize = ZONE_PRIZE[st.zone],
       pop = MODE().pops > 0;

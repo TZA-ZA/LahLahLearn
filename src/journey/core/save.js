@@ -1,6 +1,7 @@
 import { QS, clamp } from './helpers.js';
 import { ITEM } from '../shop/items.js';
-import { N_STOPS, STOPS } from '../world/stops-plan.js';
+import { CH2, N_STOPS, STOPS } from '../world/stops-plan.js';
+import { NZ } from '../world/zones.js';
 
 export let S;
 
@@ -38,6 +39,7 @@ export function freshState() {
     bridges: 0,
     magic: 0,
     maxZone: 0,
+    chap: 0,
     owned: { 'b-pip': 1, 'h-none': 1, 'p-none': 1, 't-none': 1, 'home-tent': 1, 'r-car-red': 1, 'r-boat-row': 1 },
     equip: { buddy: 'b-pip', hat: 'h-none', pet: 'p-none', trail: 't-none', home: 'home-tent', car: 'r-car-red', boat: 'r-boat-row' },
     gearOff: {},
@@ -93,8 +95,14 @@ function loadState() {
     if (!ITEM[s.equip[k]] || !s.owned[s.equip[k]]) s.equip[k] = f.equip[k];
   });
   if (!s.equip.buddy) s.equip.buddy = 'b-pip';
-  s.bridges = clamp(s.bridges | 0, 0, 7);
-  s.magic = clamp(s.magic | 0, 0, 8);
+  s.bridges = clamp(s.bridges | 0, 0, NZ - 1);
+  s.magic = clamp(s.magic | 0, 0, NZ);
+  /* a child who reached the castle before there was a second chapter can go straight on */
+  if (s.journeys > 0 && s.bridges < 8) {
+    s.bridges = 8;
+    s.maxZone = Math.max(s.maxZone | 0, 8);
+    s.newIsles = 1;
+  }
   return s;
 }
 
@@ -106,9 +114,19 @@ export function save() {
 }
 
 export const nextStop = () => {
-  for (let i = 0; i < N_STOPS; i++) if (!(i in S.done)) return i;
+  const from = S.chap ? CH2 : 0;
+  for (let i = from; i < N_STOPS; i++) if (!(i in S.done)) return i;
+  for (let i = 0; i < from; i++) if (!(i in S.done)) return i;
   return N_STOPS - 1;
 };
+
+/* chapter 2 opens once the castle has been reached; then the child can pick either one */
+export const chapter2 = () => S.bridges > 7;
+
+export function playChapter(n) {
+  S.chap = n && chapter2() ? 1 : 0;
+  save();
+}
 
 export const stopOpen = i => i in S.done || i === nextStop();
 
@@ -131,7 +149,8 @@ export function emit(type, detail) {
     window.dispatchEvent(new CustomEvent('lahlah-journey', { detail: d }));
   } catch (e) {}
   try {
-    if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ source: 'lahlah-journey' }, d), location.origin);
+    if (window.parent && window.parent !== window)
+      window.parent.postMessage(Object.assign({ source: 'lahlah-journey' }, d), location.origin);
   } catch (e) {}
 }
 
@@ -142,14 +161,14 @@ export function set_S(value) {
 export function init() {
   S = loadState();
   if (QS.get('demo') === '1') {
-    S.magic = 8;
-    S.bridges = 7;
-    S.maxZone = 7;
+    S.magic = NZ;
+    S.bridges = NZ - 1;
+    S.maxZone = NZ - 1;
     S.coins = Math.max(S.coins, 3000);
     S.gems = Math.max(S.gems, 60);
     S.starTotal = Math.max(S.starTotal, 150);
     S.welcomed = 1;
     S.settings.picked = 1;
   }
-  if (QS.get('magic') != null) S.magic = clamp(+QS.get('magic') | 0, 0, 8);
+  if (QS.get('magic') != null) S.magic = clamp(+QS.get('magic') | 0, 0, NZ);
 }

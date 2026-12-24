@@ -117,7 +117,9 @@ export function Home({ api, mine, onChanged }: { api: Api; mine: MyClass; onChan
           <h2>{t('What helps {name}', { name: kid.name })}</h2>
           {plan.data && isEmpty(mine_) ? (
             <p className="fx-small">
-              {t('One page for the teacher: what your child loves, what is hard, and what works at home. It takes five minutes and helps from the first day.')}
+              {t(
+                'One page for the teacher: what your child loves, what is hard, and what works at home. It takes five minutes and helps from the first day.',
+              )}
             </p>
           ) : (
             mine_ && (
@@ -140,7 +142,11 @@ export function Home({ api, mine, onChanged }: { api: Api; mine: MyClass; onChan
               </li>
             ))}
             {days.map(d => (
-              <li key={d} className={marks[d] ? 'm-' + marks[d] : d > dayKey() ? 'later' : ''} title={niceDay(d) + (marks[d] ? ': ' + markName(marks[d]!) : '')}>
+              <li
+                key={d}
+                className={marks[d] ? 'm-' + marks[d] : d > dayKey() ? 'later' : ''}
+                title={niceDay(d) + (marks[d] ? ': ' + markName(marks[d]!) : '')}
+              >
                 <span className="fx-sr">
                   {niceDay(d)}: {marks[d] ? markName(marks[d]!) : t('not marked')}
                 </span>
@@ -150,7 +156,9 @@ export function Home({ api, mine, onChanged }: { api: Api; mine: MyClass; onChan
             ))}
           </ol>
           <p className="fx-small">
-            {marks[dayKey()] ? t('Today: {mark}', { mark: markName(marks[dayKey()]!) }) : t('The last four weeks. Today is not marked yet.')}
+            {marks[dayKey()]
+              ? t('Today: {mark}', { mark: markName(marks[dayKey()]!) })
+              : t('The last four weeks. Today is not marked yet.')}
           </p>
         </section>
         <section className="gu-box">

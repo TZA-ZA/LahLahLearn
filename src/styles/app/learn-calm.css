@@ -246,8 +246,8 @@ body.noanim .kq-in {
   height: 1.15em;
   flex: none;
 }
-.btn svg path[d^="M5 12"],
-.btn svg path[d^="M4 12"] {
+.btn svg path[d^='M5 12'],
+.btn svg path[d^='M4 12'] {
   stroke-width: 2.4;
 }
 .kq-cat .kq-arr {
@@ -267,7 +267,7 @@ body.noanim .kq-in {
   display: inline;
   letter-spacing: inherit;
 }
-input[type="checkbox"] {
+input[type='checkbox'] {
   -webkit-appearance: none;
   appearance: none;
   position: relative;
@@ -282,8 +282,8 @@ input[type="checkbox"] {
   transition: background 400ms;
   font: 700 0.72rem var(--f-d);
 }
-input[type="checkbox"]::before {
-  content: "Off";
+input[type='checkbox']::before {
+  content: 'Off';
   position: absolute;
   right: 11px;
   top: 50%;
@@ -291,8 +291,8 @@ input[type="checkbox"]::before {
   color: var(--muted);
   letter-spacing: 0.03em;
 }
-input[type="checkbox"]::after {
-  content: "";
+input[type='checkbox']::after {
+  content: '';
   position: absolute;
   top: 3px;
   left: 3px;
@@ -303,32 +303,32 @@ input[type="checkbox"]::after {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   transition: transform 480ms var(--ease);
 }
-input[type="checkbox"]:checked {
+input[type='checkbox']:checked {
   background: var(--brand);
   border-color: transparent;
 }
-input[type="checkbox"]:checked::before {
-  content: "On";
+input[type='checkbox']:checked::before {
+  content: 'On';
   left: 11px;
   right: auto;
   color: var(--on-brand);
 }
-input[type="checkbox"]:checked::after {
+input[type='checkbox']:checked::after {
   transform: translateX(30px);
 }
-html:lang(ms) input[type="checkbox"]::before {
-  content: "Tutup";
+html:lang(ms) input[type='checkbox']::before {
+  content: 'Tutup';
 }
-html:lang(ms) input[type="checkbox"]:checked::before {
-  content: "Buka";
+html:lang(ms) input[type='checkbox']:checked::before {
+  content: 'Buka';
 }
-html:lang(zh-Hans) input[type="checkbox"]::before {
-  content: "关";
+html:lang(zh-Hans) input[type='checkbox']::before {
+  content: '关';
 }
-html:lang(zh-Hans) input[type="checkbox"]:checked::before {
-  content: "开";
+html:lang(zh-Hans) input[type='checkbox']:checked::before {
+  content: '开';
 }
-input[type="checkbox"]:focus-visible {
+input[type='checkbox']:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent);
   outline-offset: 2px;
 }
@@ -528,8 +528,8 @@ body:not(.noanim) .wemo {
   color: var(--brand);
   box-shadow: none;
 }
-html[data-theme="dark"] #page[data-r="care"] .cc-hero,
-html[data-theme="dark"] .pl-hero {
+html[data-theme='dark'] #page[data-r='care'] .cc-hero,
+html[data-theme='dark'] .pl-hero {
   background:
     radial-gradient(520px 260px at 100% 0, rgba(255, 214, 102, 0.22), transparent 60%),
     linear-gradient(
@@ -561,8 +561,8 @@ html[data-theme="dark"] .pl-hero {
   background: color-mix(in srgb, var(--c) 26%, var(--surf));
   color: color-mix(in srgb, var(--c) 80%, #000 25%);
 }
-html[data-theme="dark"] .kq-t .kq-ic,
-html[data-theme="dark"] .kq-cat .kq-ic {
+html[data-theme='dark'] .kq-t .kq-ic,
+html[data-theme='dark'] .kq-cat .kq-ic {
   color: color-mix(in srgb, var(--c) 85%, #fff);
 }
 .em-err {
@@ -584,7 +584,7 @@ html[data-theme="dark"] .kq-cat .kq-ic {
   font: 600 0.85rem var(--f-d);
   cursor: pointer;
 }
-input[aria-invalid="true"] {
+input[aria-invalid='true'] {
   border-color: var(--coral) !important;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--coral) 30%, transparent) !important;
 }
@@ -642,28 +642,28 @@ h3,
   border-radius: 50%;
   background: var(--muted);
 }
-.hl-st[data-lv="good"] {
+.hl-st[data-lv='good'] {
   background: color-mix(in srgb, var(--brand) 14%, var(--surf));
 }
-.hl-st[data-lv="good"] i {
+.hl-st[data-lv='good'] i {
   background: var(--brand);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 25%, transparent);
 }
-.hl-st[data-lv="warn"] {
+.hl-st[data-lv='warn'] {
   background: color-mix(in srgb, var(--sun) 24%, var(--surf));
 }
-.hl-st[data-lv="warn"] i {
+.hl-st[data-lv='warn'] i {
   background: #e0a100;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--sun) 40%, transparent);
 }
-.hl-st[data-lv="bad"] {
+.hl-st[data-lv='bad'] {
   background: color-mix(in srgb, var(--coral) 20%, var(--surf));
 }
-.hl-st[data-lv="bad"] i {
+.hl-st[data-lv='bad'] i {
   background: var(--coral);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral) 35%, transparent);
 }
-body:not(.noanim) .hl-st:not([data-lv="off"]) i {
+body:not(.noanim) .hl-st:not([data-lv='off']) i {
   animation: hlpulse 3200ms ease-in-out infinite;
 }
 @keyframes hlpulse {
@@ -718,7 +718,7 @@ body:not(.noanim) .hl-st:not([data-lv="off"]) i {
   overflow: hidden;
 }
 .hl-c::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   top: 0;
@@ -727,13 +727,13 @@ body:not(.noanim) .hl-st:not([data-lv="off"]) i {
   background: var(--line);
   transition: background 480ms;
 }
-.hl-c[data-lv="good"]::before {
+.hl-c[data-lv='good']::before {
   background: var(--brand);
 }
-.hl-c[data-lv="warn"]::before {
+.hl-c[data-lv='warn']::before {
   background: #e0a100;
 }
-.hl-c[data-lv="bad"]::before {
+.hl-c[data-lv='bad']::before {
   background: var(--coral);
 }
 .hl-ch {
@@ -769,13 +769,13 @@ body:not(.noanim) .hl-st:not([data-lv="off"]) i {
   color: var(--muted);
   font-size: 0.92rem;
 }
-.hl-face[data-lv="good"] .hl-big b {
+.hl-face[data-lv='good'] .hl-big b {
   color: var(--brand);
 }
-.hl-face[data-lv="warn"] .hl-big b {
+.hl-face[data-lv='warn'] .hl-big b {
   color: #c48a00;
 }
-.hl-face[data-lv="bad"] .hl-big b {
+.hl-face[data-lv='bad'] .hl-big b {
   color: var(--coral);
 }
 .hl-bars {
@@ -813,19 +813,19 @@ body:not(.noanim) .hl-st:not([data-lv="off"]) i {
   background: var(--brand);
   transition: width 560ms ease;
 }
-.hl-bar[data-k="happy"] u {
+.hl-bar[data-k='happy'] u {
   background: #f2b705;
 }
-.hl-bar[data-k="frowning"] u {
+.hl-bar[data-k='frowning'] u {
   background: #e0a100;
 }
-.hl-bar[data-k="frustrated"] u {
+.hl-bar[data-k='frustrated'] u {
   background: var(--coral);
 }
-.hl-bar[data-k="sad"] u {
+.hl-bar[data-k='sad'] u {
   background: var(--sky, #5aa9e6);
 }
-.hl-bar[data-k="upset"] u {
+.hl-bar[data-k='upset'] u {
   background: #d9534f;
 }
 .hl-tr {
@@ -881,10 +881,10 @@ body:not(.noanim) .hl-st:not([data-lv="off"]) i {
   border-radius: 99px;
   transition: width 560ms;
 }
-.hl-c[data-lv="warn"] .hl-m u {
+.hl-c[data-lv='warn'] .hl-m u {
   background: #e0a100;
 }
-.hl-c[data-lv="bad"] .hl-m u {
+.hl-c[data-lv='bad'] .hl-m u {
   background: var(--coral);
 }
 .hl-dl {
@@ -921,7 +921,7 @@ body:not(.noanim) .hl-st:not([data-lv="off"]) i {
   stroke-width: 1.6;
   vector-effect: non-scaling-stroke;
 }
-#hl-br[data-lv="bad"] .hl-wave polyline {
+#hl-br[data-lv='bad'] .hl-wave polyline {
   stroke: var(--coral);
 }
 .hl-foot {
@@ -933,12 +933,12 @@ body:not(.noanim) .hl-st:not([data-lv="off"]) i {
 .dsky-sky i {
   background: var(--cloudc, var(--cloud));
 }
-html[data-theme="dark"] .dsky-sky i {
+html[data-theme='dark'] .dsky-sky i {
   --cloudc: #fff;
   opacity: 0.16 !important;
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .dsky-sky i {
+  html:not([data-theme='light']) .dsky-sky i {
     --cloudc: #fff;
     opacity: 0.16 !important;
   }
@@ -1090,13 +1090,13 @@ html[data-theme="dark"] .dsky-sky i {
 body.inworld .dock {
   background: rgba(255, 255, 255, 0.88);
 }
-html[data-theme="dark"] .dock,
-html[data-theme="dark"] body.inworld .dock {
+html[data-theme='dark'] .dock,
+html[data-theme='dark'] body.inworld .dock {
   background: rgba(22, 15, 58, 0.8);
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .dock,
-  html:not([data-theme="light"]) body.inworld .dock {
+  html:not([data-theme='light']) .dock,
+  html:not([data-theme='light']) body.inworld .dock {
     background: rgba(22, 15, 58, 0.8);
   }
 }

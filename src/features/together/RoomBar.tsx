@@ -35,7 +35,9 @@ export function useBubbles(): Record<string, number> {
       const { from } = e,
         n = e.m.e;
       setB(x => ({ ...x, [from]: n }));
-      timers.add(window.setTimeout(() => setB(x => (x[from] === n ? Object.fromEntries(Object.entries(x).filter(([k]) => k !== from)) : x)), 2400));
+      timers.add(
+        window.setTimeout(() => setB(x => (x[from] === n ? Object.fromEntries(Object.entries(x).filter(([k]) => k !== from)) : x)), 2400),
+      );
     });
     return () => {
       off();

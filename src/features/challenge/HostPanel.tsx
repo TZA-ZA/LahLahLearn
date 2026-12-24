@@ -54,7 +54,9 @@ export function HostPanel({ onClose, onBoard }: { onClose: () => void; onBoard: 
       <h2>{t('Hold your own competition')}</h2>
       {!live ? (
         <Empty title={t('You need an account for this')}>
-          {signedIn() ? t('This device is working without the internet account. Log in with your email to set one up.') : t('Log in or make a free account, then come back here.')}
+          {signedIn()
+            ? t('This device is working without the internet account. Log in with your email to set one up.')
+            : t('Log in or make a free account, then come back here.')}
         </Empty>
       ) : (
         <div className="ch-host">
@@ -67,7 +69,13 @@ export function HostPanel({ onClose, onBoard }: { onClose: () => void; onBoard: 
           >
             <label className="fx-field">
               {t('Name')}
-              <input value={f.title} maxLength={60} placeholder={t('Reading week')} onChange={e => setF({ ...f, title: e.target.value })} data-autofocus />
+              <input
+                value={f.title}
+                maxLength={60}
+                placeholder={t('Reading week')}
+                onChange={e => setF({ ...f, title: e.target.value })}
+                data-autofocus
+              />
             </label>
             <label className="fx-field">
               {t('Topic')}
@@ -82,7 +90,13 @@ export function HostPanel({ onClose, onBoard }: { onClose: () => void; onBoard: 
             <div className="ch-dates">
               <label className="fx-field">
                 {t('First day')}
-                <input type="date" value={f.starts} min={inDays(0)} max={inDays(120)} onChange={e => setF({ ...f, starts: e.target.value })} />
+                <input
+                  type="date"
+                  value={f.starts}
+                  min={inDays(0)}
+                  max={inDays(120)}
+                  onChange={e => setF({ ...f, starts: e.target.value })}
+                />
               </label>
               <label className="fx-field">
                 {t('Last day')}
@@ -91,7 +105,12 @@ export function HostPanel({ onClose, onBoard }: { onClose: () => void; onBoard: 
             </div>
             <label className="fx-field">
               {t('Held by')}
-              <input value={f.name} maxLength={60} placeholder={t('Class 1 Bright Stars')} onChange={e => setF({ ...f, name: e.target.value })} />
+              <input
+                value={f.name}
+                maxLength={60}
+                placeholder={t('Class 1 Bright Stars')}
+                onChange={e => setF({ ...f, name: e.target.value })}
+              />
               <small>{t('Families see this name.')}</small>
             </label>
             {err && (

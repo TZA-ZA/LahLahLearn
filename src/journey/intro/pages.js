@@ -1,13 +1,19 @@
 import { T_ } from '../core/language.js';
 import { MODE } from '../core/play-styles.js';
-import { S, emit, nextStop, save } from '../core/save.js';
+import { ICON } from '../art/icons.js';
+import { $, esc } from '../core/helpers.js';
+import { S, emit, nextStop, playChapter, save } from '../core/save.js';
 import { FM_CH, FM_SUB, INTRO_DONE, filmHTML, set_INTRO_DONE } from './film.js';
 import { fmConfetti, fmDrive } from './film-drive.js';
 import { FA, FA_FX, faInit, faSched } from './film-sound.js';
 import { walkToStop } from '../player/player.js';
 import { calendar } from '../rewards/calendar.js';
 import { auInit, speak } from '../sound/audio.js';
-import { enqueue, qBusy, runQueue, say, setAfterQueue } from '../ui/messages.js';
+import { drawStopSign } from '../scene/stops.js';
+import { enqueue, hideOv, qBusy, runQueue, say, setAfterQueue, showOv } from '../ui/messages.js';
+import { goToStop } from '../ui/stop-card.js';
+import { STOPS } from '../world/stops-plan.js';
+import { CASTLE, ZONES } from '../world/zones.js';
 import { pickMode } from '../ui/settings.js';
 
 export function introPage() {
@@ -256,6 +262,33 @@ export function introPage() {
   }, 80);
 }
 
+/* children who had already reached the castle hear about the second chapter once */
+function newIslands(done) {
+  delete S.newIsles;
+  save();
+  showOv(
+    `<div class="card reward" role="dialog" aria-modal="true" aria-label="Four new islands"><i class="tape"></i><h2>Four new islands!</h2><div class="nisl">${ZONES.slice(
+      CASTLE + 1,
+    )
+      .map(Z => `<span style="--g:${Z.ground};--e:${Z.edge}"><i>${Z.icon}</i><b>${esc(Z.name)}</b></span>`)
+      .join(
+        '',
+      )}</div><p>A bridge now leads from the castle to the islands beyond the rainbow.</p><div class="rowc"><button class="btn go pulse" data-focus id="niGo">${ICON('play', 26)}<span class="lb">Go there</span></button><button class="btn" id="niNo">Later</button></div></div>`,
+  );
+  speak('Four new islands! A bridge now leads from the castle to the islands beyond the rainbow.');
+  $('#niGo').onclick = () => {
+    hideOv();
+    playChapter(1);
+    for (let i = 0; i < STOPS.length; i++) drawStopSign(i);
+    setAfterQueue(() => goToStop(nextStop()));
+    done();
+  };
+  $('#niNo').onclick = () => {
+    hideOv();
+    done();
+  };
+}
+
 export function welcome() {
   const go = () => {
     if (!S.welcomed) {
@@ -267,6 +300,7 @@ export function welcome() {
       if (!qBusy) runQueue();
     } else {
       if (!S.settings.picked) enqueue(d => pickMode(d));
+      if (S.newIsles) enqueue(d => newIslands(d));
       calendar();
       if (MODE().pops > 0)
         setTimeout(() => {

@@ -19,7 +19,7 @@ import { TIME } from '../three/loop.js';
 import { nearestIdx } from '../three/paths.js';
 import { modalOpen, say } from '../ui/messages.js';
 import { arrived } from '../ui/stop-card.js';
-import { SWIM_Y, Y_W } from '../world/zones.js';
+import { MOON, SWIM_Y, Y_W, zoneAt } from '../world/zones.js';
 
 export function updatePlayer(dt) {
   const P = PL,
@@ -338,7 +338,8 @@ export function updatePlayer(dt) {
     }
   } else if (P.mode === 'air') {
     const y0 = P.y;
-    P.vy -= 26 * dt;
+    /* things fall slowly on the moon, so a jump floats */
+    P.vy -= 26 * (zoneAt(P.x, P.z, -4) === MOON ? 0.42 : 1) * dt;
     P.y += P.vy * dt;
     /* test against where we were last frame, so a fast fall still lands on a log or mushroom top */ const [fh, pk] = floorAt(
       P.x,

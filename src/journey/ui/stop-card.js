@@ -11,8 +11,8 @@ import { auInit, sfx } from '../sound/audio.js';
 import { W } from '../three/core.js';
 import { TIME } from '../three/loop.js';
 import { flash, hideOv, modalOpen, say, showOv, toast } from './messages.js';
-import { N_STOPS, STOPS } from '../world/stops-plan.js';
-import { NZ, Y_W, ZONES } from '../world/zones.js';
+import { CH2, N_STOPS, STOPS } from '../world/stops-plan.js';
+import { CASTLE, Y_W, ZONES } from '../world/zones.js';
 
 /* ================= journey card ================= */
 let jKey = '';
@@ -37,7 +37,10 @@ export function jcard(force) {
   const key = [n, near, done, walking, !!CH, S.round, S.bridges].join('|');
   if (!force && key === jKey) return;
   jKey = key;
+  /* the bar shows the islands of the chapter that is being played */
+  const far = STOPS[n].zone > CASTLE;
   const segs = ZONES.map((Z, k) => {
+    if (k > CASTLE !== far) return '';
     const ss = STOPS.filter(s => s.zone === k),
       d = ss.filter(s => s.idx in S.done).length;
     return `<span class="sg${d === ss.length ? ' full' : ''}${STOPS[n].zone === k ? ' cur' : ''}" title="${esc(Z.name)}"><i style="width:${(d / ss.length) * 100}%"></i><em>${Z.icon}</em></span>`;
@@ -61,7 +64,7 @@ export function jcard(force) {
   } else {
     const st = STOPS[n];
     em = st.i;
-    title = walking ? 'On the way…' : n === N_STOPS - 1 ? '🏰' : n + 1 + ' / ' + N_STOPS;
+    title = walking ? 'On the way…' : n === CH2 - 1 ? '🏰' : n === N_STOPS - 1 ? '🚀' : n + 1 + ' / ' + N_STOPS;
     sub = esc(stopName(st) + ' · ' + ZONES[st.zone].name);
     btns = walking
       ? `<button class="btn" id="jstop" aria-label="Stop">${ICON('hand', 26)}<span class="lb">Stop</span></button>`
@@ -70,7 +73,7 @@ export function jcard(force) {
   const ns = STOPS[n],
     nn =
       MODE().nowNext && !CH
-        ? `<div class="nn"><span class="tg">Now</span><span>${ns.i} ${esc(stopName(ns))}</span><span class="tg nx">Next</span><span>${n + 1 < N_STOPS ? STOPS[n + 1].i : '🏰'}</span></div>`
+        ? `<div class="nn"><span class="tg">Now</span><span>${ns.i} ${esc(stopName(ns))}</span><span class="tg nx">Next</span><span>${n + 1 < N_STOPS ? STOPS[n + 1].i : '🏆'}</span></div>`
         : '';
   el.innerHTML = `<div class="jtop"><span class="jn">${ICON('map', 22)}</span><div class="segs">${segs}</div></div><div class="jmain"><div class="jem">${em}</div><div class="jtx"><b class="w1up">${esc(title)}</b><small class="w2only">${sub}</small></div>${btns}</div>${nn}`;
   const pb = $('#jplay');
@@ -123,10 +126,10 @@ export function openTeleport() {
     '🏰',
     'The castle',
     () => {
-      const b = W.path[W.path.length - 12] || W.path[W.path.length - 1];
+      const b = W.path[W.stopIdx[CH2 - 1] - 12];
       return [b[0], b[1]];
     },
-    zoneOpen(NZ - 1),
+    zoneOpen(CASTLE),
   ]);
   showOv(
     `<div class="card tp" role="dialog" aria-modal="true" aria-label="Teleport"><button class="x" aria-label="Close">${ICON('x', 22)}</button><h2>✨ Teleport</h2><p class="tp-s">Where do you want to go?</p><div class="tp-g">${spots.map((p, i) => `<button class="tp-b${p[3] ? '' : ' lk'}" data-i="${i}" ${p[3] ? '' : 'aria-disabled="true"'}><b>${p[3] ? p[0] : '🔒'}</b><span>${esc(p[1])}</span></button>`).join('')}</div></div>`,

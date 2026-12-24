@@ -77,6 +77,43 @@ function platMesh(p) {
       g,
     );
     add(new T.CylinderGeometry(r * 0.98, r * 0.98, 0.08, 6), std('#ffffff', { roughness: 0.6 }), 0, top, 0, g);
+  } else if (k === 'sandstone') {
+    const sd = std('#e2ab66', { roughness: 0.9, flatShading: true });
+    [0, 1, 2].forEach(q => {
+      const h = (top + 0.6) / 3,
+        m = add(
+          new T.CylinderGeometry(r * (1 - q * 0.02), r * (1.12 - q * 0.03), h, 8),
+          q % 2 ? std('#f0c283', { roughness: 0.9, flatShading: true }) : sd,
+          0,
+          -0.6 + h * (q + 0.5),
+          0,
+          g,
+        );
+      m.rotation.y = q * 0.4 + p.x;
+    });
+  } else if (k === 'saucer') {
+    add(
+      new T.CylinderGeometry(0.16, 0.3, top + 0.6, 12),
+      std('#8f8ab8', { metalness: 0.3, roughness: 0.4 }),
+      0,
+      (top - 0.6) / 2 - 0.1,
+      0,
+      g,
+    );
+    const disc = add(new T.SphereGeometry(r, 28, 12), std('#e9e7f7', { metalness: 0.25, roughness: 0.3 }), 0, top - 0.17, 0, g);
+    disc.scale.y = 0.17 / r;
+    add(new T.CylinderGeometry(r * 0.78, r * 0.86, 0.06, 28), std('#ffffff', { roughness: 0.5 }), 0, top - 0.02, 0, g);
+    for (let q = 0; q < 8; q++) {
+      const a = (q / 8) * TAU;
+      add(
+        new T.SphereGeometry(0.07, 8, 6),
+        std('#ffe27a', { emissive: 0xffb300, emissiveIntensity: 0.7 }),
+        Math.cos(a) * r * 0.93,
+        top - 0.13,
+        Math.sin(a) * r * 0.93,
+        g,
+      );
+    }
   } else if (k === 'cloud') {
     for (let q = 0; q < 7; q++) {
       const a = (q / 7) * TAU,

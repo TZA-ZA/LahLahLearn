@@ -7,6 +7,7 @@ import { sfx } from '../sound/audio.js';
 import { T, W, add, basic, scene, shadowed, std } from '../three/core.js';
 import { TIME } from '../three/loop.js';
 import { pathDist } from '../three/paths.js';
+import { FAR_KINDS, farAnimal } from '../far/creatures';
 import { Y_W, ZONES, terrainH } from '../world/zones.js';
 
 let wool3;
@@ -462,6 +463,11 @@ export function buildAnimals() {
     [6, 'bigdino', 2, 'a-bigdino'],
     [6, 'raptor', 3, 'a-raptor'],
     [7, 'unicorn', 2, 'a-unicorn'],
+    [8, 'buffalo', 3, 'a-buffalo'],
+    [8, 'duck', 1, 'a-duck'],
+    [9, 'orangutan', 3, 'a-orangutan'],
+    [10, 'camel', 4, 'a-camel'],
+    [11, 'alien', 5, 'a-alien'],
   ];
   defs.forEach(([zi, kind, n, stk]) => {
     const flock = kind === 'sheep' ? { x: 0, z: 0, t: 0, zi } : null;
@@ -490,6 +496,8 @@ export function buildAnimals() {
       } else if (kind === 'turtle') {
         m = turtleMesh();
         sc = 1.2;
+      } else if (FAR_KINDS.includes(kind)) {
+        m = farAnimal(kind, k);
       } else {
         m = babyMesh(kind === 'raptor' ? 'dino' : kind);
         sc = kind === 'raptor' ? 2.3 : 1.7;

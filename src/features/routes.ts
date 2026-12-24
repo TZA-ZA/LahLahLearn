@@ -39,9 +39,6 @@ export function addRoutes(): void {
   // homework from a class, on the child's own page
   addEventListener('dash:ready', () => {
     const list = teardowns as (() => void)[];
-    if (cloud())
-      void import('./school/strip')
-        .then(m => m.strip(document.getElementById('hwStrip'), list))
-        .catch(() => undefined);
+    if (cloud()) void import('./school/strip').then(m => m.strip(document.getElementById('hwStrip'), list)).catch(() => undefined);
   });
 }

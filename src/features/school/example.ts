@@ -101,7 +101,8 @@ export function exampleSchool(): Api {
   const past = schoolDays(9);
   const odd: [string, number, Mark][] = [['k2', 1, 'late'], ['k4', 0, 'sick'], ['k4', 1, 'sick'], ['k9', 3, 'away'], ['k9', 4, 'away'], ['k7', 2, 'late']]; // prettier-ignore
   for (const c of ['c1', 'c2'])
-    for (const k of kids[c]!) register[c]![k.id] = Object.fromEntries(past.map((d, i) => [d, odd.find(o => o[0] === k.id && o[1] === i)?.[2] ?? 'here']));
+    for (const k of kids[c]!)
+      register[c]![k.id] = Object.fromEntries(past.map((d, i) => [d, odd.find(o => o[0] === k.id && o[1] === i)?.[2] ?? 'here']));
   const homework: Record<string, Homework[]> = {
     c1: [
       { id: 'h1', title: 'Feeling words', route: 'learn-cu-s-feel', note: t('Do it together and talk about one feeling from today.'), due_on: ago(-2), created_at: ago(1), done: ['k1', 'k3', 'k5'] },
@@ -156,7 +157,8 @@ export function exampleSchool(): Api {
       for (const c in homework) homework[c]!.find(h => h.id === x)?.done.push(child);
     },
     notices: (_s, c) => wait(notices.filter(n => !c || !n.class_id || n.class_id === c)),
-    post: async (_s, c, n) => void notices.unshift({ id: 'n' + ++id, class_id: c, ...n, created_at: new Date().toISOString(), mine: true, reads: 0, read: true }),
+    post: async (_s, c, n) =>
+      void notices.unshift({ id: 'n' + ++id, class_id: c, ...n, created_at: new Date().toISOString(), mine: true, reads: 0, read: true }),
     dropNotice: async x => {
       const i = notices.findIndex(n => n.id === x);
       if (i >= 0) notices.splice(i, 1);

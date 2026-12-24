@@ -3,12 +3,15 @@ import { WEXT } from '../world/zones.js';
 export let BOUND;
 
 /* ================= 3D world: core ================= */
+/** three.js itself, once it has loaded @type {typeof import('three')} */
 export let T = null;
 
 export let renderer = null;
 
+/** @type {import('three').Scene} */
 export let scene = null;
 
+/** @type {import('three').PerspectiveCamera} */
 export let camera = null;
 
 export let sunL = null;
@@ -25,6 +28,7 @@ export let SHADER_FAIL = false;
 
 export const UT = { value: 0 };
 
+/** Everything that is in the world, by kind. @type {Record<string, any>} */
 export const W = {
   stops: [],
   coins: [],
@@ -205,6 +209,7 @@ export const STAR_GEO = () => {
   return W._sg;
 };
 
+/** @type {{ o?: import('three').Object3D, c?: import('three').Color }} */
 export const dummy = {};
 
 export function inst(geo, mat, list, set) {

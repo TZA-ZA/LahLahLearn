@@ -2,28 +2,41 @@ import { addWords } from '../kit/i18n';
 
 addWords({
   'No internet': ['Tiada internet', '没有网络'],
-  'You can keep learning. Everything is saved on this device.': ['Anda boleh terus belajar. Semuanya disimpan pada peranti ini.', '可以继续学习。一切都保存在这台设备上。'],
+  'You can keep learning. Everything is saved on this device.': [
+    'Anda boleh terus belajar. Semuanya disimpan pada peranti ini.',
+    '可以继续学习。一切都保存在这台设备上。',
+  ],
   'Some pages need a connection.': ['Sesetengah halaman memerlukan sambungan.', '有些页面需要网络。'],
   'Back online': ['Kembali dalam talian', '网络恢复了'],
   'Saving what you learned.': ['Menyimpan apa yang anda pelajari.', '正在保存学到的内容。'],
   'Everything is saved.': ['Semuanya sudah disimpan.', '全部已保存。'],
-  'Please log in again. Everything on this device is safe.': ['Sila log masuk semula. Semua pada peranti ini selamat.', '请重新登录。这台设备上的内容都安全。'],
+  'Please log in again. Everything on this device is safe.': [
+    'Sila log masuk semula. Semua pada peranti ini selamat.',
+    '请重新登录。这台设备上的内容都安全。',
+  ],
   'Learn without internet': ['Belajar tanpa internet', '没有网络也能学习'],
   'This browser cannot keep lessons on the device. Try Chrome, Edge or Safari, and not in a private window.': [
     'Pelayar ini tidak dapat menyimpan pelajaran pada peranti. Cuba Chrome, Edge atau Safari, dan bukan dalam tetingkap peribadi.',
     '这个浏览器无法把课程保存在设备上。请使用 Chrome、Edge 或 Safari，不要用无痕窗口。',
   ],
   'Pack for a trip': ['Kemas untuk perjalanan', '出门前先打包'],
-  'In the car, on a plane or anywhere without internet, your child can go on learning. Stars and progress are saved on this device and sent to your account later.': [
-    'Dalam kereta, dalam kapal terbang atau di mana-mana tanpa internet, anak anda boleh terus belajar. Bintang dan kemajuan disimpan pada peranti ini dan dihantar ke akaun anda kemudian.',
-    '在车上、飞机上或任何没有网络的地方，孩子都可以继续学习。星星和进度会先保存在这台设备上，之后再传到您的账户。',
-  ],
+  'In the car, on a plane or anywhere without internet, your child can go on learning. Stars and progress are saved on this device and sent to your account later.':
+    [
+      'Dalam kereta, dalam kapal terbang atau di mana-mana tanpa internet, anak anda boleh terus belajar. Bintang dan kemajuan disimpan pada peranti ini dan dihantar ke akaun anda kemudian.',
+      '在车上、飞机上或任何没有网络的地方，孩子都可以继续学习。星星和进度会先保存在这台设备上，之后再传到您的账户。',
+    ],
   'Some learning is waiting for the internet.': ['Sebahagian pembelajaran sedang menunggu internet.', '有些学习记录正在等待网络。'],
-  'Some learning is being sent to your account.': ['Sebahagian pembelajaran sedang dihantar ke akaun anda.', '有些学习记录正在传到您的账户。'],
+  'Some learning is being sent to your account.': [
+    'Sebahagian pembelajaran sedang dihantar ke akaun anda.',
+    '有些学习记录正在传到您的账户。',
+  ],
   'Send now': ['Hantar sekarang', '现在发送'],
   'In the suitcase: {list}': ['Dalam beg: {list}', '箱子里有：{list}'],
   'Lessons and stories': ['Pelajaran dan cerita', '课程和故事'],
-  'Always packed, together with 3D World and 3D Journey': ['Sentiasa dikemas, bersama Dunia 3D dan Pengembaraan 3D', '一直都在，还有 3D 世界和 3D 旅程'],
+  'Always packed, together with 3D World and 3D Journey': [
+    'Sentiasa dikemas, bersama Dunia 3D dan Pengembaraan 3D',
+    '一直都在，还有 3D 世界和 3D 旅程',
+  ],
   'These clips are not on this device yet.': ['Klip ini belum ada pada peranti ini.', '这些短片还没有保存在这台设备上。'],
   'When there is internet, a grown-up can pack them in Settings, under Offline.': [
     'Apabila ada internet, orang dewasa boleh mengemasnya dalam Tetapan, di bawah Luar talian.',
@@ -47,7 +60,10 @@ addWords({
   ],
   'Put LahLahLearn on the home screen': ['Letakkan LahLahLearn pada skrin utama', '把 LahLahLearn 放到主屏幕'],
   'Done. You opened it from there.': ['Siap. Anda membukanya dari situ.', '已完成。您就是从那里打开的。'],
-  'It opens like any other app, without the browser around it.': ['Ia dibuka seperti aplikasi lain, tanpa bingkai pelayar.', '它会像其他应用一样打开，没有浏览器的边框。'],
+  'It opens like any other app, without the browser around it.': [
+    'Ia dibuka seperti aplikasi lain, tanpa bingkai pelayar.',
+    '它会像其他应用一样打开，没有浏览器的边框。',
+  ],
   'Add to home screen': ['Tambah ke skrin utama', '添加到主屏幕'],
   'iPhone and iPad: open this page in Safari, press Share, then “Add to Home Screen”.': [
     'iPhone dan iPad: buka halaman ini dalam Safari, tekan Kongsi, kemudian “Tambah ke Skrin Utama”.',
@@ -66,7 +82,10 @@ addWords({
     'Soalan bebas kepada Pip. Tanpa internet, Pip memberi jawapan ringkas.',
     '向 Pip 自由提问。没有网络时，Pip 会给简单的回答。',
   ],
-  'Friends, messages, school news and the world challenge': ['Kawan, mesej, berita sekolah dan cabaran dunia', '朋友、消息、学校通知和世界挑战赛'],
+  'Friends, messages, school news and the world challenge': [
+    'Kawan, mesej, berita sekolah dan cabaran dunia',
+    '朋友、消息、学校通知和世界挑战赛',
+  ],
   'Clips from other channels, and the map of places': ['Klip daripada saluran lain, dan peta tempat', '其他频道的短片，以及地点地图'],
   'Logging in on a new device': ['Log masuk pada peranti baharu', '在新设备上登录'],
   Packed: ['Sudah dikemas', '已打包'],
@@ -75,5 +94,8 @@ addWords({
   Stop: ['Berhenti', '停止'],
   'Go on': ['Teruskan', '继续'],
   'Take out {name}': ['Keluarkan {name}', '取出{name}'],
-  'That stopped half-way. Press again to go on.': ['Itu berhenti separuh jalan. Tekan lagi untuk teruskan.', '下载中途停了。再按一次继续。'],
+  'That stopped half-way. Press again to go on.': [
+    'Itu berhenti separuh jalan. Tekan lagi untuk teruskan.',
+    '下载中途停了。再按一次继续。',
+  ],
 });

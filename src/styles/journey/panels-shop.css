@@ -127,7 +127,7 @@
 }
 .stkr.new::after,
 .tile.new::after {
-  content: "NEW";
+  content: 'NEW';
   position: absolute;
   top: -8px;
   right: -6px;
@@ -294,7 +294,7 @@
   background: #e7f8ed;
 }
 .tile.on::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: -7px;
   border: 3px dashed var(--mintd);

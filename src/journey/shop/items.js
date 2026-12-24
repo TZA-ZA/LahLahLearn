@@ -28,6 +28,7 @@ export const ITEMS = [
   { id: 'r-car-star', cat: 'car', desc: 'The fastest car of all.', name: 'Star racer', icon: '🏎️', gems: 8, col: '#ffd23f', style: 'star' },
   { id: 'r-pony', cat: 'car', name: 'Pony', icon: '🐴', price: 150, col: '#c98b5a', style: 'pony', mane: '#5a3b24' },
   { id: 'r-horse', cat: 'car', name: 'Horse', icon: '🐎', price: 320, col: '#6b4a33', style: 'horse', mane: '#2b1d14' },
+  { id: 'r-camel', cat: 'car', name: 'Camel', icon: '🐪', price: 420, col: '#d9a35f', style: 'camel', mane: '#a8743c' },
   { id: 'r-unicorn', cat: 'car', name: 'Unicorn', icon: '🦄', gems: 10, col: '#ffffff', style: 'unicorn', mane: 'rainbow' },
   { id: 'r-boat-row', cat: 'boat', name: 'Rowing boat', icon: '🚣', price: 0, col: '#c48a52' },
   { id: 'r-boat-blue', cat: 'boat', name: 'Sky boat', icon: '⛵', price: 120, col: '#7cc8ff' },
@@ -42,12 +43,15 @@ export const ITEMS = [
   { id: 'h-pirate', cat: 'hat', name: 'Pirate hat', icon: '💎', price: 130 },
   { id: 'h-wizard', cat: 'hat', name: 'Wizard hat', icon: '🧙', price: 170 },
   { id: 'h-top', cat: 'hat', name: 'Top hat', icon: '🎩', price: 200 },
+  { id: 'h-straw', cat: 'hat', name: 'Straw hat', icon: '👒', price: 140 },
+  { id: 'h-astro', cat: 'hat', name: 'Space helmet', icon: '👨‍🚀', price: 380 },
   { id: 'h-horn', cat: 'hat', name: 'Unicorn horn', icon: '🦄', gems: 5 },
   { id: 'h-crown', cat: 'hat', name: 'Golden crown', icon: '👑', price: 350 },
   { id: 'p-none', cat: 'pet', name: 'No pet', icon: '🙂', price: 0 },
   { id: 'p-butterfly', cat: 'pet', name: 'Butterfly', icon: '🦋', price: 70 },
   { id: 'p-bee', cat: 'pet', name: 'Bumble bee', icon: '🐝', price: 110 },
   { id: 'p-star', cat: 'pet', name: 'Star sprite', icon: '⭐', price: 180 },
+  { id: 'p-hornbill', cat: 'pet', name: 'Hornbill', icon: '🦜', price: 260 },
   { id: 'p-jelly', cat: 'pet', name: 'Jellyfish', icon: '🎐', gems: 4 },
   { id: 'p-dragon', cat: 'pet', name: 'Baby dragon', icon: '🐉', gems: 10 },
   { id: 't-none', cat: 'trail', name: 'No trail', icon: '👣', price: 0 },
@@ -58,6 +62,7 @@ export const ITEMS = [
   { id: 't-note', cat: 'trail', name: 'Music notes', icon: '🎵', price: 120 },
   { id: 't-star', cat: 'trail', name: 'Stars', icon: '🌟', price: 150 },
   { id: 't-rainbow', cat: 'trail', name: 'Rainbow', icon: '🌈', gems: 6 },
+  { id: 't-comet', cat: 'trail', name: 'Comet', icon: '☄️', price: 0, special: 'Fly the rocket on Moon Harbour to win this!' },
   { id: 'g-float', cat: 'gear', name: 'Duck float', icon: '🦆', price: 60, desc: 'A cute float for swimming' },
   { id: 'g-flippers', cat: 'gear', name: 'Flippers', icon: '🩴', price: 160, desc: 'Swim much faster' },
   { id: 'g-snorkel', cat: 'gear', name: 'Snorkel', icon: '🤿', price: 140, desc: 'Dive for longer' },
@@ -75,7 +80,7 @@ export const ITEMS = [
   { id: 'd-pool', cat: 'decor', name: 'Paddling pool', icon: '🏊', price: 160 },
   { id: 'd-fountain', cat: 'decor', name: 'Fountain', icon: '⛲', price: 180 },
   { id: 'd-rainbow', cat: 'decor', name: 'Rainbow arch', icon: '🌈', price: 240 },
-  { id: 'd-trophy', cat: 'decor', name: 'Star trophy', icon: '🏆', price: 0, special: 'Finish the journey to win this!' },
+  { id: 'd-trophy', cat: 'decor', name: 'Star trophy', icon: '🏆', price: 0, special: 'Reach the Rainbow Castle to win this!' },
 ];
 
 export const ITEM = Object.fromEntries(ITEMS.map(x => [x.id, x]));
@@ -92,7 +97,20 @@ export const CATS = [
   ['decor', 'Garden', '🌷'],
 ];
 
-export const ZONE_PRIZE = ['h-party', 'p-butterfly', 'g-float', 't-bubble', 'h-flower', 'h-beanie', 't-leaf', 'h-crown'];
+export const ZONE_PRIZE = [
+  'h-party',
+  'p-butterfly',
+  'g-float',
+  't-bubble',
+  'h-flower',
+  'h-beanie',
+  't-leaf',
+  'h-crown',
+  'h-straw',
+  'p-hornbill',
+  'r-camel',
+  'h-astro',
+];
 
 export const DECOR_SLOT = {
   'd-flowers': 0,

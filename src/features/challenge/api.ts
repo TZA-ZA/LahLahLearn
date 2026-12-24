@@ -68,7 +68,15 @@ export async function enter(
   remember(c, e);
   const kid = child()?.kid;
   if (!kid || !cloud()) return e;
-  const w: Waiting = { key: keyOf(c), kid, competition: c.id, level: x.level, nickname: x.nickname, country: x.country, answers: x.answers };
+  const w: Waiting = {
+    key: keyOf(c),
+    kid,
+    competition: c.id,
+    level: x.level,
+    nickname: x.nickname,
+    country: x.country,
+    answers: x.answers,
+  };
   try {
     const r = await send(w);
     const done = { ...e, ...r, sent: true };

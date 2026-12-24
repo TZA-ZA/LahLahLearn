@@ -16,7 +16,7 @@
 }
 .cm-sky::before,
 .cm-sky::after {
-  content: "";
+  content: '';
   position: absolute;
   width: 60vmax;
   height: 60vmax;
@@ -185,10 +185,10 @@
 .cm-phases > div.on {
   color: #17382a;
 }
-.cm-phases > div[data-ph="hold"] b {
+.cm-phases > div[data-ph='hold'] b {
   background: linear-gradient(90deg, #f0b54a calc(var(--p) * 100%), rgba(240, 181, 74, 0.2) 0);
 }
-.cm-phases > div[data-ph="out"] b {
+.cm-phases > div[data-ph='out'] b {
   background: linear-gradient(90deg, #55a9de calc(var(--p) * 100%), rgba(85, 169, 222, 0.18) 0);
 }
 .cm-stats {
@@ -258,7 +258,7 @@
   color: #3c5f4e;
   cursor: pointer;
 }
-.cm-chip[aria-pressed="true"] {
+.cm-chip[aria-pressed='true'] {
   background: #e2f4ea;
   border-color: #3a9d6e;
   color: #17382a;

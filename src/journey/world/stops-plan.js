@@ -1,6 +1,6 @@
-import { CASTLE_POS, NZ, START, TRANS, Y_W, ZONES, terrainH } from './zones.js';
+import { CASTLE, CASTLE_POS, NZ, ROCKET_POS, START, TRANS, Y_W, ZONES, terrainH } from './zones.js';
 
-/* 40 stops: 5 per land, learning quizzes and 3D action games take turns */
+/* 60 stops: 5 per land, learning quizzes and 3D action games take turns */
 export const PLAN = [
   [
     ['count', 'Count the apples', '🍎'],
@@ -58,7 +58,38 @@ export const PLAN = [
     ['memory', 'Castle memory', '👑'],
     ['party', 'Rainbow party', '🌈'],
   ],
+  [
+    ['money', 'At the market', '🥭'],
+    ['kites', 'Fly the wau', '🪁'],
+    ['add', 'Add the fruit', '🍌'],
+    ['plant', 'Plant the rice', '🌾'],
+    ['sentence', 'Words in order', '💬'],
+  ],
+  [
+    ['calls', 'Who says that?', '🐘'],
+    ['lantern', 'Firefly lamps', '🏮'],
+    ['rhyme', 'Rhyme time', '🎶'],
+    ['hop', 'Up to the treetops', '🌳'],
+    ['measure', 'Long and short', '🐍'],
+  ],
+  [
+    ['clock', 'What time is it?', '🕒'],
+    ['race', 'Camel race', '🐪'],
+    ['takeaway', 'Take some away', '🌴'],
+    ['dig', 'Dig for fossils', '🦴'],
+    ['left', 'Left or right?', '🧭'],
+  ],
+  [
+    ['planets', 'Meet the planets', '🪐'],
+    ['stars', 'Join the stars', '✨'],
+    ['signs', 'Talk with your hands', '🤟'],
+    ['coins', 'Moon jumps', '🌙'],
+    ['rocket', 'Fly the rocket', '🚀'],
+  ],
 ];
+
+/* the first stop of chapter 2 */
+export const CH2 = 40;
 
 export const LEARN_TYPES = [
   'count',
@@ -76,6 +107,17 @@ export const LEARN_TYPES = [
   'memory',
   'world',
   'feelings',
+  'money',
+  'add',
+  'sentence',
+  'calls',
+  'rhyme',
+  'measure',
+  'clock',
+  'takeaway',
+  'left',
+  'planets',
+  'signs',
 ];
 
 const WIGGLE = [0.5, -0.62, 0.68, -0.62, 0.42];
@@ -90,7 +132,9 @@ export const N_STOPS = PLAN.reduce((n, land) => n + land.length, 0);
 export function init() {
   ZONES.forEach((Z, k) => {
     const E = k === 0 ? START : TRANS[k - 1].B,
-      X = k < NZ - 1 ? TRANS[k].A : [CASTLE_POS[0], CASTLE_POS[1] + 8.5],
+      /* both chapters end in front of a landmark: the castle gate and the rocket */
+      gate = k === CASTLE ? CASTLE_POS : k === NZ - 1 ? ROCKET_POS : null,
+      X = gate ? [gate[0], gate[1] + 8.5] : TRANS[k].A,
       dx = X[0] - E[0],
       dz = X[1] - E[1],
       L = Math.hypot(dx, dz),
@@ -101,7 +145,7 @@ export function init() {
         amp = (k === 3 ? LAG_WIGGLE : WIGGLE)[j] * Z.r;
       let x = E[0] + dx * t + px * amp,
         z = E[1] + dz * t + pz * amp;
-      if (k === 7 && j === 4) {
+      if (gate && j === 4) {
         x = X[0];
         z = X[1];
       }

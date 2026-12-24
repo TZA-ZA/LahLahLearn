@@ -1,6 +1,6 @@
 import { ICON } from '../art/icons.js';
 import { $, TAU, esc } from '../core/helpers.js';
-import { S, nextStop, stopOpen, zoneOpen } from '../core/save.js';
+import { S, chapter2, nextStop, playChapter, stopOpen, zoneOpen } from '../core/save.js';
 import { PL, teleport } from '../player/player.js';
 import { MP, OP, crownArea, hasPiece, mpSlots, opGone, piecesN } from '../quests/treasure.js';
 import { GARDEN } from '../scene/garden.js';
@@ -10,8 +10,23 @@ import { EMOJI_FONT, W, rr } from '../three/core.js';
 import { closeDrawer, closePops } from './drawer.js';
 import { flash, modalOpen, toast } from './messages.js';
 import { goToStop } from './stop-card.js';
+import { refreshCoins } from '../scene/collectibles.js';
+import { drawStopSign } from '../scene/stops.js';
 import { STOPS } from '../world/stops-plan.js';
-import { CASTLE_POS, TRANS, WEXT, WSC, ZONES } from '../world/zones.js';
+import { CASTLE, CASTLE_POS, ROCKET_POS, TRANS, WEXT, WSC, ZONES } from '../world/zones.js';
+
+/* pick a chapter: the eight islands up to the castle, or the four beyond the rainbow */
+const chapters = () =>
+  `<div class="mchap" role="group" aria-label="Chapters">${[
+    ['1', 'To the castle', '🏰'],
+    ['2', 'Beyond the rainbow', '🚀'],
+  ]
+    .map(([n, name, e], k) => {
+      const on = (S.chap ? 1 : STOPS[nextStop()].zone > CASTLE ? 1 : 0) === k,
+        shut = k === 1 && !chapter2();
+      return `<button class="${on ? 'on' : ''}${shut ? ' shut' : ''}" data-ch="${k}" aria-pressed="${on}"><i>${shut ? '🔒' : e}</i><span><b>Chapter ${n}</b><small>${name}</small></span></button>`;
+    })
+    .join('')}</div>`;
 
 export function openMap() {
   closePops();
@@ -20,11 +35,29 @@ export function openMap() {
   const o = $('#mapov');
   o.hidden = false;
   const nx = MAGIC[S.magic + 1];
-  o.innerHTML = `<div class="card map" role="dialog" aria-modal="true" aria-label="World map"><button class="x" aria-label="Close">${ICON('x', 22)}</button><h2>${ICON('map', 40)} The Islands</h2><div class="mscroll"><canvas id="mapc"></canvas></div><div class="mhint" aria-hidden="true"><i>⬆️</i><i>⬇️</i><span class="w2only">Scroll</span> · 👆 <span class="w2only">Tap a stop</span></div>
+  o.innerHTML = `<div class="card map" role="dialog" aria-modal="true" aria-label="World map"><button class="x" aria-label="Close">${ICON('x', 22)}</button><h2>${ICON('map', 40)} The Islands</h2>${chapters()}<div class="mscroll"><canvas id="mapc"></canvas></div><div class="mhint" aria-hidden="true"><i>⬆️</i><i>⬇️</i><span class="w2only">Scroll</span> · 👆 <span class="w2only">Tap a stop</span></div>
   <div class="mstat"><span>${ICON('star', 24)} ${S.starTotal}</span><span title="Babies home">${ICON('heart', 24)} ${S.babies.length}/${W.babies.length}</span><span title="Chests">${ICON('chest', 24)} ${S.chests.length}/${W.chests.length}</span><span title="Pearls">${ICON('pearl', 24)} ${S.pearls.length}/${W.pearls.length}</span></div>
   <div class="mmp"><b>🗺️ Map pieces ${piecesN()}/4</b>${mpSlots()}<small class="w2only">${piecesN() >= 4 ? 'Search inside the red circle!' : piecesN() ? 'More pieces make the circle smaller' : 'Look for 📜 on the islands'}</small></div>
-  <div class="mmag"><b>${ICON('sparkle', 22)} World Magic ${S.magic}/8</b><div class="mbar">${Array.from({ length: 8 }, (_, k) => `<i class="${k < S.magic ? 'on' : ''}"></i>`).join('')}</div><small class="w2only">${nx ? 'Next: ' + esc(nx[2]) + ' ' + nx[1] : 'The world is full of magic!'}</small></div></div>`;
+  <div class="mmag"><b>${ICON('sparkle', 22)} World Magic ${S.magic}/${MAGIC.length - 1}</b><div class="mbar">${MAGIC.slice(1)
+    .map((_, k) => `<i class="${k < S.magic ? 'on' : ''}"></i>`)
+    .join('')}</div><small class="w2only">${nx ? 'Next: ' + esc(nx[2]) + ' ' + nx[1] : 'The world is full of magic!'}</small></div></div>`;
   $('#mapov .x').onclick = closeMap;
+  o.querySelectorAll('[data-ch]').forEach(
+    b =>
+      (b.onclick = () => {
+        const k = +b.dataset.ch;
+        if (k === 1 && !chapter2()) {
+          toast('Reach the Rainbow Castle first!');
+          return;
+        }
+        playChapter(k);
+        const n = nextStop();
+        for (let i = 0; i < STOPS.length; i++) drawStopSign(i);
+        refreshCoins();
+        closeMap();
+        goToStop(n);
+      }),
+  );
   o.onclick = e => {
     if (e.target === o) closeMap();
   };
@@ -126,6 +159,7 @@ export function openMap() {
     });
     x.font = Math.max(26, Math.round(k * 6)) + 'px ' + EMOJI_FONT;
     x.fillText('🏰', X(CASTLE_POS[0]), Z(CASTLE_POS[1]));
+    x.fillText('🚀', X(ROCKET_POS[0]), Z(ROCKET_POS[1]));
     x.fillText('🏡', X(GARDEN.c[0]), Z(GARDEN.c[1]));
     x.fillText('🗼', X(62 * WSC), Z(-100 * WSC));
     MP.list.forEach(m => {
