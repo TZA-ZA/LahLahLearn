@@ -64,7 +64,7 @@ export class Eye {
       this.spot = spot;
       this.seenAt = now;
     }
-    const reading = this.body.step({ t: now, dots, world: r.worldLandmarks[i] ?? null, aspect: video.videoWidth / video.videoHeight, bumped: s.bumped });
+    const reading = this.body.step({ t: now, dots, world: r.worldLandmarks[i] ?? null, aspect: video.videoWidth / video.videoHeight, bumped: s.bumped, stir: s.stir });
     this.pace(performance.now() - now);
     return { reading, dots, people: r.landmarks.length };
   }

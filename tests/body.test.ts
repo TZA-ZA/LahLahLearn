@@ -2,7 +2,7 @@
    These are simulated bodies, so the numbers say how the logic behaves and not how it does with real families. */
 import { describe, expect, it } from 'vitest';
 import { BodyWatch, type Danger } from '../src/features/watch/body';
-import { dice, film } from './sim/child';
+import { chair, dice, film, stand } from './sim/child';
 import { BAD, FINE, camera, type Scene } from './sim/scenes';
 
 const TIMES = 10;
@@ -55,6 +55,32 @@ describe('safety watch', () => {
       if (x.danger) said.push(x.danger);
     }
     expect(said).toEqual([]);
+  });
+
+  it('asks when a child folded over and cannot be read any more, but not about an empty room', () => {
+    for (const [end, stir, want] of [
+      ['slump', 0, 'slump'],
+      ['slump', 0.1, null],
+      ['leave', 0, null],
+    ] as const) {
+      const body = new BodyWatch(),
+        r = dice(11),
+        cam = camera(r),
+        sit = chair(),
+        over = { ...sit, back: [0.1, 0.75, 0.65] as [number, number, number], neck: [0, 0.2, 1] as [number, number, number] };
+      let t = 0;
+      const said: Danger[] = [];
+      for (const f of film(sit, [[3, sit], [1.5, end === 'slump' ? over : stand(-2.4)]], cam, r, 10)) {
+        const x = body.step(f);
+        if (x.danger) said.push(x.danger);
+        t = f.t;
+      }
+      for (let i = 1; i < 600; i++) {
+        const x = body.step({ t: t + i * 100, dots: null, aspect: cam.aspect, stir });
+        if (x.danger) said.push(x.danger);
+      }
+      expect(said, `${end} ${stir}`).toEqual(want ? [want] : []);
+    }
   });
 
   it('asks again later after "I’m okay", and says when somebody has left', () => {

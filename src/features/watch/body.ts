@@ -17,6 +17,8 @@ export interface BodyFrame {
   aspect: number;
   /** the camera itself was moved or bumped, so everything in the picture jumped */
   bumped?: boolean;
+  /** how much of the picture is changing, 0 to 1. An empty room and a child who does not move are both close to 0 */
+  stir?: number;
 }
 export type Pose = 'up' | 'sit' | 'bend' | 'down' | 'none';
 /** How much of the child is in the picture. */
@@ -118,6 +120,10 @@ export class BodyWatch {
   private lostAt = 0;
   /** they went down fast and then could not be seen any more */
   private sank = false;
+  /** they were bent over when the reader lost them, and since when nothing has moved in the picture */
+  private bent = false;
+  private calmAt = 0;
+  private last: { bent: boolean; x: number } | null = null;
   private restUntil = 0;
   /** after "I'm okay" it waits longer before it asks about lying still again */
   private patience = 1;
@@ -164,7 +170,7 @@ export class BodyWatch {
       this.past = [];
       this.sizes = [];
       this.drop = this.upright = null;
-      this.sank = false;
+      this.sank = this.bent = false;
       this.stillAt = this.downAt = 0;
     }
 
@@ -186,7 +192,7 @@ export class BodyWatch {
       head = ears ?? pts[NOSE!] ?? (face.length >= 3 ? { x: middle(face.map(p => p.x)), y: middle(face.map(p => p.y)) } : null);
     const view: View = shoulders && hips ? (head && ankles ? 'whole' : 'body') : shoulders && head ? 'upper' : head && face.length >= 5 ? 'head' : 'none';
 
-    if (view === 'none') return this.lost(t, K, say, quiet, points);
+    if (view === 'none') return this.lost(t, K, say, quiet, points, f.stir ?? 0);
     this.everSeen = true;
     const gone = this.lostAt ? t - this.lostAt : 0;
     this.lostAt = 0;
@@ -247,6 +253,7 @@ export class BodyWatch {
       tilt = Math.round(back ?? 0);
     const lowHead = !!(head && hips && hips.y - head.y < 0.35 * S),
       seated = !!(hips && knees && (knees.y - hips.y) / S < 0.45) || !!(hips && ankles && (ankles.y - hips.y) / S < 0.85);
+    this.last = { bent: tilt >= 28 || lowHead || (!hips && this.slumped(head, shoulders, S)), x: (head ?? shoulders ?? hips)!.x / f.aspect };
     const pose: Pose = this.lying ? 'down' : lowHead || tilt > 45 ? 'bend' : seated ? 'sit' : 'up';
 
     /* ---------- a quick drop ---------- */
@@ -301,11 +308,15 @@ export class BodyWatch {
     say: (d: Danger | null, why: string, r?: Partial<BodyReading>) => BodyReading,
     quiet: boolean,
     points: number,
+    stir: number,
   ): BodyReading {
     if (!this.lostAt) {
       this.lostAt = t;
       this.sank = this.sinking(t);
+      this.bent = !!this.last?.bent && this.last.x > 0.14 && this.last.x < 0.86;
+      this.calmAt = t;
     }
+    if (stir > 0.03) this.calmAt = t;
     const gone = (t - this.lostAt) / 1000;
     // one missed frame is not somebody leaving
     if (gone > 0.8 + this.gap * 2) this.stillAt = 0;
@@ -314,6 +325,11 @@ export class BodyWatch {
     if (this.sank && gone >= K.hold * 1.7) {
       this.sank = false;
       return say('fall', 'dropped out of the picture', { points, score: 0.8 });
+    }
+    // folded over a table or their knees, a child is hard to read. They bent down, did not walk out, and nothing moves
+    if (this.bent && t - this.calmAt > K.slump * this.patience * 1000) {
+      this.bent = false;
+      return say('slump', 'bent over and nothing has moved since', { points, still: (t - this.calmAt) / 1000, score: 0.6 });
     }
     if (this.away && this.everSeen && gone > this.away) {
       this.everSeen = false;

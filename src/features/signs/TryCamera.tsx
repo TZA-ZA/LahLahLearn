@@ -98,7 +98,8 @@ export function TryCamera({ sign, lang, onDone }: { sign: Sign; lang: SignLang; 
       shown = '',
       next = '',
       since = 0,
-      calm: Hand | null = null;
+      calm: Hand | null = null,
+      flat: Hand | null = null;
     /* a tip has to be true for a moment before it changes, so the words do not flicker */
     const suggest = (s: string, now: number) => {
       if (s !== next) {
@@ -130,14 +131,18 @@ export function TryCamera({ sign, lang, onDone }: { sign: Sign; lang: SignLang; 
       if (!world || !g.target) {
         draw(canvas.current!, v, r.landmarks[0], [1, 1, 1, 1, 1]);
         g.held = Math.max(0, g.held - dt);
-        calm = null;
+        calm = flat = null;
         if (g.target && !g.done) suggest(t('Show me your hand.'), now);
       } else {
         // ease each point towards where it is now: less shake, still quick
         const seen: Hand = world.map(p => [p.x, -p.y, -p.z] as const);
         const before = calm;
         calm = before ? seen.map((p, i) => mix(before[i]!, p)) : seen;
-        const m = matchEither(calm, g.target);
+        const wide = v.videoWidth / v.videoHeight,
+          seen2: Hand = r.landmarks[0]!.map(p => [p.x * wide, -p.y, -p.z * wide] as const);
+        const old = flat;
+        flat = old ? seen2.map((p, i) => mix(old[i]!, p)) : seen2;
+        const m = matchEither(calm, g.target, 1, flat);
         draw(canvas.current!, v, r.landmarks[0], m.fingers);
         g.held = m.ok ? g.held + dt : Math.max(0, g.held - dt * 1.5);
         if (!g.done) suggest(m.ok ? t('Yes! Hold it there.') : hintText(m.hint), now);
