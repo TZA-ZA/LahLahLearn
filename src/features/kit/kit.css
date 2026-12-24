@@ -1,6 +1,9 @@
 /* Shared pieces for the newer screens. They use the app's own colours, so every style and dark mode still work. */
 .fx {
-  --gap: clamp(14px, 2vw, 22px);
+  /* the app is shown a little smaller on big screens (zoom), so one hundredth of the window is worked out here */
+  --vh: calc(1dvh / var(--z, 1));
+  --vw: calc(1vw / var(--z, 1));
+  --gap: clamp(14px, calc(2 * var(--vw)), 22px);
   --edge: 1.5px solid var(--line);
   color: var(--ink);
 }
@@ -251,7 +254,7 @@ html[data-theme='dark'] .fx-err {
 .fx-dialog {
   position: relative;
   width: min(560px, 100%);
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100 * var(--vh) - 32px);
   overflow: auto;
   padding: clamp(20px, 3vw, 30px);
   border-radius: 28px;
@@ -295,7 +298,7 @@ html.fx-lock {
   .fx-dialog,
   .fx-dialog.wide {
     width: 100%;
-    max-height: 100dvh;
+    max-height: calc(100 * var(--vh));
     border-radius: 28px 28px 0 0;
     padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   }
@@ -305,7 +308,7 @@ html.fx-lock {
   display: flex;
   justify-content: center;
   gap: 10px;
-  padding-block: 22vh;
+  padding-block: calc(22vh / var(--z, 1));
 }
 .fx-wait i {
   width: 14px;

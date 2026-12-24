@@ -13,4 +13,6 @@ export function addRoutes(): void {
   titles.challenge = 'World challenge - LahLahLearn';
   pages.friends = lazyPage(() => import('./together/TogetherPage'));
   titles.friends = 'Play together - LahLahLearn';
+  pages.clips = lazyPage(() => import('./clips/ClipsPage'));
+  titles.clips = 'Clips - LahLahLearn';
 }
