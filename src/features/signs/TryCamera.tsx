@@ -42,6 +42,8 @@ const CHAINS = [
   [13, 17, 18, 19, 20],
 ];
 
+const mix = (a: P3, b: P3): P3 => [a[0] * 0.45 + b[0] * 0.55, a[1] * 0.45 + b[1] * 0.55, a[2] * 0.45 + b[2] * 0.55];
+
 function draw(c: HTMLCanvasElement, v: HTMLVideoElement, pts: NormalizedLandmark[] | undefined, fit: number[]) {
   const g = c.getContext('2d');
   if (!g) return;
@@ -131,10 +133,11 @@ export function TryCamera({ sign, lang, onDone }: { sign: Sign; lang: SignLang; 
         calm = null;
         if (g.target && !g.done) suggest(t('Show me your hand.'), now);
       } else {
-        const m = matchEither(
-          world.map(p => [p.x, -p.y, -p.z] as const),
-          g.target,
-        );
+        // ease each point towards where it is now: less shake, still quick
+        const seen: Hand = world.map(p => [p.x, -p.y, -p.z] as const);
+        const before = calm;
+        calm = before ? seen.map((p, i) => mix(before[i]!, p)) : seen;
+        const m = matchEither(calm, g.target);
         draw(canvas.current!, v, r.landmarks[0], m.fingers);
         g.held = m.ok ? g.held + dt : Math.max(0, g.held - dt * 1.5);
         if (!g.done) suggest(m.ok ? t('Yes! Hold it there.') : hintText(m.hint), now);
