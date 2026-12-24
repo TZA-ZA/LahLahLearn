@@ -462,9 +462,6 @@
 .sl-nav .btn {
   min-width: 150px;
 }
-.flip {
-  transform: rotate(180deg);
-}
 
 @media (max-width: 820px) {
   .sg-langs {

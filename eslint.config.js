@@ -8,7 +8,7 @@ export default ts.config(
   js.configs.recommended,
   {
     // the first version of the app, now in modules
-    files: ['src/app/**/*.js', 'src/journey/**/*.js'],
+    files: ['src/app/**/*.js', 'src/journey/**/*.js', 'src/shared/**/*.js'],
     languageOptions: { globals: { ...globals.browser } },
     rules: {
       'no-empty': ['error', { allowEmptyCatch: true }],

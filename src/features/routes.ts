@@ -1,0 +1,12 @@
+/* Every newer screen, fetched the first time it is opened. */
+import { R } from '../app/core/routes.js';
+import { PAGE_TITLE } from '../app/core/router.js';
+import { lazyPage } from './kit/lazy';
+
+const pages = R as Record<string, (arg: string) => void>;
+const titles = PAGE_TITLE as Record<string, string>;
+
+export function addRoutes(): void {
+  pages.wardrobe = lazyPage(() => import('./wardrobe/WardrobePage'));
+  titles.wardrobe = 'Dress up - LahLahLearn';
+}

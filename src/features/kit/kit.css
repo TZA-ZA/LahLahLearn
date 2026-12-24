@@ -49,6 +49,9 @@
 .fx-back .fx-ic {
   transform: rotate(180deg);
 }
+.fx .flip {
+  transform: rotate(180deg);
+}
 .fx-stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

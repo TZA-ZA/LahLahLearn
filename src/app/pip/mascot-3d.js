@@ -1,6 +1,6 @@
 import { pipTalk } from './config.js';
 import { sfxPop } from '../sound/effects.js';
-import { pipMesh } from '../world3d/characters.js';
+import { pipMesh } from '../../shared/buddies.js';
 import { loadThree } from '../world3d/loader.js';
 
 /* ---- 3D Pip mascot (falls back silently to the flat SVG if three.js can't load). Talking-Tom style: it doesn't track the pointer, but a tap makes it hop and squish, like poking a little pet ---- */

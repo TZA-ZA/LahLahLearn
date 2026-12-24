@@ -1,3 +1,5 @@
+import { store } from '../../features/kit/app';
+import { WEAR_KEY, wearing } from '../../features/wardrobe/wear';
 import { nfyAdd } from '../care/alerts.js';
 import { CLOUD, cloudLive } from '../cloud/client.js';
 import { $, toast } from '../core/dom.js';
@@ -149,6 +151,7 @@ function pageJourney() {
     if (G && G.journey) localStorage.setItem(JR_KEY, G.journey);
     else if (G) localStorage.removeItem(JR_KEY);
   } catch (e) {}
+  store.set(WEAR_KEY, wearing());
   JR_ON = true;
   document.body.classList.add('jr-full');
   $('#page').innerHTML =

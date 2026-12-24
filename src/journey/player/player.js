@@ -1,6 +1,6 @@
 import { ICON } from '../art/icons.js';
 import { CH } from '../challenges/pieces.js';
-import { buildBuddy } from '../characters/buddy.js';
+import { buildBuddy, wearNow } from '../characters/buddy.js';
 import { hatMesh, petMesh } from '../characters/hats-pets.js';
 import { $, QS, TAU, TOUCH, clamp, rand } from '../core/helpers.js';
 import { T_ } from '../core/language.js';
@@ -94,7 +94,7 @@ export function dressUp() {
   PL.g = g;
   const h = S.equip.hat;
   PL.hat = null;
-  if (h && h !== 'h-none') {
+  if (h && h !== 'h-none' && !wearNow().hat) {
     PL.hat = hatMesh(h);
     g.userData.hat.add(PL.hat);
   }

@@ -54,6 +54,7 @@ import { init as accountProfile } from './account/profile.js';
 import { init as homeDock } from './home/dock.js';
 import { init as motionPage } from './motion/page.js';
 import { init as start } from './start.js';
+import { addRoutes } from '../features/routes';
 
 /* Each part starts in this order: later parts use what earlier ones set up. */
 for (const run of [
@@ -112,6 +113,7 @@ for (const run of [
   accountProfile,
   homeDock,
   motionPage,
+  addRoutes,
   start,
 ])
   run();

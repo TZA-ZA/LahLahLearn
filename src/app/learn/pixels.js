@@ -342,7 +342,7 @@ function pixify(root) {
   const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: n => {
         const p = n.parentElement;
-        if (!p || p.closest('input,textarea,select,option,script,style,[data-noemo],.pix-skip,.lv-cap,.doo'))
+        if (!p || p.closest('input,textarea,select,option,script,style,[data-noemo],.pix-skip,.fx,.lv-cap,.doo'))
           return NodeFilter.FILTER_REJECT;
         return /\p{Extended_Pictographic}/u.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       },

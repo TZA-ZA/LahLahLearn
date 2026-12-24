@@ -236,7 +236,7 @@ function resolve() {
   return { base, arg };
 }
 
-const PAGE_TITLE = {
+export const PAGE_TITLE = {
   community: 'Community - LahLahLearn',
   welcome: 'LahLahLearn - Fun, calm learning app for kids',
   home: 'About LahLahLearn - Calm learning made for your child',

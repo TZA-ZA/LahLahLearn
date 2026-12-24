@@ -1,3 +1,5 @@
+import { dress } from '../../shared/outfits';
+import { wearing } from '../../features/wardrobe/wear';
 import { openCalm } from '../calm/session.js';
 import { buddy } from '../core/buddy.js';
 import { $, $$, esc, toast, todayStr } from '../core/dom.js';
@@ -517,8 +519,10 @@ export function islandBuild(T) {
         free(hatM);
       }
       hatM = null;
+      const on = wearing();
+      if (me.userData.torso) dress(T, buddy(), me.userData, on, false);
       const h = rwGet().hat;
-      if (h && rwHas(h)) {
+      if (h && rwHas(h) && !on.hat) {
         hatM = rwHatMesh(T, h, buddy());
         me.add(hatM);
       }

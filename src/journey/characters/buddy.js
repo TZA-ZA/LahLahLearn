@@ -1,6 +1,16 @@
+import { dress } from '../../shared/outfits';
 import { buddy3D, pipMesh } from './mascots.js';
 import { S } from '../core/save.js';
 import { T, add, std } from '../three/core.js';
+
+/* the clothes chosen in the wardrobe */
+export function wearNow() {
+  try {
+    return JSON.parse(localStorage.getItem('ll.wear') || '{}') || {};
+  } catch (e) {
+    return {};
+  }
+}
 
 /* ================= the buddy: Pip, Cloud and Fox from LahLahLearn ================= */
 export const MASCOT = {
@@ -24,9 +34,11 @@ export function buildBuddy() {
   } else {
     const B = buddy3D(T, M.k);
     app = B.root;
-    u = { body: B.body, ears: B.ears, walk: B.walk, fx: B.fx };
+    u = B;
   }
   bod.add(app);
+  const on = wearNow();
+  dress(T, M.k, u, on);
   app.traverse(o => {
     if (!o.isMesh || !o.material) return;
     if (o.userData.ns || o.material.transparent || o.material.isMeshBasicMaterial) {

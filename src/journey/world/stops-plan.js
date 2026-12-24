@@ -84,7 +84,8 @@ const LAG_WIGGLE = [1.28, -0.3, 1.32, -0.3, 1.25];
 
 export const STOPS = [];
 
-export const N_STOPS = STOPS.length;
+/* counted from the plan, because STOPS itself is only filled in init() */
+export const N_STOPS = PLAN.reduce((n, land) => n + land.length, 0);
 
 export function init() {
   ZONES.forEach((Z, k) => {
