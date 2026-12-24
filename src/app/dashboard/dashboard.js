@@ -2,13 +2,12 @@ import { ESS_X, PLAN_BASIC, planNow } from '../billing/prices.js';
 import { openCalm } from '../calm/session.js';
 import { BUDDIES, buddy, buddySVG, sp } from '../core/buddy.js';
 import { $, $$, dstr, esc, toast, todayStr } from '../core/dom.js';
-import { greetWord } from '../core/greeting.js';
 import { ic } from '../core/icons.js';
 import { effStreak, minsToday, save, today } from '../core/progress.js';
 import { go } from '../core/router.js';
 import { R } from '../core/routes.js';
 import { G, P, TOP, session } from '../core/state.js';
-import { STREAK_SEC, award, plantCount, starTxt, starsToday } from '../family/stars.js';
+import { STREAK_SEC, award, starTxt } from '../family/stars.js';
 import { tr } from '../i18n/translate.js';
 import { KLCAT } from '../learn/ask.js';
 import { curLv, curName, curNext } from '../learn/course-state.js';
@@ -16,7 +15,7 @@ import { BACK_SVG, LH_GO, lvBind, lvSimple, lvSwitch, set_LH_GO } from '../learn
 import { si } from '../learn/scene-icons.js';
 import { dashPic, hpGoTo, islGoto, kTiles, streakArt, topM } from '../learn/topic-icons.js';
 import { sfxStar } from '../sound/effects.js';
-import { setTogTab, togTab } from '../together/leaderboard.js';
+import { setTogTab } from '../together/leaderboard.js';
 import { say } from '../voice/say.js';
 
 /* A feature the family's Essentials plan does not include: a friendly picture, and a way for a grown-up to add it */
@@ -50,15 +49,10 @@ function pageDashboard() {
 }
 
 function pageDashboard0() {
-  const greet = greetWord();
-  const td = today(),
-    goalMin = Math.max(5, +P.att || 0),
+  const goalMin = Math.max(5, +P.att || 0),
     mt = minsToday(),
     td0 = G.mins[todayStr()] || 0;
-  const wk = [...Array(7)].map((_, i) => {
-    const d = new Date(Date.now() - (6 - i) * 864e5);
-    return { on: G.days.includes(dstr(d)), today: i === 6, l: d.toLocaleDateString('en-GB', { weekday: 'narrow' }) };
-  });
+
   const weak = TOP.slice().sort((a, b) => topM(a.id) - topM(b.id))[0];
   const bn = BUDDIES.find(b => b[0] === buddy())[1],
     goalOk = mt >= goalMin,
@@ -69,9 +63,7 @@ function pageDashboard0() {
       feel: 'Let’s talk about feelings!',
     };
   const HI = goalOk ? 'You did it! Want to play more?' : SAYS[weak.id],
-    stk = effStreak(G),
-    into = starsToday(),
-    plants = plantCount();
+    stk = effStreak(G);
   const _mon = new Date();
   _mon.setDate(_mon.getDate() - ((_mon.getDay() + 6) % 7));
   const monK = dstr(_mon);
@@ -88,11 +80,7 @@ function pageDashboard0() {
     cOpen = cn >= 5 && G.chest !== monK,
     cDone = G.chest === monK;
   if (typeof lvSimple === 'function' && lvSimple()) return dashPic({ HI, stk, cwk, cOpen, cDone, monK, goalMin, mt, goalOk });
-  const sched = [
-    ['First', 'book', 'Learn', 'learn', td.lessons > 0],
-    ['Then', 'game', 'Play', 'play', td.games > 0],
-    ['Then', 'heart', 'Calm break', 'calm', td.breaks > 0 || (G.calm > 0 && false)],
-  ];
+
   $('#page').innerHTML = `<div class="wrap stack" style="gap:22px">
    <section class="dsky" aria-label="Welcome"><i class="dsky-orb" aria-hidden="true"></i><div class="dsky-sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><i class="dsky-hill h1" aria-hidden="true"></i><i class="dsky-hill h2" aria-hidden="true"></i><i class="kp-sp s1" aria-hidden="true"></i><i class="kp-sp s2" aria-hidden="true"></i><i class="kp-sp s3" aria-hidden="true"></i>
     <div class="dsky-in"><div class="dsky-txt"><span class="chip" style="align-self:flex-start">${si(curLv().e, 20)} ${curName()} level</span><h2>${sp(goalOk ? 'Great job, ' + P.name + '!' : 'Hi ' + P.name + '!')}<br>${sp(goalOk ? 'You reached your goal!' : 'Ready to play?', 2)}</h2><p class="muted">${esc(bn)} picked something fun for you.</p>

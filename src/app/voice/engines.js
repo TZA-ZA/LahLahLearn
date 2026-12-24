@@ -3,7 +3,7 @@ import { VOX, voxGet } from './config.js';
 import { sayDevice } from './device.js';
 import { sayEnded, sayMood, sayPace, sayVol } from './moods.js';
 import { sayAudio, sayId, sayNote, setSayAudio, setSayId, setSayNote, vpkGet } from './playback.js';
-import { sayStarted, setSayStarted } from './say.js';
+import { setSayStarted } from './say.js';
 
 const b64blob = (b, t) => {
   const bin = atob(b),

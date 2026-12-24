@@ -1,19 +1,7 @@
 import { TF } from '../account/onboarding.js';
 import { feat } from '../billing/prices.js';
 import { calmOpen, setCalmOpen } from '../billing/trial.js';
-import {
-  calmHush,
-  calmLast,
-  calmLockUntil,
-  escKey,
-  foxPose,
-  foxSVG,
-  overlayClose,
-  setCalmLast,
-  setCalmLockUntil,
-  setWrongRun,
-  wrongRun,
-} from './fox.js';
+import { calmHush, calmLast, escKey, foxPose, foxSVG, overlayClose, setCalmLast, setCalmLockUntil, setWrongRun } from './fox.js';
 import { nfyAdd } from '../care/alerts.js';
 import { $, toast, todayStr } from '../core/dom.js';
 import { save, today } from '../core/progress.js';
@@ -25,7 +13,7 @@ import { tr } from '../i18n/translate.js';
 import { curArg } from '../pip/config.js';
 import { studyUI } from '../together/leaderboard.js';
 import { stopSay } from '../voice/playback.js';
-import { say, sayCalm, setSayCalm } from '../voice/say.js';
+import { say, setSayCalm } from '../voice/say.js';
 
 const CALM_IN = 4000;
 
@@ -150,7 +138,7 @@ export function openCalm(auto) {
                 : "Let's take a deep breath!",
       )
     : tr("Let's take a deep breath!");
-  const sysStill = document.body.classList.contains('noanim') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const gentle = true; /* always the gentle version: soft movement, no busy particles */
   const bub = Array.from(
     { length: 12 },
@@ -219,18 +207,7 @@ export function openCalm(auto) {
     lastPhase = '';
     setBtns();
   };
-  const stop = text => {
-    running = false;
-    paused = false;
-    t = 0;
-    lastPhase = '';
-    phs.forEach(d => {
-      d.classList.remove('on');
-      d.style.setProperty('--p', 1);
-    });
-    cue.textContent = text || '';
-    setBtns();
-  };
+
   const frame = now => {
     const dt = Math.max(0, Math.min(100, now - last));
     last = now;
@@ -253,10 +230,9 @@ export function openCalm(auto) {
     /* breath value */
     let target = 0,
       ph = 'rest',
-      pp = 0,
-      left = 0;
+      pp = 0;
     if (running) {
-      [ph, pp, left] = phaseAt(t);
+      [ph, pp] = phaseAt(t);
       target = ph === 'in' ? ease(pp) : ph === 'hold' ? 1 : 1 - ease(pp);
     }
     bShow = running ? target : bShow + (0 - bShow) * Math.min(1, dt / 450);
@@ -342,7 +318,7 @@ export function openCalm(auto) {
         ao = fox.querySelector('#fxAirOut');
       if (ai && ao) {
         const fade = x => Math.min(1, x / 0.12, (1 - x) / 0.12);
-        const off = (-(now / 1000) * 32).toFixed(1);
+
         ai.setAttribute('opacity', running && ph === 'in' ? fade(pp).toFixed(2) : '0');
         ao.setAttribute('opacity', running && ph === 'out' ? fade(pp).toFixed(2) : '0');
         const T = now / 1000,

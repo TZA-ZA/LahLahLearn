@@ -219,8 +219,7 @@ export function writeStart(id) {
       fb.textContent = 'Draw the letter first. Then press Check.';
       return;
     }
-    let ok = false,
-      msg = '';
+    let ok, msg;
     if (WR.mode === 'trace') {
       const r = checkTrace(ch, strokes);
       ok = r.ok;

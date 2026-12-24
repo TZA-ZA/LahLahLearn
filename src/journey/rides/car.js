@@ -551,7 +551,7 @@ export function carMesh(it) {
     [-0.52, 0.52].forEach(x => add(new T.BoxGeometry(0.04, 0.16, 0.12), plastic, x, v.yt + 0.07, sz, b));
     [-1, 1].forEach(sd => {
       const v2 = bodyAt(-0.75);
-      const sc = add(new T.BoxGeometry(0.02, 0.12, 0.42), dark, sd * (v2.hw + 0.004), v2.yt - 0.28, -0.75, b);
+      add(new T.BoxGeometry(0.02, 0.12, 0.42), dark, sd * (v2.hw + 0.004), v2.yt - 0.28, -0.75, b);
     });
     add(new T.BoxGeometry(1.3, 0.035, 0.12), dark, 0, 0.4, front - 0.14, b);
   }
@@ -598,7 +598,7 @@ export function carMesh(it) {
           b,
         ).rotation.x = Math.PI / 2),
     );
-    const spT = add(new T.TorusGeometry(0.3, 0.12, 10, 20), dark, 0, 1.05, -2.18, b);
+    add(new T.TorusGeometry(0.3, 0.12, 10, 20), dark, 0, 1.05, -2.18, b);
     add(new T.CylinderGeometry(0.2, 0.2, 0.12, 14), chrome, 0, 1.05, -2.18, b).rotation.x = Math.PI / 2;
   }
   if (kind === 'van') {
@@ -653,7 +653,7 @@ export function carMesh(it) {
     const ck = add(new T.CircleGeometry(0.32, 24), dark, 0, 0.87, -0.3, b);
     ck.rotation.x = -Math.PI / 2;
     ck.scale.set(1, 1.5, 1);
-    const hoop = add(new T.TorusGeometry(0.22, 0.035, 8, 20, Math.PI), dark, 0, 0.92, -0.72, b);
+    add(new T.TorusGeometry(0.22, 0.035, 8, 20, Math.PI), dark, 0, 0.92, -0.72, b);
     const s = add(STAR_GEO(), M('#ffffff', { emissive: 0x664400, emissiveIntensity: 0.3 }), 0, 0.56, 1.2, b);
     s.rotation.x = -1.25;
     s.scale.setScalar(0.3);

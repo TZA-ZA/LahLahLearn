@@ -11,14 +11,6 @@ import { Y_W, ZONES, terrainH, zoneAt } from '../world/zones.js';
 
 export function speedo() {
   return;
-  const e = $('#speedo');
-  if (!e || e.hidden) return;
-  const v = Math.round(Math.abs(PL.vs) * 4) / 4;
-  if (e.dataset.v === String(v)) return;
-  e.dataset.v = v;
-  const n = e.querySelector('i');
-  if (n) n.style.transform = `rotate(${-90 + clamp(v / 14, 0, 1) * 180}deg)`;
-  e.classList.toggle('boost', PL.boostT > 0);
 }
 
 export const hsl = (h, s, l) => `hsl(${Math.round(h * 360)},${Math.round(s * 100)}%,${Math.round(l * 100)}%)`;

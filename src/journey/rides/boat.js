@@ -130,7 +130,7 @@ export function rideBoatMesh(it) {
     bk.rotation.x = Math.PI / 2;
     [-1, 1].forEach(s => add(new T.SphereGeometry(0.04, 6, 5), basic('#111'), s * 0.12, 1.86, 2.12, b));
   } else if (it.id === 'r-boat-blue') {
-    const m = add(new T.CylinderGeometry(0.045, 0.05, 2.4, 8), std('#8d5a34'), 0, 1.4, 0.9, b);
+    add(new T.CylinderGeometry(0.045, 0.05, 2.4, 8), std('#8d5a34'), 0, 1.4, 0.9, b);
     const sh = new T.Shape();
     sh.moveTo(0, 0);
     sh.lineTo(0, 2);

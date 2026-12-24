@@ -126,8 +126,6 @@ export function scrollVelocity(root, o = {}) {
 /* ---- Care Circle: calm, grown-up layout with the section wheel ---- */
 let careWheel = null;
 
-const careWheelT = 0;
-
 export function careUnpro() {
   document.body.classList.remove('carepro');
   if (careWheel) {

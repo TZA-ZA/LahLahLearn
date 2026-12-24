@@ -105,15 +105,7 @@ function pageCare() {
               : '<span class="tag need">Needs support</span>';
     return `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${st}</td></tr>`;
   }).join('');
-  const acc = (() => {
-    let a = 0,
-      c = 0;
-    Object.values(G.st).forEach(s => {
-      a += s[0];
-      c += s[1];
-    });
-    return a ? Math.round((c / a) * 100) + '%' : '–';
-  })();
+
   const used = Object.keys(P.prefs)
     .filter(k => P.prefs[k] && !(k === 'sat' && satVal(P.prefs) === 100))
     .map(k => {

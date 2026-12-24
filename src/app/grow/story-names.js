@@ -99,9 +99,9 @@ export function nmStory(S) {
   const fx = t => {
     if (typeof t !== 'string') return t;
     sub.forEach(([a, b]) => {
-      t = t.replace(new RegExp('\\b' + a + '\\b', 'g'), '\u0001' + b + '\u0002');
+      t = t.replace(new RegExp('\\b' + a + '\\b', 'g'), '\ue001' + b + '\ue002');
     });
-    t = t.replace(/[\u0001\u0002]/g, '');
+    t = t.replace(/[\ue001\ue002]/g, '');
     if (!N.second && !N.third) {
       t = nmFam(t);
       if (N.friend && STORY_FRIEND[S.id]) t = t.replace(new RegExp('\\b' + STORY_FRIEND[S.id] + '\\b', 'g'), N.friend);

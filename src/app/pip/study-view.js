@@ -5,7 +5,7 @@ import { teardowns } from '../core/routes.js';
 import { starTxt } from '../family/stars.js';
 import { srSupported } from './ask.js';
 import { PIPCHAT, tpBar, tpBubbles, tpSend, trackTyping } from './chat.js';
-import { STUDY, pipTalk, setStudyRefresh, studyRefresh } from './config.js';
+import { STUDY, pipTalk, setStudyRefresh } from './config.js';
 import { aiModel } from './credits.js';
 import { mountPipMascot } from './mascot-3d.js';
 import { tpModelBind, tpModelIn } from './model-settings.js';

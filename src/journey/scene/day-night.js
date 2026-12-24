@@ -207,8 +207,7 @@ export function updSky(dt) {
   WX.w += ((WX.st === 'rain' ? 1 : 0) - WX.w) * Math.min(1, dt * 0.4);
   WX.rb += ((WX.st === 'bow' ? 1 : 0) - WX.rb) * Math.min(1, dt * 0.3);
   const w = DN.w,
-    night = w.night,
-    dusk = w.sunset + w.sunrise;
+    night = w.night;
   blendPal(SKYP, [
     [PAL.day, w.day],
     [PAL.sunrise, w.sunrise],

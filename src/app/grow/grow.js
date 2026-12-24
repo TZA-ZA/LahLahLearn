@@ -509,8 +509,7 @@ function talkList() {
 function talkChat(id) {
   const S = TALK_SC.find(x => x.id === id);
   if (!S) return talkList();
-  let n = 0,
-    good = 0;
+  let n = 0;
   const fill = s => s.replace('{me}', P.name).replace('{int}', intWord());
   const turn = () => {
     if (n >= S.turns.length) {

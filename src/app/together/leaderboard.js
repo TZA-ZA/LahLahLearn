@@ -5,7 +5,7 @@ import { leftTxt, save, today } from '../core/progress.js';
 import { R, teardowns } from '../core/routes.js';
 import { mkSeg, segPill } from '../core/segments.js';
 import { G, P, mode, session } from '../core/state.js';
-import { award, lbRefresh, lbRows, setLbRefresh, starTxt, touchDay } from '../family/stars.js';
+import { award, lbRows, setLbRefresh, starTxt, touchDay } from '../family/stars.js';
 import { tr } from '../i18n/translate.js';
 import { PIPCHAT } from '../pip/chat.js';
 import { STUDY, studyRefresh } from '../pip/config.js';

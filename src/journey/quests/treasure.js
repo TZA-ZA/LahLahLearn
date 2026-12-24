@@ -128,7 +128,7 @@ export function buildPieces() {
     );
     pc.add(m);
     [-1, 1].forEach(s => {
-      const r = add(new T.CylinderGeometry(0.09, 0.09, 1.6, 10), std('#a0672f', { roughness: 0.6 }), s * 0.78, 0, 0, pc);
+      add(new T.CylinderGeometry(0.09, 0.09, 1.6, 10), std('#a0672f', { roughness: 0.6 }), s * 0.78, 0, 0, pc);
     });
     const gl = sprite(glowTex(255, 220, 120), 3.6, { blending: T.AdditiveBlending, opacity: 0.6 });
     gl.position.y = 2.1;

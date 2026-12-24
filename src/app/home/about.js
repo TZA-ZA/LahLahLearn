@@ -128,8 +128,7 @@ function abFx(root) {
       sh = $('.ab-sph', sec),
       en = $('.ab-spe', sec);
     fx.push(() => {
-      const p = prog(sec),
-        big = innerWidth > 640;
+      const p = prog(sec);
       const lx = mp(p, [0, 0.4, 0.8], [0, -48, -24]),
         sc = rng(p, 0, 0.4, 1, 0.9),
         ry = rng(p, 0.4, 0.8, 0, 180),
@@ -394,11 +393,7 @@ function pageHome() {
     ['Readable', 'Easy to read', 'Big text, wide spacing.', 'book', '--sky'],
     ['Visual', 'See everything', 'Hand signs and captions.', 'hand', '--sun'],
   ];
-  const steps = [
-    ['A short set-up', 'A grown-up answers about 12 gentle questions. Fonts, sounds, motion and lesson length adjust to match.'],
-    ['Learn in calm bursts', 'Three to five minutes, three choices at most, and only kind feedback.'],
-    ['Share progress', 'The Care Circle turns daily activity into goals that parents, teachers and therapists all see.'],
-  ];
+
   const facts = [
     ['3–8', 'Ages we design for'],
     ['3–5', 'Minutes per lesson'],

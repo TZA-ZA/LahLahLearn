@@ -1,5 +1,5 @@
 import { OB } from '../account/onboarding.js';
-import { setSetTab, setTab } from '../account/settings.js';
+import { setSetTab } from '../account/settings.js';
 import { KIDS, KID_MAX, set_KIDS } from '../billing/prices.js';
 import { BUDDIES } from '../core/buddy.js';
 import { lsDel, lsGet, lsSet, toast } from '../core/dom.js';

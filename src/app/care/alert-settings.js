@@ -11,8 +11,7 @@ import { SW, swAsk, swCamCheck, swSync } from '../safety/watch.js';
 
 export function alertSetHTML(full = true) {
   const on = pushOn(),
-    off = nfyOffGet(),
-    sf = (P && P.safety) || {};
+    off = nfyOffGet();
   return `<section class="gr-sec al-sec"><div class="gr-sh"><span class="gr-ico">${ic('bell', 22)}</span><div><h3>Alerts</h3><p class="al-desc">Get a notification on this phone or computer when something happens. Choose which kinds you want.</p></div></div>
    <div class="al-dev"><span class="al-dot ${on ? 'on' : ''}" aria-hidden="true"></span><span>${on ? 'Alerts are on for this device.' : 'Alerts are off for this device.'}</span><button class="btn ${on ? 'ghost' : 'pri'} sm" id="alDev">${on ? 'Turn off here' : 'Turn on alerts here'}</button>${on ? '<button class="btn ghost sm" id="alTest">Send a test</button>' : ''}</div>
    <div class="al-list">${NFG.map(([k, n, i, d]) => `<label class="al-row"><span class="es-ic">${ic(i, 20)}</span><span class="al-t"><b>${n}</b><small>${d}</small></span><input type="checkbox" class="sw-in" data-alg="${k}" ${off[k] ? '' : 'checked'} aria-label="${esc(n)} alerts"></label>`).join('')}</div>

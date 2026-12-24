@@ -62,7 +62,7 @@ function fmSim() {
       return Math.atan2(b.y - a.y, b.x - a.x);
     };
   for (let t = 0; t <= 12000; t += dt) {
-    let tv = 0,
+    let tv,
       acc = 40,
       tl = 0,
       td = 0,
@@ -122,7 +122,7 @@ export function fmDrive(el, ct) {
   if (!el._sim) el._sim = fmSim();
   const sim = el._sim,
     i = Math.max(0, Math.min(sim.length - 1, Math.round(ct / 10))),
-    [x, y, an, keys, dr] = sim[i];
+    [x, y, an, keys] = sim[i];
   g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${an.toFixed(1)})`);
   const ks = keys.split(' ');
   el.querySelectorAll('.fm-k').forEach(k => k.classList.toggle('dn', ks.includes(k.dataset.k)));

@@ -252,7 +252,7 @@ export function buildTransitions() {
           g.add(bg);
           add(new T.SphereGeometry(0.34, 14, 10), std((((z / 3.6) | 0) + s) % 2 ? '#ffffff' : '#ff5a5a', { roughness: 0.35 }), 0, 0, 0, bg);
           add(new T.CylinderGeometry(0.03, 0.03, 0.8, 5), std('#ffffff'), 0, 0.5, 0, bg);
-          const f = add(new T.PlaneGeometry(0.36, 0.24), std('#ffd23f', { side: T.DoubleSide }), 0.18, 0.8, 0, bg);
+          add(new T.PlaneGeometry(0.36, 0.24), std('#ffd23f', { side: T.DoubleSide }), 0.18, 0.8, 0, bg);
           bg.userData = { ph: rand(0, 6), z };
           bg.scale.setScalar(built ? 1 : 0.001);
           R.buoys.push(bg);

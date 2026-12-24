@@ -12,7 +12,7 @@ import { STAR_GEO, T, W, add, basic, inst, lam, scene, shadowed, std } from '../
 import { TIME } from '../three/loop.js';
 import { addCoins } from '../ui/hud.js';
 import { say } from '../ui/messages.js';
-import { WC, Y_W, ZONES, terrainH } from '../world/zones.js';
+import { Y_W, ZONES, terrainH } from '../world/zones.js';
 
 /* ================= the open sea: reefs, kelp, turtles, a manta ray, a whale, gulls, dolphins that race your boat and bottles with messages ================= */
 const SEA_FACTS = [
@@ -138,7 +138,7 @@ function gullMesh() {
     );
     ge.computeVertexNormals();
     p.add(new T.Mesh(ge, w));
-    const tip = add(new T.BoxGeometry(0.3, 0.01, 0.12), gr, q * 1.15, 0, -0.15, p);
+    add(new T.BoxGeometry(0.3, 0.01, 0.12), gr, q * 1.15, 0, -0.15, p);
     return p;
   });
   g.userData = { wings };
@@ -150,7 +150,7 @@ function bottleMesh() {
   add(new T.CylinderGeometry(0.13, 0.15, 0.5, 12), std('#7ed0b8', { transparent: true, opacity: 0.6, roughness: 0.05 }), 0, 0, 0, g);
   add(new T.CylinderGeometry(0.05, 0.07, 0.18, 10), std('#7ed0b8', { transparent: true, opacity: 0.6 }), 0, 0.32, 0, g);
   add(new T.CylinderGeometry(0.055, 0.055, 0.08, 8), std('#a0703c'), 0, 0.44, 0, g);
-  const sc = add(new T.CylinderGeometry(0.07, 0.07, 0.32, 8), std('#f2e3bc'), 0, 0, 0, g);
+  add(new T.CylinderGeometry(0.07, 0.07, 0.32, 8), std('#f2e3bc'), 0, 0, 0, g);
   g.rotation.z = Math.PI / 2.4;
   return g;
 }
@@ -234,7 +234,7 @@ export function buildSea() {
   S2.whale = { m: whaleMesh(), t: 20, x: 0, z: 0, dir: 0 };
   S2.whale.m.visible = false;
   scene.add(S2.whale.m);
-  const gc = [WC[0], WC[1]];
+
   for (let k = 0; k < 6; k++) {
     const m = gullMesh();
     scene.add(m);

@@ -45,8 +45,7 @@ export function countUp(root, once) {
               el._done = 1;
             }
             run(el);
-          } else if (once) {
-          } else {
+          } else if (!once) {
             el._ct = (el._ct || 0) + 1;
             if (!REDUCED) zero(el);
           }

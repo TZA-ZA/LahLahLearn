@@ -66,7 +66,7 @@ function sheepMesh() {
   const tuft = add(wool3(), wool, 0, 0.16, 0.06, hg);
   tuft.scale.setScalar(0.17);
   [-1, 1].forEach(q => {
-    const ey = add(new T.SphereGeometry(0.035, 10, 8), std('#111', { roughness: 0.15 }), q * 0.12, 0.06, 0.3, hg);
+    add(new T.SphereGeometry(0.035, 10, 8), std('#111', { roughness: 0.15 }), q * 0.12, 0.06, 0.3, hg);
     add(new T.SphereGeometry(0.012, 6, 5), basic('#ffffff'), q * 0.125, 0.075, 0.33, hg);
     const e = add(new T.SphereGeometry(0.09, 10, 8), dk, q * 0.24, 0.08, 0.06, hg);
     e.scale.set(1.5, 0.45, 0.75);
@@ -261,7 +261,7 @@ function duckMesh(baby) {
   b.add(hd);
   add(new T.SphereGeometry(0.2 * s, 12, 10), baby ? body : std('#3f9a6a', { roughness: 0.45 }), 0, 0, 0, hd);
   if (!baby) add(new T.TorusGeometry(0.17, 0.03, 6, 16), std('#ffffff'), 0, -0.14, 0, hd).rotation.x = Math.PI / 2;
-  const beak = add(new T.BoxGeometry(0.14 * s, 0.05 * s, 0.2 * s), bk, 0, -0.03 * s, 0.2 * s, hd);
+  add(new T.BoxGeometry(0.14 * s, 0.05 * s, 0.2 * s), bk, 0, -0.03 * s, 0.2 * s, hd);
   [-1, 1].forEach(q => add(new T.SphereGeometry(0.03 * s + 0.006, 6, 5), basic('#111'), q * 0.1 * s, 0.06 * s, 0.13 * s, hd));
   [-1, 1].forEach(q => {
     const w = add(new T.SphereGeometry(0.22 * s, 10, 8), body, q * 0.3 * s, 0.2 * s, -0.05 * s, b);
@@ -420,7 +420,7 @@ function crabMesh() {
   add(new T.SphereGeometry(0.32, 18, 12), sh, 0, 0.22, 0, b).scale.set(1.25, 0.45, 0.95);
   add(new T.SphereGeometry(0.3, 16, 10), lt, 0, 0.17, 0, b).scale.set(1.15, 0.3, 0.85);
   [-1, 1].forEach(q => {
-    const st = add(new T.CylinderGeometry(0.015, 0.015, 0.12, 6), dk, q * 0.08, 0.34, 0.22, b);
+    add(new T.CylinderGeometry(0.015, 0.015, 0.12, 6), dk, q * 0.08, 0.34, 0.22, b);
     add(new T.SphereGeometry(0.03, 8, 6), basic('#0b0b0b'), q * 0.08, 0.41, 0.22, b);
     const cl = new T.Group();
     cl.position.set(q * 0.32, 0.22, 0.22);

@@ -1,15 +1,15 @@
 import { OB } from '../account/onboarding.js';
 import { consentOk, emailGate } from '../account/sign-in.js';
 import { KIDS, set_KIDS } from '../billing/prices.js';
-import { CU, pinFetched, pinLoading, setPinFetched, setPinLoading, set_CU } from '../care/portal.js';
+import { setPinFetched, setPinLoading, set_CU } from '../care/portal.js';
 import { CFG, CLOUD, cloudApplyPlan, cloudContext, cloudHelps } from './client.js';
 import { cloudClearLocal, cloudUseFamily } from './storage.js';
-import { $, $$, DEV_DONE, esc, lsDel, lsGet, lsSet, set_DEV_DONE, toast } from '../core/dom.js';
+import { $, $$, esc, lsDel, lsGet, lsSet, set_DEV_DONE, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { flush, loadAll, save } from '../core/progress.js';
 import { go } from '../core/router.js';
 import { R } from '../core/routes.js';
-import { DB, G, P, UID, mode, session, setMode, setSession, set_DB, set_G, set_P, set_UID } from '../core/state.js';
+import { P, setMode, setSession, set_DB, set_G, set_P, set_UID } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
 import { LOGO_SRC } from '../home/landing.js';
 import { tr } from '../i18n/translate.js';

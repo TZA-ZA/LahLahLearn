@@ -1,4 +1,4 @@
-import { CH, NI, arenaPos, balloonMesh, beamMesh, byTime, eggMesh, lanternMesh, set_CH } from './pieces.js';
+import { NI, arenaPos, balloonMesh, beamMesh, byTime, eggMesh, lanternMesh, set_CH } from './pieces.js';
 import {
   bopMole,
   chud,

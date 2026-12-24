@@ -1,12 +1,12 @@
 import { calmOpen } from '../billing/trial.js';
 import { autoCalm, openCalm } from '../calm/session.js';
-import { $, esc, toast, todayStr } from '../core/dom.js';
+import { $, esc, todayStr } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { save, today } from '../core/progress.js';
 import { kidMode } from '../core/router.js';
 import { cur } from '../core/routes.js';
 import { G, P, session } from '../core/state.js';
-import { FL_P, FL_STEP, FM_BASE, flWarm, loadFL, loadFLcpu, set_FL_P, withTO } from './pose.js';
+import { FL_STEP, FM_BASE, flWarm, loadFL, loadFLcpu, set_FL_P, withTO } from './pose.js';
 import { say } from '../voice/say.js';
 
 export const HS = {
@@ -80,7 +80,6 @@ export function hsUpdate() {
       b = HS.mic.on;
     ch.hidden = !(session && (a || b));
     if (!ch.hidden) {
-      const warn = HS.mic.state === 'fast' || HS.cam.state === 'away' || HS.cam.state === 'drift';
       ch.innerHTML = (a ? ic('eye', 16) : '') + (b ? ic('mic', 16) : '');
       ch.style.color = HS.mic.state === 'fast' ? 'var(--coral)' : '';
       const lab = 'Helpers on: ' + [a ? 'focus' : '', b ? 'breathing' : ''].filter(Boolean).join(' and ');
@@ -830,7 +829,6 @@ function hsBlocked() {
   } catch (e) {}
   return !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 }
-
 
 export function setHelpers(box) {
   const blocked = hsBlocked();

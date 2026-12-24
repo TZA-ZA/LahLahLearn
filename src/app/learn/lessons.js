@@ -91,7 +91,7 @@ function lessonEnd() {
   G.lessons++;
   touchDay();
   save();
-  const grew = plantCount() > L.p0;
+
   const mins = minsToday();
   $('#page').innerHTML =
     `<div class="wrap stack" style="gap:20px;max-width:760px"><div class="card stack" style="gap:20px;align-items:flex-start"><div class="pipline">${pip(96)}<p class="say">${doneTxt()}</p>${signChip('done')}</div>
@@ -211,10 +211,9 @@ function practiceEnd() {
   G.prac = (G.prac || 0) + 1;
   touchDay();
   save();
-  const grew = plantCount() > PR.p0,
-    ups = Object.keys(PR.seen)
-      .filter(t => prLevel(t) > PR.seen[t])
-      .map(t => TOP.find(x => x.id === t));
+  const ups = Object.keys(PR.seen)
+    .filter(t => prLevel(t) > PR.seen[t])
+    .map(t => TOP.find(x => x.id === t));
   $('#page').innerHTML =
     `<div class="wrap stack" style="gap:20px;max-width:760px"><div class="card stack" style="gap:20px;align-items:flex-start"><div class="pipline">${pip(96)}<p class="say">${doneTxt()}</p>${signChip('done')}</div>
    <div class="stars big" aria-label="${PR.correct} of ${PR.total} stars">${Array.from({ length: PR.total }, (_, i) => `<i class="${i < PR.correct ? 'on' : ''}" style="animation-delay:${i * 120}ms"></i>`).join('')}</div>

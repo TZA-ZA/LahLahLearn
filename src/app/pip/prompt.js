@@ -1,7 +1,7 @@
 import { TF } from '../account/onboarding.js';
 import { G, P } from '../core/state.js';
 import { nmGet } from '../grow/story-names.js';
-import { curGet, curLv, curNext, curUnitDone } from '../learn/course-state.js';
+import { curLv, curNext, curUnitDone } from '../learn/course-state.js';
 import { CURR } from '../learn/curriculum.js';
 
 export const PIP_SYS =
@@ -95,8 +95,7 @@ function pipProfile(history) {
 
 export function pipCtx(history) {
   try {
-    const c = curGet(),
-      lv = curLv(),
+    const lv = curLv(),
       nx = curNext(),
       age = (P && (P.ageN || P.age)) || '',
       done = lv.units.filter(curUnitDone).map(u => u.n);

@@ -87,8 +87,7 @@ const HSK = { f: 'url(#hsk)', o: '#a5714f', c: 'rgba(160,100,70,.45)', d: '#e9b4
 const hcap = (x1, y1, x2, y2, w, fill) => {
   const a = Math.atan2(y2 - y1, x2 - x1),
     nx = (-Math.sin(a) * w) / 2,
-    ny = (Math.cos(a) * w) / 2,
-    L = Math.hypot(x2 - x1, y2 - y1);
+    ny = (Math.cos(a) * w) / 2;
   return `<path d="M${(x1 + nx).toFixed(1)} ${(y1 + ny).toFixed(1)} L${(x2 + nx).toFixed(1)} ${(y2 + ny).toFixed(1)} A${w / 2} ${w / 2} 0 0 0 ${(x2 - nx).toFixed(1)} ${(y2 - ny).toFixed(1)} L${(x1 - nx).toFixed(1)} ${(y1 - ny).toFixed(1)} Z" fill="${fill || HSK.f}" stroke="${HSK.o}" stroke-width="1.6" stroke-linejoin="round"/>`;
 };
 

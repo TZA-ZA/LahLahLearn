@@ -1,9 +1,9 @@
-import { BUD_IMG, buddySVG, sp } from '../core/buddy.js';
+import { buddySVG, sp } from '../core/buddy.js';
 import { $, $$, REDUCED, esc } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { R, teardowns } from '../core/routes.js';
 import { calmMotion } from '../core/theme.js';
-import { countUp, mtFox, pipLive, pipSVG } from './mascots.js';
+import { countUp, pipLive, pipSVG } from './mascots.js';
 import { LP_STORIES, lpArt, storybook } from './story-art.js';
 import { scrollVelocity } from './widgets.js';
 import { tr } from '../i18n/translate.js';
@@ -449,8 +449,6 @@ function lpArtBake() {
 }
 
 function pageWelcome() {
-  const k = mtFox(),
-    I = BUD_IMG;
   const word = t => {
     t = tr(t);
     const cjk = /[\u4e00-\u9fff]/.test(t);
@@ -564,24 +562,20 @@ function pageWelcome() {
     yay.classList.add('on');
   });
   countUp($('.lp'));
-  try {
-    const le = $('#lpend'),
-      eio = new IntersectionObserver(
-        es =>
-          es.forEach(e => {
-            if (e.isIntersecting) {
-              le.classList.add('go');
-              eio.disconnect();
-            }
-          }),
-        { threshold: 0.3 },
-      );
-    eio.observe(le);
-    offs.push(() => eio.disconnect());
-  } catch (e) {
-    le && le.classList.add('go');
+  const end = $('#lpend');
+  if (end) {
+    const io = new IntersectionObserver(
+      es =>
+        es.forEach(e => {
+          if (!e.isIntersecting) return;
+          end.classList.add('go');
+          io.disconnect();
+        }),
+      { threshold: 0.3 },
+    );
+    io.observe(end);
+    offs.push(() => io.disconnect());
   }
-  /* (the old 'LahLahLearn' letter intro that slid up over a green screen was removed) */
   teardowns.push(() =>
     offs.forEach(f => {
       try {

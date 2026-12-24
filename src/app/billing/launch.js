@@ -106,11 +106,3 @@ export async function planSwitch(id, o = {}) {
     id === 'free' ? tr('You are on Free.') : tr('You are on') + ' ' + tr(PLAN_N[id]) + '. ' + tr('Free while we grow, no payment needed.'),
   );
 }
-
-export async function cloudCheckout() {
-  demoNotice('family');
-}
-
-export async function cloudPortal() {
-  demoNotice();
-}

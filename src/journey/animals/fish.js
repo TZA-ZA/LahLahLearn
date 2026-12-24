@@ -90,7 +90,7 @@ export function dolphinMesh() {
   const fin = add(new T.ConeGeometry(0.22, 0.6, 4), m, 0, 0.55, -0.1, g);
   fin.rotation.x = -0.4;
   fin.scale.z = 0.3;
-  const tl = add(new T.BoxGeometry(1, 0.08, 0.4), m, 0, 0, -1.45, g);
+  add(new T.BoxGeometry(1, 0.08, 0.4), m, 0, 0, -1.45, g);
   [-1, 1].forEach(s => add(new T.SphereGeometry(0.05, 6, 5), basic('#111'), s * 0.28, 0.12, 1.05, g));
   return shadowed(g, true, false);
 }

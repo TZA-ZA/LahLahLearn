@@ -191,14 +191,14 @@ export async function tpSend(box, mode, text) {
   }, 1500);
   const hist = PIPCHAT.msgs.slice(0, -1).map(m => ({ role: m.r === 'me' ? 'user' : 'assistant', content: m.t }));
   let reply = memAnswer(text);
-  if (reply) {
-  } else if (!(aiCfg().url && aiCfg().key) && aiBal().left < aiModel().cost && ((CLOUD.on && CLOUD.user) || aiPreview())) {
+  const outOfCredits = !(aiCfg().url && aiCfg().key) && aiBal().left < aiModel().cost && ((CLOUD.on && CLOUD.user) || aiPreview());
+  if (!reply && outOfCredits) {
     reply = pipScripted(text, mode, false);
     if (!PIPCHAT.outSaid) {
       PIPCHAT.outSaid = 1;
       reply = aiOutMsg() + ' ' + reply;
     }
-  } else reply = (await Promise.all([askPip(text, hist, mode), new Promise(r => setTimeout(r, 900))]))[0];
+  } else if (!reply) reply = (await Promise.all([askPip(text, hist, mode), new Promise(r => setTimeout(r, 900))]))[0];
   clearInterval(shim);
   reply = ksClean(reply);
   PIPCHAT.msgs.push({

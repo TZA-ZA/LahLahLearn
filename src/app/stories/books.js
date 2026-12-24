@@ -8,7 +8,7 @@ import { go } from '../core/router.js';
 import { teardowns } from '../core/routes.js';
 import { P } from '../core/state.js';
 import { award } from '../family/stars.js';
-import { pipTalk, setPipTalk } from '../pip/config.js';
+import { setPipTalk } from '../pip/config.js';
 import { sfxPop } from '../sound/effects.js';
 import { bestVoice, speakable } from '../voice/device.js';
 import { ttsAu, vpkGet } from '../voice/playback.js';

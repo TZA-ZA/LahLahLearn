@@ -10,7 +10,7 @@ import { G, P } from '../core/state.js';
 import { isDark } from '../core/theme.js';
 import { award, starTxt } from '../family/stars.js';
 import { storybook } from '../home/story-art.js';
-import { KLCAT, set_KLCAT } from './ask.js';
+import { set_KLCAT } from './ask.js';
 import { curGet, curNext } from './course-state.js';
 import { LVP_HAND } from './learn-page.js';
 import { si } from './scene-icons.js';
@@ -20,7 +20,7 @@ import { sfxStar } from '../sound/effects.js';
 import { BOOKS, bkScene } from '../stories/books.js';
 import { say } from '../voice/say.js';
 import { WTOP } from '../world/goals-data.js';
-import { ISL, ISLPOS, set_ISLPOS } from '../world3d/characters.js';
+import { ISL, set_ISLPOS } from '../world3d/characters.js';
 
 export const topM = id => G.mastery[id];
 

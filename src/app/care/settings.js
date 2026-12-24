@@ -5,11 +5,8 @@ import { careDraw } from './overview.js';
 import { $, $$, esc, todayStr } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { minsToday, save } from '../core/progress.js';
-import { R } from '../core/routes.js';
 import { P } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
-
-let careOld;
 
 export function settingsHTML(user) {
   const lim = P.limit || 0,
@@ -56,8 +53,4 @@ export function bindSettings(user) {
       }),
   );
   breakSetBind();
-}
-
-export function init() {
-  careOld = R.care;
 }

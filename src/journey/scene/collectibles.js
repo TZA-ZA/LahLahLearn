@@ -34,7 +34,7 @@ export function babyMesh(kind, big) {
         const lg = add(new T.CylinderGeometry(0.03, 0.03, 0.3, 4), M(C[0]), q * 0.36, 0.15, -0.15 + l * 0.13, b);
         lg.rotation.z = q * 1.1;
       }
-      const st = add(new T.CylinderGeometry(0.025, 0.025, 0.2, 4), M(C[0]), q * 0.12, 0.55, 0.2, b);
+      add(new T.CylinderGeometry(0.025, 0.025, 0.2, 4), M(C[0]), q * 0.12, 0.55, 0.2, b);
       add(new T.SphereGeometry(0.06, 8, 6), M('#ffffff'), q * 0.12, 0.66, 0.22, b);
       add(new T.SphereGeometry(0.03, 6, 5), basic('#111'), q * 0.12, 0.67, 0.27, b);
     });

@@ -173,7 +173,7 @@ function homeMesh(id) {
     rf.rotation.y = Math.PI / 4;
     add(new T.BoxGeometry(0.5, 0.7, 0.06), M('#8d5a34'), 0, 3.95, 1.32, g);
     for (let k = 0; k < 6; k++) {
-      const r = add(new T.BoxGeometry(0.7, 0.06, 0.14), M('#c48a52'), 0.8, 0.4 + k * 0.55, 0.75, g);
+      add(new T.BoxGeometry(0.7, 0.06, 0.14), M('#c48a52'), 0.8, 0.4 + k * 0.55, 0.75, g);
     }
     [-0.45, 0.45].forEach(x => add(new T.CylinderGeometry(0.04, 0.04, 3.4, 5), M('#c48a52'), 0.8 + x, 1.7, 0.75, g));
   }

@@ -12,8 +12,6 @@ export let studyRefresh = null;
 /* ================= My Talking Pip: AI brain, voice, fatigue ================= */
 export let pipTalk = 0;
 
-const studyTab = 'focus';
-
 /* the family can plug in their own AI account (any service that speaks the OpenAI chat format). Kept on this device only. */
 export const AI_OWN = [
   ['openai', 'OpenAI', 'https://api.openai.com/v1/chat/completions', 'gpt-4o-mini'],

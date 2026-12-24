@@ -15,7 +15,7 @@ import { drawStopSign } from '../scene/stops.js';
 import { ZONE_PRIZE } from '../shop/items.js';
 import { sfx, speak } from '../sound/audio.js';
 import { addCoins, addGems, addXP } from '../ui/hud.js';
-import { afterQueue, enqueue, hideOv, setAfterQueue, showOv, toast } from '../ui/messages.js';
+import { enqueue, hideOv, setAfterQueue, showOv, toast } from '../ui/messages.js';
 import { jcard } from '../ui/stop-card.js';
 import { wiggleBreak } from '../ui/wiggle-break.js';
 import { N_STOPS, STOPS } from '../world/stops-plan.js';

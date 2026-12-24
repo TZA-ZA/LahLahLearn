@@ -79,7 +79,7 @@ function raftMesh(g) {
     p.rotation.x = Math.PI / 2;
   }
   [-1.6, 1.6].forEach(z => {
-    const b = add(new T.BoxGeometry(4.7, 0.12, 0.3), woodMat(1), 0, 0.2, z, g);
+    add(new T.BoxGeometry(4.7, 0.12, 0.3), woodMat(1), 0, 0.2, z, g);
   });
   [
     [-2, -2],
@@ -87,8 +87,8 @@ function raftMesh(g) {
   ].forEach(([x, z]) => {
     add(new T.CylinderGeometry(0.36, 0.36, 0.7, 12), std('#ffb347'), x, 0.2, z, g);
   });
-  const fl = add(new T.CylinderGeometry(0.05, 0.05, 2.2, 6), std('#ffffff'), 1.9, 1.2, -1.9, g),
-    f = add(new T.PlaneGeometry(0.8, 0.5), std('#ff5a8a', { side: T.DoubleSide }), 2.3, 2, -1.9, g);
+  add(new T.CylinderGeometry(0.05, 0.05, 2.2, 6), std('#ffffff'), 1.9, 1.2, -1.9, g);
+  const f = add(new T.PlaneGeometry(0.8, 0.5), std('#ff5a8a', { side: T.DoubleSide }), 2.3, 2, -1.9, g);
   return f;
 }
 
@@ -107,7 +107,7 @@ export function buildStops() {
         flag.rotation.y = Math.sin(t * 3 + i) * 0.3;
       });
     } else {
-      const base = add(new T.CylinderGeometry(2.2, 2.45, 0.32, 44), std(Z.stone, { roughness: 0.45 }), 0, 0.16, 0, g);
+      add(new T.CylinderGeometry(2.2, 2.45, 0.32, 44), std(Z.stone, { roughness: 0.45 }), 0, 0.16, 0, g);
       add(new T.CylinderGeometry(1.95, 1.95, 0.06, 44), std('#fffaf0', { roughness: 0.6 }), 0, 0.34, 0, g);
     }
     const nt = canvasTex(128, 128, c => {

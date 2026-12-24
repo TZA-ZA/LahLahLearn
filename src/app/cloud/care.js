@@ -1,6 +1,6 @@
-import { KIDS, set_KIDS } from '../billing/prices.js';
+import { set_KIDS } from '../billing/prices.js';
 import { careDraw } from '../care/overview.js';
-import { CU, careTab, portalGet, setCareTab, set_CU } from '../care/portal.js';
+import { CU, portalGet, setCareTab, set_CU } from '../care/portal.js';
 import { CLOUD, cloudApplyPlan, cloudHelps, cloudLive } from './client.js';
 import { cloudSignOut } from './sign-in.js';
 import { cloudDB, cloudUseFamily, cthrow } from './storage.js';
@@ -9,7 +9,7 @@ import { ic } from '../core/icons.js';
 import { flush, loadAll, normG } from '../core/progress.js';
 import { go } from '../core/router.js';
 import { R, cur } from '../core/routes.js';
-import { DB, G, P, UID, mode, session, setMode, setSession, set_DB, set_G, set_P, set_UID } from '../core/state.js';
+import { G, P, UID, setMode, setSession, set_DB, set_G, set_P, set_UID } from '../core/state.js';
 import { kidMeta } from '../family/children.js';
 import { tr } from '../i18n/translate.js';
 

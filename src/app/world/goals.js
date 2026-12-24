@@ -9,7 +9,7 @@ import { R } from '../core/routes.js';
 import { G, P, lvlOf } from '../core/state.js';
 import { plantCount, recordAnswer, touchDay } from '../family/stars.js';
 import { askQ } from '../learn/ask.js';
-import { breakTxt, doneTxt, needs, praiseTxt, stepTxt, tryTxt } from '../learn/support.js';
+import { breakTxt, doneTxt, praiseTxt, stepTxt, tryTxt } from '../learn/support.js';
 import { fromIsl } from '../pip/config.js';
 import { signChip } from '../signs/page.js';
 import { flipBook, worldPages } from '../stories/books.js';
@@ -136,29 +136,6 @@ function sdgOne(n) {
 
 function wSlides(t, i) {
   return flipBook({ title: t.n, pages: worldPages(t), back: 'world', endLabel: 'Quiz time', onEnd: () => wStart(t.id) });
-  const s = t.slides[i],
-    n = t.slides.length,
-    last = i === n - 1;
-  $('#page').innerHTML =
-    `<div class="wrap stack" style="gap:18px;max-width:760px"><div class="row between">${backBtn('world', 'All topics')}<div class="row" style="gap:10px">${stepTxt(i + 1, n)}<span class="chip">${esc(t.n)}</span></div></div>
-   <ol class="trail" aria-label="Part ${i + 1} of ${n}">${t.slides.map((_, k) => `<li class="${k < i ? 'done' : k === i ? 'now' : ''}"></li>`).join('')}</ol>
-   <div class="card stack wslide" style="gap:20px;align-items:center;text-align:center;padding:30px 22px">${WEMO[t.id] ? `<span class="wemo" aria-hidden="true">${WEMO[t.id]}</span>` : wico(s[0], 48)}<p class="wtext" style="max-width:24ch">${esc(s[1])}</p>
-    <div class="row" style="justify-content:center"><button class="btn sm ghost" id="whear">${ic('vol', 16)} Hear it</button>${t.id === 'peace' ? `<button class="btn sm sun" id="wcalm">${ic('heart', 16)} Calm break</button>${signChip('calm')}` : ''}</div>${needs().autism && i === 0 ? '<span class="muted small">First read. Then a quiz.</span>' : ''}</div>
-   <div class="row between">${i ? '<button class="btn" id="wprev">Back</button>' : '<span></span>'}<button class="btn pri lg" id="wnext">${last ? 'Quiz time' : 'Next'} ${ic('arrow', 18)}</button></div></div>`;
-  $('#whear').onclick = () => hear(s[1]);
-  const wc = $('#wcalm');
-  if (wc)
-    wc.onclick = () => {
-      today().breaks++;
-      save();
-      openCalm();
-    };
-  const pv = $('#wprev');
-  if (pv) pv.onclick = () => wSlides(t, i - 1);
-  $('#wnext').onclick = () => (last ? wStart(t.id) : wSlides(t, i + 1));
-  $('#wnext').focus({ preventScroll: true });
-  window.scrollTo(0, 0);
-  wSpeak(s[1]);
 }
 
 let WQ = null;
@@ -309,8 +286,7 @@ function wEnd() {
   G.lessons++;
   touchDay();
   save();
-  const grew = plantCount() > WQ.p0,
-    again = WQ.t ? 'world-' + WQ.t.id : 'world-sdg-quiz';
+  const again = WQ.t ? 'world-' + WQ.t.id : 'world-sdg-quiz';
   $('#page').innerHTML =
     `<div class="wrap stack" style="gap:20px;max-width:760px"><div class="card stack" style="gap:20px;align-items:flex-start"><div class="pipline">${pip(96)}<p class="say">${doneTxt()}</p>${signChip('done')}</div>
    <div class="stars big" aria-label="${WQ.correct} of ${WQ.total} stars">${Array.from({ length: WQ.total }, (_, i) => `<i class="${i < WQ.correct ? 'on' : ''}" style="animation-delay:${i * 120}ms"></i>`).join('')}</div>

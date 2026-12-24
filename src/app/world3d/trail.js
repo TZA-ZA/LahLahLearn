@@ -10,7 +10,7 @@ import { ISLDECO, RW, RWI, rwGet, rwHas, set_ISLDECO } from '../rewards/treasure
 import { sfxPop } from '../sound/effects.js';
 import { BGM, bgmOn, bgmPlay, bgmStop } from '../sound/music.js';
 import { WTOP } from '../world/goals-data.js';
-import { ISLPOS, set_ISLPOS } from './characters.js';
+import { set_ISLPOS } from './characters.js';
 import { islandBuild } from './island.js';
 import { loadThree } from './loader.js';
 import { WTIME, X3tok, setX3tok, wtMode, x3T } from './palette.js';

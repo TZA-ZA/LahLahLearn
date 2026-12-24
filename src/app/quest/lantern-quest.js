@@ -100,12 +100,7 @@ function questDraw() {
     fb.innerHTML = `<p class="lq-try">${tr('Nice try. Look again.')}</p>`;
     if (tries >= 2 && right) right.classList.add('hint');
   };
-  const opts = (arr, mk, okFn) => {
-    body.innerHTML = `<div class="lq-opts">${arr.map((o, k) => mk(o, k)).join('')}</div>`;
-    const bs = $$('.lq-o', body);
-    const right = bs.find((b, k) => okFn(arr[k]));
-    bs.forEach((b, k) => (b.onclick = () => pick(b, okFn(arr[k]), right)));
-  };
+
   if (c.id === 'fly') {
     const N = ri(2, 6),
       set = [N];

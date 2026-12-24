@@ -127,7 +127,7 @@ export function updatePlayer(dt) {
       l = Math.hypot(mx, mz);
     let e = 0,
       a = 0,
-      yaw = 0;
+      yaw;
     /* real-life feel: engine force fades near top speed, air drag grows with speed squared, rolling resistance, hills pull you back,
      and a bicycle steering model (turn rate = speed / wheelbase x tan(steer)) so the car cannot spin on the spot */
     const WB = car ? 1.95 : 2.4,
@@ -255,7 +255,6 @@ export function updatePlayer(dt) {
         try {
           sfx('bump');
         } catch (e) {}
-        if (typeof shake === 'function') shake(0.25);
       }
     }
     if (P.tap && moved < sp * dt * 0.2) {
@@ -296,7 +295,7 @@ export function updatePlayer(dt) {
   INPUT.dive = false;
   const jv = gearOn('g-spring') ? 12.4 : 9.6;
   if (P.mode === 'ground') {
-    const [fh, pk] = floorAt(P.x, P.z, P.y, 0.45);
+    const [fh] = floorAt(P.x, P.z, P.y, 0.45);
     if (Y_W - fh > 0.7 && P.y <= fh + 0.6) {
       if (P.vk === 'car') {
         setVehicle('boat', true);

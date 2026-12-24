@@ -44,7 +44,6 @@ import { init as safetyWatch } from './safety/watch.js';
 import { init as worldGoalsData } from './world/goals-data.js';
 import { init as worldGoals } from './world/goals.js';
 import { init as careReports } from './care/reports.js';
-import { init as careSettings } from './care/settings.js';
 import { init as careAlerts } from './care/alerts.js';
 import { init as careAlertSettings } from './care/alert-settings.js';
 import { init as careBell } from './care/bell.js';
@@ -104,7 +103,6 @@ for (const run of [
   worldGoalsData,
   worldGoals,
   careReports,
-  careSettings,
   careAlerts,
   careAlertSettings,
   careBell,

@@ -20,7 +20,6 @@ import { praiseTxt, stepTxt, tryTxt } from './support.js';
 import { TEACH } from './teaching.js';
 import { curArg } from '../pip/config.js';
 import {
-  ISLDECO,
   JR_O,
   JR_STAR,
   RW,
@@ -112,20 +111,12 @@ export function curView() {
     lv = curLv(),
     nx = curNext(),
     doneN = lv.units.filter(curUnitDone).length,
-    pct = Math.round((doneN / lv.units.length) * 100),
-    best = c.best[lv.id];
+    pct = Math.round((doneN / lv.units.length) * 100);
   const cls = CURR.map((l, i) => {
     const st = i < c.lv || (c.grad && i === c.lv) ? 'ok' : i === c.lv ? 'on' : 'lock';
     return `<li class="sk-cl ${st}" style="--lc:${l.c}"><span class="sk-ci">${si(l.e, 46)}</span><b>${l.cls}</b><small>${l.d}</small>${st === 'on' ? '<em>Your class</em>' : st === 'ok' ? `<i class="sk-tick">${ic('check', 14)}</i>` : `<i class="sk-lk">${ic('lock', 13)}</i>`}</li>`;
   }).join('');
-  const unit = (u, i) => {
-    const d = curUnitDone(u),
-      open = d || u === nx,
-      st = d ? 'done' : u === nx ? 'now' : 'lock';
-    const extra = u.k === 'write' && !d ? `<small>${u.letters.filter(l => (G.write || {})[l]).length}/${u.letters.length}</small>` : '';
-    return `<li><button class="sk-nb ${st}" ${open ? `data-cu="${u.id}"` : 'disabled'} title="${esc(u.d)}" aria-label="${esc('Lesson ' + (i + 1) + ': ' + u.n + '. ' + (d ? 'Done' : open ? 'Next' : 'Locked'))}">
-      <span class="sk-pg">${i + 1}</span><b>${esc(u.n)}</b>${extra}<span class="sk-st">${d ? ic('check', 18) : st === 'lock' ? ic('lock', 16) : ic('arrow', 18)}</span></button></li>`;
-  };
+
   return `<section class="skl rv" style="--lc:${lv.c}">
     <ol class="sk-cls" aria-label="Classes">${cls}</ol>
     <div class="sk-board">

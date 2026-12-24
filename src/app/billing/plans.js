@@ -1,10 +1,9 @@
-import { cloudCheckout, cloudPortal, demoNotice, planSwitch } from './launch.js';
+import { demoNotice, planSwitch } from './launch.js';
 import {
   CUR,
   CUR_N,
   CUR_P,
   CUR_SN,
-  ESS,
   ESS_BASE,
   ESS_X,
   FAM,
@@ -25,69 +24,19 @@ import {
   setCur,
   setSchAI,
   setSchN,
-  set_ESS,
 } from './prices.js';
-import { trialSync } from './trial.js';
-import { cloudInvoke } from '../cloud/care.js';
-import { CFG, CLOUD, cloudApplyPlan, cloudContext, cloudLive } from '../cloud/client.js';
-import { pip, sp } from '../core/buddy.js';
+import { CFG, CLOUD, cloudLive } from '../cloud/client.js';
+import { sp } from '../core/buddy.js';
 import { $, $$, lsDel, lsSet, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
 import { chrome, go } from '../core/router.js';
-import { R, cur } from '../core/routes.js';
-import { P, UID, session } from '../core/state.js';
-import { calmMotion, reveal } from '../core/theme.js';
-import { tr } from '../i18n/translate.js';
+import { R } from '../core/routes.js';
+import { P, session } from '../core/state.js';
+import { reveal } from '../core/theme.js';
 import { AI_MODELS, AI_PACKS, AI_PACK_P, PLAN_N } from '../pip/credits.js';
 import { aiBuy } from '../pip/model-settings.js';
 import { sfxPop } from '../sound/effects.js';
-
-function cancelFlow() {
-  const steps = [
-    [`<span class="wob">${pip(84)}</span>`, 'Pip is packing!', 'Please stay?'],
-    [`<span style="color:var(--sun)">${ic('star', 64)}</span>`, 'Wait! A gift!', 'A gold star. A bit crooked.'],
-    [`<span class="wob">${pip(84)}</span>`, 'Pip does a sad dance.', 'Last chance?'],
-  ];
-  let i = 0;
-  const close = () => {
-    $('#overlay').innerHTML = '';
-    document.removeEventListener('keydown', esc2, true);
-  };
-  const esc2 = e => {
-    if (e.key === 'Escape') close();
-  };
-  const draw = () => {
-    const calm = calmMotion();
-    if (i >= steps.length) {
-      P.plan = 'free';
-      save(true);
-      $('#overlay').innerHTML =
-        `<div class="modal" role="dialog" aria-modal="true" aria-label="Cancelled"><div class="card stack" style="gap:14px"><div style="font-size:3.4rem;line-height:1" aria-hidden="true">${pip(84)}</div><h3>Cancelled.</h3><p class="muted">Pip waves. Your stars stay safe.</p><button class="btn pri" id="cx">OK</button></div></div>`;
-      $('#cx').onclick = () => {
-        close();
-        if (cur === 'pricing') R.pricing();
-        reveal($('#page'));
-      };
-      $('#cx').focus();
-      return;
-    }
-    const [e, h, t] = steps[i];
-    $('#overlay').innerHTML =
-      `<div class="modal" role="dialog" aria-modal="true" aria-label="${h}"><div class="card stack" style="gap:14px"><div style="font-size:3.4rem;line-height:1" aria-hidden="true">${calm ? e.replace('wob', '') : e}</div><h3>${h}</h3><p class="muted">${t}</p><button class="btn pri lg" id="ckeep">Keep Family</button><button class="btn ghost" id="cgo">${i === steps.length - 1 ? 'Cancel now' : 'Still cancel'}</button></div></div>`;
-    $('#ckeep').onclick = () => {
-      close();
-      toast('Yay! Family stays.');
-    };
-    $('#ckeep').focus();
-    $('#cgo').onclick = () => {
-      i++;
-      draw();
-    };
-  };
-  document.addEventListener('keydown', esc2, true);
-  draw();
-}
 
 function pagePricing() {
   const cp = (P && P.plan) || 'free',
@@ -106,9 +55,7 @@ function pagePricing() {
     '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 8.4l2.8 2.8 6.2-6.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const fam = cp === 'family' && on;
   const cf = cloudLive() && !CLOUD.readonly && CLOUD.fam ? CLOUD.fam : null,
-    cSub = !!(cf && cf.has_subscription && ['active', 'trialing', 'past_due'].includes(cf.plan_status)),
-    cTrial = !!(cf && !cSub && cf.trial_ends_at && Date.parse(cf.trial_ends_at) > Date.now()),
-    cUsed = !!(cf && cf.trial_started_at);
+    cSub = !!(cf && cf.has_subscription && ['active', 'trialing', 'past_due'].includes(cf.plan_status));
   const plans = [
     {
       id: 'free',
@@ -213,7 +160,6 @@ function pagePricing() {
     <ul class="pcr-cost" aria-label="Credits per answer">${AI_MODELS.map((m, i) => `<li><span class="ai-gl" aria-hidden="true">${[1, 2, 3].map(j => `<i class="${j <= i + 1 ? 'on' : ''}" style="height:${j * 3 + 3}px"></i>`).join('')}</span><b>${m.name}</b><span>${m.cost} credit${m.cost > 1 ? 's' : ''} per answer</span></li>`).join('')}</ul>
     <div class="pcr-packs">${AI_PACKS.map((k, i) => {
       const pr = AI_PACK_P[CUR][i],
-        per = (pr / k.n) * 100,
         best = i === 1;
       return `<button class="pcr-p${best ? ' best' : ''}" data-pack="${k.id}" aria-label="Buy ${k.n.toLocaleString()} credits for ${curSym()}${curNum(pr)}">${best ? '<span class="pcr-tag">Recommended</span>' : ''}<span class="pcr-pr tn">${curSym()}${curNum(pr)}</span><span class="pcr-n tn">${k.n.toLocaleString()} <small>credits</small></span><span class="pcr-n">${['Starter', 'Popular', 'Family'][i]}</span><span class="pcr-h">${['Try it out', 'Best for most families', 'For daily Pip chats'][i]} · up to ${Math.round(k.n / AI_MODELS[0].cost).toLocaleString()} answers</span><span class="pcr-b">Buy ${ic('arrow', 15)}</span></button>`;
     }).join('')}</div>
@@ -391,102 +337,6 @@ function pagePricing() {
     const id = b.dataset.plan;
     planSwitch(id, { kn, features: ESS_X.filter(x => essOn()[x[0]]).map(x => x[0]) });
     return;
-    if (cf) {
-      if (id === 'free') {
-        if (cSub) cloudPortal();
-        else toast(tr('You are on Free.'));
-        return;
-      }
-      if (id === 'learn') {
-        const fs = ESS_X.filter(x => essOn()[x[0]]).map(x => x[0]);
-        if (cSub && cf.plan === 'learn') {
-          b.disabled = true;
-          cloudInvoke('billing', { action: 'features', family_id: UID, features: fs })
-            .then(async () => {
-              await cloudContext();
-              cloudApplyPlan();
-              save(true);
-              set_ESS(null);
-              R.pricing();
-              reveal($('#page'));
-              toast(tr('Your extras are updated.'));
-            })
-            .catch(e => {
-              b.disabled = false;
-              toast(e.message);
-            });
-          return;
-        }
-        if (cSub) {
-          cloudPortal();
-          return;
-        }
-        cloudCheckout(kn, billCycle, 'learn', fs);
-        return;
-      }
-      if (id === 'family') {
-        if (cSub) {
-          cloudPortal();
-          return;
-        }
-        if (cUsed) {
-          cloudCheckout(kn, billCycle);
-          return;
-        }
-        CLOUD.sb.rpc('start_trial', { p_family: UID }).then(async r => {
-          if (r.error || !r.data || !r.data.ok) {
-            toast(tr('Could not start the trial. Please try again.'));
-            return;
-          }
-          await cloudContext();
-          cloudApplyPlan();
-          save(true);
-          R.pricing();
-          reveal($('#page'));
-          trialSync();
-          toast(tr('Your 7-day free trial has started. No payment needed.'));
-        });
-        return;
-      }
-      location.href =
-        'mailto:' + (CFG.contactEmail || 'lahlahlearn@gmail.com') + '?subject=' + encodeURIComponent('LahLahLearn for schools and clinics');
-      return;
-    }
-    if (id === 'free') {
-      P.plan = 'free';
-      save(true);
-      R.pricing();
-      reveal($('#page'));
-      toast('You are on Free.');
-      return;
-    }
-    if (id === 'learn') {
-      P.plan = 'learn';
-      P.addons = Object.assign({}, essOn());
-      P.billCycle = billCycle;
-      P.trial = null;
-      save(true);
-      R.pricing();
-      reveal($('#page'));
-      toast('You are on Essentials. You can change the extras any time.');
-      return;
-    }
-    if (id === 'family') {
-      if (P.plan === 'family') {
-        cancelFlow();
-        return;
-      }
-      P.plan = 'family';
-      P.billCycle = billCycle;
-      P.trial = { start: Date.now(), end: Date.now() + 7 * 864e5, keep: false };
-      save(true);
-      R.pricing();
-      reveal($('#page'));
-      trialSync();
-      toast('Your 7-day free trial has started. No payment needed.');
-      return;
-    }
-    toast('We will be in touch (demo).');
   }
   $$('[data-plan]').forEach(b => (b.onclick = planClick));
   essDraw();

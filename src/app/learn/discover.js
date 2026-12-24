@@ -448,8 +448,7 @@ export function discoverStart(id) {
     wT = 0,
     wStart = 0,
     wDur = 0,
-    awaySince = 0,
-    wI = 0;
+    awaySince = 0;
   const dur = x => (x.sign ? 9000 : x.count ? 9000 : 6500);
   const wStop = fin => {
     wOn = false;
@@ -538,10 +537,7 @@ export function discoverStart(id) {
     stopSay();
   });
   const mv = () => {
-    if (wOn) {
-      wStart = Date.now();
-      wI++;
-    }
+    if (wOn) wStart = Date.now();
   };
   $('#dvp').addEventListener('click', mv);
   $('#dvx').addEventListener('click', mv);

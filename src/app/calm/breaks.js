@@ -13,15 +13,6 @@ import { stopSay } from '../voice/playback.js';
 import { say } from '../voice/say.js';
 
 /* ---- Screen breaks: after a set amount of screen time the app pauses for a rest. Parents choose how often and how long. ---- */
-const BRK_EVERY = [
-  [10, '10 min'],
-  [15, '15 min'],
-  [20, '20 min'],
-  [30, '30 min'],
-  [45, '45 min'],
-  [60, '1 hour'],
-  [120, '2 hours'],
-];
 
 const BRK_LEN = [
   [5, '5 min'],

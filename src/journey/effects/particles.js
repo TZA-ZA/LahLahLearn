@@ -195,7 +195,7 @@ export function fireworks(x, z) {
 }
 
 export function splash(x, z, big) {
-  const t = trailTex('t-bubble');
+  trailTex('t-bubble');
   sfx('splash');
   const n = Math.round((big ? 14 : 7) * MODE().fx);
   for (let i = 0; i < n; i++) {

@@ -1,13 +1,13 @@
 import { calmOpen } from '../billing/trial.js';
 import { lsGet, toast } from '../core/dom.js';
 import { tr } from '../i18n/translate.js';
-import { pipTalk, setPipTalk } from '../pip/config.js';
+import { setPipTalk } from '../pip/config.js';
 import { sndMuted } from '../sound/music.js';
 import { voxGet } from './config.js';
 import { sayDevice, speakable } from './device.js';
 import { voxSpeak } from './engines.js';
 import { pipSay, sayEnded, sayMood, sayPace, sayVol } from './moods.js';
-import { haltOut, sayAudio, sayId, setSayAudio, stopSay, ttsAu, vpkGet } from './playback.js';
+import { haltOut, sayId, setSayAudio, stopSay, ttsAu, vpkGet } from './playback.js';
 
 export let sayCalm = 0;
 

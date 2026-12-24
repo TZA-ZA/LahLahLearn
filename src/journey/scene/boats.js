@@ -19,7 +19,7 @@ export function buildLighthouse() {
   });
   add(new T.CylinderGeometry(1.1, 1.5, 8, 18), std(0xffffff, { map: st, roughness: 0.5 }), 0, 4.6, 0, g);
   add(new T.CylinderGeometry(1.25, 1.25, 0.25, 18), std('#333'), 0, 8.7, 0, g);
-  const lamp = add(new T.CylinderGeometry(0.9, 0.9, 1.2, 14), std('#fff6c0', { emissive: 0xffdd66, emissiveIntensity: 0.8 }), 0, 9.4, 0, g);
+  add(new T.CylinderGeometry(0.9, 0.9, 1.2, 14), std('#fff6c0', { emissive: 0xffdd66, emissiveIntensity: 0.8 }), 0, 9.4, 0, g);
   add(new T.ConeGeometry(1.3, 1.2, 18), std('#e53950'), 0, 10.6, 0, g);
   const bt = canvasTex(128, 16, c => {
     const gr = c.createLinearGradient(0, 0, 128, 0);

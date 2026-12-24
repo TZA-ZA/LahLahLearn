@@ -2,7 +2,7 @@ import { KIDS, set_KIDS } from '../billing/prices.js';
 import { CLOUD, cloudContext, cloudHelps, cloudInit, famPick } from '../cloud/client.js';
 import { cloudUseFamily } from '../cloud/storage.js';
 import { $, lsDel, lsGet, lsSet, toast, todayStr, yesterStr } from './dom.js';
-import { DB, G, P, UID, mode, session, setMode, setSession, set_DB, set_G, set_P, set_UID } from './state.js';
+import { DB, G, P, UID, mode, setMode, setSession, set_G, set_P } from './state.js';
 import { ageSync, kidDel, kidKey, kidsLoad, kidsSync } from '../family/children.js';
 import { lbPush } from '../family/stars.js';
 

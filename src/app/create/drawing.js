@@ -9,7 +9,6 @@ import { say } from '../voice/say.js';
 
 /* ---- drawing tool dock: one plate slides between tools; drag the grip and throw it to any edge (it turns upright on the sides) ---- */
 function drDock(stage, A) {
-  const SW = s => `<i class="td-sw" style="background:${s}"></i>`;
   const d = document.createElement('div');
   d.className = 'td';
   d.setAttribute('role', 'toolbar');

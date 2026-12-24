@@ -3,9 +3,8 @@ const RIG_D = { x: 0, y: 0, r: 0, sx: 1, side: 0, la1: 10, la2: 0, ra1: -10, ra2
 
 /* each move: [loop ms, side view 0/1, keyframes [[t 0..1, pose]...]]; angles in degrees, 0 = limb hanging down, + turns clockwise */
 const RIG_MV = (() => {
-  const st = {},
-    m = {};
-  const P = o => Object.assign({}, o);
+  const m = {};
+
   const crouch = { y: 9, ll1: 20, ll2: -40, rl1: -20, rl2: 40 };
   m.stand = [
     2400,

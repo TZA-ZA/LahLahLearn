@@ -7,7 +7,7 @@ import { FA, FA_FX, faInit, faSched } from './film-sound.js';
 import { walkToStop } from '../player/player.js';
 import { calendar } from '../rewards/calendar.js';
 import { auInit, speak } from '../sound/audio.js';
-import { afterQueue, enqueue, qBusy, runQueue, say, setAfterQueue } from '../ui/messages.js';
+import { enqueue, qBusy, runQueue, say, setAfterQueue } from '../ui/messages.js';
 import { pickMode } from '../ui/settings.js';
 
 export function introPage() {

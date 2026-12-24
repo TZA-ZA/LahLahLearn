@@ -1,4 +1,4 @@
-import { CONFIRM, setSetTab, setTab, set_CONFIRM, settingsPanel } from './settings.js';
+import { CONFIRM, setSetTab, set_CONFIRM, settingsPanel } from './settings.js';
 import { KIDS, KID_MAX } from '../billing/prices.js';
 import { confirmLogout } from '../billing/trial.js';
 import { alertSetBind, alertSetHTML } from '../care/alert-settings.js';
@@ -17,7 +17,7 @@ import { ageLabel, kidAdd, kidBud, kidSwitch, kidsSync } from '../family/childre
 import { tr } from '../i18n/translate.js';
 import { planName } from '../pip/credits.js';
 import { aiOwnBind, aiOwnHTML } from '../pip/model-settings.js';
-import { hsRefresh, setHsRefresh } from '../safety/helpers.js';
+import { setHsRefresh } from '../safety/helpers.js';
 
 function pageWho() {
   if (!KIDS || !P) {

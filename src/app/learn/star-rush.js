@@ -1,12 +1,9 @@
-import { calmOpen } from '../billing/trial.js';
 import { $, toast } from '../core/dom.js';
 import { save } from '../core/progress.js';
-import { cur } from '../core/routes.js';
 import { G, P, session } from '../core/state.js';
 import { calmMotion } from '../core/theme.js';
 import { award, starTxt } from '../family/stars.js';
 import { tr } from '../i18n/translate.js';
-import { LEARNP } from '../safety/helpers.js';
 import { sfxStar } from '../sound/effects.js';
 import { say } from '../voice/say.js';
 
@@ -37,23 +34,6 @@ function rushSync() {
   const _o = $('#rush');
   if (_o) _o.remove();
   return;
-  let el = $('#rush');
-  if (!session || !G || combo < 1 || calmOpen || !LEARNP.includes(cur)) {
-    if (el) el.remove();
-    return;
-  }
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'rush';
-    el.className = 'rush';
-    el.setAttribute('role', 'status');
-    el.setAttribute('data-notr', '');
-    document.body.appendChild(el);
-  }
-  el.innerHTML = `<span class="rush-f" aria-hidden="true">🔥</span><b>${combo}</b><span class="rush-l">in a row</span><span class="rush-m" aria-hidden="true">${Array.from({ length: 10 }, (_, k) => `<i class="${k < rushN ? 'on' : ''}"></i>`).join('')}</span>`;
-  el.classList.remove('bump');
-  void el.offsetWidth;
-  el.classList.add('bump');
 }
 
 export function comboHit(ok) {

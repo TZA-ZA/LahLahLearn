@@ -140,7 +140,7 @@ export function x3Shapes(T) {
       let locked = false;
       x3Platform(S, Math.max(4.4, order.length > 3 && S.aspect >= 0.8 ? 5.4 : 4.4));
       order.forEach((id, k) => {
-        const [nm, geo, y] = DEF[id],
+        const [, geo, y] = DEF[id],
           [x, z] = pos[k];
         const ped = new T.Mesh(new T.CylinderGeometry(0.95, 1.05, 0.32, 40), x3Mat(T, S.p.plat, { roughness: 0.7 }));
         ped.position.set(x, 0.16, z);

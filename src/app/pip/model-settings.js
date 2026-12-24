@@ -1,12 +1,11 @@
 import { demoNotice } from '../billing/launch.js';
 import { CUR, curNum, curSym } from '../billing/prices.js';
 import { careDraw } from '../care/overview.js';
-import { CLOUD, cloudLive } from '../cloud/client.js';
 import { $, $$, esc, lsGet, lsSet, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
 import { teardowns } from '../core/routes.js';
-import { P, UID } from '../core/state.js';
+import { P } from '../core/state.js';
 import { calmMotion } from '../core/theme.js';
 import { askPip } from './ask.js';
 import { AI_OWN } from './config.js';
@@ -191,21 +190,5 @@ export function aiSetBind(sec) {
   if (mm) memBind(mm);
 }
 
-export async function aiBuy(pack) {
-  demoNotice();
-  return;
-  if (!(typeof cloudLive === 'function' && cloudLive()) || !UID) {
-    toast('Sign in with a parent account to buy credits.');
-    return;
-  }
-  try {
-    const { data, error } = await CLOUD.sb.functions.invoke('billing', {
-      body: { action: 'credits', family_id: UID, pack, currency: CUR, return_url: location.href.split('#')[0] },
-    });
-    if (error || !data || !data.url) throw error || new Error('no url');
-    location.href = data.url;
-  } catch (e) {
-    console.warn(e);
-    toast('Credit packs are not ready yet. Please try again later.');
-  }
-}
+/* credit packs are not on sale yet, so every pack opens the launch note */
+export const aiBuy = () => demoNotice();

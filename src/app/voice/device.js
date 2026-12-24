@@ -1,8 +1,8 @@
-import { pipTalk, setPipTalk } from '../pip/config.js';
+import { setPipTalk } from '../pip/config.js';
 import { voxGet } from './config.js';
 import { MOODS, sayEnded, sayMood, sayPace, sayVol } from './moods.js';
 import { sayId } from './playback.js';
-import { sayStarted, setSayStarted } from './say.js';
+import { setSayStarted } from './say.js';
 
 /* Pip should sound like a warm person, not a robot: pick the most natural English voice this device has
    (the Natural/Neural/Premium/Enhanced ones first), speak at an easy pace with a little lift, and never read emoji aloud. */

@@ -15,7 +15,7 @@ import { startTrans, transDur } from '../scene/path.js';
 import { drawStopSign } from '../scene/stops.js';
 import { sfx, speak } from '../sound/audio.js';
 import { T } from '../three/core.js';
-import { afterQueue, banner, enqueue, flash, hideOv, setAfterQueue, showOv, toast } from '../ui/messages.js';
+import { banner, enqueue, flash, hideOv, setAfterQueue, showOv, toast } from '../ui/messages.js';
 import { N_STOPS } from '../world/stops-plan.js';
 import { CASTLE_POS, START, TRANS, ZONES } from '../world/zones.js';
 

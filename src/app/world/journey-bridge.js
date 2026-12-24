@@ -88,7 +88,7 @@ export function lbRemember(me) {
 
 function jrGrant(item, gems) {
   if (!G) return false;
-  let st = {};
+  let st;
   try {
     st = JSON.parse(G.journey || localStorage.getItem(JR_KEY) || '{}') || {};
   } catch (e) {

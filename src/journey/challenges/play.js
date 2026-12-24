@@ -109,8 +109,7 @@ function grabFx(it, kind) {
 }
 
 export function updGrab(c, dt) {
-  const st = c.st,
-    P = PL;
+  const P = PL;
   (c.floaters || []).forEach(it => {
     if (it.fly < 0) return;
     it.fly += dt;

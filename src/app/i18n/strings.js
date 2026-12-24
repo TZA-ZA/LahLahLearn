@@ -81,7 +81,7 @@ export const LP = [
   ],
   [/^Which letter goes in the gap\? (.+)$/, 'Huruf mana yang masuk dalam ruang kosong? $1', '空格里应该是哪个字母？$1'],
   [/^Which letter comes BEFORE (\w)\?$/, 'Huruf mana yang datang SEBELUM $1?', '哪个字母在$1前面？'],
-  [/^Which one ENDS with the sound \"(\w)\"\?$/, 'Yang mana BERAKHIR dengan bunyi "$1"?', '哪一个以"$1"的音结尾？'],
+  [/^Which one ENDS with the sound "(\w)"\?$/, 'Yang mana BERAKHIR dengan bunyi "$1"?', '哪一个以"$1"的音结尾？'],
   [/^(\d+) take away (\d+) is…$/, '$1 tolak $2 ialah…', '$1减去$2等于…'],
   [/^Which number comes just AFTER (\d+)\?$/, 'Nombor mana yang datang selepas $1?', '哪个数字紧跟在$1后面？'],
   [/^How many sides does a (\w+) have\?$/, 'Berapa sisi @1 ada?', '@1有几条边？'],

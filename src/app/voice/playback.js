@@ -1,6 +1,6 @@
 import heart from './data/af-heart.json';
 import puck from './data/am-puck.json';
-import { sayMood, sayNext, sayQ, setSayMood, setSayNext, setSayQ } from './moods.js';
+import { setSayMood, setSayNext, setSayQ } from './moods.js';
 
 /* ready-made recordings: every line is its own small mp3 in audio/voice/VOICE/, found through these two lists and downloaded only when it is spoken */
 const VOICE_INDEX = { af_heart: heart, am_puck: puck };

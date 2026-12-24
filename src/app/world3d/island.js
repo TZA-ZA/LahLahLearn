@@ -8,7 +8,7 @@ import { teardowns } from '../core/routes.js';
 import { G } from '../core/state.js';
 import { calmMotion } from '../core/theme.js';
 import { award, touchDay } from '../family/stars.js';
-import { fromIsl, setFromIsl } from '../pip/config.js';
+import { setFromIsl } from '../pip/config.js';
 import { JR_STAR, rwGet, rwHas } from '../rewards/treasures.js';
 import { sfxJump, sfxLand, sfxNear, sfxStar, sfxStep, sfxWind } from '../sound/effects.js';
 import { ISL, ISLPOS, buddyMesh, islLandmark, islNew, set_ISLPOS } from './characters.js';
@@ -16,7 +16,7 @@ import { x3Pal } from './palette.js';
 import { x3Blob, x3Heavens, x3Shade, x3Sky, x3Trees, x3World } from './scenery.js';
 import { x3Mat } from './stage.js';
 import { x3GlowTex, x3SkyTex } from './textures.js';
-import { JNRUN, JNWIN, JN_N, jnDay, jnGet, jnLocked, jnStops, set_JNRUN, set_JNWIN } from './trail.js';
+import { JNWIN, JN_N, jnDay, jnGet, jnLocked, jnStops, set_JNRUN, set_JNWIN } from './trail.js';
 import { rwDecoMesh, rwHatMesh, rwPalMesh } from './treasures.js';
 
 export function islandBuild(T) {
@@ -113,8 +113,7 @@ export function islandBuild(T) {
   S.tcol = (S.tcol || []).concat([[0, -0.6, 2.5]]);
 
   const RAD = 21,
-    LM = [],
-    pts = [];
+    LM = [];
   ISL.forEach((L, i) => {
     const a = (i / ISL.length) * 6.2832 - Math.PI / 2,
       x = Math.cos(a) * RAD,
@@ -201,13 +200,7 @@ export function islandBuild(T) {
   if (!isl0.got) isl0.got = [];
   let sd = 0;
   for (const ch of 'isl' + dKey) sd = (sd * 31 + ch.charCodeAt(0)) >>> 0;
-  const srnd = () => {
-    sd = (sd + 0x6d2b79f5) >>> 0;
-    let t = sd;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+
   const jst = jnStops(jnDay()).map(q => LMPOS[ISL.findIndex(L => L.id === q.lm)]),
     JNSTAR = [
       [0, 0.42],

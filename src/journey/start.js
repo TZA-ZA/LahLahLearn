@@ -25,11 +25,9 @@ import { openAlbum } from './shop/album.js';
 import { closeShop, openShop } from './shop/shop.js';
 import { auInit } from './sound/audio.js';
 import {
-  SHADER_FAIL,
   T,
   W,
   ambL,
-  camera,
   hemiL,
   renderer,
   scene,
@@ -43,7 +41,7 @@ import {
   set_T,
   sunL,
 } from './three/core.js';
-import { clock, loop, setClock } from './three/loop.js';
+import { loop, setClock } from './three/loop.js';
 import { reserve } from './three/paths.js';
 import { applyMode, openAdjust } from './ui/adjust.js';
 import { closeDrawer, cycleTod, openDrawer, todBtn } from './ui/drawer.js';
@@ -240,16 +238,11 @@ function buildWorld() {
 }
 
 /* the 3D signs are painted once, so give the hand-drawn emoji font a moment to arrive first */
-let FONT_OK = false;
 
 function fontsReady(ms) {
   const F = document.fonts;
   if (!F || !F.load) return Promise.resolve();
-  const all = Promise.all([F.load('40px OpenMojiColor', '🐰'), F.load('600 40px Fredoka'), F.load('40px "Patrick Hand"')])
-    .then(() => {
-      FONT_OK = true;
-    })
-    .catch(() => {});
+  const all = Promise.all([F.load('40px OpenMojiColor', '🐰'), F.load('600 40px Fredoka'), F.load('40px "Patrick Hand"')]).catch(() => {});
   all.then(() => {
     if (renderer && W.stops && W.stops.length) for (let i = 0; i < N_STOPS; i++) drawStopSign(i);
   });

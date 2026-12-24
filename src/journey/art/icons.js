@@ -180,6 +180,6 @@ export const noEmo = t =>
 
 /* plain text to HTML: coins, gems, stars and pearls become drawn icons, other emoji are dropped */
 export const withIcons = (t, s) =>
-  noEmo(String(t).replace(/🪙/g, '\u0001c').replace(/💎/g, '\u0001g').replace(/⭐/g, '\u0001s').replace(/⚪/g, '\u0001p'))
+  noEmo(String(t).replace(/🪙/g, '\ue001c').replace(/💎/g, '\ue001g').replace(/⭐/g, '\ue001s').replace(/⚪/g, '\ue001p'))
     .replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
-    .replace(/\u0001([cgsp])/g, (m, k) => ICON({ c: 'coin', g: 'gem', s: 'star', p: 'pearl' }[k], s || 20));
+    .replace(/\ue001([cgsp])/g, (m, k) => ICON({ c: 'coin', g: 'gem', s: 'star', p: 'pearl' }[k], s || 20));

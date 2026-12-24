@@ -109,11 +109,7 @@ export function groundRepaint() {
 }
 
 export function buildIslands() {
-  const tex = detailTex(),
-    cA = new T.Color(),
-    cB = new T.Color(),
-    cw = new T.Color('#b9a883'),
-    cd = new T.Color('#6f9c9a');
+  const tex = detailTex();
   ZONES.forEach((Z, i) => {
     const sh = Z.deep > 4 ? 16 : 30,
       r = Z.r,

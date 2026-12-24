@@ -68,7 +68,7 @@ let talkPlace = null;
 let sentence = [];
 
 function pageTalk() {
-  const [sp0, why] = suggestPlace();
+  const [sp0] = suggestPlace();
   if (!talkPlace) talkPlace = sp0;
   const draw = () => {
     const cards = ids =>

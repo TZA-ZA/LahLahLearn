@@ -1,6 +1,6 @@
 import { CLOUD, cloudLive, cloudStrip, cloudStripG } from './client.js';
 import { lsDel, lsGet, lsSet } from '../core/dom.js';
-import { DB, P, UID, mode, setMode, set_DB, set_UID } from '../core/state.js';
+import { P, UID, setMode, set_DB, set_UID } from '../core/state.js';
 import { kidKey } from '../family/children.js';
 
 /* ---- offline queue: last value per path, retried when back online */
@@ -190,25 +190,23 @@ async function cloudWrite(path, op, v) {
     }
     const kid = c.id.includes('_') ? c.id.split('_').slice(1).join('_') : (P && P.kid) || null;
     cthrow(
-      await sb
-        .from('leaderboard')
-        .upsert(
-          Object.assign(
-            { id: c.id, family_id: UID, child_id: CLOUD.known.has(kid) ? kid : null },
-            {
-              name: String(v.name || '').slice(0, 40) || 'Friend',
-              streak: v.streak | 0,
-              best: v.best | 0,
-              last: v.last || '',
-              pts: v.pts | 0,
-              mpts: v.mpts | 0,
-              gmpts: v.gmpts | 0,
-              mkey: v.mkey || '',
-              ts: v.ts || Date.now(),
-            },
-          ),
-          { onConflict: 'id' },
+      await sb.from('leaderboard').upsert(
+        Object.assign(
+          { id: c.id, family_id: UID, child_id: CLOUD.known.has(kid) ? kid : null },
+          {
+            name: String(v.name || '').slice(0, 40) || 'Friend',
+            streak: v.streak | 0,
+            best: v.best | 0,
+            last: v.last || '',
+            pts: v.pts | 0,
+            mpts: v.mpts | 0,
+            gmpts: v.gmpts | 0,
+            mkey: v.mkey || '',
+            ts: v.ts || Date.now(),
+          },
         ),
+        { onConflict: 'id' },
+      ),
     );
     return;
   }

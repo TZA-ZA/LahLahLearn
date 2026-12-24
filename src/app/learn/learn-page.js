@@ -8,16 +8,16 @@ import { P, session } from '../core/state.js';
 import { mkStart } from '../create/acts.js';
 import { growStart } from '../grow/grow.js';
 import { tr } from '../i18n/translate.js';
-import { KLCAT, klItems, klPick, set_KLCAT, shortL } from './ask.js';
+import { KLCAT, klItems, set_KLCAT, shortL } from './ask.js';
 import { curBind, curStart, curView } from './course.js';
-import { curGet, curLv, curNext, curUnitDone } from './course-state.js';
+import { curLv, curNext, curUnitDone } from './course-state.js';
 import { CURR } from './curriculum.js';
 import { discoverStart } from './discover.js';
 import { GEN } from './generators.js';
 import { lessonStart, practiceStart } from './lessons.js';
 import { si } from './scene-icons.js';
 import { questStart } from '../quest/lantern-quest.js';
-import { JR_STAR, RW, RWI, RWNEW, rwHas, rwSync, set_RWNEW } from '../rewards/treasures.js';
+import { JR_STAR, RW, RWI, rwHas, rwSync, set_RWNEW } from '../rewards/treasures.js';
 import { sfxPop } from '../sound/effects.js';
 import { BOOKS, bkScene, storyShelf, storyStart } from '../stories/books.js';
 import { say } from '../voice/say.js';
@@ -74,8 +74,7 @@ export const LVP_HAND =
 
 function lvPicView(CATS, hosted) {
   set_RWNEW(rwSync());
-  const c = curGet(),
-    lvI = Math.max(0, CURR.indexOf(curLv())),
+  const lvI = Math.max(0, CURR.indexOf(curLv())),
     lv = CURR[lvI],
     nx = curNext();
   const dots = lv.units
@@ -139,8 +138,7 @@ function pageLearn(arg) {
     LH_GO = true;
     return go('dashboard');
   } /* one home page for kids and parents: lessons live on it */
-  const items = klItems(),
-    pick = klPick(items);
+  const items = klItems();
   const CATS = [
     ['grow', 'Feelings and life', 'smile', '--sun'],
     ['discover', 'Look and learn', 'book', '--coral'],

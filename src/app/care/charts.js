@@ -92,12 +92,6 @@ export function splitNav(items, active, onPick) {
   return nav;
 }
 
-const PG_M = [
-  ['min', 'Minutes'],
-  ['les', 'Lessons'],
-  ['star', 'Stars'],
-];
-
 export const PG_P = [
   [7, '7D'],
   [30, '30D'],

@@ -3,7 +3,7 @@ import { CH } from './pieces.js';
 import { startChallenge } from './start.js';
 import { $, clamp, esc } from '../core/helpers.js';
 import { GENTLE_GAME, MODE, stopName } from '../core/play-styles.js';
-import { S, nextStop, save, stopOpen } from '../core/save.js';
+import { S, save, stopOpen } from '../core/save.js';
 import { PL, stopWalking, toggleRide } from '../player/player.js';
 import { runMemory } from '../quiz/memory.js';
 import { QZ } from '../quiz/questions.js';
@@ -63,7 +63,7 @@ function demoHTML(t) {
     K = [];
   let wk = [],
     items = '';
-  const pct = v => v + '%';
+
   if (D.m === 'hop') {
     wk = ['0%{left:8%;bottom:24px}'];
     X.forEach((x, k) => {
@@ -138,8 +138,7 @@ function demoHTML(t) {
 }
 
 function gameIntro(st, go) {
-  const n = nextStop(),
-    nx = STOPS[Math.min(N_STOPS - 1, st.idx + 1)],
+  const nx = STOPS[Math.min(N_STOPS - 1, st.idx + 1)],
     learn = LEARN_TYPES.includes(st.t) && st.t !== 'memory',
     gv = MODE().calmGames && GENTLE_GAME[st.t];
   const how = learn
@@ -202,7 +201,5 @@ export function playStop(i) {
   }
   if (st.t === 'memory') return runMemory(st, done);
   if (QZ[st.t]) return runQuiz(st, done);
-  if (st.raft && PL.mode === 'ground' && PL.y > 0) {
-  }
   startChallenge(st);
 }

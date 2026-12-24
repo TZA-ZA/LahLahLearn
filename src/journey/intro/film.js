@@ -118,7 +118,6 @@ export const FM_CH = [
 ];
 
 export function filmHTML() {
-  const won = S.treasure && S.treasure.won;
   const IP = ZONES.map((z, k) => [12 + k * (76 / (ZONES.length - 1)), 66 - Math.sin(k * 0.9) * 18 - k * 2.6]);
   /* a smooth route that passes through the middle of every island */
   const route = IP.map((p, k) => {

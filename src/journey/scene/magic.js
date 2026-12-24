@@ -41,8 +41,7 @@ export const FX = {
 };
 
 export function applyMagic() {
-  const m = S.magic,
-    q = GFX();
+  const m = S.magic;
   if (!FX.grass && grassOn()) buildGrass();
   else if (FX.grass && !grassOn()) grassClear();
   if (m >= 1 && !FX.wild) {

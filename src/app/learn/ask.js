@@ -44,15 +44,13 @@ export const LSN2 = {
 export function askQ(box, q, { head = '', onDone, explain = true }) {
   const t0 = performance.now(),
     tone = P.tone || 'gentle';
-  let done = false,
-    hinted = false;
+  let done = false;
   box.innerHTML = `${head}<h2 class="qtext" id="qp">${esc(q.prompt)}</h2><div class="abv">${q.vis}</div>
    <div class="opts" id="qo">${q.opts.map(o => `<button class="qopt" data-id="${esc(o.id)}" aria-label="${esc(o.label)}">${o.html}</button>`).join('')}</div>
    <div class="row"><button class="btn sm ghost" id="qhear">${ic('vol', 16)} Hear it</button><button class="btn sm ghost" id="qhint">💡 Hint</button></div><div id="qex" aria-live="polite"></div><div id="qfb" aria-live="polite"></div>`;
   $('#qhear').onclick = () => hear(q.spoken || q.prompt);
   $('#qhint').onclick = () => {
     if (done) return;
-    hinted = true;
     const e = explainQ(q, null);
     $('#qex').innerHTML = `<div class="qx hint"><span aria-hidden="true">💡</span><p>${esc(e.hint)}</p></div>`;
     hear(e.hint);

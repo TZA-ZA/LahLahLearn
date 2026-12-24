@@ -117,7 +117,6 @@ function hudLayout() {
     vh = innerHeight,
     land = vh <= 500 && vw > vh,
     base = vw <= 600 || land ? 0.74 : 1,
-    W0 = 176 * base,
     x0 = Math.max(12, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sal')) || 0);
   const vis = e => {
     if (!e || e.hidden || !e.getClientRects().length) return false;

@@ -19,7 +19,6 @@ export function styleMenu() {
       (b.onclick = () => {
         setStyle(b.dataset.st);
         toast('Style: ' + STYLES.find(x => x[0] === b.dataset.st)[1]);
-        if (cur !== b.dataset.st && typeof renderSettingsHook === 'function') renderSettingsHook();
       }),
   );
 }
