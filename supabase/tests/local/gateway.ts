@@ -97,6 +97,7 @@ async function authRoute(req: Request, path: string): Promise<Response> {
     const [u] = await sql`select * from auth.users where email=${email}`;
     return J(await session(u));
   }
+  if (path === "/health") return J({ name: "GoTrue", description: "local stand-in" });
   if (path === "/otp" && req.method === "POST") {
     const b = await req.json(); const email = String(b.email).toLowerCase();
     codes[email] = "12345678";

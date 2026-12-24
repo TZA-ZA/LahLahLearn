@@ -1,6 +1,7 @@
 import { KIDS, set_KIDS } from '../billing/prices.js';
 import { CLOUD, cloudContext, cloudHelps, cloudInit, cloudWorks, famPick } from '../cloud/client.js';
 import { cloudUseFamily } from '../cloud/storage.js';
+import { wait } from '../../features/offline/keep';
 import { $, lsDel, lsGet, lsSet, toast, todayStr, yesterStr } from './dom.js';
 import { DB, G, P, UID, mode, setMode, setSession, set_G, set_P } from './state.js';
 import { ageSync, kidDel, kidKey, kidsLoad, kidsSync } from '../family/children.js';
@@ -142,11 +143,40 @@ let saving = false;
 
 let dirtyP = false;
 
+let unsaved = false;
+
 export function save(p = false) {
   if (p) dirtyP = true;
+  unsaved = true;
   clearTimeout(saveT);
   saveT = setTimeout(flush, 700);
   lbPush();
+}
+
+function keepHere() {
+  if (P) lsSet('ll1.profile', JSON.stringify(P));
+  if (G) lsSet('ll1.progress', JSON.stringify(G));
+  if (KIDS && P && P.kid) {
+    kidsSync();
+    lsSet('ll1.kids', JSON.stringify(KIDS));
+    lsSet(kidKey(P.kid), JSON.stringify({ p: P, g: G }));
+  }
+}
+
+/* the page may be closed before the next save: keep the last answers on this device first */
+export function init() {
+  const last = () => {
+    if (!unsaved || CLOUD.readonly) return;
+    keepHere();
+    if (mode === 'cloud' && P && P.kid) {
+      wait(P.kid, 'g');
+      if (dirtyP) wait(P.kid, 'p');
+    }
+    clearTimeout(saveT);
+    flush();
+  };
+  addEventListener('pagehide', last);
+  document.addEventListener('visibilitychange', () => document.hidden && last());
 }
 
 export async function flush() {
@@ -155,19 +185,18 @@ export async function flush() {
     return;
   }
   saving = true;
+  unsaved = false;
   const doP = dirtyP;
   dirtyP = false;
   try {
-    if (P) lsSet('ll1.profile', JSON.stringify(P));
-    if (G) lsSet('ll1.progress', JSON.stringify(G));
-    if (KIDS && P && P.kid) {
-      kidsSync();
-      lsSet('ll1.kids', JSON.stringify(KIDS));
-      lsSet(kidKey(P.kid), JSON.stringify({ p: P, g: G }));
-    }
+    keepHere();
     if (mode === 'cloud') {
       if (doP && P) await DB.doc(dpath('profile')).set(P);
       if (G) await DB.doc(dpath('progress')).set(G);
+    } else if (P && P.kid && !CLOUD.readonly && lsGet('lll.owner')) {
+      /* a family's device that could not reach the account: send it another time */
+      wait(P.kid, 'g');
+      if (doP) wait(P.kid, 'p');
     }
   } catch (e) {
     if (mode === 'cloud') {

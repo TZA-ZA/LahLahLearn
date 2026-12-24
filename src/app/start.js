@@ -1,6 +1,6 @@
 import { calmOpen } from './billing/trial.js';
 import { openCalm } from './calm/session.js';
-import { CLOUD, cloudApplyPlan } from './cloud/client.js';
+import { CLOUD, cloudApplyPlan, cloudStarted } from './cloud/client.js';
 import { cloudAfterLogin } from './cloud/sign-in.js';
 import { pip } from './core/buddy.js';
 import { $, $$, lsSet, todayStr } from './core/dom.js';
@@ -22,6 +22,7 @@ export function init() {
   (async () => {
     await initStore();
     await loadAll();
+    cloudStarted();
     if (CLOUD.on) {
       if (!CLOUD.user) setSession(false);
       else if (CLOUD.helperOnly) {

@@ -1,9 +1,51 @@
-import { CLOUD, cloudLive, cloudStrip, cloudStripG } from './client.js';
+import { CLOUD, cloudAway, cloudLive, cloudStrip, cloudStripG } from './client.js';
 import { lsDel, lsGet, lsSet } from '../core/dom.js';
-import { P, UID, setMode, set_DB, set_UID } from '../core/state.js';
+import { G, P, UID, setMode, set_DB, set_UID } from '../core/state.js';
 import { kidKey } from '../family/children.js';
+import { addTo, forget, received, send, wait, waitingKids, isWaiting } from '../../features/offline/keep';
 
-/* ---- offline queue: last value per path, retried when back online */
+/* ---- a child's profile ('p') and learning ('g') are kept on this device and in the account; see features/offline/keep.ts */
+const strip = { p: cloudStrip, g: cloudStripG };
+
+function localKid(id) {
+  if (P && P.kid === id && !CLOUD.readonly) return { p: P, g: G };
+  return cLocal(kidKey(id)) || {};
+}
+
+/* another device added something: put it into the running app and into the copy on this device */
+function takeIn(id, part, before, both) {
+  const all = localKid(id),
+    now = all[part];
+  if (!now) return;
+  const mine = strip[part](now),
+    next = addTo(part, before, mine, both);
+  for (const k of Object.keys(mine)) if (!(k in next)) delete now[k];
+  Object.assign(now, next);
+  lsSet(kidKey(id), JSON.stringify(all));
+  if (P && P.kid === id) lsSet(part === 'p' ? 'll1.profile' : 'll1.progress', JSON.stringify(now));
+}
+
+/* The account only says no for good when a rule or the shape of the data is broken. Anything else is tried again later. */
+const refused = e => /^(42501|2[23]\w{3}|P0001)$/.test((e && e.code) || '');
+
+async function sendPart(id, part, v) {
+  const { data } = await CLOUD.sb.auth.getSession();
+  if (!data.session) throw new Error('network: not logged in right now');
+  const mine = strip[part](v);
+  if (part === 'p') mine.kid = id;
+  const both = await send(CLOUD.sb, UID, id, part, mine);
+  if (both) takeIn(id, part, mine, both);
+}
+
+async function sendKid(id, v) {
+  if (v.p) {
+    await sendPart(id, 'p', v.p);
+    CLOUD.known.add(id);
+  }
+  if (v.g) await sendPart(id, 'g', v.g);
+}
+
+/* ---- everything else: last value per path, retried when back online */
 const CQ_KEY = 'lll.queue';
 
 const cqGet = () => {
@@ -23,12 +65,24 @@ function cqPut(path, op, val) {
 let cqBusy = false;
 
 async function cqFlush() {
-  if (cqBusy || !cloudLive()) return;
+  if (cqBusy || !cloudLive() || CLOUD.readonly || cloudAway()) return;
   const q = cqGet(),
-    keys = Object.keys(q);
-  if (!keys.length) return;
+    keys = Object.keys(q),
+    kids = waitingKids();
+  if (!keys.length && !kids.length) return;
   cqBusy = true;
   try {
+    for (const id of kids) {
+      const v = localKid(id);
+      try {
+        if (!v.p) forget(id);
+        else await sendKid(id, { p: isWaiting(id, 'p') || !CLOUD.known.has(id) ? v.p : null, g: isWaiting(id, 'g') ? v.g : null });
+      } catch (e) {
+        if (!refused(e)) return;
+        console.warn('The account refused a change:', e.message || e);
+        forget(id);
+      }
+    }
     for (const k of keys) {
       const it = q[k];
       try {
@@ -49,8 +103,13 @@ async function cqFlush() {
     }
   } finally {
     cqBusy = false;
+    dispatchEvent(new Event('sync:change'));
   }
 }
+
+/* how many things on this device the account does not have yet */
+export const cloudWaiting = () => waitingKids().length + Object.keys(cqGet()).length;
+export const cloudSend = () => cqFlush();
 
 const cloudNetErr = e => !e || (!e.code && /fetch|network|Failed|timeout|offline/i.test(String(e.message || e)));
 
@@ -75,11 +134,10 @@ const cLocal = k => {
   }
 };
 
-async function cloudChildUpsert(p) {
-  if (!p || !p.kid) return;
-  const r = await CLOUD.sb.from('children').upsert({ id: p.kid, family_id: UID, profile: cloudStrip(p) }, { onConflict: 'id' });
-  cthrow(r);
-  CLOUD.known.add(p.kid);
+function fromAccount(id, part, theirs, at) {
+  if (CLOUD.readonly) return theirs;
+  const here = localKid(id)[part];
+  return received(id, part, theirs, at, here ? strip[part](here) : null);
 }
 
 async function cloudRead(path) {
@@ -101,25 +159,28 @@ async function cloudRead(path) {
     }
     if (!id) return null;
     if (c.kind === 'profile') {
-      const r = cthrow(await sb.from('children').select('id,profile').eq('id', id).maybeSingle());
+      const r = cthrow(await sb.from('children').select('id,profile,updated_at').eq('id', id).maybeSingle());
       if (!r.data) return null;
       CLOUD.known.add(id);
-      return Object.assign({}, r.data.profile, { kid: id });
+      return Object.assign({}, fromAccount(id, 'p', r.data.profile, r.data.updated_at), { kid: id });
     }
-    const r = cthrow(await sb.from('progress').select('data').eq('child_id', id).maybeSingle());
-    return r.data ? r.data.data : null;
+    const r = cthrow(await sb.from('progress').select('data,updated_at').eq('child_id', id).maybeSingle());
+    return r.data ? fromAccount(id, 'g', r.data.data, r.data.updated_at) : null;
   }
   if (c.kind.startsWith('kid_')) {
     const id = c.kind.slice(4),
       [a, b] = await Promise.all([
-        sb.from('children').select('profile').eq('id', id).maybeSingle(),
-        sb.from('progress').select('data').eq('child_id', id).maybeSingle(),
+        sb.from('children').select('profile,updated_at').eq('id', id).maybeSingle(),
+        sb.from('progress').select('data,updated_at').eq('child_id', id).maybeSingle(),
       ]);
     cthrow(a);
     cthrow(b);
     if (!a.data) return null;
     CLOUD.known.add(id);
-    return { p: Object.assign({}, a.data.profile, { kid: id }), g: b.data ? b.data.data : {} };
+    return {
+      p: Object.assign({}, fromAccount(id, 'p', a.data.profile, a.data.updated_at), { kid: id }),
+      g: b.data ? fromAccount(id, 'g', b.data.data, b.data.updated_at) : {},
+    };
   }
   if (c.kind === 'lb') {
     const r = cthrow(await sb.from('leaderboard').select('*').eq('id', c.id).maybeSingle());
@@ -132,8 +193,8 @@ async function cloudWrite(path, op, v) {
   const sb = CLOUD.sb,
     c = cpath(path);
   if (c.kind === 'profile') {
-    if (op !== 'set') return;
-    await cloudChildUpsert(v);
+    if (op !== 'set' || !v || !v.kid) return;
+    await sendKid(v.kid, { p: v });
     cthrow(await sb.from('families').update({ active_child_id: v.kid }).eq('id', UID));
     return;
   }
@@ -141,8 +202,7 @@ async function cloudWrite(path, op, v) {
     if (op !== 'set') return;
     const id = P && P.kid;
     if (!id) return;
-    if (!CLOUD.known.has(id)) await cloudChildUpsert(P);
-    cthrow(await sb.from('progress').upsert({ child_id: id, family_id: UID, data: cloudStripG(v) }, { onConflict: 'child_id' }));
+    await sendKid(id, { p: CLOUD.known.has(id) ? null : P, g: v });
     const rp = v && v.rep;
     if (rp) {
       const em =
@@ -177,10 +237,10 @@ async function cloudWrite(path, op, v) {
     if (op === 'delete') {
       cthrow(await sb.from('children').delete().eq('id', id));
       CLOUD.known.delete(id);
+      forget(id);
       return;
     }
-    await cloudChildUpsert(Object.assign({}, v.p, { kid: id }));
-    cthrow(await sb.from('progress').upsert({ child_id: id, family_id: UID, data: cloudStripG(v.g) }, { onConflict: 'child_id' }));
+    await sendKid(id, v);
     return;
   }
   if (c.kind === 'lb') {
@@ -237,11 +297,18 @@ export function cloudDB() {
       },
       async set(v) {
         if (CLOUD.readonly) return;
+        const k = cpath(path).kind,
+          id = k === 'profile' ? v && v.kid : k === 'progress' ? P && P.kid : k.startsWith('kid_') ? k.slice(4) : null;
+        /* noted before it is sent, so nothing is lost if the page is closed half-way; send() crosses it off */
+        if (id && k !== 'progress') wait(id, 'p');
+        if (id && k !== 'profile') wait(id, 'g');
         try {
           await cloudWrite(path, 'set', v);
         } catch (e) {
-          if (cloudNetErr(e)) cqPut(path, 'set', v);
-          else console.warn('Save refused:', e.message || e);
+          if (id ? refused(e) : !cloudNetErr(e)) {
+            console.warn('Save refused:', e.message || e);
+            if (id) forget(id);
+          } else if (!id) cqPut(path, 'set', v);
         }
       },
       async delete() {
@@ -299,9 +366,11 @@ export function cloudClearLocal() {
     .forEach(k => {
       if (k !== 'lll.join') lsDel(k);
     });
+  forget();
 }
 
 export function init() {
-  addEventListener('online', () => cqFlush());
+  addEventListener('online', () => setTimeout(cqFlush, 300));
+  addEventListener('net:change', () => cqFlush());
   setInterval(() => cqFlush(), 30000);
 }

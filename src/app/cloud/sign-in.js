@@ -88,9 +88,15 @@ export async function cloudSignOut() {
   try {
     await flush();
   } catch (e) {}
+  const user = CLOUD.user;
+  CLOUD.user = null;
   try {
-    await CLOUD.sb.auth.signOut();
-  } catch (e) {}
+    /* this device only: a tablet at school that is logged out must not log out the phone at home */
+    await Promise.race([CLOUD.sb.auth.signOut({ scope: 'local' }), new Promise(r => setTimeout(r, 4000))]);
+  } catch (e) {
+    console.warn('Logged out on this device only', user && user.id, e);
+  }
+  lsDel('lll.auth');
   cloudClearLocal();
   set_DEV_DONE('');
   setPinFetched('');

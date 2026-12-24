@@ -4,6 +4,7 @@ import { init as billingPrices } from './billing/prices.js';
 import { init as coreTheme } from './core/theme.js';
 import { init as voicePlayback } from './voice/playback.js';
 import { init as cloudClient } from './cloud/client.js';
+import { init as coreProgress } from './core/progress.js';
 import { init as cloudStorage } from './cloud/storage.js';
 import { init as cloudCare } from './cloud/care.js';
 import { init as legalPages } from './legal/pages.js';
@@ -65,6 +66,7 @@ for (const run of [
   voicePlayback,
   cloudClient,
   cloudStorage,
+  coreProgress,
   cloudCare,
   legalPages,
   legalCookies,

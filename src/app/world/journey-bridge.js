@@ -1,4 +1,5 @@
 import { store } from '../../features/kit/app';
+import { mergeText } from '../../features/offline/merge';
 import { relay } from '../../features/together/journey';
 import { WEAR_KEY, wearing } from '../../features/wardrobe/wear';
 import { nfyAdd } from '../care/alerts.js';
@@ -135,12 +136,16 @@ export function lbPrizeCheck() {
   }, 2500);
 }
 
+/* what the game last handed over: anything newer in G came from another device and is kept too */
+let jrWas = '';
+
 export function jrKeep() {
   try {
     if (!G) return;
     const v = localStorage.getItem(JR_KEY);
-    if (v && v.length < 200000 && v !== G.journey) {
-      G.journey = v;
+    if (v && v.length < 200000 && v !== jrWas && v !== G.journey) {
+      G.journey = G.journey && jrWas && G.journey !== jrWas ? mergeText(jrWas, v, G.journey) : v;
+      jrWas = v;
       save();
     }
   } catch (e) {}
@@ -151,6 +156,7 @@ function pageJourney() {
   try {
     if (G && G.journey) localStorage.setItem(JR_KEY, G.journey);
     else if (G) localStorage.removeItem(JR_KEY);
+    jrWas = (G && G.journey) || '';
   } catch (e) {}
   store.set(WEAR_KEY, wearing());
   JR_ON = true;
