@@ -174,26 +174,6 @@ function abFx(root) {
 /* the people behind LahLahLearn: [photo, name, role, Instagram handle, LinkedIn id] */
 const TEAM = [
   [
-    'nay',
-    'Nay Myo Thiha',
-    'Researcher',
-    'o.nax.o',
-    '',
-    'As an assistant teacher, Nay has seen up close how young children really learn. That experience guides the research behind every lesson, and every idea is checked with real families first.',
-    'BSc IT (Networking & Security)',
-    ['Assistant teacher'],
-  ],
-  [
-    'htoo',
-    'Htoo Thi Kyi',
-    'Content & Media Lead',
-    'dumplingboyboy._',
-    'htoo-thi-kyi-2867692a2',
-    'Four years of video editing and a year as an IGCSE tutor mean Htoo knows how to explain things simply and make them look friendly, which is exactly what our stories, pictures and videos need.',
-    'Software Engineering',
-    ['4 yrs video editing', 'IGCSE tutor, 1 yr'],
-  ],
-  [
     'thant',
     'Thant Zaw Aung',
     'Leader · Web Developer',

@@ -340,8 +340,10 @@ html[data-theme='dark'] .tc {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: min(940px, 100%);
+  margin-inline: auto;
 }
 @media (max-width: 1080px) {
   .tm-g {
