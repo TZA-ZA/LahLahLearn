@@ -171,7 +171,7 @@ export const ROOMS: Record<RoomId, { name: T3; line: T3; back?: RoomId; doors: D
         ['World challenge', 'Cabaran dunia', '世界挑战'],
         ['Ten questions every week.', 'Sepuluh soalan setiap minggu.', '每周十个问题。'],
       ),
-      d('fame', 'together', ['Leaderboard', 'Papan mata', '排行榜'], ['Stars this month.', 'Bintang bulan ini.', '本月的星星。']),
+      d('fame', 'together', ['Hall of Fame', 'Dewan Kemasyhuran', '荣誉榜'], ['Stars this month.', 'Bintang bulan ini.', '本月的星星。']),
     ],
   },
   make: {

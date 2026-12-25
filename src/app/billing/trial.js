@@ -10,7 +10,7 @@ import { R, cur } from '../core/routes.js';
 import { G, P, session, setSession } from '../core/state.js';
 import { applyA11y, reveal } from '../core/theme.js';
 import { tr } from '../i18n/translate.js';
-import { studyStop } from '../together/leaderboard.js';
+import { studyStop } from '../pip/focus.js';
 
 export const calmT = 0;
 

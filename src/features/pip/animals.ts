@@ -1,5 +1,5 @@
 /* What Pip knows about animals. Weights are for a big grown-up one, in kilograms; they are only used to say which is bigger. */
-import { type L, type Three, meant, plain, stem } from './text';
+import { type L, type Three, everyday, meant, plain, stem } from './text';
 import { type Reply, fill, take } from './types';
 
 type Kind = 'mammal' | 'bird' | 'fish' | 'reptile' | 'amphibian' | 'insect' | 'spider' | 'sea' | 'worm' | 'dino';
@@ -177,7 +177,8 @@ function stemAll(s: string): string {
 
 /** Every animal in the sentence, in order. */
 export function animalsIn(text: string, l: L): Animal[] {
-  const s = plain(text),
+  // milk, eggs and roads have an animal in their Chinese name
+  const s = plain(text).replace(/牛奶|牛油|牛排|牛仔|鸡蛋|鸡饭|鸡肉|马路|马上|马来|马桶|虎牙|猪肉|鱼丸|鸭舌/g, ' '),
     hits: { a: Animal; at: number; long: number }[] = [];
   for (const k of [l, 0, 1, 2] as L[]) {
     const hay = k === 2 ? s : ` ${k === 0 ? stemAll(s) : s.replace(/\b(\w+)-\1\b/g, (m, w: string) => (names[1].has(m) ? m : w))} `;
@@ -196,6 +197,7 @@ export function animalsIn(text: string, l: L): Animal[] {
   if (!hits.length && l !== 2) {
     // wobbly spelling: "elefant"
     for (const w of s.split(' ')) {
+      if (w.length < 5 || everyday(w)) continue;
       const m = meant(
         stem(w),
         [...names[l]!.keys()].filter(n => !n.includes(' ')),

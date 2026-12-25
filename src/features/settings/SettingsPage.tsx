@@ -2,7 +2,7 @@
 import { type ReactNode, useEffect, useReducer, useRef, useState, useSyncExternalStore } from 'react';
 import { OB } from '../../app/account/onboarding.js';
 import { accountPanel } from '../../app/account/profile.js';
-import { alertsPanel, kidsPanel, namesPanel, pipPanel, safetyPanel, timePanel } from '../../app/account/settings.js';
+import { alertsPanel, kidsPanel, namesPanel, safetyPanel, timePanel } from '../../app/account/settings.js';
 import { pushOn } from '../../app/care/alerts.js';
 import { applyA11y, applySat, isDark, satVal, setStyle, setTheme, STYLES, styleKey } from '../../app/core/theme.js';
 import { BUD_NEED, BUDDIES, budOpen, buddy, buddySVG, setBuddyPref } from '../../app/core/buddy.js';
@@ -19,6 +19,7 @@ import { child, firstName, go, language, lsSetPlain, progress, save } from '../k
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Head, Icon, Tabs, Toggle } from '../kit/ui';
+import { PipSettings } from '../pip/PipSettings';
 import './settings.css';
 import './strings';
 
@@ -346,7 +347,7 @@ function Account() {
           {t('See plans')}
         </button>
       </Row>
-      <Pref k="lb" name={t('Hall of Fame')} hint={t('Other children see a nickname, stars and streak. Off unless you turn it on.')} />
+      <Pref k="lb" name={t('Hall of Fame')} hint={t('Other children see the first name and the stars. Off unless you turn it on.')} />
       <Row name={t('Privacy')} hint={t('What we keep, and why.')}>
         <button className="btn" onClick={() => go('privacy')}>
           {t('Read it')}
@@ -459,8 +460,8 @@ const GROUPS: { name: string; rows: Section[] }[] = [
         id: 'pip',
         icon: 'chat',
         name: 'Pip’s answers',
-        now: () => t('Credits and what Pip remembers'),
-        body: () => <Panel draw={pipPanel} />,
+        now: () => t('Where they come from and what he remembers'),
+        body: () => <PipSettings />,
       },
       { id: 'offline', icon: 'nonet', name: 'Use without internet', now: () => t('Keep lessons on this device'), body: () => <Offline /> },
       { id: 'account', icon: 'user', name: 'Plan and account', now: () => t(planName() as string), body: () => <Account /> },

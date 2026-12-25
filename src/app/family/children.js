@@ -7,7 +7,7 @@ import { go, kidMode } from '../core/router.js';
 import { DB, G, P, UID, mode, set_G, set_P } from '../core/state.js';
 import { applyA11y, setStyle, styleKey } from '../core/theme.js';
 import { tr } from '../i18n/translate.js';
-import { studyStop } from '../together/leaderboard.js';
+import { studyStop } from '../pip/focus.js';
 
 /* Exact age: saved with the year it was given, so a child who was 3 in 2026 is 4 in 2027. The age band used by lessons follows it. */
 function ageBand(n) {

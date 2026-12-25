@@ -35,7 +35,6 @@ import { R } from '../core/routes.js';
 import { P, session } from '../core/state.js';
 import { reveal } from '../core/theme.js';
 import { AI_MODELS, AI_PACKS, AI_PACK_P, PLAN_N } from '../pip/credits.js';
-import { aiBuy } from '../pip/model-settings.js';
 import { sfxPop } from '../sound/effects.js';
 
 function pagePricing() {
@@ -165,7 +164,7 @@ function pagePricing() {
     }).join('')}</div>
    </div></section>
    <section class="px-faq" aria-label="Questions"><h2>Questions</h2>${faq.map(f => `<details class="px-q"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</section></div>`;
-  $$('[data-pack]').forEach(b => (b.onclick = () => aiBuy(b.dataset.pack)));
+  $$('[data-pack]').forEach(b => (b.onclick = () => demoNotice()));
   if (R.pricing.arg === 'credits' || /credits/.test(location.hash))
     setTimeout(() => {
       const c = $('#credits');

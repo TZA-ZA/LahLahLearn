@@ -1,0 +1,96 @@
+# food and drink
+
+vegetables
+why must i eat vegetables | i do not like vegetables | why are vegetables good | broccoli = Vegetables have vitamins that help you grow, see and fight germs. You do not have to like all of them. Smell it, lick it, then try one tiny bite. > Which vegetable is the least bad one? + It can take ten tries before a new taste feels okay.
+kenapa kena makan sayur | saya tak suka sayur | kenapa sayur bagus | brokoli = Sayur ada vitamin yang membantu kamu membesar, melihat dan melawan kuman. Kamu tidak perlu suka semuanya. Hidu, jilat, kemudian cuba satu gigitan kecil. > Sayur mana yang paling okey untuk kamu? + Mungkin perlu sepuluh kali cuba sebelum rasa baharu jadi biasa.
+为什么要吃蔬菜 | 我不喜欢蔬菜 | 蔬菜有什么好 | 西兰花 = 蔬菜里有维生素，帮你长大、看清楚和打败细菌。你不用喜欢每一种。先闻一闻，舔一舔，再尝一小口。 > 哪种蔬菜你觉得还可以？ + 新的味道可能要试十次才会习惯。
+
+sugar
+why is sugar bad | can i eat candy every day | sweets | why can i not have more sweets = Sweets taste great, but too much sugar hurts your teeth and makes you tired later. They are a sometimes food. Fruit is sweet too, and good for every day. > What is your favourite sweet fruit? + After something sweet, a sip of water helps your teeth.
+kenapa gula tak bagus | boleh makan gula-gula setiap hari | gula-gula = Gula-gula memang sedap, tetapi terlalu banyak gula merosakkan gigi dan membuat kamu letih kemudian. Ia makanan sekali-sekala. Buah pun manis dan bagus setiap hari. > Apa buah manis kegemaran kamu? + Selepas makan manis, seteguk air membantu gigi.
+糖为什么不好 | 可以每天吃糖吗 | 糖果 = 糖果很好吃，可是吃太多糖会伤牙齿，之后还会很累。糖果是偶尔吃的。水果也是甜的，每天都可以吃。 > 你最喜欢哪种甜甜的水果？ + 吃完甜的，喝口水对牙齿好。
+
+water-drink
+why must i drink water | how much water should i drink | i am thirsty = Your body is more than half water. You lose some when you sweat, breathe and wee, so you need to fill up. Drink when you wake up, when you eat and when you play. > Do you want to take a sip now? I will wait. + In hot Malaysia we need a little more.
+kenapa kena minum air | berapa banyak air perlu minum | saya dahaga = Lebih separuh badan kamu ialah air. Kamu kehilangan air apabila berpeluh, bernafas dan kencing, jadi perlu diisi semula. Minum apabila bangun, makan dan bermain. > Mahu minum seteguk sekarang? Saya tunggu. + Di Malaysia yang panas kita perlu lebih sedikit.
+为什么要喝水 | 要喝多少水 | 我口渴 = 你的身体有一半以上是水。流汗、呼吸和尿尿都会少掉一些，所以要补回来。起床、吃饭和玩耍时都要喝。 > 现在想喝一口吗？我等你。 + 马来西亚很热，我们要多喝一点。
+
+milk
+where does milk come from | how is milk made | what is cheese = Most milk comes from cows. A cow eats grass, and her body turns it into milk for her calf. Farmers collect some, clean it and put it in boxes. Cheese and yoghurt are made from milk. > Do you like milk? + Goats give milk too, and there is milk from soya beans.
+dari mana datang susu | macam mana susu dibuat | apa itu keju = Kebanyakan susu datang daripada lembu. Lembu makan rumput, dan badannya menukar rumput jadi susu untuk anaknya. Peladang mengumpul sedikit, membersihkannya dan memasukkannya ke dalam kotak. Keju dan yogurt dibuat daripada susu. > Kamu suka susu? + Kambing pun beri susu, dan ada susu daripada kacang soya.
+牛奶从哪里来 | 牛奶怎么做的 | 芝士是什么 = 大多数牛奶来自母牛。母牛吃草，身体把草变成给小牛喝的奶。农夫收集一些，处理干净，装进盒子。芝士和酸奶都是牛奶做的。 > 你喜欢喝牛奶吗？ + 山羊也有奶，还有用黄豆做的豆奶。
+
+egg
+where do eggs come from | is there a chick in my egg | how are eggs made = Hens lay eggs, about one a day. The eggs from the shop have no chick inside. A chick only grows when there is a rooster and the hen keeps the egg warm for 21 days. > How do you like your eggs? + The shell is made of the same stuff as chalk.
+dari mana datang telur | ada anak ayam dalam telur saya | macam mana telur dibuat = Ayam betina bertelur, kira-kira sebiji sehari. Telur dari kedai tiada anak ayam di dalamnya. Anak ayam hanya membesar jika ada ayam jantan dan telur dierami selama 21 hari. > Kamu suka telur macam mana? + Kulit telur dibuat daripada bahan yang sama seperti kapur.
+鸡蛋从哪里来 | 我的鸡蛋里有小鸡吗 | 鸡蛋怎么来的 = 母鸡下蛋，大约一天一个。商店的鸡蛋里没有小鸡。要有公鸡，母鸡再孵二十一天，才会长出小鸡。 > 你喜欢怎么吃鸡蛋？ + 蛋壳和粉笔是同一种东西做的。
+
+rice
+where does rice come from | how does rice grow | why do we eat rice = Rice is the seed of a grass that grows in wet fields. Farmers cut it, dry it and take off the hard skin. Then we cook it in water and it gets soft. > What do you like to eat with rice? + Kedah has so many rice fields that people call it the rice bowl of Malaysia.
+dari mana datang nasi | macam mana padi tumbuh | kenapa kita makan nasi = Beras ialah biji sejenis rumput yang tumbuh di sawah berair. Petani menuainya, mengeringkannya dan membuang kulit keras. Kemudian kita memasaknya dengan air sehingga lembut. > Kamu suka makan nasi dengan apa? + Kedah ada banyak sawah sehingga dipanggil jelapang padi Malaysia.
+米饭从哪里来 | 稻米怎么长 | 我们为什么吃饭 = 米是一种草的种子，长在有水的田里。农夫收割、晒干，再去掉硬壳。我们用水煮，它就变软了。 > 你喜欢用什么配饭？ + 吉打州有很多稻田，被叫作马来西亚的米仓。
+
+bread
+how is bread made | why does bread have holes | what is bread = Bread is flour, water and a tiny living thing called yeast. Yeast makes bubbles, and the bubbles make the bread puff up. In the hot oven it turns brown and smells lovely. > Do you like the soft middle or the crust? + Roti canai has no yeast. It gets its layers from folding.
+macam mana roti dibuat | kenapa roti ada lubang | apa itu roti = Roti dibuat daripada tepung, air dan hidupan kecil bernama yis. Yis menghasilkan gelembung, dan gelembung membuat roti kembang. Di dalam ketuhar panas ia jadi perang dan wangi. > Kamu suka bahagian tengah atau tepinya? + Roti canai tiada yis. Lapisannya terjadi kerana dilipat.
+面包怎么做 | 面包为什么有洞 | 面包是什么 = 面包是面粉、水和一种很小的活东西“酵母”做的。酵母会冒泡泡，面包就鼓起来。在热烤箱里它变成金黄色，香喷喷的。 > 你喜欢面包中间还是边边？ + 印度煎饼不用酵母，它的层次是折出来的。
+
+honey
+how do bees make honey | where does honey come from | what is honey = Bees drink sweet juice from flowers and carry it home. In the hive they fan it with their wings until it is thick. That is honey, their food for rainy days. > Do you like honey on bread? + One bee makes only a tiny drop in her whole life.
+macam mana lebah buat madu | dari mana datang madu | apa itu madu = Lebah minum jus manis dari bunga dan membawanya pulang. Di sarang mereka mengipasnya dengan sayap sehingga pekat. Itulah madu, makanan mereka untuk hari hujan. > Kamu suka madu dengan roti? + Seekor lebah hanya menghasilkan setitik kecil sepanjang hidupnya.
+蜜蜂怎么做蜂蜜 | 蜂蜜从哪里来 | 蜂蜜是什么 = 蜜蜂从花里喝甜甜的花蜜，带回家，用翅膀扇到变稠，就成了蜂蜜，是它们下雨天的食物。 > 你喜欢面包涂蜂蜜吗？ + 一只蜜蜂一辈子只能做一小滴。
+
+chocolate
+where does chocolate come from | how is chocolate made | what is chocolate = Chocolate starts as beans inside a big fruit called cocoa. The beans are dried, roasted and ground, then mixed with sugar and milk. > Do you like dark or milk chocolate? + Cocoa trees grow in Malaysia too. Dogs must never eat chocolate.
+dari mana datang coklat | macam mana coklat dibuat | apa itu coklat = Coklat bermula sebagai biji di dalam buah besar bernama koko. Bijinya dikeringkan, dipanggang dan dikisar, kemudian dicampur gula dan susu. > Kamu suka coklat hitam atau coklat susu? + Pokok koko juga tumbuh di Malaysia. Anjing tidak boleh makan coklat.
+巧克力从哪里来 | 巧克力怎么做 | 巧克力是什么 = 巧克力来自一种叫可可的大果子里的豆子。豆子晒干、烤香、磨碎，再加糖和牛奶。 > 你喜欢黑巧克力还是牛奶巧克力？ + 马来西亚也种可可树。狗不可以吃巧克力。
+
+ice
+why does ice melt | what is ice | how is ice made | why is ice cold = Ice is water that got so cold it turned hard. When it gets warm again it turns back into water. > What melts faster in your hand, ice or butter? + Ice floats because it is lighter than water.
+kenapa ais cair | apa itu ais | macam mana ais dibuat | kenapa ais sejuk = Ais ialah air yang terlalu sejuk sehingga jadi keras. Apabila panas semula, ia kembali jadi air. > Yang mana lebih cepat cair di tangan, ais atau mentega? + Ais terapung kerana ia lebih ringan daripada air.
+冰为什么会融化 | 冰是什么 | 冰怎么做 | 冰为什么冷 = 冰是冷得变硬的水，变暖以后又会变回水。 > 冰和牛油，哪个在手里化得快？ + 冰比水轻，所以会浮起来。
+
+popcorn
+why does popcorn pop | how is popcorn made = Every corn seed has a little water inside. When it gets hot, the water turns to steam and pushes until, pop! The seed turns inside out. > Can you pop like popcorn? Jump! + Popcorn can jump almost one metre high.
+kenapa bertih jagung meletup | macam mana popcorn dibuat = Setiap biji jagung ada sedikit air di dalam. Apabila panas, air jadi wap dan menolak sehingga, pop! Biji itu terbalik ke luar. > Boleh lompat macam popcorn? Lompat! + Popcorn boleh melompat hampir satu meter tinggi.
+爆米花为什么会爆 | 爆米花怎么做 = 每颗玉米粒里都有一点水。加热后水变成蒸汽，一直推，砰！玉米粒就翻开了。 > 你能像爆米花一样跳吗？跳！ + 爆米花能跳差不多一米高。
+
+spicy
+why is chilli hot | why is my mouth burning | spicy food | sambal = Chilli has something in it that tricks your tongue into feeling heat. It is not really hot. Milk, rice or bread helps more than water. > Can you eat a little sambal? + Birds do not feel the heat of chilli at all.
+kenapa cili pedas | kenapa mulut saya pedas | makanan pedas | sambal = Cili ada bahan yang menipu lidah supaya rasa panas. Sebenarnya tidak panas. Susu, nasi atau roti lebih membantu daripada air. > Boleh kamu makan sedikit sambal? + Burung tidak rasa pedas langsung.
+辣椒为什么辣 | 我的嘴巴好辣 | 辣的食物 = 辣椒里有一种东西，会骗舌头觉得很热，其实不是真的热。牛奶、米饭或面包比水更有用。 > 你能吃一点点辣吗？ + 小鸟完全感觉不到辣。
+
+durian
+why does durian smell | what is durian | king of fruits = Durian has many smells at once, like onion, honey and caramel. Some people love it and some run away. Its spikes protect the fruit until it is ripe. > Do you like durian, or do you hold your nose? + Hotels often have a sign that says no durians.
+kenapa durian berbau | apa itu durian | raja buah = Durian ada banyak bau serentak, macam bawang, madu dan karamel. Ada orang suka dan ada orang lari. Durinya melindungi buah sehingga masak. > Kamu suka durian, atau tutup hidung? + Hotel selalu ada tanda dilarang membawa durian.
+榴莲为什么有味道 | 榴莲是什么 | 水果之王 = 榴莲同时有很多味道，像洋葱、蜂蜜和焦糖。有人很爱，有人会跑开。它的刺保护果肉直到成熟。 > 你喜欢榴莲，还是会捂住鼻子？ + 酒店常常贴着“禁止带榴莲”的牌子。
+
+onion
+why do onions make you cry | cutting onions = When you cut an onion it lets out a little gas. It stings your eyes, and tears wash it away. You are not really sad. > Who cuts the onions in your house? + A cold onion makes fewer tears.
+kenapa bawang buat kita menangis | potong bawang = Apabila bawang dipotong, ia mengeluarkan sedikit gas. Mata jadi pedih dan air mata membasuhnya. Kamu bukan sedih betul. > Siapa yang memotong bawang di rumah kamu? + Bawang yang sejuk kurang membuat mata pedih.
+切洋葱为什么会流眼泪 | 洋葱 = 切洋葱时会跑出一点气体，刺激眼睛，眼泪就来把它洗掉。你不是真的难过。 > 你家谁切洋葱？ + 冷的洋葱会让人少流一点眼泪。
+
+apple-brown
+why does an apple turn brown | why is my banana brown = When the inside of an apple meets the air, it slowly turns brown. You can still eat it. A little lemon juice keeps it white. > Shall we try it: one slice with lemon, one without? + Brown spots on a banana mean it is very sweet.
+kenapa epal jadi coklat | kenapa pisang saya coklat = Apabila isi epal terkena udara, ia perlahan-lahan jadi coklat. Masih boleh dimakan. Sedikit jus lemon mengekalkan warnanya. > Mahu cuba: satu hirisan dengan lemon, satu tanpa? + Bintik coklat pada pisang bermaksud ia sangat manis.
+苹果为什么会变黄 | 香蕉为什么有黑点 = 苹果切开后碰到空气，会慢慢变成褐色，还是可以吃的。滴点柠檬汁就能保持白色。 > 要不要试试：一片加柠檬，一片不加？ + 香蕉有黑点，表示它很甜。
+
+hungry
+why does my tummy make noise | i am hungry | why do i feel hungry = Your tummy squeezes even when it is empty, and the air inside rumbles. It is saying: time to eat. Tell a grown-up that you are hungry. > What would you like to eat? + Drinking water first shows if you are only thirsty.
+kenapa perut saya berbunyi | saya lapar | kenapa saya rasa lapar = Perut kamu memerah walaupun kosong, dan udara di dalamnya berbunyi. Ia berkata: masa untuk makan. Beritahu orang dewasa kamu lapar. > Kamu mahu makan apa? + Minum air dahulu, mungkin kamu cuma dahaga.
+肚子为什么咕咕叫 | 我饿了 | 为什么会饿 = 肚子空的时候也会挤一挤，里面的空气就咕噜响，它在说：该吃饭了。告诉大人你饿了。 > 你想吃什么？ + 先喝点水，看看是不是只是口渴。
+
+allergy
+what is an allergy | why can some people not eat nuts | food allergy = An allergy is when the body thinks a food is dangerous, even if it is fine for others. It can make someone very ill. Always ask before you share food. > Is there a food you must not eat? Tell your friends and teacher. + If a mouth swells or breathing is hard, call a grown-up at once.
+apa itu alahan | kenapa ada orang tak boleh makan kacang | alahan makanan = Alahan ialah apabila badan menganggap sesuatu makanan berbahaya, walaupun baik untuk orang lain. Ia boleh membuat seseorang sakit teruk. Sentiasa tanya sebelum berkongsi makanan. > Ada makanan yang kamu tidak boleh makan? Beritahu kawan dan cikgu. + Jika mulut bengkak atau susah bernafas, panggil orang dewasa segera.
+过敏是什么 | 为什么有人不能吃花生 | 食物过敏 = 过敏就是身体以为某种食物很危险，虽然别人吃没事。它会让人病得很重。分享食物前一定要先问。 > 有没有你不能吃的东西？告诉朋友和老师。 + 嘴巴肿起来或呼吸困难时，马上叫大人。
+
+new-food
+i do not want to eat this | the food feels strange | i only like one food | new food is scary = Some tastes, smells and textures feel too strong. That is real. You can look first, then smell, then touch, then lick. Stop at any step. > Which step would you like to try? + Keep one food you like on the same plate.
+saya tak nak makan ini | makanan ini rasa pelik | saya suka satu makanan sahaja | takut makanan baharu = Ada rasa, bau dan tekstur yang terlalu kuat. Itu memang benar. Kamu boleh tengok dahulu, kemudian hidu, sentuh dan jilat. Boleh berhenti bila-bila masa. > Langkah mana yang kamu mahu cuba? + Letakkan satu makanan yang kamu suka di pinggan yang sama.
+我不想吃这个 | 这个食物怪怪的 | 我只喜欢一种食物 | 新食物好可怕 = 有些味道、气味和口感会太强，这是真的。你可以先看，再闻，再摸，再舔，哪一步停下来都行。 > 你想试哪一步？ + 盘子里放一样你喜欢的食物也很好。
+
+healthy-plate
+what is healthy food | what should i eat | healthy plate | suku suku separuh = Think of your plate as a picture. A quarter is rice or noodles, a quarter is fish, chicken, egg or beans, and half is fruit and vegetables. In Malaysia we say suku-suku separuh. > What colour is missing on your plate today? + Water is the best drink with it.
+apa itu makanan sihat | apa patut saya makan | pinggan sihat | suku suku separuh = Bayangkan pinggan kamu seperti gambar. Suku nasi atau mi, suku ikan, ayam, telur atau kacang, dan separuh buah serta sayur. Kita kata suku-suku separuh. > Warna apa yang tiada di pinggan kamu hari ini? + Air kosong ialah minuman terbaik.
+健康的食物是什么 | 我应该吃什么 | 健康餐盘 = 把盘子想成一幅画：四分之一是米饭或面，四分之一是鱼、鸡肉、蛋或豆类，一半是水果和蔬菜。 > 今天你的盘子里少了什么颜色？ + 配白开水最好。

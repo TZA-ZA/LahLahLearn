@@ -264,11 +264,6 @@ a {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 16px;
 }
-.g4 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 16px;
-}
 .sp {
   flex: 1;
 }
@@ -1748,34 +1743,9 @@ html body .foot {
   font: 600 1.3rem var(--f-d);
   opacity: 0.7;
 }
-.tpcard {
-  padding: 22px;
-}
-.tp-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 26px 18px 20px;
-  border-radius: 26px;
-  background: radial-gradient(circle at 50% 18%, var(--mint) 0%, transparent 72%), var(--surf2);
-  position: relative;
-}
 .pip-talk {
   display: inline-block;
   transition: transform 240ms;
-}
-.pip3d {
-  width: 140px;
-  height: 140px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.12));
-}
-.pip3d svg {
-  width: 100%;
-  height: 100%;
 }
 
 .pip-talk.on {
@@ -1789,54 +1759,6 @@ html body .foot {
   50% {
     transform: translateY(-3px) scale(1.035);
   }
-}
-.tp-timer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-.tp-timerbtns {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.tpchat-wrap {
-  border-radius: 18px;
-  background: var(--surf2);
-  padding: 12px 10px;
-}
-.tpchat {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-height: 320px;
-  overflow-y: auto;
-  padding: 4px 4px;
-}
-.tpb {
-  max-width: 84%;
-  padding: 10px 14px;
-  border-radius: 16px;
-  font: 1rem/1.4 var(--f-d);
-  white-space: pre-wrap;
-}
-.tpb.me {
-  align-self: flex-end;
-  background: var(--brand2);
-  color: #fff;
-  border-bottom-right-radius: 5px;
-}
-.tpb.pip {
-  align-self: flex-start;
-  background: var(--surf2);
-  border-bottom-left-radius: 5px;
-}
-.tpb.tpload {
-  opacity: 0.55;
-  font-weight: 700;
-  letter-spacing: 2px;
 }
 .micbtn.on {
   background: var(--brand2) !important;
@@ -2209,15 +2131,6 @@ h2 {
   width: 60px;
   height: 60px;
   border-radius: 20px;
-}
-.g4 > .tcard:nth-child(2) .glyph {
-  background: color-mix(in srgb, var(--sun) 50%, var(--surf));
-}
-.g4 > .tcard:nth-child(3) .glyph {
-  background: color-mix(in srgb, var(--coral) 26%, var(--surf));
-}
-.g4 > .tcard:nth-child(4) .glyph {
-  background: color-mix(in srgb, var(--brand2) 28%, var(--surf));
 }
 .btn {
   min-height: 52px;

@@ -268,20 +268,6 @@ body.kid #foot {
 #plock {
   margin-left: 2px;
 }
-.lp-bub {
-  left: auto !important;
-  right: 16px;
-  bottom: clamp(70px, 11vh, 130px);
-  width: clamp(150px, calc(calc(50vw / var(--z, 1)) - 340px), 260px);
-  max-width: none;
-  translate: none;
-  border-radius: 22px 22px 6px 22px;
-}
-@media (max-width: 980px) {
-  .lp-bub {
-    display: none !important;
-  }
-}
 .lp-cta {
   position: relative;
   z-index: 5;

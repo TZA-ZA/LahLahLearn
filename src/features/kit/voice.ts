@@ -1,5 +1,5 @@
 /* Reading sentences out loud and knowing when they are finished. */
-import { setSayNext } from '../../app/voice/moods.js';
+import { pipSay, setSayNext } from '../../app/voice/moods.js';
 import { stopSay } from '../../app/voice/playback.js';
 import { allowSay, say } from '../../app/voice/say.js';
 import { language } from './app';
@@ -22,6 +22,27 @@ export function tell(text: string, done: () => void, english = false): () => voi
   // a device without a voice still moves on, after the time it takes to read the words
   const late = window.setTimeout(end, heard ? 5000 + text.length * 170 : 1600 + text.length * 60);
   if (heard) setSayNext(end);
+  return () => {
+    if (over) return;
+    over = true;
+    window.clearTimeout(late);
+    stopSay();
+  };
+}
+
+/** Pip's own voice for a talk: softer, sentence by sentence, each with its mood. */
+export function pipTell(text: string, done: () => void, asked = false): () => void {
+  let over = false;
+  const end = () => {
+    if (over) return;
+    over = true;
+    window.clearTimeout(late);
+    done();
+  };
+  stopSay();
+  if (asked) allowSay(6000 + text.length * 150);
+  const late = window.setTimeout(end, 6000 + text.length * 190);
+  pipSay(text, end);
   return () => {
     if (over) return;
     over = true;

@@ -1,0 +1,181 @@
+# how things work
+
+aeroplane
+how does an aeroplane fly | how do planes stay up | why do planes not fall | aeroplane = The engines push the plane forward very fast. Air rushes over the wings, and their shape makes the air lift the plane up. > Have you been on a plane? + Put your hand out like a wing in the wind, tilt it, and you can feel the lift.
+macam mana kapal terbang terbang | kenapa kapal terbang tak jatuh | kapal terbang = Enjin menolak kapal terbang ke hadapan dengan sangat laju. Udara mengalir di atas sayap, dan bentuk sayap membuat udara mengangkatnya. > Kamu pernah naik kapal terbang? + Hulurkan tangan seperti sayap dalam angin dan condongkan sedikit. Kamu boleh rasa ia terangkat.
+飞机怎么飞 | 飞机为什么不会掉下来 | 飞机 = 发动机推着飞机很快地往前冲，空气流过机翼，机翼的形状让空气把飞机托起来。 > 你坐过飞机吗？ + 在风里把手伸成翅膀的样子，稍微倾斜，你就能感觉到被托起来。
+
+boat
+how do boats float | how do ships float | why does a ship not sink | why do some things sink = Water pushes up on everything. A boat is big and hollow, full of air, so the water can hold it up. A stone is small and heavy, so it sinks. > What floats in your bath? + Even a ship made of metal floats if it is hollow enough.
+macam mana bot terapung | kenapa kapal tak tenggelam | kenapa ada benda tenggelam = Air menolak semua benda ke atas. Bot besar dan kosong di dalam, penuh udara, jadi air boleh menampungnya. Batu kecil dan berat, jadi ia tenggelam. > Apa yang terapung dalam tab mandi kamu? + Kapal besi pun terapung jika cukup kosong di dalam.
+船为什么会浮 | 船为什么不会沉 | 轮船为什么不会沉 | 为什么有的东西会沉 = 水会把所有东西往上推。船又大又空，里面都是空气，水就能托住它。石头又小又重，就沉下去了。 > 你洗澡时什么东西会浮起来？ + 就算是铁做的船，只要里面够空，也会浮。
+
+car
+how does a car work | how does a car move | what does petrol do | electric car = A petrol car burns tiny drops of fuel in the engine, and that turns the wheels. An electric car uses a battery and a motor, and it is very quiet. > What colour car do you like? + The first cars were not much faster than a running person.
+macam mana kereta berfungsi | macam mana kereta bergerak | apa guna petrol | kereta elektrik = Kereta petrol membakar titisan bahan api dalam enjin, dan itu memusingkan roda. Kereta elektrik menggunakan bateri dan motor, dan sangat senyap. > Kamu suka kereta warna apa? + Kereta yang pertama tidak jauh lebih laju daripada orang berlari.
+汽车怎么动 | 汽车怎么工作 | 汽油有什么用 | 电动车 = 汽油车在发动机里燃烧小小的油滴，让轮子转起来。电动车用电池和马达，非常安静。 > 你喜欢什么颜色的车？ + 最早的汽车不比人跑步快多少。
+
+train
+how does a train move | why do trains have tracks | mrt | lrt = Trains roll on two steel rails, so they never have to steer. Most trains here use electricity from a wire or a third rail. That is why you must stay behind the yellow line. > Do you like sitting by the window? + Some trains in Kuala Lumpur drive by themselves, with a computer.
+macam mana kereta api bergerak | kenapa kereta api ada landasan | mrt | lrt = Kereta api bergolek di atas dua rel keluli, jadi ia tidak perlu distereng. Kebanyakan tren di sini menggunakan elektrik dari wayar atau rel ketiga. Sebab itu kita berdiri di belakang garisan kuning. > Kamu suka duduk di tepi tingkap? + Ada tren di Kuala Lumpur yang bergerak sendiri dengan komputer.
+火车怎么动 | 火车为什么有轨道 | 地铁 = 火车在两条钢轨上滚动，不用转方向盘。这里大多数列车用电线或第三条轨道的电，所以我们要站在黄线后面。 > 你喜欢坐在窗边吗？ + 吉隆坡有些列车由电脑自动驾驶。
+
+bicycle
+how does a bicycle stay up | how do i learn to ride a bike | bicycle = When the wheels roll and you steer a tiny bit left and right, the bike stays up. It is easier when you go a little faster. Wear a helmet, and start on flat ground. > Can you ride, or are you still learning? + Everybody falls a few times. That is part of it.
+macam mana basikal tak jatuh | macam mana belajar naik basikal | basikal = Apabila roda berpusing dan kamu menstereng sedikit ke kiri dan kanan, basikal kekal tegak. Lebih mudah jika laju sedikit. Pakai topi keledar dan mula di tempat rata. > Kamu sudah pandai, atau masih belajar? + Semua orang jatuh beberapa kali. Itu sebahagian daripadanya.
+自行车为什么不会倒 | 怎么学骑自行车 | 脚踏车 = 轮子转起来，你再左右轻轻调整，自行车就不会倒。骑快一点点反而容易。戴好头盔，从平地开始。 > 你会骑了，还是在学？ + 每个人都会摔几次，这很正常。
+
+phone
+how does a phone work | how does a video call work | who made the phone = A phone turns your voice into signals. They fly through the air as radio waves to a tower, and then to the other phone, which turns them back into a voice. All in a blink. > Who do you like to call? + The first mobile phone was as big as a shoe.
+macam mana telefon berfungsi | macam mana panggilan video berfungsi | siapa cipta telefon = Telefon menukar suara kamu jadi isyarat. Isyarat terbang di udara sebagai gelombang radio ke menara, kemudian ke telefon lain yang menukarnya semula jadi suara. Semuanya sekelip mata. > Kamu suka telefon siapa? + Telefon bimbit yang pertama sebesar kasut.
+电话怎么工作 | 视频通话怎么来的 | 谁发明了电话 = 电话把你的声音变成信号，像无线电波一样飞到信号塔，再到另一部电话，又变回声音，一眨眼就到了。 > 你喜欢打给谁？ + 第一部手机有一只鞋子那么大。
+
+internet
+what is the internet | where is the internet | what is wifi = The internet is millions of computers joined together, all over the world. Most of it runs through long cables, even under the sea. Wi-Fi is the last little jump through the air to your tablet. > What do you like to look up with a grown-up? + Never give your name, address or photo to strangers there.
+apa itu internet | di mana internet | apa itu wifi = Internet ialah berjuta-juta komputer yang disambungkan di seluruh dunia. Kebanyakannya melalui kabel panjang, malah di bawah laut. Wi-Fi ialah lompatan terakhir melalui udara ke tablet kamu. > Apa yang kamu suka cari bersama orang dewasa? + Jangan beri nama, alamat atau gambar kepada orang yang tidak dikenali di sana.
+互联网是什么 | 网络在哪里 | 无线网是什么 = 互联网是全世界连在一起的好多好多电脑。大部分通过长长的电缆连接，连海底都有。Wi-Fi是最后一小段，通过空气到你的平板。 > 你喜欢和大人一起查什么？ + 不要在网上把名字、地址或照片给陌生人。
+
+robot
+what is a robot | can robots think | how do robots work = A robot is a machine that can sense, decide and move. People write the steps it follows. Robots build cars, clean floors and even explore Mars. > If you had a robot, what would it do for you? + A robot has no feelings. People do.
+apa itu robot | boleh ke robot berfikir | macam mana robot berfungsi = Robot ialah mesin yang boleh mengesan, membuat keputusan dan bergerak. Manusia menulis langkah yang diikutinya. Robot membina kereta, membersihkan lantai dan meneroka Marikh. > Jika kamu ada robot, apa yang ia buat untuk kamu? + Robot tiada perasaan. Manusia ada.
+机器人是什么 | 机器人会思考吗 | 机器人怎么工作 = 机器人是能感觉、判断和行动的机器，它照着人写好的步骤做。机器人能造汽车、扫地，还能探索火星。 > 如果你有机器人，你想让它做什么？ + 机器人没有感情，人才有。
+
+computer
+how does a computer work | who made the computer | what is coding = A computer follows instructions very fast. It only knows on and off, like tiny switches, but it has billions of them. Writing the instructions is called coding. > Would you like to make your own game one day? + The first computers filled a whole room.
+macam mana komputer berfungsi | siapa cipta komputer | apa itu pengekodan = Komputer mengikut arahan dengan sangat laju. Ia hanya tahu buka dan tutup, macam suis kecil, tetapi ada berbilion suis. Menulis arahan dipanggil pengekodan. > Kamu mahu buat permainan sendiri suatu hari nanti? + Komputer yang pertama memenuhi sebuah bilik.
+电脑怎么工作 | 谁发明了电脑 | 编程是什么 = 电脑很快地照着指令做事。它只懂“开”和“关”，像小小的开关，可是有几十亿个。写指令就叫编程。 > 你以后想做自己的游戏吗？ + 最早的电脑有一间屋子那么大。
+
+electricity
+what is electricity | where does electricity come from | why is electricity dangerous = Electricity is tiny bits of energy running through wires. It is made in power stations from water, sun, wind or fuel. It can hurt you, so never put anything in a socket, and keep water away. > Which things in your room use electricity? + Turning off a light saves some.
+apa itu elektrik | dari mana datang elektrik | kenapa elektrik bahaya = Elektrik ialah tenaga yang mengalir melalui wayar. Ia dihasilkan di stesen janakuasa daripada air, matahari, angin atau bahan api. Ia boleh mencederakan, jadi jangan masukkan apa-apa ke dalam soket dan jauhkan air. > Apa di bilik kamu yang menggunakan elektrik? + Menutup lampu menjimatkan elektrik.
+电是什么 | 电从哪里来 | 电为什么危险 = 电是在电线里跑的能量，发电站用水、太阳、风或燃料来发电。电会伤人，所以不要把东西插进插座，也不要让水靠近。 > 你房间里什么东西要用电？ + 随手关灯就能省电。
+
+battery
+what is a battery | how does a battery work | my toy stopped = A battery keeps electricity inside, like a lunch box for energy. When it is empty, the toy stops. Ask a grown-up to change it. Small round ones are very dangerous to swallow. > Which toy of yours has a battery? + Old batteries go to a special collecting box, not the bin.
+apa itu bateri | macam mana bateri berfungsi | mainan saya berhenti = Bateri menyimpan elektrik, macam bekal untuk tenaga. Apabila habis, mainan berhenti. Minta orang dewasa menukarnya. Bateri bulat kecil sangat bahaya jika ditelan. > Mainan mana yang ada bateri? + Bateri lama masuk ke kotak khas, bukan tong sampah.
+电池是什么 | 电池怎么工作 | 我的玩具不动了 = 电池把电存在里面，像装能量的饭盒。用完了，玩具就停。请大人来换。小小的圆电池吞下去非常危险。 > 你哪个玩具有电池？ + 旧电池要放进专门的回收箱。
+
+magnet
+what is a magnet | why do magnets stick | how do magnets work = A magnet pulls things made of iron, like paper clips. It has two ends. Two different ends hug, and two of the same push each other away. > What sticks to your fridge? + The Earth is one giant magnet. That is how a compass works.
+apa itu magnet | kenapa magnet melekat | macam mana magnet berfungsi = Magnet menarik benda besi, macam klip kertas. Ia ada dua hujung. Hujung yang berbeza saling menarik, yang sama saling menolak. > Apa yang melekat pada peti sejuk kamu? + Bumi ialah magnet yang sangat besar. Begitulah kompas berfungsi.
+磁铁是什么 | 磁铁为什么会吸 | 磁铁怎么工作 = 磁铁会吸铁做的东西，比如回形针。它有两头，不同的头会抱在一起，相同的头会互相推开。 > 你家冰箱上吸着什么？ + 地球就是一个大磁铁，指南针就是这样工作的。
+
+mirror
+how does a mirror work | why do i see myself in the mirror = A mirror is glass with a shiny back. Light jumps from your face to the mirror and straight back to your eyes, so you see yourself. > Make a silly face. What does the mirror do? + In a mirror, left and right look swapped.
+macam mana cermin berfungsi | kenapa saya nampak diri dalam cermin = Cermin ialah kaca dengan bahagian belakang yang berkilat. Cahaya melantun dari muka kamu ke cermin dan balik ke mata, jadi kamu nampak diri sendiri. > Buat muka lucu. Apa yang cermin buat? + Dalam cermin, kiri dan kanan nampak bertukar.
+镜子怎么工作 | 为什么能在镜子里看到自己 = 镜子是背面亮亮的玻璃。光从你的脸跳到镜子，又直接跳回眼睛，所以你看到自己。 > 做个鬼脸，镜子会怎么样？ + 镜子里的左右好像反过来了。
+
+paper
+how is paper made | where does paper come from = Paper is made from wood. The wood is cut into chips, cooked into a soft mush, pressed flat and dried. Old paper can become new paper, so we put it in the blue bin. > What did you draw last? + One tree gives thousands of sheets.
+macam mana kertas dibuat | dari mana datang kertas = Kertas dibuat daripada kayu. Kayu dipotong kecil, dimasak jadi bubur lembut, ditekan rata dan dikeringkan. Kertas lama boleh jadi kertas baharu, jadi kita masukkan ke tong biru. > Apa yang kamu lukis baru-baru ini? + Sebatang pokok memberi beribu-ribu helai.
+纸怎么做的 | 纸从哪里来 = 纸是木头做的。木头切成小片，煮成软软的浆，压平再晒干。旧纸能变成新纸，所以放进蓝色回收桶。 > 你最近画了什么？ + 一棵树能做几千张纸。
+
+glass
+how is glass made | what is glass = Glass is made from sand. The sand is heated until it melts and glows like honey. Then it is shaped and cooled. Broken glass is sharp, so call a grown-up. > What is made of glass near you? + Glass goes in the brown recycling bin.
+macam mana kaca dibuat | apa itu kaca = Kaca dibuat daripada pasir. Pasir dipanaskan sehingga cair dan bercahaya macam madu. Kemudian ia dibentuk dan disejukkan. Kaca pecah tajam, jadi panggil orang dewasa. > Apa di dekat kamu yang dibuat daripada kaca? + Kaca masuk ke tong kitar semula coklat.
+玻璃怎么做的 | 玻璃是什么 = 玻璃是用沙子做的。沙子加热到融化，像蜂蜜一样发光，再做成形状，放凉。碎玻璃很尖，要叫大人来。 > 你身边有什么是玻璃做的？ + 玻璃放进棕色回收桶。
+
+plastic
+what is plastic | why is plastic bad | plastic in the sea = Plastic is made from oil. It is light and strong, but it does not rot for hundreds of years. Animals may eat it by mistake. Use a bag and a bottle again and again. > Do you have your own water bottle? + Plastic and cans go in the orange bin.
+apa itu plastik | kenapa plastik tak bagus | plastik di laut = Plastik dibuat daripada minyak. Ia ringan dan kuat, tetapi tidak reput selama beratus tahun. Haiwan mungkin termakan. Guna beg dan botol berulang kali. > Kamu ada botol air sendiri? + Plastik dan tin masuk ke tong oren.
+塑料是什么 | 塑料为什么不好 | 海里的塑料 = 塑料是用石油做的，又轻又结实，可是几百年都不会烂。动物可能会不小心吃下去。袋子和水瓶要反复使用。 > 你有自己的水瓶吗？ + 塑料和罐子放进橙色回收桶。
+
+money
+why do we need money | what is money | where does money come from | how do people get money = Money lets us swap work for things we need. Someone bakes bread, someone teaches, and money makes the swapping fair. In Malaysia we use ringgit and sen. > What would you save for? + Long ago, some people paid with shells.
+kenapa kita perlu wang | apa itu duit | dari mana datang duit | macam mana orang dapat duit = Wang membolehkan kita menukar kerja dengan benda yang diperlukan. Ada orang membuat roti, ada orang mengajar, dan wang menjadikan pertukaran itu adil. Di Malaysia kita guna ringgit dan sen. > Kamu mahu menabung untuk apa? + Dahulu ada orang membayar dengan cangkerang.
+为什么需要钱 | 钱是什么 | 钱从哪里来 | 人们怎么赚钱 = 钱让我们用工作换需要的东西。有人做面包，有人教书，有了钱，交换就公平。马来西亚用令吉和仙。 > 你想存钱买什么？ + 很久以前，有人用贝壳付钱。
+
+traffic-light
+what do traffic lights mean | red light | green light | why do we stop at red = Red means stop. Yellow means get ready to stop. Green means go, but look first. When you walk, wait for the green person and hold a hand. > What does red mean? + The first traffic light used gas lamps, more than 150 years ago.
+apa maksud lampu isyarat | lampu merah | lampu hijau | kenapa berhenti bila merah = Merah bermaksud berhenti. Kuning bermaksud bersedia untuk berhenti. Hijau bermaksud jalan, tetapi tengok dahulu. Apabila berjalan kaki, tunggu orang hijau dan pegang tangan. > Apa maksud merah? + Lampu isyarat pertama menggunakan lampu gas, lebih 150 tahun dahulu.
+红绿灯是什么意思 | 红灯 | 绿灯 | 为什么红灯要停 = 红灯停，黄灯准备停，绿灯可以走，但要先看一看。走路时等小绿人亮了，牵着手过马路。 > 红灯是什么意思？ + 一百五十多年前，第一个红绿灯用的是煤气灯。
+
+bubbles
+why do bubbles pop | how are bubbles made | why are bubbles round = A bubble is air inside a very thin skin of soapy water. The skin pulls itself into a ball, because that is the smallest shape. When it dries or touches something, pop! > Can you blow a slow, big, pretend bubble with me? + The colours come from light bouncing inside the skin.
+kenapa buih pecah | macam mana buih terjadi | kenapa buih bulat = Buih ialah udara di dalam kulit air sabun yang sangat nipis. Kulitnya menarik diri jadi bola kerana itu bentuk yang paling kecil. Apabila kering atau tersentuh, pop! > Boleh tiup buih olok-olok yang besar dan perlahan bersama saya? + Warnanya datang daripada cahaya yang melantun dalam kulit buih.
+泡泡为什么会破 | 泡泡怎么来的 | 泡泡为什么是圆的 = 泡泡是薄薄的肥皂水皮包着空气。这层皮会把自己拉成球，因为球最小。干了或碰到东西，啪！就破了。 > 和我一起慢慢吹一个假想的大泡泡好吗？ + 泡泡的颜色是光在皮里跳来跳去变出来的。
+
+balloon
+why does a balloon float | why did my balloon go down | balloon popped = Party balloons that float are filled with helium, a gas lighter than air. The gas slowly slips out, so the next day the balloon sinks. If a loud pop scares you, you can cover your ears. > What colour balloon would you choose? + A balloon you blow up yourself does not float.
+kenapa belon terapung | kenapa belon saya turun | belon pecah = Belon yang terapung diisi dengan helium, gas yang lebih ringan daripada udara. Gas itu keluar perlahan-lahan, jadi esoknya belon turun. Jika bunyi pecah menakutkan, kamu boleh tutup telinga. > Belon warna apa yang kamu pilih? + Belon yang kamu tiup sendiri tidak terapung.
+气球为什么会飘 | 我的气球为什么下来了 | 气球爆了 = 会飘的气球里装着氦气，比空气轻。氦气慢慢跑掉，第二天气球就沉下来了。如果怕爆的声音，可以捂住耳朵。 > 你想选什么颜色的气球？ + 自己吹的气球是不会飘的。
+
+echo
+what is an echo | why do i hear my voice again = Sound is like a ball. In a big empty place it bounces off the wall and comes back to you. That is an echo. > Say hello in a big room. What comes back? + Bats use echoes to find their way in the dark.
+apa itu gema | kenapa suara saya balik = Bunyi macam bola. Di tempat besar yang kosong, ia melantun dari dinding dan balik kepada kamu. Itulah gema. > Cuba kata helo di bilik besar. Apa yang kembali? + Kelawar menggunakan gema untuk mencari jalan dalam gelap.
+回声是什么 | 为什么会再听到自己的声音 = 声音像球一样，在空空的大地方碰到墙就弹回来，那就是回声。 > 在大房间里说“你好”，会听到什么？ + 蝙蝠用回声在黑暗中找路。
+
+fire
+what is fire | why is fire hot | how does fire work = Fire needs three things: something to burn, air and heat. Take one away and it stops. Fire helps us cook, but only grown-ups use it. > What do you do if you see a fire? + Smoke goes up, so stay low and get out.
+apa itu api | kenapa api panas | macam mana api berfungsi = Api perlukan tiga benda: sesuatu untuk dibakar, udara dan haba. Ambil satu, api akan padam. Api membantu kita memasak, tetapi hanya orang dewasa yang menggunakannya. > Apa yang kamu buat jika nampak kebakaran? + Asap naik ke atas, jadi merendah dan keluar.
+火是什么 | 火为什么热 | 火怎么来的 = 火需要三样东西：能烧的东西、空气和热。少了一样，火就灭了。火能帮我们煮饭，但只有大人可以用。 > 看到着火要怎么做？ + 烟往上走，所以要弯低身体离开。
+
+wheel
+who invented the wheel | why are wheels round | how do wheels help = A round wheel rolls, so heavy things move without dragging. People made the first wheels more than 5,000 years ago. > How many wheels can you see today? + A square wheel would go bump, bump, bump.
+siapa cipta roda | kenapa roda bulat | apa guna roda = Roda bulat bergolek, jadi benda berat boleh bergerak tanpa diheret. Orang membuat roda pertama lebih 5,000 tahun dahulu. > Berapa roda yang kamu nampak hari ini? + Roda segi empat akan terhentak-hentak.
+谁发明了轮子 | 轮子为什么是圆的 | 轮子有什么用 = 圆圆的轮子会滚，重的东西不用拖也能动。五千多年前，人们做出了第一个轮子。 > 今天你看到几个轮子？ + 方的轮子会咚咚咚地颠。
+
+fridge
+how does a fridge work | why do we put food in the fridge = A fridge takes the heat out of the food and lets it go at the back. Germs grow slowly in the cold, so food stays good for longer. Close the door quickly. > What is the first thing you see in your fridge? + The back of the fridge feels warm. Now you know why.
+macam mana peti sejuk berfungsi | kenapa simpan makanan dalam peti sejuk = Peti sejuk mengeluarkan haba daripada makanan dan melepaskannya di belakang. Kuman lambat membiak dalam sejuk, jadi makanan tahan lama. Tutup pintu cepat-cepat. > Apa benda pertama yang kamu nampak dalam peti sejuk? + Bahagian belakangnya terasa panas. Sekarang kamu tahu sebabnya.
+冰箱怎么工作 | 为什么把食物放冰箱 = 冰箱把食物里的热拿走，从后面放出去。细菌在冷的地方长得慢，食物就能放久一点。门要快快关上。 > 打开冰箱，你先看到什么？ + 冰箱后面是暖的，现在你知道原因了。
+
+clock-why
+why do we need clocks | how does a clock work | who made time = Clocks help everybody meet at the same time. The short hand shows the hour, the long hand the minutes. Before clocks, people looked at the shadow of a stick. > What time do you wake up? + A day has 24 hours, so the short hand goes round twice.
+kenapa kita perlu jam | macam mana jam berfungsi | siapa cipta masa = Jam membantu semua orang berjumpa pada masa yang sama. Jarum pendek menunjukkan jam, jarum panjang minit. Sebelum ada jam, orang melihat bayang sebatang kayu. > Pukul berapa kamu bangun? + Sehari ada 24 jam, jadi jarum pendek berpusing dua kali.
+为什么需要时钟 | 时钟怎么走 | 谁发明了时间 = 时钟让大家能在同一个时间见面。短针指小时，长针指分钟。没有时钟的时候，人们看棍子的影子。 > 你几点起床？ + 一天有二十四小时，所以短针要转两圈。
+
+camera
+how does a camera work | how do photos work = Light goes through a small round window called a lens and lands on a chip. The chip remembers every colour, and that is your photo. Always ask before you take a picture of someone. > What would you like to take a photo of? + Your eye works a lot like a camera.
+macam mana kamera berfungsi | macam mana gambar diambil = Cahaya masuk melalui tingkap bulat kecil bernama kanta dan jatuh pada cip. Cip mengingat setiap warna, dan itulah gambar kamu. Sentiasa minta izin sebelum mengambil gambar orang. > Kamu mahu ambil gambar apa? + Mata kamu berfungsi hampir sama seperti kamera.
+相机怎么工作 | 照片怎么来的 = 光穿过一个叫镜头的小圆窗，落在芯片上。芯片记住每种颜色，就成了照片。给别人拍照前要先问。 > 你想拍什么？ + 你的眼睛和相机很像。
+
+paper-plane
+how do i make a paper plane | paper aeroplane | how do i fold a boat | origami = Take a sheet. Fold it in half the long way and open it. Fold the two top corners to the middle line. Fold the slanted sides to the middle again. Close it, and fold each wing down. Throw it gently, a little upwards. > How far does it fly? Measure it in steps. + If it dives, bend the back of the wings up a tiny bit.
+macam mana buat kapal terbang kertas | kapal terbang kertas | macam mana lipat bot | origami = Ambil sehelai kertas. Lipat dua memanjang dan buka. Lipat dua bucu atas ke garisan tengah. Lipat sisi condong ke tengah sekali lagi. Tutup, dan lipat setiap sayap ke bawah. Baling perlahan, ke atas sedikit. > Sejauh mana ia terbang? Ukur dengan langkah. + Jika menjunam, bengkokkan sedikit belakang sayap ke atas.
+怎么折纸飞机 | 纸飞机 | 怎么折小船 | 折纸 = 拿一张纸，沿长边对折再打开。把上面两个角折到中线，斜边再往中线折一次。合起来，把两边的翅膀往下折。轻轻地往斜上方扔。 > 它能飞多远？用脚步量一量。 + 如果往下栽，把翅膀后面稍微往上弯一点。
+
+slime
+how do i make slime | how do i make play dough | slime recipe = Ask a grown-up to help. Mix two cups of cornflour with one cup of water in a bowl. Now squeeze it: it is hard. Let go: it runs away! It is a liquid and a solid at once. > What does it feel like in your hand? + Put it in the bin after, because it can block the sink.
+macam mana buat slime | macam mana buat doh mainan | resipi slime = Minta orang dewasa membantu. Campurkan dua cawan tepung jagung dengan satu cawan air dalam mangkuk. Sekarang picit: ia keras. Lepaskan: ia mengalir! Ia cecair dan pepejal serentak. > Macam mana rasanya di tangan? + Buang ke dalam tong selepas itu kerana ia boleh menyumbat sinki.
+怎么做史莱姆 | 怎么做黏土 | 史莱姆配方 = 请大人帮忙。在碗里把两杯玉米粉和一杯水混合。用力捏，它是硬的；松开手，它就流走了！它既是液体又是固体。 > 摸起来是什么感觉？ + 玩完倒进垃圾桶，不要倒进水槽，会堵住。
+
+experiment
+tell me an experiment | science experiment | can we do science | what is science = Fill a glass with warm water and one with cold water. Put one drop of food colour in each and watch. In warm water it spreads faster, because warm water moves more. Science is asking, trying and looking closely. > What do you think will happen? Say it before you try. + Write or draw what you saw, like a real scientist.
+beritahu saya satu eksperimen | eksperimen sains | boleh kita buat sains | apa itu sains = Isi satu gelas dengan air suam dan satu dengan air sejuk. Titiskan satu titik pewarna makanan ke dalam setiap gelas dan perhatikan. Dalam air suam ia merebak lebih cepat kerana air suam lebih banyak bergerak. Sains ialah bertanya, mencuba dan melihat dengan teliti. > Apa yang akan berlaku, pada fikiran kamu? Sebut sebelum mencuba. + Tulis atau lukis apa yang kamu nampak, macam ahli sains.
+教我一个实验 | 科学实验 | 我们可以做科学吗 | 科学是什么 = 一个杯子装温水，一个装冷水，各滴一滴食用色素，仔细看。温水里颜色散得更快，因为温水动得更厉害。科学就是提问、尝试、仔细看。 > 你猜会发生什么？先说出来再试。 + 把看到的写下来或画下来，像真正的科学家。
+
+flush
+where does the water go when i flush | how does a toilet work | where does the poo go | the flush is loud = When you press the button, water rushes in and pushes everything into a pipe. The pipes go under the street to a place where the water is cleaned. If the flush is loud, close the lid first, or cover your ears. > Do you want to be the one who presses the button? + Only paper, wee and poo go in the toilet. Toys do not.
+ke mana air pergi bila saya pam | macam mana tandas berfungsi | ke mana najis pergi | bunyi pam kuat = Apabila butang ditekan, air mengalir masuk dan menolak semuanya ke dalam paip. Paip pergi di bawah jalan ke tempat air dibersihkan. Jika bunyinya kuat, tutup penutup dahulu, atau tutup telinga. > Kamu mahu tekan butang sendiri? + Hanya kertas, air kencing dan najis masuk ke tandas. Mainan tidak.
+冲水后水去哪里 | 马桶怎么工作 | 便便去哪里了 | 冲水声很大 = 按下按钮，水就冲进来，把东西推进管子。管子在马路下面，通到把水变干净的地方。如果声音太大，先盖上盖子，或者捂住耳朵。 > 你想自己按按钮吗？ + 只有纸、尿和便便可以放进马桶，玩具不可以。
+
+fan
+how does a fan work | how does air con work | why does a fan make me cool | the vacuum cleaner is loud = A motor turns the blades, and they push the air towards you. The moving air dries your sweat, and that cools your skin. An air conditioner takes heat out of the room and blows it outside. > Can you hear the hum of a fan right now? + Never put fingers or things into a fan.
+macam mana kipas berfungsi | macam mana penyaman udara berfungsi | kenapa kipas menyejukkan saya | bunyi penyedut habuk kuat = Motor memusingkan bilah, dan bilah menolak udara ke arah kamu. Udara yang bergerak mengeringkan peluh, dan itu menyejukkan kulit. Penyaman udara mengeluarkan haba dari bilik dan meniupnya ke luar. > Boleh dengar bunyi kipas sekarang? + Jangan masukkan jari atau benda ke dalam kipas.
+风扇怎么转 | 空调怎么工作 | 风扇为什么让我凉快 | 吸尘器很吵 = 马达带动扇叶，把空气推向你。会动的空气让汗变干，皮肤就凉了。空调把房间里的热拿走，吹到外面去。 > 你现在听得到风扇的声音吗？ + 千万不要把手指或东西伸进风扇。
+
+lift
+how does a lift work | how does an escalator work | i am scared of the lift | elevator = Strong steel ropes pull the lift up and let it down, and a heavy weight on the other side helps. It has brakes that hold it if something goes wrong. If it stops, press the button with the bell and wait. Somebody will come. > Which floor is the highest you have been to? + On an escalator, hold the rail and keep your laces away from the edge.
+macam mana lif berfungsi | macam mana eskalator berfungsi | saya takut naik lif | lif = Tali keluli yang kuat menarik lif ke atas dan menurunkannya, dan pemberat di sebelah lain membantu. Ia ada brek yang memegangnya jika ada masalah. Jika lif berhenti, tekan butang loceng dan tunggu. Seseorang akan datang. > Tingkat berapa paling tinggi yang pernah kamu pergi? + Di eskalator, pegang pemegang dan jauhkan tali kasut dari tepi.
+电梯怎么工作 | 扶梯怎么工作 | 我怕坐电梯 | 升降机 = 结实的钢绳把电梯拉上去、放下来，另一边有重物帮忙。万一出问题，刹车会把它抓住。电梯停了，就按有铃铛的按钮，等一等，会有人来。 > 你去过最高的是几楼？ + 坐扶梯要握紧扶手，鞋带离边缘远一点。
+
+light-bulb
+how does a lamp work | who invented the light bulb | how does a light work | light bulb = Electricity runs through a tiny part inside the lamp and makes it glow. Old bulbs got very hot. The new ones are called LED. They stay cool and use little power. Thomas Edison and many others worked on the first bulbs, and it took thousands of tries. > Which lamp do you like at home? + When you leave the room, switch it off.
+macam mana lampu berfungsi | siapa cipta mentol | mentol lampu = Elektrik mengalir melalui bahagian kecil di dalam lampu dan membuatnya bercahaya. Mentol lama menjadi sangat panas. Yang baharu dipanggil LED. Ia sejuk dan menjimatkan elektrik. Thomas Edison dan ramai lagi mencipta mentol pertama, selepas beribu kali mencuba. > Lampu mana yang kamu suka di rumah? + Apabila keluar bilik, tutup lampu.
+灯怎么会亮 | 谁发明了电灯 | 灯泡怎么工作 | 电灯泡 = 电流过灯里面一个小小的部分，它就亮了。旧灯泡很烫，新的叫LED，不烫又省电。爱迪生和很多人一起研究最早的灯泡，试了几千次才成功。 > 家里你最喜欢哪盏灯？ + 离开房间时，记得关灯。
+
+cartoon
+how do cartoons move | how does a tv work | how are cartoons made | how are films made | how are games made = A cartoon is many pictures, and each one is a tiny bit different. Shown very fast, 24 in a second, your eyes see them move. You can try: draw a little person on each page of a notebook and flip the pages. > What would your cartoon be about? + Our own animals here are made the same way, picture by picture.
+macam mana kartun bergerak | macam mana tv berfungsi | macam mana kartun dibuat | macam mana filem dibuat | macam mana permainan dibuat = Kartun ialah banyak gambar, dan setiap satu berbeza sedikit. Apabila ditunjuk sangat laju, 24 sesaat, mata melihatnya bergerak. Cuba: lukis orang kecil pada setiap muka buku nota dan selak dengan cepat. > Kartun kamu tentang apa? + Haiwan-haiwan kami di sini pun dibuat begitu, gambar demi gambar.
+动画片为什么会动 | 电视怎么工作 | 动画片怎么做的 | 电影怎么拍的 | 游戏怎么做的 = 动画是很多张画，每张只差一点点。一秒钟放24张，眼睛就觉得它们在动。你可以试试：在本子每页角落画一个小人，快快翻动。 > 你的动画会讲什么？ + 我们这里的小动物也是这样一张一张做出来的。
+
+digger
+how does a digger work | construction | crane | excavator | how are houses built | bulldozer = A digger has a strong arm that is pushed by oil in tubes, a bit like your muscles. Builders first dig deep, then pour concrete, then stack the floors. A crane lifts what is too heavy for people. > Would you like to drive a digger or a crane? + The base of a tall tower can go down as far as a building is high.
+macam mana jengkaut berfungsi | pembinaan | kren | macam mana rumah dibina | jentolak = Jengkaut ada lengan kuat yang ditolak oleh minyak dalam tiub, macam otot kamu. Pekerja menggali dalam, menuang konkrit, kemudian menyusun tingkat. Kren mengangkat benda yang terlalu berat untuk manusia. > Kamu mahu memandu jengkaut atau kren? + Asas menara tinggi boleh sedalam sebuah bangunan.
+挖土机怎么工作 | 盖房子 | 起重机 | 房子怎么盖的 | 推土机 = 挖土机有强壮的手臂，靠管子里的油推动，有点像你的肌肉。盖房子要先挖深深的地基，再倒水泥，然后一层一层往上盖。人搬不动的，起重机来吊。 > 你想开挖土机还是起重机？ + 高楼的地基可以深得像一栋楼。
+
+ai-what
+what is ai | what is artificial intelligence | how does ai work | can computers think = AI is a computer program that learned from very many examples. It finds patterns, and from them it guesses what comes next. It can write and draw, but it does not know what is true, so people have to check. > What would you ask a very clever computer? + I am a small one. My books were written by people.
+apa itu ai | apa itu kecerdasan buatan | macam mana ai berfungsi | boleh ke komputer berfikir = AI ialah program komputer yang belajar daripada banyak contoh. Ia mencari corak dan meneka apa yang seterusnya. Ia boleh menulis dan melukis, tetapi tidak tahu apa yang benar, jadi manusia perlu menyemak. > Apa yang kamu mahu tanya komputer yang sangat pandai? + Saya yang kecil. Buku saya ditulis oleh manusia.
+人工智能是什么 | ai是什么 | 人工智能怎么工作 | 电脑会思考吗 = 人工智能是从很多很多例子里学习的电脑程序。它找出规律，再猜接下来是什么。它会写会画，可是不知道什么是真的，所以人要检查。 > 你想问很聪明的电脑什么？ + 我是小小的一个，我的书是人写的。

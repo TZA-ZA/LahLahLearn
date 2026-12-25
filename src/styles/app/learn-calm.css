@@ -16,10 +16,6 @@
   justify-content: center;
   padding-top: 60px;
 }
-.lp-pip {
-  height: clamp(140px, 19vh, 240px);
-  bottom: clamp(80px, 13.5vh, 145px);
-}
 /* calm Learn */
 .eb {
   display: inline-flex;

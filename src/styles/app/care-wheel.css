@@ -626,19 +626,8 @@ body.carepro .cc-hero [class*='chip'] {
   .lp-crew {
     grid-template-columns: 1fr;
   }
-  .lp-bub {
-    left: 50%;
-    translate: -50% 0;
-    bottom: auto;
-    top: calc(calc(100vh / var(--z, 1)) - 150px);
-    max-width: calc(86vw / var(--z, 1));
-    display: none;
-  }
   .lp-end .pp2 {
     display: none;
-  }
-  .lp-pip {
-    height: clamp(220px, 38vh, 380px);
   }
 }
 @media (hover: none) {
@@ -648,15 +637,13 @@ body.carepro .cc-hero [class*='chip'] {
 }
 body.noanim .lp-cloud,
 body.noanim .lp-mq .t,
-body.noanim .lp-chip i,
-body.noanim .lp-pip {
+body.noanim .lp-chip i {
   animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .lp-cloud,
   .lp-mq .t,
   .lp-chip i,
-  .lp-pip,
   .lp-scroll i::after {
     animation: none !important;
   }

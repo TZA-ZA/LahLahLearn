@@ -1,13 +1,12 @@
-import { buddySVG, sp } from '../core/buddy.js';
+import { sp } from '../core/buddy.js';
 import { $, $$, REDUCED, esc } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { R, teardowns } from '../core/routes.js';
 import { calmMotion } from '../core/theme.js';
-import { countUp, pipLive, pipSVG } from './mascots.js';
+import { countUp } from './mascots.js';
 import { LP_STORIES, lpArt, storybook } from './story-art.js';
 import { scrollVelocity } from './widgets.js';
 import { tr } from '../i18n/translate.js';
-import { mountPipStatic } from '../pip/mascot-3d.js';
 
 export let LOGO_SRC;
 
@@ -482,7 +481,7 @@ function pageWelcome() {
           `<path class="sk" style="--d:${i * 0.7}s" transform="translate(${x} ${y}) scale(${s * 0.14})" d="M0-10L2.6-3.2 10 0 2.6 3.2 0 10-2.6 3.2-10 0-2.6-3.2z"/>`,
       )
       .join('')}</g></svg>
-    <div class="lp-pip" id="lppip" role="img" aria-label="Pip the mascot. It follows your pointer. Tap it to say hello.">${pipSVG()}</div>
+    <button class="lp-pip" id="lppip" aria-label="Say hello to Pip, Fox and Cloud"><img src="assets/pip/fox-idle.webp" width="440" height="440" alt="" draggable="false"><img src="assets/pip/pip-idle.webp" width="440" height="440" alt="" draggable="false" fetchpriority="high"><img src="assets/pip/cloud-idle.webp" width="440" height="440" alt="" draggable="false"></button>
     <div class="lp-bub" id="lpbub" data-notr aria-live="polite"></div><div class="lp-yay" id="lpyay" aria-hidden="true">Yay!</div>
     ${lpFront()}
     <div class="lp-scroll" aria-hidden="true"><i></i>Scroll</div>
@@ -498,7 +497,7 @@ function pageWelcome() {
    <section class="lp-sec" style="padding-top:0"><div class="lp-w"><div class="lp-isl rv" id="lpisl"><div class="st"><img class="lpisl-img" data-lpisl alt="" aria-hidden="true" draggable="false"${LP_ART.isl ? ` src="${LP_ART.isl}"` : ''}></div>
     <div class="in"><span class="lp-k" style="color:#2f6a46">My World</span><h2 class="lp-h2">A small island to explore.</h2><p class="lp-p">A new trail every day: three stops, each with a 3D game for numbers, shapes, letters or our world.</p><div class="lp-pills"><span>Numbers and sizes</span><span>Shapes and colours</span><span>Letters and words</span><span>Look and remember</span></div><div><button class="btn pri lg mag" data-go="auth-register">Start exploring ${ic('arrow', 18)}</button></div></div></div></div></section>
    <section class="lp-sec" style="padding-top:0"><div class="lp-w"><div class="lp-k">Meet the crew</div><h2 class="lp-h2 rv" style="margin-bottom:clamp(28px,5vw,52px)">Friends who learn beside you.</h2>
-    <div class="lp-crew"><div class="lp-cm rv"><div class="im" id="lpcpip">${pipSVG()}</div><h3>Pip</h3><p>Our leafy guide, always by your side.</p></div><div class="lp-cm rv" style="--d:1"><div class="im" id="lpcfox">${buddySVG('fox', 380, 'hello')}</div><h3>Fox</h3><p>A cosy little fox who loves a good story.</p></div><div class="lp-cm rv" style="--d:2"><div class="im" id="lpccld">${buddySVG('cloud', 380, 'hello')}</div><h3>Cloud</h3><p>A sleepy cloud bunny who is great at calm breaks.</p></div></div></div></section>
+    <div class="lp-crew"><div class="lp-cm rv"><div class="im" id="lpcpip"><img src="assets/pip/pip-idle.webp" width="440" height="440" alt="" loading="lazy" draggable="false"></div><h3>Pip</h3><p>Our leafy guide, always by your side.</p></div><div class="lp-cm rv" style="--d:1"><div class="im" id="lpcfox"><img src="assets/pip/fox-idle.webp" width="440" height="440" alt="" loading="lazy" draggable="false"></div><h3>Fox</h3><p>A cosy little fox who loves a good story.</p></div><div class="lp-cm rv" style="--d:2"><div class="im" id="lpccld"><img src="assets/pip/cloud-idle.webp" width="440" height="440" alt="" loading="lazy" draggable="false"></div><h3>Cloud</h3><p>A sleepy cloud bunny who is great at calm breaks.</p></div></div></div></section>
    <section class="lp-sec" style="padding-top:0"><div class="lp-w"><div class="lp-two"><div><div class="lp-k">For grown-ups</div><h2 class="lp-h2 rv">One calm view for everyone who cares.</h2></div><div class="stack" style="gap:22px"><p class="lp-p rv">The Care Circle turns daily play into clear goals that parents, teachers and therapists can all see. No tests. No scores. Just progress.</p><div class="row rv"><button class="btn pri lg mag" data-go="home">How it works ${ic('arrow', 18)}</button><button class="btn lg mag" data-go="pricing">Plans</button></div></div></div></div></section>
    <section class="lp-sec" style="padding-top:0"><div class="lp-w"><div class="lp-end rv" id="lpend"><svg class="le-rb" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="26"><path d="M50 400a350 350 0 0 1 700 0" stroke="#ff9f8f"/><path d="M84 400a316 316 0 0 1 632 0" stroke="#ffd36b"/><path d="M118 400a282 282 0 0 1 564 0" stroke="#9fe3b2"/><path d="M152 400a248 248 0 0 1 496 0" stroke="#9ccdf2"/><path d="M186 400a214 214 0 0 1 428 0" stroke="#c9b6f2"/></g></svg><svg class="le-sp" viewBox="0 0 100 100" aria-hidden="true">${[
      [10, 20, 1],
@@ -524,16 +523,12 @@ function pageWelcome() {
     pp = $('#lppip');
   /* the 4 small Pip/Fox/Cloud figures in the closing banner (lpe1-4) are purely decorative - giving each its own cursor-tracking animation loop just for a background flourish was a big chunk of the page's idle CPU cost, so they stay as still illustrations */
   const offs = [
-    pipLive(pp),
-    mountPipStatic($('#lpcpip')),
-    pipLive($('#lpcfox'), { size: 0.6 }),
-    pipLive($('#lpccld'), { size: 0.6 }),
     lpParallax(hero),
     lpCursor(),
     lpMag($('.lp')),
     lpStory($('.lp')),
     lpTilt($('#lpisl')),
-    lpTypewriter(bub, tr('Hi, I am Pip! Move your pointer and watch me. Tap me to say hello.')),
+    lpTypewriter(bub, tr('Hi, I am Pip! Tap me to say hello.')),
     scrollVelocity($('#lpsv'), {
       texts: [
         LP_MQ.slice(0, 4)
@@ -556,11 +551,18 @@ function pageWelcome() {
       gap: 0,
     }),
   ];
-  pp.addEventListener('pip-hop', () => {
+  /* a tap: Pip jumps for joy, then stands still again */
+  const me = pp.children[1];
+  let glad = 0;
+  pp.onclick = () => {
+    clearTimeout(glad);
+    if (!REDUCED) me.src = 'assets/pip/pip-cheer.webp';
+    glad = setTimeout(() => (me.src = 'assets/pip/pip-idle.webp'), 1500);
     yay.classList.remove('on');
     void yay.offsetWidth;
     yay.classList.add('on');
-  });
+  };
+  offs.push(() => clearTimeout(glad));
   countUp($('.lp'));
   const end = $('#lpend');
   if (end) {

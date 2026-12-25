@@ -27,7 +27,7 @@ addWords({
   Off: ['Mati', '关'],
   'Notices when a break would help': ['Perasan apabila rehat akan membantu', '发现孩子需要休息时会提醒'],
   'Add, change or remove a child': ['Tambah, tukar atau buang anak', '添加、更改或移除孩子'],
-  'Credits and what Pip remembers': ['Kredit dan apa yang Pip ingat', '点数，以及Pip记住的事'],
+  'Where they come from and what he remembers': ['Dari mana datangnya dan apa yang diingatnya', '答案的来源和它记住的事'],
   'Keep lessons on this device': ['Simpan pelajaran pada peranti ini', '把课程存在这台设备上'],
   /* language and look */
   Language: ['Bahasa', '语言'],
@@ -122,9 +122,9 @@ addWords({
   Plan: ['Pelan', '方案'],
   'See plans': ['Lihat pelan', '查看方案'],
   'Hall of Fame': ['Dewan Kemasyhuran', '荣誉榜'],
-  'Other children see a nickname, stars and streak. Off unless you turn it on.': [
-    'Kanak-kanak lain melihat nama samaran, bintang dan rentetan hari. Mati melainkan anda menghidupkannya.',
-    '其他孩子会看到昵称、星星和连续天数。默认关闭。',
+  'Other children see the first name and the stars. Off unless you turn it on.': [
+    'Kanak-kanak lain melihat nama pertama dan bintang. Ditutup melainkan anda membukanya.',
+    '其他孩子看得到名字和星星。默认关闭，由您开启。',
   ],
   Privacy: ['Privasi', '隐私'],
   'What we keep, and why.': ['Apa yang kami simpan dan sebabnya.', '我们保存什么，以及原因。'],

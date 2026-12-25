@@ -211,35 +211,32 @@
   justify-content: center;
   margin-top: 6px;
 }
+/* Fox, Pip and Cloud on the hill */
 .lp-pip {
+  --h: min(clamp(150px, 23vh, 270px), calc(38vw / var(--z, 1)));
   position: absolute;
   z-index: 2;
   left: 50%;
-  bottom: clamp(90px, 17vh, 170px);
-  height: clamp(210px, 36vh, 400px);
-  aspect-ratio: 320/392;
+  bottom: clamp(74px, 12.5vh, 140px);
+  display: grid;
+  grid-template-columns: calc(var(--h) * 0.62) calc(var(--h) * 0.72) calc(var(--h) * 0.62);
+  align-items: end;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
   translate: -50% 0;
   cursor: pointer;
   touch-action: manipulation;
-  animation: lpBob 5440ms ease-in-out infinite;
 }
-@keyframes lpBob {
-  0%,
-  100% {
-    translate: -50% 0;
-  }
-  50% {
-    translate: -50% -14px;
-  }
+.lp-pip img {
+  width: calc(var(--h) * 0.86);
+  height: auto;
+  max-width: none;
 }
-#lppip .pp-ch {
-  opacity: 0.85 !important;
-}
-.lp-pip svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  display: block;
+.lp-pip img:nth-child(2) {
+  z-index: 1;
+  width: var(--h);
 }
 .lp-front {
   position: absolute;
@@ -255,16 +252,19 @@
 .lp-bub {
   position: absolute;
   z-index: 4;
-  left: calc(50% + clamp(90px, calc(15vw / var(--z, 1)), 230px));
-  bottom: clamp(190px, 30vh, 330px);
-  max-width: min(300px, calc(38vw / var(--z, 1)));
+  left: calc(50% + clamp(190px, 27vh, 300px));
+  bottom: clamp(190px, 27vh, 300px);
+  max-width: 250px;
   background: #fff;
   color: #18301f;
   border-radius: 22px 22px 22px 6px;
   padding: 14px 18px;
-  font: 600 clamp(0.95rem, calc(1.5vw / var(--z, 1)), 1.12rem)/1.4 var(--f-b);
-  box-shadow: 0 18px 40px -16px rgba(10, 30, 20, 0.45);
-  min-height: 3.2em;
+  font: 600 1.05rem/1.4 var(--f-b);
+}
+@media (max-width: 980px) {
+  .lp-bub {
+    display: none;
+  }
 }
 .lp-bub::after {
   content: '';
@@ -510,5 +510,15 @@
 @media (max-width: 1180px) {
   .islhint {
     display: none !important;
+  }
+}
+/* a phone on its side: the words and the buttons come first */
+@media (max-height: 480px) and (orientation: landscape) {
+  .lp-hero .lp-copy {
+    justify-content: flex-start;
+    padding-top: 84px;
+  }
+  .lp-hero .lp-pip {
+    bottom: 24px;
   }
 }

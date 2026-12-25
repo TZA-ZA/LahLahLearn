@@ -21,7 +21,7 @@ import { curArg, fromIsl, setCurArg, setFromIsl } from '../pip/config.js';
 import { PLAN_N } from '../pip/credits.js';
 import { helperChip, stopHelpers } from '../../features/watch/bridge';
 import { musSync } from '../sound/music.js';
-import { studyUI } from '../together/leaderboard.js';
+import { studyUI } from '../pip/focus.js';
 import { JR_ON, jrKeep, set_JR_ON } from '../world/journey-bridge.js';
 
 const PUBLIC = [
@@ -171,7 +171,7 @@ export function chrome() {
   $('#dock').innerHTML = DOCK.filter(d => d[0] !== (kid ? 'care' : 'room-calm'))
     .map(
       ([k, l, i]) =>
-        `<button class="dk ${k}${place === k ? ' on' : ''}" data-go="${k}"${place === k ? ' aria-current="page"' : ''}><i>${ic(i, 24)}</i><span>${tr(l)}</span></button>`,
+        `<button class="dk ${k}${place === k ? ' on' : ''}" data-go="${k}"${place === k ? ' aria-current="page"' : ''}><i>${ic(i, 24)}</i><span data-notr>${tr(l)}</span></button>`,
     )
     .join('');
   document.documentElement.classList.toggle('busy', !!session && busy(cur, curArg));

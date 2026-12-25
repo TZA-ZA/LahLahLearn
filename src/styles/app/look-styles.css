@@ -543,11 +543,6 @@ html[data-style='lagoon'][data-theme='dark'] #bgfx::before {
   width: 22px;
   height: 46px;
 }
-
-details.vxadv > summary {
-  cursor: pointer;
-  padding: 6px 0;
-}
 [data-vf] {
   padding: 11px 14px !important;
   font-size: 1rem !important;

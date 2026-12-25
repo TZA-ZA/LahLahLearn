@@ -1,5 +1,5 @@
 /* Finding the right page in Pip's books. */
-import { type L, meant, pieces, plain, weightOf } from './text';
+import { type L, meant, pieces, plain, stem, weightOf } from './text';
 
 export interface Page {
   id: string;
@@ -45,14 +45,25 @@ export interface Found {
   page: Page;
   /** 0 to 1 */
   sure: number;
+  /** the question in the book that was closest */
+  phrase: string;
 }
 
 export class Library {
   private phrases: [Phrase[], Phrase[], Phrase[]] = [[], [], []];
   private worth: [Map<string, number>, Map<string, number>, Map<string, number>] = [new Map(), new Map(), new Map()];
   readonly byId = new Map<string, Page>();
+  /** words that are spelled right, even when no question has them: "shark" must not turn into "share" */
+  private right = new Set<string>();
 
-  constructor(readonly pages: Page[]) {
+  constructor(
+    readonly pages: Page[],
+    names: Iterable<string> = [],
+  ) {
+    for (const n of names) for (const w of plain(n).split(' ')) this.right.add(stem(w));
+    for (const p of pages)
+      for (const l of [0, 1] as const)
+        for (const t of [p.say[l], p.next[l], p.more[l]]) for (const w of plain(t).split(' ')) this.right.add(stem(w));
     for (const p of pages) {
       if (this.byId.has(p.id)) throw new Error('two pages are called ' + p.id);
       this.byId.set(p.id, p);
@@ -71,7 +82,7 @@ export class Library {
         }
       // a word that many pages use says less about which page is meant
       const n = pages.length;
-      for (const [b, s] of seen) this.worth[l].set(b, weightOf(b) * (0.45 + Math.log(1 + n / s.size) / Math.log(1 + n)));
+      for (const [b, s] of seen) this.worth[l].set(b, weightOf(b) * (0.2 + (1.3 * Math.log(1 + n / s.size)) / Math.log(1 + n)));
       for (const f of this.phrases[l]) {
         for (const b of f.bits.keys()) f.bits.set(b, this.worth[l].get(b)!);
         f.sum = [...f.bits.values()].reduce((a, b) => a + b, 0) || 1;
@@ -84,20 +95,30 @@ export class Library {
       s = plain(text),
       ask = new Map<string, number>();
     for (const w of new Set(pieces(text, l))) {
-      const k = known.has(w) ? w : l === 2 ? null : meant(w, known.keys());
+      const k = known.has(w) ? w : l === 2 || this.right.has(w) ? null : meant(w, known.keys());
       if (k) ask.set(k, Math.max(ask.get(k) ?? 0, known.get(k)! * (k === w ? 1 : 0.85)));
       // a word that is in no book makes every page a little less likely
-      else ask.set('?' + w, weightOf(w) * 0.8);
+      else ask.set('-' + w, weightOf(w) * 0.8);
     }
     const all = [...ask.values()].reduce((a, b) => a + b, 0) || 1,
+      // the word that says what the question is about
+      main = Math.max(...ask.values()),
+      key = [...ask].find(([b, v]) => v === main && !b.startsWith('-'))?.[0],
       best = new Map<string, Found>();
     for (const f of this.phrases[l]) {
-      let both = 0;
-      for (const [b, v] of f.bits) if (ask.has(b)) both += Math.min(v, ask.get(b)!);
+      let both = 0,
+        most = 0;
+      for (const [b, v] of f.bits)
+        if (ask.has(b)) {
+          both += Math.min(v, ask.get(b)!);
+          most = Math.max(most, v);
+        }
       if (!both) continue;
-      const sure = f.text === s ? 1 : 0.62 * (both / f.sum) + 0.38 * (both / all),
+      // when only small words are the same ("why does it get..."), it is another question
+      const part = most < 0.45 && main > 0.6 ? 0.5 : key && !f.bits.has(key) ? 0.78 : 1,
+        sure = f.text === s ? 1 : Math.min(0.98, 0.6 * (both / f.sum) + 0.4 * (both / all)) * part,
         old = best.get(f.page.id);
-      if (!old || old.sure < sure) best.set(f.page.id, { page: f.page, sure });
+      if (!old || old.sure < sure) best.set(f.page.id, { page: f.page, sure, phrase: f.text });
     }
     return [...best.values()].sort((a, b) => b.sure - a.sure).slice(0, many);
   }

@@ -11,7 +11,7 @@ import { G, P, session } from '../core/state.js';
 import { STREAK_SEC, streakCheck } from '../family/stars.js';
 import { tr } from '../i18n/translate.js';
 import { curArg } from '../pip/config.js';
-import { studyUI } from '../together/leaderboard.js';
+import { studyUI } from '../pip/focus.js';
 import { stopSay } from '../voice/playback.js';
 import { say, setSayCalm } from '../voice/say.js';
 

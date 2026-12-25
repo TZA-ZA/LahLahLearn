@@ -611,45 +611,6 @@ img {
   height: 100%;
   background: linear-gradient(90deg, #7bd389, #ffd23f);
 }
-.tpb {
-  white-space: pre-line;
-}
-.tp-ch {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 10px;
-}
-.tp-cb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  padding: 9px 12px;
-  border-radius: 14px;
-  border: 2px solid var(--brand, #2f8f5f);
-  background: #fff;
-  color: var(--ink, #17382a);
-  font: 700 0.95rem/1.25 inherit;
-  cursor: pointer;
-}
-.tp-cb b {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--brand, #2f8f5f);
-  color: #fff;
-  flex: none;
-}
-.tp-cb:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-.tp-cb:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
 
 /* safety watch, kept simple: one switch, a short list of people, save */
 .sx {
@@ -1102,15 +1063,4 @@ img {
 .ck-st {
   font-size: 1.15rem;
   line-height: 1;
-}
-.tp-cost {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.75rem;
-  opacity: 0.65;
-  font-weight: 600;
-}
-.tp-cost.off {
-  opacity: 0.55;
-  font-weight: 500;
 }

@@ -8,7 +8,6 @@ import { ic } from '../core/icons.js';
 import { P } from '../core/state.js';
 import { ageLabel, kidAdd, kidBud, kidRemove, kidSwitch, kidsSync } from '../family/children.js';
 import { namesBind, namesHTML } from '../grow/story-names.js';
-import { aiSetBind, aiSetHTML } from '../pip/model-settings.js';
 
 export let CONFIRM = '';
 
@@ -32,12 +31,6 @@ export function safetyPanel(box, redraw) {
   again = redraw;
   box.innerHTML = safetyHTML();
   alertSetBind(box, redraw);
-}
-
-export function pipPanel(box, redraw) {
-  again = redraw;
-  box.innerHTML = aiSetHTML();
-  aiSetBind(box, redraw);
 }
 
 export function namesPanel(box) {

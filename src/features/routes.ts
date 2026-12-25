@@ -22,6 +22,10 @@ export function addRoutes(): void {
   pages.plan = lazyPage(() => import('./lesson/PlanPage'));
   pages.practice = lazyPage(() => import('./lesson/PracticePage'));
 
+  pages.study = lazyPage(() => import('./pip/PipPage'));
+  pages.together = lazyPage(() => import('./fame/FamePage'));
+  titles.together = 'Hall of Fame - LahLahLearn';
+
   pages.profile = lazyPage(() => import('./settings/SettingsPage'));
   pages.helpers = () => go('profile-helpers');
 

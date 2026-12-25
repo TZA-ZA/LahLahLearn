@@ -1,5 +1,4 @@
 import { cur } from '../core/routes.js';
-import { PIPCHAT } from '../pip/chat.js';
 import { curArg, pipTalk, setPipTalk } from '../pip/config.js';
 import { speakable } from './device.js';
 import { say } from './say.js';
@@ -30,10 +29,7 @@ export let sayQ = null;
 /* stories are read slower and softer than everyday talk */
 const storyVoice = () => {
   try {
-    return (
-      (cur === 'learn' && /^(story|make-story|grow-emo|read|world)/.test(curArg || '')) ||
-      (typeof PIPCHAT !== 'undefined' && PIPCHAT.task === 'story')
-    );
+    return cur === 'learn' && /^(story|make-story|grow-emo|read|world)/.test(curArg || '');
   } catch (e) {
     return false;
   }
@@ -44,7 +40,7 @@ export const sayVol = () => (storyVoice() ? 0.55 : pipTalk ? 0.6 : 0.85);
 
 export const sayPace = () => (storyVoice() ? 0.8 : 1);
 
-function sayChain(parts) {
+function sayChain(parts, done) {
   sayQ = { parts, i: 0 };
   const step = () => {
     if (!sayQ || sayQ.parts !== parts) return;
@@ -52,6 +48,7 @@ function sayChain(parts) {
       sayQ = null;
       sayMood = null;
       setPipTalk(0);
+      if (done) done();
       return;
     }
     const t = parts[sayQ.i++];
@@ -62,6 +59,7 @@ function sayChain(parts) {
       sayQ = null;
       sayMood = null;
       setPipTalk(0);
+      if (done) done();
     }
   };
   step();
@@ -76,12 +74,16 @@ export function sayEnded() {
   if (f) f();
 }
 
-export function pipSay(text) {
+/* `done` is called after the last word, also on a device that cannot speak */
+export function pipSay(text, done) {
   const t = speakable(String(text || ''));
-  if (!t) return;
+  if (!t) {
+    if (done) done();
+    return;
+  }
   setPipTalk(1);
-  const parts = t.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g) || [t];
-  sayChain(parts.map(x => x.trim()).filter(Boolean));
+  const parts = t.match(/[^.!?。！？]+[.!?。！？]+["'”]?|[^.!?。！？]+$/g) || [t];
+  sayChain(parts.map(x => x.trim()).filter(Boolean), done);
 }
 
 export function setSayMood(value) {

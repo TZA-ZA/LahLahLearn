@@ -45,7 +45,10 @@ export function lbPush() {
         return;
       }
       await ref.set({
-        name: P.name,
+        /* never more than a first name */
+        name: String(P.name || '')
+          .trim()
+          .split(/\s+/)[0],
         streak: G.streak,
         last: G.last,
         best: G.best,

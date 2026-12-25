@@ -74,6 +74,8 @@ const ENGLISH = new Set(
     ' ',
   ),
 );
+/** small everyday words that must not be read as a misspelled animal: "from" is no frog */
+export const everyday = (w: string): boolean => ENGLISH.has(w) || MALAY.has(w) || QUIET.has(w) || ASK.has(w);
 /** Which language is this? When it could be any, the app's own language. */
 export function langOf(text: string, app: L): L {
   if (/\p{Script=Han}/u.test(text)) return 2;
@@ -88,7 +90,7 @@ export function langOf(text: string, app: L): L {
 
 /** words that say little by themselves */
 const QUIET = new Set(
-  'a an the is are am was were be been do does did can could will would should has have had of to in on at for with and or so it its this that these those there they them their we our you your i my me he she his her please pip tell say know want about some any very really just up out as by from if then than when into over under more much not no go get got let us one thing things yang ini itu dan dengan untuk di ke dari pada ialah adalah ada saya awak kamu aku kami kita dia mereka tolong boleh nak mahu tidak tak lah kah pun juga sangat lagi jadi buat ya sahaja saja oleh atau kalau bila dalam cakap tahu tentang cerita beritahu'.split(
+  'a an the is are am was were be been do does did can could will would should has have had of to in on at for with and or so it its this that these those there they them their we our you your i my me he she his her please pip tell say know want about some any very really just up out as by from if then than when into over under more much not no go get got give let us one thing things yang ini itu dan dengan untuk di ke dari pada ialah adalah ada saya awak kamu aku kami kita dia mereka tolong boleh nak mahu tidak tak lah kah pun juga sangat lagi jadi buat ya sahaja saja oleh atau kalau bila dalam cakap tahu tentang cerita beritahu'.split(
     ' ',
   ),
 );
@@ -114,31 +116,65 @@ export function stem(w: string): string {
 const ODD: Record<string, string> = {
   teeth: 'tooth', feet: 'foot', mice: 'mouse', geese: 'goose', children: 'child', people: 'person', leaves: 'leaf', wolves: 'wolf', knives: 'knife', fell: 'fall', fallen: 'fall', flew: 'fly',
   flies: 'fly', flying: 'fly', died: 'die', dying: 'die', dead: 'die', dies: 'die', made: 'make', making: 'make', grew: 'grow', slept: 'sleep', ate: 'eat', eating: 'eat', broke: 'break', broken: 'break', hurts: 'hurt', shy: 'shy',
-  poop: 'poo', pooping: 'poo', pee: 'wee', peeing: 'wee', mom: 'mum', mommy: 'mum', mummy: 'mum', daddy: 'dad', bunny: 'rabbit', kitty: 'cat', kitten: 'kitten', puppy: 'puppy', doggy: 'dog', tummies: 'tummy', stomach: 'tummy', belly: 'tummy',
+  breath: 'breathe', breathing: 'breathe', poop: 'poo', pooping: 'poo', pee: 'wee', peeing: 'wee', mom: 'mum', mommy: 'mum', mummy: 'mum', daddy: 'dad', bunny: 'rabbit', kitty: 'cat', kitten: 'kitten', puppy: 'puppy', doggy: 'dog', tummies: 'tummy', stomach: 'tummy', belly: 'tummy',
   plane: 'aeroplane', planes: 'aeroplane', airplane: 'aeroplane', airplanes: 'aeroplane', dinos: 'dinosaur', dino: 'dinosaur', trex: 'dinosaur', tv: 'television', ladybug: 'ladybird', bugs: 'insect', bug: 'insect', scary: 'scared', afraid: 'scared', frightened: 'scared', mad: 'angry', cross: 'angry', furious: 'angry',
   tahi: 'poo', kencing: 'wee', kapal: 'kapal', binatang: 'haiwan', mentari: 'matahari', bisikel: 'basikal',
 }; // prettier-ignore
 
-/** pieces of a sentence that can be compared. Chinese has no spaces, so there it is every two signs that stand together */
+/* Chinese has no spaces. Question words and small words are taken out first; what is left is compared two signs at a time */
+const ZH_ASK: [RegExp, string][] = [
+  [/为什么|为何|怎么会|干嘛|干吗/g, ' ?why '],
+  [/怎么样|怎么|怎样|如何/g, ' ?how '],
+  [/是什么|什么|啥/g, ' ?what '],
+  [/在哪里|在哪儿|在哪|哪里|哪儿/g, ' ?where '],
+  [/多少|几(?=[个只条颗岁天位种座次块])/g, ' ?many '],
+  [/谁/g, ' ?who '],
+  [/我们|咱们|你们|他们|她们|它们|人们|大家/g, ' '],
+  [
+    /可以|能不能|会不会|是不是|有没有|告诉我|告诉|知道|觉得|一个|这个|那个|这些|那些|一下|一点|时候|因为|所以|但是|可是|非常|真的|特别/g,
+    ' ',
+  ],
+  [
+    /会(?![议合])|能(?![量够])|太(?![阳空极])|好(?![朋看吃玩处听])|有(?![趣名])|要(?![求])|是|的|了|吗|呢|啊|呀|吧|嘛|哦|很|都(?!市)|也|还|就|在|把|被|和|跟|与|请|这|那|她|他|它/g,
+    ' ',
+  ],
+];
+/** pieces of a sentence that can be compared */
 export function pieces(text: string, l: L): string[] {
-  const s = plain(text);
+  let s = plain(text);
   if (l === 2 || /\p{Script=Han}/u.test(s)) {
     const out: string[] = [];
-    for (const run of s.match(/\p{Script=Han}+|[a-z0-9]+/gu) ?? []) {
-      if (!/\p{Script=Han}/u.test(run)) out.push(stem(run));
-      else if (run.length === 1) out.push(run);
-      else for (let i = 0; i < run.length - 1; i++) out.push(run.slice(i, i + 2));
+    for (const [a, b] of ZH_ASK) s = s.replace(a, b);
+    // "I" and "you" say who it is about, and little more
+    s = s.replace(/[我你]/g, ' $& ');
+    for (const run of s.match(/\?[a-z]+|\p{Script=Han}+|[a-z0-9]+/gu) ?? []) {
+      if (!/\p{Script=Han}/u.test(run)) out.push(run.startsWith('?') ? run : stem(run));
+      else {
+        // the single signs count a little too: 船 and 轮船 are both about a ship
+        for (const c of run) out.push('·' + c);
+        if (run.length === 1) out.push(run);
+        else for (let i = 0; i < run.length - 1; i++) out.push(run.slice(i, i + 2));
+      }
     }
     return out;
   }
   return s.split(' ').filter(Boolean).map(stem);
 }
-export const weightOf = (piece: string): number => (ZH_QUIET.has(piece) ? 0.12 : QUIET.has(piece) ? 0.1 : ASK.has(piece) ? 0.3 : 1);
-const ZH_QUIET = new Set(
-  '什么 为什 么是 是什 么会 我们 你们 他们 可以 怎么 么样 一个 这个 那个 是不 不是 的吗 会不 知道 告诉 诉我 我想 有什 么的 我的 你的'.split(
-    ' ',
-  ),
-);
+const ZH_QUIET = new Set('我 你 说 去 来 想 不 没 做 人 用 到 从 对 给 让 叫 看 上 下 大 小 多'.split(' '));
+export const weightOf = (piece: string): number =>
+  piece.startsWith('·')
+    ? ZH_QUIET.has(piece[1]!)
+      ? 0.06
+      : 0.25
+    : piece.startsWith('?') || ASK.has(piece)
+      ? 0.3
+      : piece === '我' || piece === '你'
+        ? 0.12
+        : ZH_QUIET.has(piece)
+          ? 0.35
+          : QUIET.has(piece)
+            ? 0.1
+            : 1;
 
 /** letters that have to change to get from one word to the other; stops counting above 2 */
 export function apart(a: string, b: string): number {

@@ -2,10 +2,6 @@
 .lp-copy {
   top: clamp(96px, 16vh, 170px);
 }
-.lp-pip {
-  height: clamp(190px, 31vh, 360px);
-  bottom: clamp(80px, 14vh, 150px);
-}
 .lp-stat {
   grid-template-columns: repeat(4, 1fr);
 }

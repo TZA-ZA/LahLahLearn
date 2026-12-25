@@ -370,15 +370,6 @@ body.calming .guidepop {
   height: auto;
   display: block;
 }
-.tpb.hl {
-  animation: tpHl 1920ms ease 2;
-  box-shadow: 0 0 0 3px var(--sun);
-}
-@keyframes tpHl {
-  50% {
-    transform: scale(1.03);
-  }
-}
 .brkov {
   position: fixed;
   inset: 0;
