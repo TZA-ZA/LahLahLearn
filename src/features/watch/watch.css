@@ -52,23 +52,23 @@
   gap: 8px;
   padding: clamp(18px, calc(2.4 * var(--vw)), 28px);
 }
-.wa-say h3 {
+.wa-say .h3 {
   font: 700 clamp(1.55rem, calc(2.9 * var(--vw)), 2.1rem) / 1.1 var(--f-d);
   text-wrap: balance;
 }
 .wa-say > p {
   color: var(--muted);
 }
-.wa-say[data-tone='good'] h3 {
+.wa-say[data-tone='good'] .h3 {
   color: var(--brand);
 }
-.wa-say[data-tone='warn'] h3 {
+.wa-say[data-tone='warn'] .h3 {
   color: #9a6b00;
 }
-html[data-theme='dark'] .wa-say[data-tone='warn'] h3 {
+html[data-theme='dark'] .wa-say[data-tone='warn'] .h3 {
   color: #f3c64a;
 }
-.wa-say[data-tone='bad'] h3 {
+.wa-say[data-tone='bad'] .h3 {
   color: var(--coral);
 }
 .wa-say .btn {

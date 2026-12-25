@@ -404,7 +404,7 @@ img {
   background: var(--surf);
   border: 1.5px solid var(--line);
 }
-.sx-top h3 {
+.sx-top .h3 {
   margin: 0 0 2px;
   font-size: 1.2rem;
 }
@@ -425,7 +425,7 @@ img {
 }
 .sx-top.on .sx-ic {
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 .sx-sw .sf-tg {
   width: 56px;
@@ -472,7 +472,7 @@ img {
   background: var(--surf);
   border: 1.5px solid var(--line);
 }
-.sx-box h4 {
+.sx-box .h4 {
   margin: 0 0 12px;
   font-size: 1.05rem;
 }
@@ -636,7 +636,7 @@ img {
 }
 .sx-facts li.ok .sx-fi {
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 .sx-facts li.todo {
   color: var(--muted);
@@ -657,6 +657,7 @@ img {
   position: relative;
 }
 .sx-steps li > b {
+  flex: none;
   width: 30px;
   height: 30px;
   border-radius: 50%;

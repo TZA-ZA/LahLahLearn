@@ -337,7 +337,7 @@ html[data-theme='dark'] .nf-c {
   border-radius: 10px;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--on-brand);
   background: var(--brand);
 }
 .nf-c[data-k='out'] .nf-i {

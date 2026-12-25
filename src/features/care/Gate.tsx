@@ -126,7 +126,7 @@ export function EnterPin({ accounts, mail, onOpen, onChange }: Enter) {
   return (
     <Full className="gt" label={t('For grown-ups')}>
       <Top />
-      <main>
+      <section>
         <h1>{t('For grown-ups')}</h1>
         <p>{t('Please enter your PIN.')}</p>
         {accounts.length > 1 && (
@@ -156,7 +156,7 @@ export function EnterPin({ accounts, mail, onOpen, onChange }: Enter) {
         <button className="btn ghost sm" onClick={() => setLost(true)}>
           {t('I forgot my PIN')}
         </button>
-      </main>
+      </section>
     </Full>
   );
 }
@@ -312,7 +312,7 @@ function NewPin({
       ) : (
         <Top />
       )}
-      <main>
+      <section>
         <h1>{one ? t('The same PIN again') : title}</h1>
         <p>{one ? t('So we know there is no mistake.') : (line ?? t('Four numbers that your child does not know.'))}</p>
         <Pad pin={pin} onPin={type} off={busy}>
@@ -320,7 +320,7 @@ function NewPin({
             {note}
           </p>
         </Pad>
-      </main>
+      </section>
     </Full>
   );
 }
@@ -358,7 +358,7 @@ export function SetPin({ cloud, name: known, onDone, onOpen, onSkip }: SetUp) {
   if (step === 'code')
     return (
       <Full className="gt" label={t('Your recovery code')}>
-        <main>
+        <section>
           <h1>{t('Your recovery code')}</h1>
           <p>{t('Write it down. You need it when you forget your PIN. It is shown only once.')}</p>
           <output className="gt-code">{code}</output>
@@ -378,7 +378,7 @@ export function SetPin({ cloud, name: known, onDone, onOpen, onSkip }: SetUp) {
               {t('I wrote it down')}
             </button>
           </div>
-        </main>
+        </section>
       </Full>
     );
   return (

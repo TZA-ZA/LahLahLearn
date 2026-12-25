@@ -21,7 +21,7 @@
 }
 .btn.go {
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 .btn.sun {
   background: var(--sun);

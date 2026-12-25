@@ -14,7 +14,7 @@ export function settingsHTML() {
       [45, '45 min'],
       [60, '60 min'],
     ];
-  return `<section class="gr-sec"><div class="gr-sh"><div><h3>Daily learning time</h3><p class="muted small">Learning time starts again from zero every morning. When the limit is reached, ${esc(P.name)} sees a kind "see you tomorrow" screen.</p></div></div>
+  return `<section class="gr-sec"><div class="gr-sh"><div><h2 class="h3">Daily learning time</h2><p class="muted small">Learning time starts again from zero every morning. When the limit is reached, ${esc(P.name)} sees a kind "see you tomorrow" screen.</p></div></div>
    <div class="cg-who" id="lmt">${opts.map(([v, l]) => `<button class="cg-a ${v === lim ? 'on' : ''}" data-v="${v}"><b>${l}</b></button>`).join('')}</div>
    <div class="row" style="gap:10px"><span class="chip">Today: ${minsToday()} min used</span><button class="btn sm" id="lmb">Add 10 minutes today</button><span class="muted small" id="lmm" aria-live="polite"></span></div></section>
   ${breakSetHTML()}`;

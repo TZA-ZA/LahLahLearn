@@ -665,7 +665,7 @@
   display: grid;
   gap: 26px;
 }
-.pi-set h3 {
+.pi-set :is(h3, .h3) {
   margin: 0 0 8px;
 }
 .pi-set p {

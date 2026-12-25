@@ -37,11 +37,11 @@ export function themeSync() {
 export const themeHooks = [];
 
 export const STYLES = [
-  ['sunmoon', 'Sun & Moon', 'Sun, moon and rainbow', ['#2f8a5b', '#a9d9f3', '#ffe27a', '#1b2358']],
+  ['sunmoon', 'Sun & Moon', 'Sun, moon and rainbow', ['#26784e', '#a9d9f3', '#ffe27a', '#1b2358']],
   ['classic', 'Classic', 'Simple and calm', ['#3f7a58', '#f6f8f1', '#ffd884', '#ec8068']],
-  ['meadow', 'Meadow', 'Sky, hills and clouds', ['#2f8a5b', '#8ecbf0', '#ffd45e', '#92d27c']],
-  ['candy', 'Candy Cloud', 'Pink, peach and sparkles', ['#c0407c', '#ffbfdc', '#ffd36b', '#a8e6b6']],
-  ['lagoon', 'Lagoon', 'Aqua, sand and bubbles', ['#0f7f96', '#72d2ea', '#ffd37a', '#f5e4b2']],
+  ['meadow', 'Meadow', 'Sky, hills and clouds', ['#26784e', '#8ecbf0', '#ffd45e', '#92d27c']],
+  ['candy', 'Candy Cloud', 'Pink, peach and sparkles', ['#b53873', '#ffbfdc', '#ffd36b', '#a8e6b6']],
+  ['lagoon', 'Lagoon', 'Aqua, sand and bubbles', ['#0c7085', '#72d2ea', '#ffd37a', '#f5e4b2']],
 ];
 
 export const styleKey = () => {

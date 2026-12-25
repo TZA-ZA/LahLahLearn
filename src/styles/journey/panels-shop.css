@@ -202,7 +202,7 @@
 }
 .tabs button.on {
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 #panel .tabs {
   padding: 8px 0;

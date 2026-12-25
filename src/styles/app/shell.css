@@ -18,7 +18,7 @@
   display: flex;
 }
 .dk {
-  --room: #1c8f54;
+  --room: #19834c;
   min-width: 92px;
   min-height: 60px;
   display: grid;
@@ -82,6 +82,13 @@ html[data-theme='dark'] .dk:not(.on) i {
     min-width: 0;
     padding: 4px 1px;
     font-size: 0.92rem;
+  }
+}
+/* the smallest phones: a long word gets more room than a short one */
+@media (max-width: 359px) {
+  .dk {
+    flex: 1 1 auto;
+    font-size: 0.86rem;
   }
 }
 /* a phone held sideways: the bar is one low line, the word beside its picture */

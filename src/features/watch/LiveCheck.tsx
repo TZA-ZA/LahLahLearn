@@ -211,7 +211,9 @@ export function LiveCheck() {
           )}
         </div>
         <div className="wa-say" data-tone={now.tone}>
-          <h3 role="status">{now.title}</h3>
+          <h2 className="h3">
+            <span role="status">{now.title}</span>
+          </h2>
           <p>{now.text}</p>
           {known && r?.tip && <p className="wa-tip">{t(TIPS[r.tip], { name })}</p>}
           {cam.problem && (
@@ -296,15 +298,17 @@ export function LiveCheck() {
 
       <section className="wa-breath" aria-label={t('Microphone helper')}>
         <div>
-          <h3 role="status">
-            {mic.state === 'off'
-              ? t('The microphone helper is off')
-              : b?.rate
-                ? t('About {n} breaths a minute', { n: Math.round(b.rate) })
-                : b?.state === 'quiet'
-                  ? t('Too quiet to hear the breathing')
-                  : t('Listening…')}
-          </h3>
+          <h2 className="h3">
+            <span role="status">
+              {mic.state === 'off'
+                ? t('The microphone helper is off')
+                : b?.rate
+                  ? t('About {n} breaths a minute', { n: Math.round(b.rate) })
+                  : b?.state === 'quiet'
+                    ? t('Too quiet to hear the breathing')
+                    : t('Listening…')}
+            </span>
+          </h2>
           <p>
             {mic.state === 'off'
               ? t('It hears how fast {name} breathes, close to the device.', { name })
@@ -339,7 +343,7 @@ export function LiveCheck() {
       </section>
 
       <div className="wa-day">
-        <h3>{t('Today')}</h3>
+        <h2 className="h3">{t('Today')}</h2>
         <dl className="wa-facts">
           <div>
             <dt>{t('Eyes on the screen while learning')}</dt>

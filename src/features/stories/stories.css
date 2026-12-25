@@ -32,7 +32,7 @@
   background: #7fc09c;
 }
 .st-dots li.on {
-  background: #1c8f54;
+  background: #19834c;
   scale: 1.35;
 }
 .st-read {
@@ -48,7 +48,7 @@
   font: 600 1rem/1.1 var(--f-d);
 }
 .st-read.on {
-  background: #1c8f54;
+  background: #19834c;
   color: #fff;
 }
 /* the book: a page on top of a few more pages */
@@ -128,7 +128,7 @@
 .st-keys .go {
   width: 82px;
   height: 82px;
-  background: #1c8f54;
+  background: #19834c;
   color: #fff;
 }
 .st-keys .go.ready {
@@ -204,8 +204,8 @@
   opacity: 0.42;
 }
 .st-opt.yes {
-  border-color: #1c8f54;
-  background: #1c8f54;
+  border-color: #19834c;
+  background: #19834c;
   color: #fff;
 }
 .st-say {

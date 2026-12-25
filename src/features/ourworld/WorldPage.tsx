@@ -33,7 +33,7 @@ function finish(id: string, right: number): void {
   save();
 }
 
-function Tile({ art, name, done, badge, onClick }: { art: Art; name: string; done?: boolean; badge?: ReactNode; onClick: () => void }) {
+function Tile({ art, name, done, n, onClick }: { art: Art; name: string; done?: boolean; n?: number; onClick: () => void }) {
   return (
     <button
       className="rm-door"
@@ -41,11 +41,10 @@ function Tile({ art, name, done, badge, onClick }: { art: Art; name: string; don
         sayIfOn(name);
         onClick();
       }}
-      aria-label={name + (done ? '. ' + t('Done') : '')}
+      aria-label={(n ? n + ' ' : '') + name + (done ? '. ' + t('Done') : '')}
     >
       <Stage art={art} still />
-      <b>{name}</b>
-      {badge}
+      {n && <Number_ n={n} />} <b>{name}</b>
       {done && (
         <span className="fx-tick">
           <Icon name="check" size={18} />
@@ -197,7 +196,7 @@ function Goals() {
       </button>
       <div className="rm-doors four">
         {GOALS.map(g => (
-          <Tile key={g.n} art={g.art} name={nameOf(g)} badge={<Number_ n={g.n} />} onClick={() => go('world-sdg-' + g.n)} />
+          <Tile key={g.n} art={g.art} name={nameOf(g)} n={g.n} onClick={() => go('world-sdg-' + g.n)} />
         ))}
       </div>
       <p className="muted small">

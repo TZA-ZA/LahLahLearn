@@ -81,7 +81,7 @@ export function careFrame(active, { title, sub, acts = '' }) {
    <div class="pc-main"><header class="pc-top"><div class="pc-id"><div><h1>${title}</h1><span class="pc-sub">${sub}</span></div></div>
     <div class="pc-acts">${acts}
      <div class="pc-bw"><button class="pc-bell" id="pcBell" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications">${ic('bell', 20)}<i class="pc-dot tn" hidden></i></button></div><button class="btn sm pc-lock" id="pcLock" aria-label="Lock Care Circle">${ic('lock', 15)}<span>Lock</span></button></div></header>
-    <div id="pcNav"></div><main class="pc-body" id="pcBody"></main></div></div>`;
+    <div id="pcNav"></div><div class="pc-body" id="pcBody"></div></div></div>`;
   $('#pcNav').replaceWith(careMenu([...PC_TABS.map(t => [...t, PC_ICON[t[0]]]), ...PC_LINKS], active, pick));
   const lock = () => {
     careLock();
@@ -140,7 +140,7 @@ export function careDraw() {
     }
     if (careTab === 'team') {
       sec.innerHTML =
-        `<section class="gr-sec"><div class="gr-sh"><div><h3><label for="pcNotes">Shared notes</label></h3><p class="muted small">Everyone in the care team sees these.</p></div></div><textarea id="pcNotes" class="in" style="min-height:110px" placeholder="For example: responds well to picture cards before lessons."></textarea></section>` +
+        `<section class="gr-sec"><div class="gr-sh"><div><h2 class="h3"><label for="pcNotes">Shared notes</label></h2><p class="muted small">Everyone in the care team sees these.</p></div></div><textarea id="pcNotes" class="in" style="min-height:110px" placeholder="For example: responds well to picture cards before lessons."></textarea></section>` +
         teamHTML(user);
       bindTeam(user);
       const n = $('#pcNotes');

@@ -1,7 +1,7 @@
 /* A lesson fills the screen with one thing: a question, something to look at, something to do. */
 .le {
   --soft: #cfe4cb;
-  --deep: #1c8f54;
+  --deep: #19834c;
   --opt: min(31vw, 180px);
   display: grid;
   grid-template: auto minmax(min-content, 1fr) / minmax(0, 1fr);
@@ -1450,7 +1450,7 @@
   opacity: 0.62;
 }
 .cl-stone.done button {
-  border-color: #1c8f54;
+  border-color: #19834c;
 }
 .cl-stone.done .fx-tick {
   right: -6px;
@@ -1481,7 +1481,7 @@
   width: 50px;
   height: 50px;
   right: -14px;
-  background: #1c8f54;
+  background: #19834c;
   color: #fff;
 }
 .cl-plan {
@@ -1511,7 +1511,7 @@
 }
 .pl-parts .fx-ic {
   margin-bottom: 6px;
-  color: #1c8f54;
+  color: #19834c;
 }
 .pl-parts b {
   display: block;

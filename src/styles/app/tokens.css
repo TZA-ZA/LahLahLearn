@@ -204,7 +204,8 @@ h1 {
 h2 {
   font-size: clamp(1.8rem, calc(4vw / var(--z, 1)), 3rem);
 }
-h3 {
+h3,
+.h3 {
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -578,7 +579,7 @@ main {
   padding: 5px 12px;
   border-radius: 999px;
   background: var(--mint);
-  color: var(--brand);
+  color: color-mix(in srgb, var(--brand) 80%, var(--ink));
   font-weight: 700;
   font-size: calc(0.82rem * var(--tx, 1));
 }
@@ -940,7 +941,7 @@ html body .foot {
   padding: 10px 16px;
   border-radius: 999px;
   background: var(--brand);
-  color: #fff !important;
+  color: var(--on-brand) !important;
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;

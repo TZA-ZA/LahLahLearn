@@ -66,7 +66,7 @@ export function CalmSettings() {
           {t('Open it')}
         </button>
       </div>
-      <h3 className="ca-last">{t('Last calm breaks')}</h3>
+      <h2 className="h3 ca-last">{t('Last calm breaks')}</h2>
       {list.length ? (
         <ul className="ca-notes">
           {list.map(n => (

@@ -125,7 +125,7 @@ h3,
   padding: 0 22px;
   border-radius: 99px;
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
   font-size: 1.2rem;
   font-weight: 700;
   white-space: nowrap;

@@ -54,7 +54,7 @@ export function openGrown(at: Place, title: string, sub: string, el: ReactElemen
   const helps = CLOUD.user && (cloudHelps() as unknown[]).length > 0;
   mountPage(
     <div className="wrap gu-plain">
-      <nav className={'gu-nav' + (CLOUD.helperOnly ? ' twice' : '')} aria-label={t('For grown-ups')}>
+      <nav className={'gu-nav' + (CLOUD.helperOnly ? ' twice' : '')} aria-label={t('Sections')}>
         {NAV.filter(n => (n.id === 'helping' ? helps : n.id !== 'chat' || CLOUD.user)).map(n => (
           <button key={n.id} aria-current={n.id === at ? 'page' : undefined} onClick={() => go(n.id)}>
             {t(n.name)}

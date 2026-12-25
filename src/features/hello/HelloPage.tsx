@@ -121,7 +121,7 @@ function Help({ on, name, line, set }: { on: boolean; name: string; line: string
 function Preview({ a, name }: { a: Answers; name: string }) {
   const s =
       (STYLES as [string, string, string, string[]][]).find(x => x[0] === a.style) ?? (STYLES as [string, string, string, string[]][])[0]!,
-    [main = '#2f8a5b', sky = '#a9d9f3', sun = '#ffe27a'] = s[3],
+    [main = '#26784e', sky = '#a9d9f3', sun = '#ffe27a'] = s[3],
     n = Math.min(a.age && a.age <= 4 ? 3 : 5, a.ways.includes('short') ? 4 : 5);
   const mode = [a.prefs.big && 'big', a.prefs.dys && 'dys', a.ways.includes('soft') && 'soft', a.prefs.calm && 'still']
     .filter(Boolean)

@@ -15,7 +15,7 @@ html[data-style='meadow']:not([data-contrast='1']) {
   --ink: #1f3328;
   --muted: #4a6656;
   --line: rgba(31, 51, 40, 0.11);
-  --brand: #2f8a5b;
+  --brand: #26784e;
   --brand2: #7fcf98;
   --on-brand: #ffffff;
   --mint: #d9f0dc;
@@ -38,7 +38,7 @@ html[data-style='sunmoon']:not([data-contrast='1']) {
   --ink: #1f3328;
   --muted: #4a6656;
   --line: rgba(31, 51, 40, 0.11);
-  --brand: #2f8a5b;
+  --brand: #26784e;
   --brand2: #7fcf98;
   --on-brand: #ffffff;
   --mint: #d9f0dc;
@@ -162,7 +162,7 @@ html[data-style='candy']:not([data-contrast='1']) {
   --ink: #3b2244;
   --muted: #765a85;
   --line: rgba(140, 70, 130, 0.24);
-  --brand: #c0407c;
+  --brand: #b53873;
   --brand2: #ff9bc2;
   --on-brand: #ffffff;
   --mint: #ffdfee;
@@ -238,7 +238,7 @@ html[data-style='lagoon']:not([data-contrast='1']) {
   --ink: #103a4a;
   --muted: #3b6677;
   --line: rgba(16, 58, 74, 0.14);
-  --brand: #0f7f96;
+  --brand: #0c7085;
   --brand2: #5ec6c8;
   --on-brand: #ffffff;
   --mint: #cdeeed;

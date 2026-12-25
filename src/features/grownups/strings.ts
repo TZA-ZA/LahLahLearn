@@ -2,6 +2,7 @@ import { addWords } from '../kit/i18n';
 
 addWords({
   'For grown-ups': ['Untuk orang dewasa', '给大人'],
+  Sections: ['Bahagian', '栏目'],
   Children: ['Anak-anak', '孩子'],
   Messages: ['Mesej', '消息'],
   School: ['Sekolah', '学校'],

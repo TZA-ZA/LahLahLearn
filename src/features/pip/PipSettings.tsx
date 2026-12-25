@@ -24,7 +24,7 @@ export function PipSettings() {
   return (
     <div className="pi-set">
       <section>
-        <h3>{t('Where his answers come from')}</h3>
+        <h2 className="h3">{t('Where his answers come from')}</h2>
         <p>
           {t(
             'Pip works out sums, spelling and animals by himself and looks the rest up in his own books, which we wrote for children. That is free, works without internet, and nothing your child writes leaves this device.',
@@ -40,7 +40,7 @@ export function PipSettings() {
       </section>
       {has && (
         <section>
-          <h3>{t('The AI helper')}</h3>
+          <h2 className="h3">{t('The AI helper')}</h2>
           <p>
             <b className="pi-num">{n(b.left)}</b> {t('credits left this month')}
           </p>
@@ -71,11 +71,11 @@ export function PipSettings() {
         </section>
       )}
       <section>
-        <h3>{t('What Pip remembers')}</h3>
+        <h2 className="h3">{t('What Pip remembers')}</h2>
         <MemoryList />
       </section>
       <section>
-        <h3>{t('Speaking to Pip')}</h3>
+        <h2 className="h3">{t('Speaking to Pip')}</h2>
         <p>
           {t(
             'When your child uses the microphone, the browser turns speech into words. Some browsers send the sound to their maker for that. We never record or keep it.',

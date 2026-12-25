@@ -71,7 +71,7 @@
 .pgl-steps li.on .pgl-n {
   background: var(--brand);
   border-color: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 .pgl-steps .pgl-ic {
   color: var(--muted);
@@ -358,7 +358,7 @@
 .gr-sh > div {
   flex: 1;
 }
-.gr-sh h3 {
+.gr-sh .h3 {
   margin: 0;
 }
 .gr-sh p {
@@ -455,7 +455,7 @@
 }
 .cg-a.on span {
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 .cg-a small {
   opacity: 0.7;
@@ -525,7 +525,7 @@
   height: 46px;
   border-radius: 14px;
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
   display: grid;
   place-items: center;
   font: 700 1.3rem var(--f-d);
@@ -551,5 +551,5 @@
 }
 .vs-s.on {
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
