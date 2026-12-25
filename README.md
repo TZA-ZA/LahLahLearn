@@ -45,7 +45,7 @@ Words sit next to the part of the app that uses them, in files called `strings.t
 
 ## Team
 
-Thant Zaw Aung, Fatima Abdullah, Chelsea Choo Minshe and Arkar, students at Sunway University.
+Thant Zaw Aung, Fatima Abdullah and Chelsea Choo Minshe, students at Sunway University.
 
 ## Made with
 

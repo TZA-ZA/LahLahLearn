@@ -62,6 +62,10 @@ body.kid #foot a:not(.ft-mail) {
 body.kid #foot {
   display: none !important;
 }
+/* children have no footer, so the page itself leaves room for the bar at the bottom */
+html:not(.game) body.kid #page {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+}
 #plock {
   margin-left: 2px;
 }

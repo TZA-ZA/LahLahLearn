@@ -1,6 +1,7 @@
 /* Reading aloud: sentences are cut in the right places, and what the app says by itself has a recording. */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { readList } from '../src/features/kit/recorded';
 import { sentences, voiceId } from '../src/features/kit/sentences';
 import { spokenLines } from '../tools/voice/lines';
 
@@ -30,7 +31,11 @@ describe('recordings', () => {
     const names = new Map<string, string>();
     for (const x of list) expect(names.set(x.id, names.get(x.id) ?? clean(x.text)).get(x.id)).toBe(clean(x.text));
     if (process.env.VOICE_LINES) writeFileSync(process.env.VOICE_LINES, JSON.stringify(list, null, 1));
-    void existsSync;
-    void readFileSync;
+
+    const have = readList(readFileSync('public/audio/voice/list.txt', 'utf8'));
+    for (const p of have.packs) expect(existsSync(`public/audio/voice/${p}.bin`), p).toBe(true);
+    const missing = list.filter(x => !have.of.has(x.id)).map(x => x.in + ': ' + x.text);
+    // questions made with random numbers bring a few new sentences every time; the device's voice reads those
+    if (!process.env.VOICE_LINES) expect(missing.length, missing.slice(0, 40).join('\n')).toBeLessThan(list.length * 0.02);
   }, 60000);
 });

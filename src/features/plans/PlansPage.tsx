@@ -336,8 +336,8 @@ function Locked({ id }: { id: string }) {
   return (
     <div className="wrap pn-lock">
       <img src="assets/pip/pip-think.webp" alt="" width={220} height={220} draggable={false} />
-      <h1>{t('{name} is not in your plan', { name: t(x[1]) })}</h1>
-      <p>{t('A grown-up can add it. Everything is free at the moment.')}</p>
+      <h1>{t(x[1])}</h1>
+      <p>{t('This is not in your plan yet. A grown-up can add it. Everything is free at the moment.')}</p>
       <div className="fx-row">
         <button className="btn lg" onClick={() => go('dashboard')}>
           <Icon name="home" size={20} /> {t('Home')}

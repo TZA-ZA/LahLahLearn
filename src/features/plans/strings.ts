@@ -91,10 +91,9 @@ addWords({
   'Your email address': ['Alamat e-mel anda', '您的电邮地址'],
   'Tell me': ['Beritahu saya', '通知我'],
   'You are on the list.': ['Anda ada dalam senarai.', '已加入名单。'],
-  '{name} is not in your plan': ['{name} tiada dalam pelan anda', '您的方案不包含{name}'],
-  'A grown-up can add it. Everything is free at the moment.': [
-    'Orang dewasa boleh menambahnya. Semuanya percuma buat masa ini.',
-    '大人可以加上它。目前全部免费。',
+  'This is not in your plan yet. A grown-up can add it. Everything is free at the moment.': [
+    'Ini belum ada dalam pelan kamu. Orang dewasa boleh menambahnya. Buat masa ini semuanya percuma.',
+    '你们的方案还没有这个。大人可以加上。目前全部免费。',
   ],
   'Ask a grown-up': ['Tanya orang dewasa', '请大人帮忙'],
   Questions: ['Soalan', '常见问题'],

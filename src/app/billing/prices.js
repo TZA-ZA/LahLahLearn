@@ -139,7 +139,7 @@ function curDetect() {
 export const ESS_BASE = 25;
 
 export const ESS_X = [
-  ['world', '3D World and 3D Journey', 'globe', '3D World and 3D Journey: walk, drive, row and explore islands.', 8],
+  ['world', '3D World and 3D Journey', 'globe', 'Walk, drive, row and explore islands.', 8],
   ['care', 'Care Circle', 'users', 'Share progress with teachers and therapists.', 8],
   ['reports', 'Weekly reports', 'chart', 'A progress report by email every week.', 5],
   ['checkups', 'Check-ups', 'heart', 'Book check-ups with a therapist.', 5],
