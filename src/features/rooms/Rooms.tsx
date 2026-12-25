@@ -13,6 +13,7 @@ import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Head, Icon } from '../kit/ui';
 import { choices, type Door, open as inPlan, ROOMS, type RoomId, say3, waiting } from './doors';
+import { PIC } from './pictures';
 import './rooms.css';
 import './strings';
 
@@ -72,47 +73,6 @@ function Room({ id }: { id: RoomId }) {
   );
 }
 
-/** The picture for a lesson, by its name without the letter of the class. */
-export const PIC: Record<string, string> = {
-  colshape: 'col',
-  count: 'num',
-  abc: 'abc',
-  sounds: 'abc',
-  write: 'write',
-  words: 'read',
-  daily: 'daily',
-  feel: 'feelings',
-  safe: 'world',
-  vocab: 'look',
-  add: 'practice',
-  take: 'practice',
-  mean: 'read',
-  sight: 'read',
-  readpic: 'stories',
-  order: 'read',
-  capital: 'write',
-  ask: 'chat',
-  sum: 'practice',
-  story: 'stories',
-  money: 'treasure',
-  time: 'daily',
-  measure: 'games3d',
-  groups: 'num',
-  feels: 'feelings',
-  parts: 'read',
-  wordmean: 'read',
-  tense: 'stories',
-  readw: 'stories',
-  life: 'daily',
-  logic: 'pat',
-  essay: 'write',
-  water: 'world',
-  food: 'talk',
-  planet: 'world',
-  ocean: 'world',
-  land: 'myworld',
-  together: 'friends',
-};
 interface Unit {
   id: string;
   n: string;
@@ -280,7 +240,7 @@ function Treasures() {
             go('explore-island');
           }}
         >
-          {t('Put them in My World')}
+          {t('Put them in the 3D World')}
         </button>
       </section>
     </div>

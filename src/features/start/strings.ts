@@ -27,7 +27,7 @@ addWords({
   'A screen of the app: {x}': ['Skrin aplikasi: {x}', '应用画面：{x}'],
   'For the grown-ups around the child': ['Untuk orang dewasa di sekeliling anak', '给孩子身边的大人'],
   Where: ['Di mana', '哪里'],
-  'Hand signs in four languages': ['Isyarat tangan dalam empat bahasa', '四种语言的手语'],
+  'Hand signs in four languages': ['Bahasa isyarat dalam empat bahasa', '四种语言的手语'],
   '71 signs for words, feelings, letters and numbers. A child can watch each one slowly and try it with the camera.': [
     '71 isyarat untuk perkataan, perasaan, huruf dan nombor. Anak boleh menonton setiap isyarat dengan perlahan dan mencubanya dengan kamera.',
     '71个手势，包括词语、心情、字母和数字。孩子可以慢慢看，再对着摄像头试。',

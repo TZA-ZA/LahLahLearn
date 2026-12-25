@@ -353,7 +353,7 @@ function islBackSync() {
     el.innerHTML =
       '<button class="btn sm ghost" data-go="explore-island"><span style="display:inline-flex;transform:rotate(180deg)">' +
       ic('arrow', 15) +
-      '</span> Back to My World</button>';
+      '</span> Back to the 3D World</button>';
   }
   pg.insertBefore(el, pg.firstChild);
 }

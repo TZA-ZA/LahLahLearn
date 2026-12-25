@@ -1,7 +1,7 @@
 import { addWords } from '../kit/i18n';
 
 addWords({
-  'Hand signs': ['Isyarat tangan', '手语'],
+  'Hand signs': ['Bahasa isyarat', '手语'],
   'Choose a sign language. Then tap a picture to see each step, slowly.': [
     'Pilih bahasa isyarat. Kemudian ketik gambar untuk melihat setiap langkah dengan perlahan.',
     '先选一种手语，再点图片，慢慢看每一步。',

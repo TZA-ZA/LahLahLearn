@@ -25,7 +25,7 @@ addWords({
   cow: ['lembu', '奶牛'],
   hen: ['ayam betina', '母鸡'],
   sheep: ['biri-biri', '绵羊'],
-  pig: ['babi', '小猪'],
+  pig: ['khinzir', '小猪'],
   horse: ['kuda', '马'],
   duck: ['itik', '鸭子'],
   apple: ['epal', '苹果'],

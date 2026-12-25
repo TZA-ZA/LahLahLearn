@@ -8,7 +8,7 @@ addWords({
   Then: ['Kemudian', '然后'],
   'Done for today': ['Siap untuk hari ini', '今天完成了'],
   'Start my lesson: {name}': ['Mula pelajaran saya: {name}', '开始上课：{name}'],
-  'Class test': ['Ujian kelas', '班级测试'],
+  'Class test': ['Ujian kelas', '班级测验'],
   'Talk with Pip': ['Bercakap dengan Pip', '和Pip聊天'],
   '{n} stars': ['{n} bintang', '{n}颗星星'],
   '{n} days in a row': ['{n} hari berturut-turut', '连续{n}天'],
@@ -28,6 +28,6 @@ addWords({
   'Best: {n} days': ['Terbaik: {n} hari', '最好成绩：{n}天'],
   'Missed a day? That is okay.': ['Tertinggal satu hari? Tidak mengapa.', '漏了一天？没关系。'],
   Prizes: ['Hadiah', '奖品'],
-  'Put them in My World': ['Letakkan dalam Dunia Saya', '放进我的世界'],
+  'Put them in the 3D World': ['Letakkan dalam Dunia 3D', '放进3D世界'],
   'Chest opened!': ['Peti dibuka!', '宝箱打开了！'],
 });

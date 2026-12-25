@@ -132,14 +132,14 @@ export const ROOMS: Record<RoomId, { name: T3; line: T3; back?: RoomId; doors: D
       d(
         'myworld',
         'explore-island',
-        ['My World', 'Dunia Saya', '我的世界'],
+        ['3D World', 'Dunia 3D', '3D世界'],
         ['Walk around with your buddy.', 'Berjalan-jalan bersama kawan kamu.', '和小伙伴到处走走。'],
         { needs: 'world', after: true },
       ),
       d(
         'journey',
         'journey',
-        ['3D Journey', 'Kembara 3D', '3D旅程'],
+        ['3D Journey', 'Pengembaraan 3D', '3D旅程'],
         ['Drive, row and fly to new islands.', 'Pandu, dayung dan terbang ke pulau baharu.', '开车、划船、飞到新岛屿。'],
         { needs: 'world', after: true },
       ),
@@ -162,7 +162,7 @@ export const ROOMS: Record<RoomId, { name: T3; line: T3; back?: RoomId; doors: D
       d(
         'quest',
         'learn-quest',
-        ['Lantern Quest', 'Misi Tanglung', '灯笼任务'],
+        ['Lantern Quest', 'Pencarian Tanglung', '灯笼探险'],
         ['Help Pip find her light.', 'Bantu Pip cari cahayanya.', '帮Pip找到她的光。'],
       ),
       d(
@@ -210,7 +210,7 @@ export const ROOMS: Record<RoomId, { name: T3; line: T3; back?: RoomId; doors: D
         ['Act it out', 'Lakonkan', '演一演'],
         ['Pretend to be a chef or a bear.', 'Berpura-pura jadi tukang masak atau beruang.', '假装当厨师或小熊。'],
       ),
-      d('dress', 'wardrobe', ['Dress up', 'Bergaya', '打扮'], ['Clothes for your buddy.', 'Baju untuk kawan kamu.', '给小伙伴穿衣服。']),
+      d('dress', 'wardrobe', ['Dress up', 'Berhias', '换装'], ['Clothes for your buddy.', 'Baju untuk kawan kamu.', '给小伙伴穿衣服。']),
     ],
   },
   calm: {
@@ -220,7 +220,7 @@ export const ROOMS: Record<RoomId, { name: T3; line: T3; back?: RoomId; doors: D
       d(
         'calm',
         'calm!',
-        ['Calm break', 'Rehat tenang', '平静一下'],
+        ['Calm break', 'Rehat tenang', '安静休息'],
         ['Breathe with a friend.', 'Bernafas bersama kawan.', '和小伙伴一起呼吸。'],
         { needs: 'calm' },
       ),
@@ -269,7 +269,7 @@ export const say3 = (x: T3): string => x[{ en: 0, ms: 1, zh: 2 }[language()]]!;
 export const open = (x: Door): boolean => !x.needs || !!feat(x.needs);
 export const waiting = (x: Door): boolean => !!x.after && !!playLocked();
 
-/** Three things to choose from after the lesson. They change every day; My World stays first. A child who tells things
+/** Three things to choose from after the lesson. They change every day; the 3D World stays first. A child who tells things
     with pictures or with signs always finds them here too. */
 export function choices(day: number): Door[] {
   const all = [

@@ -36,7 +36,7 @@ addWords({
   Sleepy: ['Mengantuk', '困了'],
   'Eyes closing or yawning. A calm break opens by itself.': [
     'Mata hampir tertutup atau menguap. Rehat tenang dibuka dengan sendirinya.',
-    '眼睛快闭上了或在打哈欠，平静休息会自动打开。',
+    '眼睛快闭上了或在打哈欠，安静休息会自动打开。',
   ],
   'Hard to see': ['Sukar dilihat', '看不清楚'],
   Happy: ['Gembira', '开心'],
@@ -61,7 +61,7 @@ addWords({
   Upset: ['Terganggu', '情绪激动'],
   'A tense or crying face for several seconds. A calm break is offered.': [
     'Wajah tegang atau menangis selama beberapa saat. Rehat tenang ditawarkan.',
-    '连续几秒表情紧张或在哭，会建议平静休息。',
+    '连续几秒表情紧张或在哭，会建议安静休息。',
   ],
   'Move a little closer. The face is small in the picture.': [
     'Dekatkan sedikit. Wajah kelihatan kecil dalam gambar.',
@@ -128,7 +128,7 @@ addWords({
   ],
   'Fast breathing. A calm break is offered when it goes on.': [
     'Nafas laju. Rehat tenang ditawarkan jika berterusan.',
-    '呼吸较快，如果持续下去会建议平静休息。',
+    '呼吸较快，如果持续下去会建议安静休息。',
   ],
   'That is a calm speed for a child at rest.': [
     'Itu kelajuan tenang bagi kanak-kanak yang sedang rehat.',

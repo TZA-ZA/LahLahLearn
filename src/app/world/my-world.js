@@ -27,8 +27,8 @@ export function playGate() {
     <rect x="0" y="0" width="260" height="150" rx="22" fill="url(#pglSea)"/><ellipse cx="120" cy="118" rx="86" ry="18" fill="#f1e1b6"/><ellipse cx="120" cy="112" rx="70" ry="12" fill="#a9d98f"/>
     <path d="M118 112c2-24 0-44-6-60" stroke="#8a6a46" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#5fae5b"><path d="M112 52c-16-10-34-8-44 2 14-2 28 0 44-2z"/><path d="M112 52c-4-16-18-26-32-24 12 6 22 14 32 24z"/><path d="M112 52c10-14 28-18 40-12-14 2-26 6-40 12z"/><path d="M112 52c16-4 32 4 38 16-12-6-24-10-38-16z"/></g>
     <g transform="translate(184 64)"><path d="M10 26v-10a14 14 0 0 1 28 0v10" fill="none" stroke="#7d8794" stroke-width="7" stroke-linecap="round"/><rect x="0" y="24" width="48" height="38" rx="9" fill="#f4b740"/><circle cx="24" cy="40" r="5" fill="#8a5a12"/><rect x="21.5" y="42" width="5" height="10" rx="2.5" fill="#8a5a12"/></g></svg>
-   <h1>${tr('Learn first, then play')}</h1><p class="muted">${tr('Finish one lesson today and My World opens until tomorrow.')}</p>
-   <ol class="pgl-steps">${stp(1, 'book', 'Do a lesson', 1)}${stp(2, 'lock', 'Earn the key', 0)}${stp(3, 'globe', 'Play in My World', 0)}</ol>
+   <h1>${tr('Learn first, then play')}</h1><p class="muted">${tr('Finish one lesson today and the 3D World opens until tomorrow.')}</p>
+   <ol class="pgl-steps">${stp(1, 'book', 'Do a lesson', 1)}${stp(2, 'lock', 'Earn the key', 0)}${stp(3, 'globe', 'Play in the 3D World', 0)}</ol>
    <button class="btn pri lg" id="pglGo">${ic('play', 18)} ${nx ? esc(tr(nx.n)) : tr('Start a lesson')}</button><button class="btn ghost" data-go="dashboard">${tr('Back home')}</button></div></div>`;
   $('#pglGo').onclick = () => go(nx ? 'learn-cu-' + nx.id : 'learn');
 }

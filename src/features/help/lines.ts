@@ -108,7 +108,7 @@ export const HELP: Record<string, Help> = {
     ['calendar', ['A new list starts every month.', 'Senarai baharu bermula setiap bulan.', '每个月都会重新开始。']],
   ),
   dress: h(
-    ['Dress up', 'Berpakaian', '换装'],
+    ['Dress up', 'Berhias', '换装'],
     [
       'shirt',
       [

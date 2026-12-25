@@ -21,7 +21,7 @@ addWords({
   'Where do you want to go?': ['Kamu mahu pergi ke mana?', '你想去哪里？'],
   'Today’s game is here': ['Permainan hari ini ada di sini', '今天的游戏在这里'],
   'Little train': ['Kereta api kecil', '小火车'],
-  'Dress up': ['Bergaya', '打扮'],
+  'Dress up': ['Berhias', '换装'],
   'My things': ['Barang saya', '我的东西'],
   'Play with friends': ['Main dengan kawan', '和朋友玩'],
   Music: ['Muzik', '音乐'],

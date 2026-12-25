@@ -122,7 +122,7 @@ addWords({
   Skills: ['Kemahiran', '能力'],
   'This week': ['Minggu ini', '本周'],
   'Lessons so far': ['Pelajaran setakat ini', '已完成的课'],
-  'Hand signs': ['Isyarat tangan', '手语'],
+  'Hand signs': ['Bahasa isyarat', '手语'],
   'Write “what helps me”': ['Tulis “apa yang membantu saya”', '写“什么对我有帮助”'],
   'What helps {name}': ['Apa yang membantu {name}', '什么对{name}有帮助'],
   'Open a guide that fits': ['Buka panduan yang sesuai', '打开合适的指南'],

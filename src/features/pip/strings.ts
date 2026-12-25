@@ -83,7 +83,7 @@ addWords({
   More: ['Lagi', '更多'],
   'I will remember: {x}': ['Saya akan ingat: {x}', '我会记住：{x}'],
   'Hear it': ['Dengar', '听一听'],
-  'Calm break': ['Rehat tenang', '平静休息'],
+  'Calm break': ['Rehat tenang', '安静休息'],
   'Your homework question': ['Soalan kerja sekolah kamu', '你的功课题目'],
   'Ask Pip anything': ['Tanya Pip apa-apa', '随便问Pip'],
   'Message to Pip': ['Mesej kepada Pip', '给Pip的话'],

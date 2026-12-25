@@ -20,7 +20,7 @@ addWords({
     '{name} belajar selama {n} minit. Belum ada pelajaran yang selesai.',
     '{name}学习了{n}分钟，还没有完成一课。',
   ],
-  'Calm breaks today: {n}.': ['Rehat tenang hari ini: {n}.', '今天的平静休息：{n}次。'],
+  'Calm breaks today: {n}.': ['Rehat tenang hari ini: {n}.', '今天的安静休息：{n}次。'],
   'Hard moments this week: {n}.': ['Saat sukar minggu ini: {n}.', '本周难受的时刻：{n}次。'],
   'How it is going': ['Perkembangan', '进展'],
   'After a few lessons you will see here what goes well and what needs practice.': [
