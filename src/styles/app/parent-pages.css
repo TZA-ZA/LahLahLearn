@@ -56,9 +56,6 @@ editorial ---- */
 #page[data-r='care'] .kpis dd {
   font-size: 1.7rem;
 }
-#page[data-r='care'] .tag {
-  border-radius: 999px;
-}
 #page[data-r='pricing'] .card,
 #page[data-r='pricing'] [class*='plan'] {
   box-shadow: none;

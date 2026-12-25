@@ -6,6 +6,7 @@ import { PRIVACY } from '../src/features/legal/privacy';
 import { COOKIES, REFUNDS, TERMS } from '../src/features/legal/terms';
 import { bits, type Block, dateText, type Doc, isList, isRows, SINCE } from '../src/features/legal/types';
 import { ADULTS, FAQ, INSIDE, NEXT, PRIVATE, STEPS, TEAM, WHY } from '../src/features/start/content';
+import { plainPolicy } from './headers';
 
 export const SITE = 'https://lahlahlearn.com';
 const MAIL = 'lahlahlearn@gmail.com';
@@ -45,6 +46,7 @@ function html(p: Page, base = '../'): string {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${esc(plainPolicy())}">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">

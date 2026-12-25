@@ -1,5 +1,5 @@
 /* The first page of the Care Circle: what happened today, this week, what goes well, and one thing to do together. */
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { nfyList } from '../../app/care/alerts.js';
 import { teardowns } from '../../app/core/routes.js';
 import { SKN } from '../../app/core/state.js';
@@ -11,6 +11,7 @@ import { lineOf } from '../kit/voice';
 import { CLASSES, course, find, isDone, nextIn } from '../lesson/classes';
 import { picOf } from '../lesson/parts';
 import type { Unit } from '../lesson/types';
+import { Numbers } from './Numbers';
 import './care.css';
 import './strings';
 
@@ -78,8 +79,8 @@ function Week() {
   );
 }
 
-function Overview({ numbers }: { numbers: (box: HTMLElement) => void }) {
-  const box = useRef<HTMLDivElement>(null);
+function Overview() {
+  const [open, setOpen] = useState(false);
   const name = firstName(),
     c = course(),
     mins = minutes(0);
@@ -174,21 +175,16 @@ function Overview({ numbers }: { numbers: (box: HTMLElement) => void }) {
           </div>
         </section>
       )}
-      <details
-        className="co-all"
-        onToggle={e => {
-          if (e.currentTarget.open && box.current && !box.current.childElementCount) numbers(box.current);
-        }}
-      >
+      <details className="co-all" onToggle={e => setOpen(e.currentTarget.open)}>
         <summary>
           <span dangerouslySetInnerHTML={{ __html: icon('chart', 20) }} /> {t('All the numbers')}
         </summary>
-        <div ref={box} data-tr="" />
+        {open && <Numbers />}
       </details>
     </div>
   );
 }
-export const show = (box: HTMLElement, numbers: (box: HTMLElement) => void): void => {
+export const show = (box: HTMLElement): void => {
   box.innerHTML = '';
-  mountIn(box, <Overview numbers={numbers} />, teardowns as (() => void)[]);
+  mountIn(box, <Overview />, teardowns as (() => void)[]);
 };

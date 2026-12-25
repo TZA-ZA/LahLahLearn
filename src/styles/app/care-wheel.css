@@ -44,23 +44,6 @@ body.carepro {
     --glass: rgba(21, 28, 25, 0.86);
   }
 }
-body.carepro .cc,
-body.carepro .cc .btn {
-  font-family:
-    'Lexend',
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
-}
-body.carepro .cc h1,
-body.carepro .cc h2,
-body.carepro .cc h3,
-body.carepro .cc h4 {
-  font-family: 'Lexend', system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
 #lpcur {
   position: fixed;
   left: 0;

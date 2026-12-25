@@ -1,138 +1,266 @@
 {
- "If your child falls, lies still or slumps over, it asks if they are okay, then alerts you.": [
-  "Jika anak anda jatuh, terbaring tanpa bergerak atau terkulai, ia bertanya sama ada mereka okey, kemudian memberitahu anda.",
-  "如果孩子摔倒、躺着不动或趴倒，它会先问孩子是否没事，然后通知您。"
- ],
- "Up to": [
-  "Sehingga",
-  "最多"
- ],
- "Reads 33 points from head to feet, in the picture and in depth, to spot a fall, lying still or slumping over.": [
-  "Membaca 33 titik dari kepala hingga kaki, dalam gambar dan kedalaman, untuk mengesan jatuh, terbaring tanpa bergerak atau terkulai.",
-  "从头到脚读取 33 个点，包括画面位置和远近，以发现摔倒、躺着不动或趴倒。"
- ],
- "Your child sees “Are you okay?” for 20 seconds. Getting up and moving about counts as an answer.": [
-  "Anak anda melihat “Kamu okey?” selama 20 saat. Bangun dan bergerak semula juga dikira sebagai jawapan.",
-  "孩子会看到“你还好吗？”20 秒。自己起来活动也算回答。"
- ],
- "Tell me when my child leaves the picture": [
-  "Beritahu saya apabila anak saya keluar dari gambar",
-  "孩子离开画面时通知我"
- ],
- "A fall outside the picture cannot be seen. This helps you notice.": [
-  "Jatuh di luar gambar tidak dapat dilihat. Ini membantu anda menyedarinya.",
-  "画面以外的摔倒是看不到的，这能帮您及早注意到。"
- ],
- "Never": [
-  "Tidak pernah",
-  "从不"
- ],
- "After 1 minute": [
-  "Selepas 1 minit",
-  "1 分钟后"
- ],
- "After 3 minutes": [
-  "Selepas 3 minit",
-  "3 分钟后"
- ],
- "After 5 minutes": [
-  "Selepas 5 minit",
-  "5 分钟后"
- ],
- "Asks only after a clear fall, or after 70 seconds lying still.": [
-  "Hanya bertanya selepas jatuh yang jelas, atau selepas 70 saat terbaring tanpa bergerak.",
-  "只在明显摔倒后，或躺着不动 70 秒后才询问。"
- ],
- "Camera sees the whole body": [
-  "Kamera melihat seluruh badan",
-  "摄像头能看到全身"
- ],
- "Camera sees the upper body only": [
-  "Kamera hanya melihat bahagian atas badan",
-  "摄像头只能看到上半身"
- ],
- "Saved. Add at least one phone number so help can be called.": [
-  "Disimpan. Tambah sekurang-kurangnya satu nombor telefon supaya bantuan boleh dihubungi.",
-  "已保存。请至少添加一个电话号码，以便求助。"
- ],
- "Add at least one phone number so help can be called.": [
-  "Tambah sekurang-kurangnya satu nombor telefon supaya bantuan boleh dihubungi.",
-  "请至少添加一个电话号码，以便求助。"
- ],
- "Safety watch is on.": [
-  "Pemantau keselamatan dihidupkan.",
-  "安全守护已开启。"
- ],
- "Safety watch is off.": [
-  "Pemantau keselamatan dimatikan.",
-  "安全守护已关闭。"
- ],
- "Saved.": [
-  "Disimpan.",
-  "已保存。"
- ],
- "Make": [
-  "Buat",
-  "动手"
- ],
- "Calm": [
-  "Tenang",
-  "平静"
- ],
- "New friend unlocked!": [
-  "Kawan baharu dibuka!",
-  "解锁了新朋友！"
- ],
- "jumping quickly between pages": [
-  "melompat antara halaman dengan cepat",
-  "快速切换页面"
- ],
- "fast taps on the screen": [
-  "ketukan laju pada skrin",
-  "快速拍打屏幕"
- ],
- "the tablet was shaken": [
-  "tablet digoncang",
-  "平板被摇晃"
- ],
- "many keys at once": [
-  "banyak kekunci sekali gus",
-  "同时按很多键"
- ],
- "scrolling up and down quickly": [
-  "menatal ke atas dan ke bawah dengan cepat",
-  "快速上下滑动"
- ],
- "several wrong answers in a row": [
-  "beberapa jawapan salah berturut-turut",
-  "连续几次答错"
- ],
- "the camera helper saw an upset face": [
-  "pembantu kamera melihat wajah yang sedih",
-  "摄像头助手看到难过的脸"
- ],
- "Safety watch saw signs in the body": [
-  "Pengawasan keselamatan melihat tanda pada badan",
-  "安全看护从动作中看到迹象"
- ],
- "fast breathing": [
-  "pernafasan laju",
-  "呼吸很快"
- ],
- "loud sounds for a while": [
-  "bunyi kuat untuk seketika",
-  "持续了一阵很大的声音"
- ],
- "sleepy eyes": [
-  "mata mengantuk",
-  "困倦的眼睛"
- ],
- "Hi, I am Pip! Tap me to say hello.": [
-  "Hai, saya Pip! Ketuk saya untuk menyapa.",
-  "你好，我是 Pip！点我打个招呼。"
- ],
- "Today’s trail is done! A new flower is growing by the big tree.": [
-  "Jejak hari ini sudah siap! Sekuntum bunga baharu tumbuh di tepi pokok besar.",
-  "今天的路线完成了！大树旁长出了一朵新花。"
- ]
+  "If your child falls, lies still or slumps over, it asks if they are okay, then alerts you.": [
+    "Jika anak anda jatuh, terbaring tanpa bergerak atau terkulai, ia bertanya sama ada mereka okey, kemudian memberitahu anda.",
+    "如果孩子摔倒、躺着不动或趴倒，它会先问孩子是否没事，然后通知您。"
+  ],
+  "Up to": [
+    "Sehingga",
+    "最多"
+  ],
+  "Reads 33 points from head to feet, in the picture and in depth, to spot a fall, lying still or slumping over.": [
+    "Membaca 33 titik dari kepala hingga kaki, dalam gambar dan kedalaman, untuk mengesan jatuh, terbaring tanpa bergerak atau terkulai.",
+    "从头到脚读取 33 个点，包括画面位置和远近，以发现摔倒、躺着不动或趴倒。"
+  ],
+  "Your child sees “Are you okay?” for 20 seconds. Getting up and moving about counts as an answer.": [
+    "Anak anda melihat “Kamu okey?” selama 20 saat. Bangun dan bergerak semula juga dikira sebagai jawapan.",
+    "孩子会看到“你还好吗？”20 秒。自己起来活动也算回答。"
+  ],
+  "Tell me when my child leaves the picture": [
+    "Beritahu saya apabila anak saya keluar dari gambar",
+    "孩子离开画面时通知我"
+  ],
+  "A fall outside the picture cannot be seen. This helps you notice.": [
+    "Jatuh di luar gambar tidak dapat dilihat. Ini membantu anda menyedarinya.",
+    "画面以外的摔倒是看不到的，这能帮您及早注意到。"
+  ],
+  "Never": [
+    "Tidak pernah",
+    "从不"
+  ],
+  "After 1 minute": [
+    "Selepas 1 minit",
+    "1 分钟后"
+  ],
+  "After 3 minutes": [
+    "Selepas 3 minit",
+    "3 分钟后"
+  ],
+  "After 5 minutes": [
+    "Selepas 5 minit",
+    "5 分钟后"
+  ],
+  "Asks only after a clear fall, or after 70 seconds lying still.": [
+    "Hanya bertanya selepas jatuh yang jelas, atau selepas 70 saat terbaring tanpa bergerak.",
+    "只在明显摔倒后，或躺着不动 70 秒后才询问。"
+  ],
+  "Camera sees the whole body": [
+    "Kamera melihat seluruh badan",
+    "摄像头能看到全身"
+  ],
+  "Camera sees the upper body only": [
+    "Kamera hanya melihat bahagian atas badan",
+    "摄像头只能看到上半身"
+  ],
+  "Saved. Add at least one phone number so help can be called.": [
+    "Disimpan. Tambah sekurang-kurangnya satu nombor telefon supaya bantuan boleh dihubungi.",
+    "已保存。请至少添加一个电话号码，以便求助。"
+  ],
+  "Add at least one phone number so help can be called.": [
+    "Tambah sekurang-kurangnya satu nombor telefon supaya bantuan boleh dihubungi.",
+    "请至少添加一个电话号码，以便求助。"
+  ],
+  "Safety watch is on.": [
+    "Pemantau keselamatan dihidupkan.",
+    "安全守护已开启。"
+  ],
+  "Safety watch is off.": [
+    "Pemantau keselamatan dimatikan.",
+    "安全守护已关闭。"
+  ],
+  "Saved.": [
+    "Disimpan.",
+    "已保存。"
+  ],
+  "Make": [
+    "Buat",
+    "动手"
+  ],
+  "Calm": [
+    "Tenang",
+    "平静"
+  ],
+  "New friend unlocked!": [
+    "Kawan baharu dibuka!",
+    "解锁了新朋友！"
+  ],
+  "jumping quickly between pages": [
+    "melompat antara halaman dengan cepat",
+    "快速切换页面"
+  ],
+  "fast taps on the screen": [
+    "ketukan laju pada skrin",
+    "快速拍打屏幕"
+  ],
+  "the tablet was shaken": [
+    "tablet digoncang",
+    "平板被摇晃"
+  ],
+  "many keys at once": [
+    "banyak kekunci sekali gus",
+    "同时按很多键"
+  ],
+  "scrolling up and down quickly": [
+    "menatal ke atas dan ke bawah dengan cepat",
+    "快速上下滑动"
+  ],
+  "several wrong answers in a row": [
+    "beberapa jawapan salah berturut-turut",
+    "连续几次答错"
+  ],
+  "the camera helper saw an upset face": [
+    "pembantu kamera melihat wajah yang sedih",
+    "摄像头助手看到难过的脸"
+  ],
+  "Safety watch saw signs in the body": [
+    "Pengawasan keselamatan melihat tanda pada badan",
+    "安全看护从动作中看到迹象"
+  ],
+  "fast breathing": [
+    "pernafasan laju",
+    "呼吸很快"
+  ],
+  "loud sounds for a while": [
+    "bunyi kuat untuk seketika",
+    "持续了一阵很大的声音"
+  ],
+  "sleepy eyes": [
+    "mata mengantuk",
+    "困倦的眼睛"
+  ],
+  "Hi, I am Pip! Tap me to say hello.": [
+    "Hai, saya Pip! Ketuk saya untuk menyapa.",
+    "你好，我是 Pip！点我打个招呼。"
+  ],
+  "Today’s trail is done! A new flower is growing by the big tree.": [
+    "Jejak hari ini sudah siap! Sekuntum bunga baharu tumbuh di tepi pokok besar.",
+    "今天的路线完成了！大树旁长出了一朵新花。"
+  ],
+  "The alphabet": [
+    "Abjad",
+    "字母表"
+  ],
+  "Letter sounds": [
+    "Bunyi huruf",
+    "字母的声音"
+  ],
+  "Write A to E": [
+    "Tulis A hingga E",
+    "写A到E"
+  ],
+  "Feeling words": [
+    "Perkataan perasaan",
+    "感受的词语"
+  ],
+  "Staying safe": [
+    "Kekal selamat",
+    "注意安全"
+  ],
+  "New words": [
+    "Perkataan baharu",
+    "新词语"
+  ],
+  "Adding to 10": [
+    "Tambah hingga 10",
+    "10以内的加法"
+  ],
+  "Big and small, hot and cold": [
+    "Besar dan kecil, panas dan sejuk",
+    "大和小，冷和热"
+  ],
+  "Little words": [
+    "Perkataan kecil",
+    "小词语"
+  ],
+  "Read and find": [
+    "Baca dan cari",
+    "读一读，找一找"
+  ],
+  "Build a sentence": [
+    "Bina ayat",
+    "造句"
+  ],
+  "Capitals and full stops": [
+    "Huruf besar dan noktah",
+    "大写和句号"
+  ],
+  "Asking questions": [
+    "Bertanya soalan",
+    "提问"
+  ],
+  "Sums to 20": [
+    "Kira hingga 20",
+    "20以内的加减法"
+  ],
+  "Number stories": [
+    "Cerita nombor",
+    "数字故事"
+  ],
+  "Telling the time": [
+    "Membaca jam",
+    "看时钟"
+  ],
+  "Heavy, long and tall": [
+    "Berat, panjang dan tinggi",
+    "重、长和高"
+  ],
+  "Groups of": [
+    "Kumpulan",
+    "几个几"
+  ],
+  "Feelings in stories": [
+    "Perasaan dalam cerita",
+    "故事里的感受"
+  ],
+  "Naming and doing words": [
+    "Kata nama dan kata kerja",
+    "名词和动词"
+  ],
+  "Word meanings": [
+    "Makna perkataan",
+    "词语的意思"
+  ],
+  "Yesterday words": [
+    "Perkataan semalam",
+    "昨天的词语"
+  ],
+  "Read and think": [
+    "Baca dan fikir",
+    "边读边想"
+  ],
+  "Real-life choices": [
+    "Pilihan harian",
+    "生活中的选择"
+  ],
+  "Think it through": [
+    "Fikir betul-betul",
+    "动脑筋"
+  ],
+  "Write a short essay": [
+    "Tulis karangan pendek",
+    "写短文"
+  ],
+  "Clean water": [
+    "Air bersih",
+    "干净的水"
+  ],
+  "Healthy food": [
+    "Makanan sihat",
+    "健康的食物"
+  ],
+  "Caring for our planet": [
+    "Menjaga planet kita",
+    "爱护地球"
+  ],
+  "Life below water": [
+    "Hidupan laut",
+    "海里的生命"
+  ],
+  "Life on land": [
+    "Hidupan darat",
+    "陆地上的生命"
+  ],
+  "Kind and fair for all": [
+    "Baik dan adil untuk semua",
+    "友善和公平"
+  ]
 }

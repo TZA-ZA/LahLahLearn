@@ -4,8 +4,7 @@
 #shop,
 #panel,
 #setp,
-#bub,
-.sticky {
+#bub {
   background: var(--paper);
   box-shadow: 0 14px 40px -16px rgb(10 40 30 / 45%);
 }

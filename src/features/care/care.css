@@ -160,8 +160,126 @@
 .co-all[open] summary {
   margin-bottom: 16px;
 }
+/* all the numbers */
+.cn-all {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.cn-pick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cn-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  min-height: 2.6rem;
+}
+.cn-now b {
+  font: 700 2.1rem/1.1 var(--f-d);
+  font-variant-numeric: tabular-nums;
+}
+.cn-now span {
+  color: var(--ink2);
+}
+.cn-plot {
+  position: relative;
+  height: 190px;
+  padding-top: 24px;
+  border-radius: 8px;
+  touch-action: pan-y;
+}
+.cn-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+.cn-bars {
+  display: flex;
+  height: 100%;
+  border-block: 1px solid var(--line);
+}
+.cn-bars span {
+  flex: 1;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  height: 100%;
+}
+.cn-bars i {
+  width: min(28px, 100% - 2px);
+  border-radius: 4px 4px 0 0;
+  background: var(--brand);
+}
+.cn-bars span.on {
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+}
+.cn-days {
+  position: relative;
+  height: 1.4em;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.cn-days span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.cn-days span:first-child:not(:nth-last-child(7)) {
+  transform: translateX(-12%);
+}
+.cn-days span:last-child:not(:nth-child(7)) {
+  transform: translateX(-88%);
+}
+.cn-skills {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cn-skills li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+}
+.cn-skills b {
+  font-weight: 600;
+}
+.cn-skills span {
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+.cn-skills i {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+}
+.cn-skills u {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--brand);
+}
 @media (max-width: 860px) {
-  .co {
+  .co,
+  .cn-all {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  /* three dates are enough on a phone */
+  .cn-days span:is(:nth-child(2):nth-last-child(4), :nth-child(4):nth-last-child(2)) {
+    display: none;
   }
 }

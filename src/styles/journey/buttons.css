@@ -19,8 +19,7 @@
   translate: 0 2px;
   box-shadow: inset 0 0 0 2px var(--edge);
 }
-.btn.go,
-.btn.coral {
+.btn.go {
   background: var(--brand);
   color: #fff;
 }

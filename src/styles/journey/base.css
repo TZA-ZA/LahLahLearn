@@ -75,10 +75,6 @@ button:focus-visible {
 .art .pp-op {
   display: none;
 }
-.ipic {
-  display: block;
-  object-fit: contain;
-}
 #view {
   position: fixed;
   inset: 0;

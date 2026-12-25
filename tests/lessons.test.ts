@@ -1,5 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import dictionary from '../src/app/i18n/dictionary.json';
+import more from '../src/app/i18n/more.json';
 import { CURR } from '../src/app/learn/curriculum.js';
 import { numberWord, spoken } from '../src/features/lesson/numbers';
 import type { Look, Opt, Task, Txt, Unit } from '../src/features/lesson/types';
@@ -153,3 +155,16 @@ describe('lessons', () => {
   });
 });
 export { texts };
+
+describe('the short list of lessons', () => {
+  it('has the same lessons, names and translations as the lessons themselves', () => {
+    const list = CURR as { units: { id: string; n: string }[] }[];
+    expect(list.map(c => c.units.map(u => u.id))).toEqual(classes.map(c => c[1].map(u => u.id)));
+    const names = new Map(list.flatMap(c => c.units).map(u => [u.id, u.n]));
+    const words = { ...dictionary, ...more } as unknown as Record<string, [string, string]>;
+    for (const u of all) {
+      expect(names.get(u.id)).toBe(u.name[0]);
+      expect(words[u.name[0]], u.name[0]).toEqual([u.name[1], u.name[2]]);
+    }
+  });
+});
