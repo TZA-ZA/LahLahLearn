@@ -1,6 +1,6 @@
 import { emailGate } from '../account/sign-in.js';
 import { careLock } from '../care/portal.js';
-import { tmPick } from '../care/team.js';
+import { tmPick } from '../care/team-roles.js';
 import { cloudInvoke, cloudRefreshCare } from './care.js';
 import { CLOUD, cloudApplyPlan, cloudContext, cloudLive } from './client.js';
 import { cloudAfterLogin } from './sign-in.js';

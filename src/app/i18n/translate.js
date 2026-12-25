@@ -1,9 +1,26 @@
 import { lsGet, lsSet, toast } from '../core/dom.js';
 import { route } from '../core/router.js';
 import { segPill } from '../core/segments.js';
-import { LANGS, LD, LP } from './strings.js';
+import { LANGS } from './langs.js';
 
 export let LANG;
+
+/* The Malay and Chinese words are the biggest part of the app, so they are fetched only when one of the two is used. */
+let LD = {},
+  LP = [],
+  lists = null;
+export const loadLists = () =>
+  (lists ??= import('./strings.js').then(
+    m => {
+      LD = m.LD;
+      LP = m.LP;
+    },
+    e => {
+      lists = null;
+      throw e;
+    },
+  ));
+export const wordsReady = () => (LANG === 'en' ? Promise.resolve() : loadLists().catch(e => console.warn('No words:', e)));
 
 export function tr(s, l) {
   l = l || LANG;
@@ -131,8 +148,15 @@ export function trStart() {
 /* dates are written in the chosen language */
 export const dateLang = () => ({ ms: 'ms-MY', zh: 'zh-Hans' })[LANG] || 'en-GB';
 
-export function setLang(k) {
+export async function setLang(k) {
   if (!LANGS.some(x => x[0] === k) || k === LANG) return;
+  if (k !== 'en')
+    try {
+      await loadLists();
+    } catch (e) {
+      toast(k === 'ms' ? 'Bahasa ini memerlukan internet pada kali pertama.' : '第一次使用这个语言需要联网。');
+      return;
+    }
   LANG = k;
   lsSet('ll.lang', k);
   document.documentElement.lang = k === 'zh' ? 'zh-Hans' : k === 'ms' ? 'ms' : 'en';

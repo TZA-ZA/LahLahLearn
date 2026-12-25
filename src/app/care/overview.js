@@ -479,6 +479,4 @@ function pageCareNext() {
   careDraw();
 }
 
-export function init() {
-  R.care = pageCareNext;
-}
+export const open = pageCareNext;

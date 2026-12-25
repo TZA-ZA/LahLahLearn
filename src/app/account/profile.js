@@ -1,4 +1,4 @@
-import { CONFIRM, set_CONFIRM } from './settings.js';
+import { CONFIRM, set_CONFIRM } from './redraw.js';
 import { KIDS, KID_MAX } from '../billing/prices.js';
 import { confirmLogout } from '../billing/trial.js';
 import { cloudInvoke } from '../cloud/care.js';

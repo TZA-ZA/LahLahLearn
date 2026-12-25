@@ -8,7 +8,7 @@ import { cloudSignOut } from '../../app/cloud/sign-in.js';
 import { applyA11y, applySat, isDark, satVal, setStyle, setTheme, STYLES, styleKey } from '../../app/core/theme.js';
 import { BUD_NEED, BUDDIES, budOpen, buddy, buddySVG, setBuddyPref } from '../../app/core/buddy.js';
 import { lbPush } from '../../app/family/stars.js';
-import { LANGS } from '../../app/i18n/strings.js';
+import { LANGS } from '../../app/i18n/langs.js';
 import { setLang } from '../../app/i18n/translate.js';
 import { planName } from '../../app/pip/credits.js';
 import { sfxPop, uiSndOn } from '../../app/sound/effects.js';

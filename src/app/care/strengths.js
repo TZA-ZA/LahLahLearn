@@ -1,10 +1,10 @@
-import { ev } from './reports.js';
 import { cloudCare, cloudInvoke } from '../cloud/care.js';
 import { $, dstr, esc } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { flush, save } from '../core/progress.js';
 import { G, P, SKN, UID } from '../core/state.js';
 import { LANG, tr } from '../i18n/translate.js';
+import { ev } from '../learn/skills.js';
 import { focusPct, restOffers } from '../../features/watch/bridge';
 import { reportText, summarise } from '../../../supabase/functions/_shared/report';
 

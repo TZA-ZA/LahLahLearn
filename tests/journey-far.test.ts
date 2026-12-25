@@ -6,7 +6,7 @@ import { ISLES } from '../src/journey/far/isle';
 import { NZ, TRANS, terrainH, zoneAt } from '../src/journey/world/zones.js';
 import { STOPS, init } from '../src/journey/world/stops-plan.js';
 import { QZ } from '../src/journey/quiz/questions.js';
-import { tr } from '../src/app/i18n/translate.js';
+import { loadLists, tr } from '../src/app/i18n/translate.js';
 
 const say = tr as (s: string, l: string) => string;
 const stop = { zone: 8 };
@@ -78,7 +78,8 @@ describe('chapter 2 of the Journey', () => {
         }
     });
 
-  it('says everything in Malay and Chinese too', () => {
+  it('says everything in Malay and Chinese too', async () => {
+    await loadLists();
     const missing = new Set<string>();
     const check = (t: string) => {
       for (const l of ['ms', 'zh']) if (say(t, l) === t) missing.add(t);

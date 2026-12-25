@@ -23,10 +23,8 @@ import { init as soundMusic } from './sound/music.js';
 import { init as soundEffects } from './sound/effects.js';
 import { init as world3dExplore } from './world3d/explore.js';
 import { init as safetyWatch } from '../features/watch/start';
-import { init as careReports } from './care/reports.js';
 import { init as careAlerts } from './care/alerts.js';
 import { init as careBell } from './care/bell.js';
-import { init as careOverview } from './care/overview.js';
 import { init as accountProfile } from './account/profile.js';
 import { init as toTop } from './core/to-top.js';
 import { init as start } from './start.js';
@@ -59,10 +57,8 @@ for (const run of [
   soundEffects,
   world3dExplore,
   safetyWatch,
-  careReports,
   careAlerts,
   careBell,
-  careOverview,
   accountProfile,
   toTop,
   addRoutes,

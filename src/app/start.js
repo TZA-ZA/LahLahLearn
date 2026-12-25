@@ -12,14 +12,16 @@ import { GROWN, chrome, go, kidMode, kidPrev, route } from './core/router.js';
 import { R, cur } from './core/routes.js';
 import { G, P, session, setSession } from './core/state.js';
 import { applyA11y, themeSync } from './core/theme.js';
-import { tr, trStart } from './i18n/translate.js';
+import { tr, trStart, wordsReady } from './i18n/translate.js';
 import { stopSay } from './voice/playback.js';
 import { lbPrizeCheck } from './world/journey-bridge.js';
 
 export function init() {
   (async () => {
+    const words = wordsReady();
     await initStore();
     await loadAll();
+    await words;
     cloudStarted();
     if (CLOUD.on) {
       if (!CLOUD.user) setSession(false);

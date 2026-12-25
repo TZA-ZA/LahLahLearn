@@ -1,4 +1,5 @@
 /* Settings panels that draw themselves. The settings page (features/settings) shows them one at a time. */
+import { CONFIRM, drawWith, set_CONFIRM, settingsRedraw } from './redraw.js';
 import { KIDS, KID_MAX } from '../billing/prices.js';
 import { alertSetBind, alertSetHTML, safetyHTML } from '../care/alert-settings.js';
 import { bindSettings, settingsHTML } from '../care/settings.js';
@@ -9,26 +10,20 @@ import { P } from '../core/state.js';
 import { ageLabel, kidAdd, kidBud, kidRemove, kidSwitch, kidsSync } from '../family/children.js';
 import { namesBind, namesHTML } from '../grow/story-names.js';
 
-export let CONFIRM = '';
-
-/* draws the open panel again after a change */
-let again = () => {};
-export const settingsRedraw = () => again();
-
 export function timePanel(box, redraw) {
-  again = redraw;
+  drawWith(redraw);
   box.innerHTML = settingsHTML();
   bindSettings();
 }
 
 export function alertsPanel(box, redraw) {
-  again = redraw;
+  drawWith(redraw);
   box.innerHTML = alertSetHTML(false);
   alertSetBind(box, redraw);
 }
 
 export function safetyPanel(box, redraw) {
-  again = redraw;
+  drawWith(redraw);
   box.innerHTML = safetyHTML();
   alertSetBind(box, redraw);
 }
@@ -39,7 +34,7 @@ export function namesPanel(box) {
 }
 
 export function kidsPanel(box, redraw) {
-  again = redraw;
+  drawWith(redraw);
   kidsSync();
   const L = KIDS ? KIDS.list : [],
     n = L.length;
@@ -51,10 +46,10 @@ export function kidsPanel(box, redraw) {
   $$('[data-ksw]', box).forEach(
     b =>
       (b.onclick = async () => {
-        CONFIRM = '';
+        set_CONFIRM('');
         if (await kidSwitch(b.dataset.ksw, true)) {
           toast(P.name + ' is learning now');
-          again();
+          settingsRedraw();
         }
       }),
   );
@@ -63,19 +58,15 @@ export function kidsPanel(box, redraw) {
       (b.onclick = async () => {
         const id = b.dataset.krm;
         if (CONFIRM !== 'k' + id) {
-          CONFIRM = 'k' + id;
-          again();
+          set_CONFIRM('k' + id);
+          settingsRedraw();
           return;
         }
-        CONFIRM = '';
+        set_CONFIRM('');
         await kidRemove(id);
-        again();
+        settingsRedraw();
       }),
   );
   const a = $('#kAdd', box);
   if (a) a.onclick = kidAdd;
-}
-
-export function set_CONFIRM(value) {
-  return (CONFIRM = value);
 }

@@ -1,4 +1,4 @@
-import { settingsRedraw } from '../account/settings.js';
+import { settingsRedraw } from '../account/redraw.js';
 import { calmOpen } from '../calm/state.js';
 import { nfyAdd } from '../care/alerts.js';
 import { pip } from '../core/buddy.js';

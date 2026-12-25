@@ -1,4 +1,4 @@
-import { settingsRedraw } from '../account/settings.js';
+import { settingsRedraw } from '../account/redraw.js';
 import { breakSetBind, breakSetHTML } from '../calm/breaks.js';
 import { $, $$, esc, todayStr } from '../core/dom.js';
 import { minsToday, save } from '../core/progress.js';

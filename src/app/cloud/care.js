@@ -1,5 +1,4 @@
 import { set_KIDS } from '../billing/prices.js';
-import { careDraw } from '../care/overview.js';
 import { CU, portalGet, setCareTab, set_CU } from '../care/portal.js';
 import { CLOUD, cloudApplyPlan, cloudHelps, cloudLive } from './client.js';
 import { cloudAfterLogin, cloudSignOut } from './sign-in.js';
@@ -76,7 +75,7 @@ export async function cloudRefreshCare() {
   try {
     await cloudCareLoad();
   } catch (e) {}
-  if (cur === 'care') careDraw();
+  if (cur === 'care') R.care();
 }
 
 let cNoteT = 0;

@@ -57,6 +57,7 @@ export function addRoutes(): void {
   pages.guides = lazyPage(() => import('./guides/GuidesPage'));
   titles.guides = 'Guides for parents, teachers and staff - LahLahLearn';
 
+  pages.care = lazyPage(() => import('../app/care/overview.js'));
   pages.chat = lazyPage(() => import('./chat/ChatPage'));
   titles.chat = 'Messages - LahLahLearn';
 

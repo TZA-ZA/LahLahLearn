@@ -1,6 +1,5 @@
 import { store } from '../../features/kit/app';
 import { mergeText } from '../../features/offline/merge';
-import { relay } from '../../features/together/journey';
 import { WEAR_KEY, wearing } from '../../features/wardrobe/wear';
 import { nfyAdd } from '../care/alerts.js';
 import { CLOUD, cloudLive } from '../cloud/client.js';
@@ -164,7 +163,13 @@ function pageJourney() {
   $('#page').innerHTML =
     `<div class="jr-wrap"><iframe id="jrF" aria-label="3D Journey" src="journey/index.html" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
    <button class="jr-back" data-go="room-play" aria-label="Back">${ic('arrow', 26)}</button></div>`;
-  teardowns.push(relay($('#jrF')));
+  let off = null,
+    here = true;
+  import('../../features/together/journey').then(m => here && (off = m.relay($('#jrF')))).catch(e => console.warn(e));
+  teardowns.push(() => {
+    here = false;
+    if (off) off();
+  });
   setTimeout(() => {
     try {
       $('#jrF').focus();

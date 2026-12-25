@@ -1,6 +1,6 @@
 /* Memory: turn two cards and find the ones that are the same. No clock, no losing, and help after a few misses. */
 import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { bump } from '../../app/care/reports.js';
+import { bump } from '../../app/learn/skills.js';
 import { buddy } from '../../app/core/buddy.js';
 import { clamp } from '../../app/core/dom.js';
 import { awardGame } from '../../app/family/stars.js';

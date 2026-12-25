@@ -4,12 +4,6 @@ import journey from './journey.json';
 import { JOURNEY_PATTERNS } from './journey-patterns.js';
 import more from './more.json';
 
-export const LANGS = [
-  ['en', 'English', 'English', 'EN'],
-  ['ms', 'Bahasa Melayu', 'Malay', 'BM'],
-  ['zh', '中文', 'Chinese', '中'],
-];
-
 /* English text -> [Bahasa Melayu, Chinese] */
 export const LD = { ...journeyFar, ...journey, ...dictionary, ...more };
 

@@ -1,5 +1,5 @@
 /* Working with Pip for a few minutes: one timer for the whole app, so the top bar can show it on every page */
-import { bump } from '../care/reports.js';
+import { bump } from '../learn/skills.js';
 import { buddy, pip } from '../core/buddy.js';
 import { $, clamp, fmt, toast } from '../core/dom.js';
 import { save, today } from '../core/progress.js';

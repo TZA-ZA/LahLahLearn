@@ -1,27 +1,13 @@
 import { emailGate } from '../account/sign-in.js';
 import { careDraw } from './overview.js';
 import { lock, recovery, salt as newSalt } from '../../features/care/pin';
+import { TM_HINT, tmPick } from './team-roles.js';
 import { ROLES, careLock, portalGet, portalSet, rnd } from './portal.js';
 import { careAcc, cloudCare } from '../cloud/care.js';
 import { bindTeamCloud } from '../cloud/invites.js';
 import { $, $$, esc } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { tr } from '../i18n/translate.js';
-
-const TM_HINT = {
-  parent: 'Another parent or carer gets the same full portal as you.',
-  teacher: 'Can see progress, strengths and reports, and add shared notes.',
-  therapist: 'Can see progress and strengths, add notes and offer check-up times.',
-};
-
-export function tmPick(b) {
-  $$('#tmr .cg-a').forEach(x => {
-    x.classList.toggle('on', x === b);
-    x.setAttribute('aria-checked', x === b);
-  });
-  const h = $('#tmrh');
-  if (h) h.textContent = TM_HINT[b.dataset.r] || '';
-}
 
 export function teamHTML(user) {
   const pt = careAcc(),
