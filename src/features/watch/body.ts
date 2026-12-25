@@ -87,18 +87,10 @@ interface Tumble {
   sure: number;
 }
 
-/** Where a point was on average. */
-const mean = (list: Past[], i: number, least = 2): P | null => {
-  let x = 0,
-    y = 0,
-    n = 0;
-  for (const p of list)
-    if (p.pts[i]) {
-      x += p.pts[i]!.x;
-      y += p.pts[i]!.y;
-      n++;
-    }
-  return n >= least ? { x: x / n, y: y / n } : null;
+/** Where a point was in these pictures. The middle value, so one picture that was read wrongly does not count. */
+const spot = (list: Past[], i: number, least = 2): P | null => {
+  const seen = list.map(p => p.pts[i]).filter((p): p is P => !!p);
+  return seen.length < least ? null : { x: middle(seen.map(p => p.x)), y: middle(seen.map(p => p.y)) };
 };
 
 const [NOSE, L_EAR, R_EAR, L_SH, R_SH, L_HIP, R_HIP, L_KNEE, R_KNEE, L_ANKLE, R_ANKLE] = [0, 7, 8, 11, 12, 23, 24, 25, 26, 27, 28];
@@ -117,6 +109,8 @@ export class BodyWatch {
   private lying = false;
   private downAt = 0;
   private stillAt = 0;
+  /** seconds of moving about, going down again while they rest */
+  private busy = 0;
   private lostAt = 0;
   /** they went down fast and then could not be seen any more */
   private sank = false;
@@ -244,7 +238,8 @@ export class BodyWatch {
       clues.push([1.2, ramp(50, 85, neck)], [1, ramp(35, 65, slope)]);
     }
     const sum = clues.reduce((n, c) => n + c[0], 0),
-      held = this.held(f.world, hips, knees, S),
+      // the head lower than the hips: that is bending down, nobody lies like that
+      held = Math.max(this.held(f.world, pts, S), up3 == null ? 0 : ramp(106, 124, up3)),
       flat = sum ? clues.reduce((n, c) => n + c[0] * c[1], 0) / sum : 0,
       // bending over and crawling are flat too, but there the legs hold the body up
       lie = flat * (1 - 0.7 * held);
@@ -266,8 +261,14 @@ export class BodyWatch {
 
     /* ---------- moving or still ---------- */
     const motion = this.motion(t, S);
-    if (motion == null || motion > (this.slow ? 0.14 : 0.1)) this.stillAt = 0;
-    else if (!this.stillAt) this.stillAt = t;
+    (this as any).lastMotion = motion;
+    // the reader trembles now and then, also on somebody who does not move. Moving is moving for about a second
+    const dt = Math.min(1.2, this.gap),
+      limit = this.slow ? 0.14 : 0.1;
+    if (motion == null || motion <= limit) this.busy = Math.max(0, this.busy - dt * 1.1);
+    else this.busy = Math.min(1.6, this.busy + dt * (motion > 0.3 ? 2 : 1));
+    if (this.busy > 1) this.stillAt = 0;
+    else if (motion != null && motion <= limit) this.stillAt ||= t;
     const still = this.stillAt ? (t - this.stillAt) / 1000 : 0;
 
     // after a clear tumble a body that points at the camera counts as down too, even if it looks as if it leans
@@ -354,7 +355,7 @@ export class BodyWatch {
   }
 
   /** Degrees between upright and the line from `low` to `high`, in the room and not in the picture. */
-  private angle(w: Dot[] | null | undefined, high: [number, number], low: [number, number], learn = true): number | null {
+  private angle(w: Dot[] | null | undefined, high: [number, number], low: [number, number]): number | null {
     if (!w) return null;
     if (![...high, ...low].every(i => w[i] && (w[i]!.visibility ?? 1) > 0.5)) return null;
     const m = ([a, b]: [number, number]): V3 => [(w[a]!.x + w[b]!.x) / 2, (w[a]!.y + w[b]!.y) / 2, ((w[a]!.z ?? 0) + (w[b]!.z ?? 0)) / 2],
@@ -367,7 +368,7 @@ export class BodyWatch {
       base = this.upright ?? [0, -1, 0],
       a = deg(Math.acos(clamp(u[0] * base[0] + u[1] * base[1] + u[2] * base[2], -1, 1)));
     // learn slowly how this camera sees an upright child, but never further than a tilted laptop lid
-    if (learn && !this.lying && !this.drop && -u[1] > 0.82) {
+    if (!this.lying && !this.drop && -u[1] > 0.82) {
       const b = this.upright ?? u,
         k = 0.02,
         q: V3 = [b[0] + (u[0] - b[0]) * k, b[1] + (u[1] - b[1]) * k, b[2] + (u[2] - b[2]) * k],
@@ -377,11 +378,28 @@ export class BodyWatch {
     return a;
   }
 
-  /** 0 to 1: the hips are off the floor, on the feet or on the knees. */
-  private held(w: Dot[] | null | undefined, hips: P | null, knees: P | null, S: number): number {
-    const thigh = this.angle(w, [L_HIP!, R_HIP!], [L_KNEE!, R_KNEE!], false);
-    if (thigh == null || !hips || !knees) return 0;
-    return ramp(62, 32, thigh) * ramp(0.25, 0.55, (knees.y - hips.y) / S);
+  /** 0 to 1: the hips are off the floor, on the feet or on the knees. A bent child often hides one leg behind the arms, so each leg counts by itself. */
+  private held(w: Dot[] | null | undefined, pts: (P | null)[], S: number): number {
+    if (!w) return 0;
+    const up = this.upright ?? [0, -1, 0];
+    let best = 0;
+    for (const [hip, joint, long] of [
+      [L_HIP!, L_KNEE!, 1],
+      [R_HIP!, R_KNEE!, 1],
+      [L_HIP!, L_ANKLE!, 1.8],
+      [R_HIP!, R_ANKLE!, 1.8],
+    ] as const) {
+      const a = w[hip],
+        b = w[joint],
+        p = pts[hip],
+        q = pts[joint];
+      if (!a || !b || !p || !q) continue;
+      const v = [a.x - b.x, a.y - b.y, (a.z ?? 0) - (b.z ?? 0)],
+        n = Math.hypot(v[0]!, v[1]!, v[2]!) || 1,
+        lean = deg(Math.acos(clamp((v[0]! * up[0] + v[1]! * up[1] + v[2]! * up[2]) / n, -1, 1)));
+      best = Math.max(best, ramp(62, 32, lean) * ramp(0.25, 0.55, (q.y - p.y) / S / long));
+    }
+    return best;
   }
 
   /** The quickest drop of the head and chest in the last second or so. */
@@ -438,11 +456,11 @@ export class BodyWatch {
     const go: number[] = [],
       shake: number[] = [];
     for (let i = 0; i < 33; i++) {
-      const a = mean(now, i, few ? 1 : 2),
-        b = mean(old, i, few ? 1 : 2),
-        c = mean(last, i);
+      const a = spot(now, i, few ? 1 : 2),
+        b = spot(old, i, few ? 1 : 2),
+        c = spot(last, i);
       if (a && b) go.push(Math.hypot(a.x - b.x, a.y - b.y) / S);
-      if (c) shake.push(Math.sqrt(last.reduce((n, p) => n + (p.pts[i] ? (p.pts[i]!.x - c.x) ** 2 + (p.pts[i]!.y - c.y) ** 2 : 0), 0) / last.filter(p => p.pts[i]).length) / S);
+      if (c) shake.push((1.4 * middle(last.filter(p => p.pts[i]).map(p => Math.hypot(p.pts[i]!.x - c.x, p.pts[i]!.y - c.y)))) / S);
     }
     if (go.length < 4) return null;
     // hands that play count, a single flickering point does not

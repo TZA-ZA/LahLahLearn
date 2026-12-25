@@ -114,7 +114,7 @@ function guideDemo(k) {
     cards: `<i class="gd-t gd-c" style="left:24%;top:50%;--c:#ffd36b"></i><i class="gd-t gd-c" style="left:50%;top:50%;--c:#ff9fb3"></i><i class="gd-t gd-c" style="left:76%;top:50%;--c:#8fd3ff"></i>`,
     keys: `<span class="gd-t gd-keys" style="left:22%;top:66%"><i>▲</i><i>◀</i><i>▼</i><i>▶</i></span><b class="gd-t gd-sign" style="left:58%;top:40%">🪧</b><b class="gd-t gd-fl" style="left:84%;top:66%">🌸</b><b class="gd-kid">🙂</b>`,
   }[sc];
-  return `<div class="gd gd-${sc}" data-st="0" aria-hidden="true"><div class="gd-scr">${body}<svg class="gd-f" viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5l1-.2V4a1.5 1.5 0 013 0v6l1 .1V6a1.5 1.5 0 013 0v8c0 4-2.5 7-6.5 7S8 19 6.5 16L4 11.6a1.6 1.6 0 012.6-1.8z" fill="#fff" stroke="#1d2a3a" stroke-width="1.4" stroke-linejoin="round"/></svg></div><span class="gd-lbl">▶ How it works</span></div>`;
+  return `<div class="gd" data-scene="${sc}" data-st="0" aria-hidden="true"><div class="gd-scr">${body}<svg class="gd-f" viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5l1-.2V4a1.5 1.5 0 013 0v6l1 .1V6a1.5 1.5 0 013 0v8c0 4-2.5 7-6.5 7S8 19 6.5 16L4 11.6a1.6 1.6 0 012.6-1.8z" fill="#fff" stroke="#1d2a3a" stroke-width="1.4" stroke-linejoin="round"/></svg></div><span class="gd-lbl">▶ How it works</span></div>`;
 }
 
 function guideDemoRun(d) {
