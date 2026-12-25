@@ -28,7 +28,8 @@ const ROUTE: Record<Mode, string> = { learn: 'friends-room', world: 'explore-isl
 function Together({ add }: { add: boolean }) {
   const room = useRoom();
   const f = useFriends();
-  const [who, setWho] = useState<With>('friends');
+  // without an account there are no friends online, so the page opens with what works
+  const [who, setWho] = useState<With>(cloud() || add ? 'friends' : 'here');
   const [topic, setTopic] = useState<Topic>('mix');
   const [side, setSide] = useState(false);
   const [settings, setSettings] = useState(add);
