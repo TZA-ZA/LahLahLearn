@@ -246,9 +246,6 @@ export function set_KIDS(value) {
 export function setBillCycle(value) {
   return (billCycle = value);
 }
-export function set_ESS(value) {
-  return (ESS = value);
-}
 export function setSchN(value) {
   return (schN = value);
 }

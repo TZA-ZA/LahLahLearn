@@ -13,17 +13,6 @@ const KST = {};
 
 const KSP = { af_heart: 0.8, am_puck: 0.92 };
 
-/* no pitch lifting: shifting a voice makes it sound robotic */
-export const KNAME = {
-  af_heart: 'Heart (happy girl)',
-  am_puck: 'Puck (happy boy)',
-  am_eric: 'Eric',
-  bf_alice: 'Alice (UK girl)',
-  af_jessica: 'Jessica',
-  af_sarah: 'Sarah',
-  bf_lily: 'Lily (UK girl)',
-};
-
 export function kokoroGet() {
   if (KOK) return KOK;
   if (KSTAT.state === 'error' && Date.now() - KSTAT.t < 60000)

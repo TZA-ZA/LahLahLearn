@@ -50,9 +50,6 @@ export const RW = [
 /* a chest opens after this many steps of the class */
 export const RW_AT = { c1: 3, c2: 6 };
 
-export const JR_STAR =
-  '<svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>';
-
 export let ISLDECO = false;
 
 export function rwGet() {

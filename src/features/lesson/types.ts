@@ -16,6 +16,8 @@ export interface Look {
   film?: string;
   /** an emoji with a soft 3D picture */
   emo?: string;
+  /** a short film from somewhere else, for example a hand sign */
+  clip?: { src: string; poster: string; label: string };
   /** a face from assets/faces */
   face?: string;
   /** a colour swatch */

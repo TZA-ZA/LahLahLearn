@@ -179,10 +179,3 @@ const KS_MEAN = [
   /\b(you|u)\s*('?re|are|r)\s*(so\s+|really\s+)?(stupid|dumb|ugly|an idiot|idiot|fat|gross|useless|bad|bodoh)\b/,
   /\bshut\s*up\b/,
 ];
-
-export const KS_REPLY = {
-  bad: "Let's keep our words kind and safe. Can we talk about something else? Ask me about animals, numbers or a story!",
-  hurt: "I'm really glad you told me. Please go and tell a grown-up you trust right now, like your mum, dad or teacher. They can help you.",
-  harm: "Those are very big, angry words. It sounds like you feel really mad, and feeling mad is okay. Hurting people is never okay, so let's keep everyone safe. Let's take one slow breath together: in through your nose, out through your mouth. Can you tell a grown-up you trust how you feel? You can also tell me what made you so cross.",
-  mean: "It sounds like something upset you. That's okay. Kind words help everyone feel safe, even when we are cross. Do you want to tell me what happened?",
-};

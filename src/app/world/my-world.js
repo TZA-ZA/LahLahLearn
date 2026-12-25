@@ -7,12 +7,6 @@ import { G, P, session } from '../core/state.js';
 import { tr } from '../i18n/translate.js';
 import { curNext } from '../learn/course-state.js';
 
-/* ---- My World opens after learning: one finished lesson each day unlocks 3D World and 3D Journey until midnight ---- */
-export const QXM = {
-  ok: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  no: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 7v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.8" fill="currentColor"/></svg>',
-};
-
 /* 3D World and 3D Journey open once a lesson is done that day, for every signed-in family, kids view or parent view */
 const playGateOn = () => !!(session && P && G);
 

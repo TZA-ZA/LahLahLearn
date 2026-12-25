@@ -360,12 +360,6 @@ html[data-style='sunmoon'] body {
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-html[data-style='meadow'] .pipline,
-html[data-style='candy'] .pipline,
-html[data-style='lagoon'] .pipline,
-html[data-style='sunmoon'] .pipline {
-  display: none;
-}
 button.sk {
   font: inherit;
   color: inherit;

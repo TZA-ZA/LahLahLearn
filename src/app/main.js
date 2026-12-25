@@ -22,8 +22,6 @@ import { init as communityCommunity } from './community/community.js';
 import { init as worldMyWorld } from './world/my-world.js';
 import { init as worldJourneyBridge } from './world/journey-bridge.js';
 import { init as billingLocked } from './billing/locked.js';
-import { init as signsData } from './signs/data.js';
-import { init as signsPage } from './signs/page.js';
 import { init as learnLearnPage } from './learn/learn-page.js';
 import { init as learnStarRush } from './learn/star-rush.js';
 import { init as createStrokes } from './create/strokes.js';
@@ -67,8 +65,6 @@ for (const run of [
   worldMyWorld,
   worldJourneyBridge,
   billingLocked,
-  signsData,
-  signsPage,
   learnLearnPage,
   learnStarRush,
   createStrokes,

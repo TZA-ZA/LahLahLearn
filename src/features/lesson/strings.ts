@@ -117,4 +117,5 @@ addWords({
       'Kami menulis pelajaran ini sendiri dan menyusunnya mengikut enam bidang pembelajaran dalam Kurikulum Prasekolah 2026 Malaysia supaya guru boleh membandingkannya. Kementerian Pendidikan belum menyemaknya. Bidang keenam, kreativiti, ada di bilik Buat: melukis, menari, muzik dan main olok-olok.',
       '这些课程由我们自己编写，并按马来西亚2026年学前课程的六个学习领域分类，方便老师对照。教育部没有审核过这些课程。第六个领域“创意”在“动手”房间：画画、跳舞、音乐和角色扮演。',
     ],
+  'The hand sign for “good”': ['Isyarat tangan untuk “bagus”', '“好”的手势'],
 });

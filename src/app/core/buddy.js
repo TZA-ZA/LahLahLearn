@@ -45,14 +45,6 @@ export const BUD_IMG = {
 
 export const BUD_NEED = { pip: 0, cloud: 15, fox: 30 };
 
-export const budStars = () => {
-  try {
-    return (G && G.pts) || 0;
-  } catch (e) {
-    return 0;
-  }
-};
-
 export function budOpen(k) {
   const n = BUD_NEED[k] || 0;
   if (!n) return true;

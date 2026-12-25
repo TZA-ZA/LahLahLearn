@@ -1,5 +1,3 @@
-import { CFG, CLOUD } from '../cloud/client.js';
-
 export let fromIsl = false;
 
 export let curArg = '';
@@ -10,10 +8,6 @@ export let studyRefresh = null;
 
 /* ================= My Talking Pip: AI brain, voice, fatigue ================= */
 export let pipTalk = 0;
-
-export function aiReady() {
-  return !!(CLOUD.on && CLOUD.user && CFG.pipAI !== false);
-}
 
 export function setFromIsl(value) {
   return (fromIsl = value);

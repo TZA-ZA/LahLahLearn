@@ -36,8 +36,6 @@ export interface Game {
 }
 type Keep = <O extends Object3D>(o: O) => O;
 
-export const FAR_GAMES = ['kites', 'plant', 'dig', 'stars', 'rocket'];
-
 const sparks = (x: number, y: number, z: number, col: string, n = 10): void => {
   for (let i = 0; i < n; i++) {
     const a = (i / n) * TAU;

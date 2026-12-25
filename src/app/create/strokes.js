@@ -72,27 +72,6 @@ const GNORM = {};
 
 const gn = k => GNORM[k] || (GNORM[k] = normPts(gd(k)));
 
-export function checkTrace(ch, strokes) {
-  const real = strokes.filter(x => x.length > 1 && glyLen([x]) > 0.03);
-  const T = gd(ch),
-    C = dense(real, 0.008);
-  if (!C.length) return { ok: false, why: 'empty', len: 0, pre: 0, cov: 0 };
-  const rc = 0.09,
-    rp = 0.085,
-    tpl = GLY[ch];
-  const cov = T.filter(p => nearD(p, C) < rc).length / T.length;
-  const parts = tpl.map(st => {
-    const d = dense([st], 0.02);
-    return d.filter(p => nearD(p, C) < rc).length / d.length;
-  });
-  const pre = C.filter(p => nearD(p, T) < rp).length / C.length;
-  const dev = C.reduce((t, p) => t + nearD(p, T), 0) / C.length;
-  const len = glyLen(real) / glyLen(tpl);
-  const many = real.length > tpl.length + 2;
-  const ok = cov >= 0.85 && Math.min(...parts) >= 0.75 && pre >= 0.88 && dev <= 0.04 && len >= 0.75 && len <= 1.6 && !many;
-  return { ok, cov, pre, len, dev, minPart: Math.min(...parts), many };
-}
-
 export function recognise(ch, strokes) {
   const set = ch === ch.toUpperCase() ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : 'abcdefghijklmnopqrstuvwxyz';
   const C = dense(strokes, 0.02);

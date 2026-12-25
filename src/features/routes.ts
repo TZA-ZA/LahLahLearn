@@ -34,6 +34,8 @@ export function addRoutes(): void {
   titles.wardrobe = 'Dress up - LahLahLearn';
   pages.play = lazyPage(() => import('./pairs/PairsPage'));
   pages.talk = lazyPage(() => import('./talk/BoardPage'));
+  pages.signs = lazyPage(() => import('./signs/SignsPage'));
+  titles.signs = 'Hand signs - LahLahLearn';
   // "learn-discover-…" and "learn-make-…" come through the learn page
   pages.look = lazyPage(() => import('./look/LookPage'));
   pages.make = make;

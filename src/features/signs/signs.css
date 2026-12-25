@@ -180,6 +180,57 @@
   color: var(--muted);
 }
 
+/* which sign language it is: under the friends on a phone, inside the cards on a wide screen */
+.sg-full {
+  display: none;
+}
+.sg-bar > .btn {
+  margin-left: auto;
+}
+.sq {
+  background: #eaf3fb;
+  --soft: #cfe0ef;
+}
+@media (max-width: 640px) {
+  .sg {
+    gap: 14px;
+  }
+  .sg-langs {
+    gap: 8px;
+  }
+  .sg-lang {
+    border-radius: 20px;
+    text-align: center;
+  }
+  .sg-lang img {
+    aspect-ratio: 1.1;
+  }
+  .sg-lang span {
+    align-content: center;
+    padding: 7px 3px 9px;
+  }
+  .sg-lang b {
+    font-size: 0.88rem;
+    line-height: 1.15;
+  }
+  .sg-lang small,
+  .sg-lang[aria-checked='true'] b::after {
+    display: none;
+  }
+  .sg-full {
+    display: block;
+    margin-top: -6px;
+    font-weight: 600;
+  }
+  .sg-bar .fx-tabs {
+    width: 100%;
+  }
+  .sg-bar .fx-tabs button {
+    flex: 1;
+    padding-inline: 8px;
+  }
+}
+
 /* learning one sign */
 .sl .sl-in {
   display: grid;

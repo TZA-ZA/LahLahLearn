@@ -41,7 +41,6 @@ const PIC: Record<string, Three> = {
   toothbrush: ['toothbrush', 'berus gigi', '牙刷'], train: ['train', 'kereta api', '火车'], tree: ['tree', 'pokok', '树'], turtle: ['turtle', 'penyu', '海龟'], umbrella: ['umbrella', 'payung', '雨伞'], whale: ['whale', 'ikan paus', '鲸鱼'], durian: ['durian', 'durian', '榴莲'], chair: ['chair', 'kerusi', '椅子'], bottle: ['bottle', 'botol', '瓶子'],
 }; // prettier-ignore
 const pic = (id: string, l: L): Choice => ({ text: PIC[id]![l], pic: id });
-export const pictureName = (id: string, l: L): string => PIC[id]?.[l] ?? id;
 
 const YES: Three[] = [
   ['Yes! {a}.', 'Ya! {a}.', '对了！{a}。'],

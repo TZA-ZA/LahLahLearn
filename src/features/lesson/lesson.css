@@ -203,6 +203,22 @@
   display: block;
 }
 .le-film,
+.le-clip {
+  display: block;
+  width: min(78vw, calc(40 * var(--vh)), 420px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 32px;
+}
+/* the sign for "good", for a child who cannot hear the praise */
+.le-sign {
+  flex: none;
+  width: 66px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: 50%;
+}
 .le-scene {
   width: 100%;
   height: auto;

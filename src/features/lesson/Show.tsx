@@ -185,6 +185,22 @@ export function Show({ o, words = true }: { o: Look; words?: boolean }) {
   return (
     <>
       {o.film && <Film id={o.film} />}
+      {o.clip && (
+        <video
+          key={o.clip.src}
+          className="le-clip"
+          src={o.clip.src}
+          poster={o.clip.poster}
+          width={480}
+          height={480}
+          autoPlay
+          muted
+          loop
+          playsInline
+          role="img"
+          aria-label={o.clip.label}
+        />
+      )}
       {o.scene && <img src={`assets/scenes/${o.scene}.webp`} alt="" width={640} height={480} className="le-scene" draggable={false} />}
       {o.pic && (o.n ? <Many pic={o.pic} n={o.n} out={o.out} per={o.size} /> : <Thing id={o.pic} size={o.size} />)}
       {o.emo && <Pic e={o.emo} size={220} className="le-thing" />}
@@ -209,4 +225,4 @@ export function Show({ o, words = true }: { o: Look; words?: boolean }) {
 }
 /** Is there something to see, besides words? */
 export const seen = (o: Look): boolean =>
-  !!(o.film || o.scene || o.pic || o.emo || o.face || o.shape || o.col || o.clock || o.money !== undefined);
+  !!(o.film || o.clip || o.scene || o.pic || o.emo || o.face || o.shape || o.col || o.clock || o.money !== undefined);

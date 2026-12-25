@@ -383,14 +383,6 @@ export const qCount = () => {
   return n;
 };
 
-/* age-based syllabus: how far a child's lesson difficulty is allowed to climb, by age group.
-   3-4: counting and matching only (never subtraction, rhyming or multi-step reasoning).
-   5-6: adds simple addition, letter sounds and short patterns.
-   7-8: the full range, including subtraction and rhyming. */
-const AGE_LVL_CAP = { '3-4': 2, '5-6': 3, '7-8': 4 };
-
-export const ageLvlCap = () => AGE_LVL_CAP[P && P.age] || 4;
-
 function obValid(q) {
   const v = OB.a[q.id];
   if (q.type === 'text') return !!(v && v.trim());

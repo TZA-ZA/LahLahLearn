@@ -57,7 +57,7 @@
   transform: rotate(180deg);
 }
 html.fx-quiet #dock,
-html.fx-quiet footer {
+html.fx-quiet #foot {
   display: none;
 }
 /* a whole screen for one thing */

@@ -11,15 +11,6 @@ export function nmGet() {
   return Object.assign({ hero: false, main: '', second: '', third: '', mum: '', dad: '', gran: '', friend: '' }, (P && P.names) || {});
 }
 
-export function nmFam(t) {
-  const N = nmGet();
-  if (typeof t !== 'string') return t;
-  if (N.mum) t = t.replace(/\bMum\b/g, N.mum);
-  if (N.dad) t = t.replace(/\bDad\b/g, N.dad);
-  if (N.gran) t = t.replace(/\bGrandma\b/g, N.gran);
-  return t;
-}
-
 export function namesHTML() {
   const N = nmGet(),
     kid = esc((P.firstName || P.name || '').split(' ')[0]) || tr('your child');

@@ -86,6 +86,3 @@ export function aiSpendLocal(cost) {
   if (typeof a.srv === 'number') a.srv = Math.max(0, a.srv - cost);
   save();
 }
-
-export const aiOutMsg = () =>
-  `Pip's thinking helper has used all its credits for this month, so Pip will give simple answers for now. A grown-up can add more in Plans.`;

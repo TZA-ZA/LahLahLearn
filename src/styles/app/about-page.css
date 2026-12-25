@@ -37,60 +37,6 @@
 .au p {
   margin: 0;
 }
-.thinkf {
-  background: color-mix(in srgb, var(--sun) 25%, var(--surf));
-}
-.guidepop {
-  position: fixed;
-  right: 16px;
-  bottom: calc(204px + env(safe-area-inset-bottom, 0px));
-  z-index: 61;
-  width: min(320px, calc(100% - 32px));
-  background: var(--surf);
-  color: var(--ink);
-  border-radius: 24px;
-  padding: 16px 18px;
-  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.4);
-  border: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  animation: dvin 480ms var(--ease);
-}
-.gp-h {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.gp-h b {
-  font: 600 1.15rem var(--f-d);
-  flex: 1;
-}
-.gp-pip {
-  width: 52px;
-  height: 52px;
-  flex: none;
-}
-.gp-x {
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  padding: 6px;
-  border-radius: 50%;
-}
-.guidepop ol {
-  margin: 0;
-  padding-left: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 1rem;
-  line-height: 1.35;
-}
-.guidepop .btn {
-  align-self: flex-end;
-}
 .cc-hero {
   background: var(--surf);
   border: 1px solid var(--line);

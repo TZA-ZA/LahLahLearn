@@ -1,9 +1,6 @@
 import { isDark } from '../core/theme.js';
-import { G } from '../core/state.js';
+import {} from '../core/state.js';
 import { curGet, curNext } from './course-state.js';
-
-/* how well the child knows a topic, 0 to 100 */
-export const topM = id => G.mastery[id];
 
 export function arcSVG(sec, goalMin) {
   const pct = Math.max(0, Math.min(0.999, sec / 60 / Math.max(1, goalMin))),

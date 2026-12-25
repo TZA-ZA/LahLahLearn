@@ -20,17 +20,16 @@ import {
 } from './library';
 import { useHere } from '../offline/here';
 import { NotHere } from '../offline/NotHere';
+import { Quiz } from './Quiz';
 import { SignLearn } from './SignLearn';
 import './signs.css';
 import './strings';
 
-type Tab = Group | 'quiz';
-const TABS: { id: Tab; name: string }[] = [
+const TABS: { id: Group; name: string }[] = [
   { id: 'words', name: 'Words' },
   { id: 'feel', name: 'Feelings' },
   { id: 'letters', name: 'Letters' },
   { id: 'numbers', name: 'Numbers' },
-  { id: 'quiz', name: 'Quiz' },
 ];
 
 function Card({ lang, id, done, onOpen }: { lang: SignLang; id: string; done: boolean; onOpen: (id: string) => void }) {
@@ -86,9 +85,8 @@ function SignsPage({ first }: { first: Group }) {
   return (
     <div className="wrap sg" data-marks={marks}>
       <div className="sg-top">
-        <Back to="learn" />
+        <Back to="room-learn" />
         <h1>{t('Hand signs')}</h1>
-        <p>{t('Choose a sign language. Then tap a picture to see each step, slowly.')}</p>
       </div>
       <div className="sg-langs" role="radiogroup" aria-label={t('Sign language')}>
         {SIGN_LANGS.map(x => (
@@ -101,10 +99,11 @@ function SignsPage({ first }: { first: Group }) {
           </button>
         ))}
       </div>
+      <p className="sg-full">{t(l.full)}</p>
       <div className="sg-bar">
         <Tabs
           label={t('What to sign')}
-          value={first as Tab}
+          value={first}
           options={TABS.map(x => ({ id: x.id, label: t(x.name) }))}
           onChange={k => go('signs-' + k)}
         />
@@ -112,6 +111,11 @@ function SignsPage({ first }: { first: Group }) {
           <p className="sg-count" role="status">
             <Icon name="star" size={18} /> {t('{n} of {all} learned', { n: count, all: ids.length })}
           </p>
+        )}
+        {signedIn() && here && (
+          <button className="btn" onClick={() => go('signs-quiz')}>
+            <Icon name="game" size={20} /> {t('Quiz')}
+          </button>
         )}
       </div>
       <NotHere pack={`signs-${lang}`} />
@@ -135,6 +139,7 @@ function SignsPage({ first }: { first: Group }) {
 }
 
 export function open(arg: string): void {
+  if (arg === 'quiz') return mountPage(<Quiz key={signLang()} lang={signLang()} />);
   const tab = (['words', 'feel', 'letters', 'numbers'] as const).find(x => x === arg) ?? 'words';
   mountPage(<SignsPage key={tab} first={tab} />);
 }

@@ -459,6 +459,4 @@ export function world(text: string, l: L, now: Date): Reply | null {
 export const planets = PLANETS;
 export const countries = PLACES;
 export const shapeList = SHAPES;
-export const colourMix = MIX;
-export const colourName = COLOUR;
 export { stem };

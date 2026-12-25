@@ -1,12 +1,5 @@
 import { clamp } from './dom.js';
 
-export const TOP = [
-  { id: 'num', n: 'Numbers', e: 'hash', d: 'Count, add and take away.' },
-  { id: 'read', n: 'Words', e: 'book', d: 'Match pictures, letters and rhymes.' },
-  { id: 'pat', n: 'Patterns', e: 'shape', d: 'Spot what comes next.' },
-  { id: 'feel', n: 'Feelings', e: 'smile', d: 'Name feelings and find calm ideas.' },
-];
-
 export const SKN = {
   read: 'Early reading',
   num: 'Number sense',

@@ -6,6 +6,7 @@ import { child, chime, language } from '../kit/app';
 import { t } from '../kit/i18n';
 import { Icon } from '../kit/ui';
 import { type Line, lineOf, read, stopSay } from '../kit/voice';
+import { clipOf, pictureOf, signLang } from '../signs/library';
 import { fill, mix, numbers } from './make';
 import { numberWord, spoken } from './numbers';
 import { Cash, Clock, COINS_AND_NOTES, Many, moneyName, seen, Show, split, thingUrl, Words } from './Show';
@@ -34,6 +35,7 @@ const aloud = (x: Txt): Line => {
 };
 const nameOf = (o: Opt): string => lineOf(o.say ?? o.text ?? '');
 const voiceOn = (): boolean => !!child()?.prefs?.voice;
+const hearsLittle = (): boolean => !!(child()?.diffs as string[] | undefined)?.includes('hearing');
 
 function Choice(props: { o: Opt; onClick: () => void; state?: 'yes' | 'no' | 'glow' | 'lit' | ''; className?: string; badge?: ReactNode }) {
   const { o, state } = props,
@@ -879,6 +881,19 @@ export function TaskView(props: { task: Task; help: Help; intro?: Line; onDone: 
         <p role="status" className={note?.good ? 'good' : ''}>
           {note && lineOf(note.text)}
         </p>
+        {over && hearsLittle() && (
+          <video
+            className="le-sign"
+            src={clipOf(signLang(), 'good')}
+            poster={pictureOf(signLang(), 'good')}
+            autoPlay
+            muted
+            loop
+            playsInline
+            role="img"
+            aria-label={t('The hand sign for “good”')}
+          />
+        )}
         {over && (
           <button ref={next} className="btn pri lg le-next" onClick={() => onDone(misses <= slips(task.k))}>
             {t('Next')} <Icon name="arrow" size={20} />

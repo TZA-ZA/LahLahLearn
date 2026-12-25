@@ -4,11 +4,7 @@ import { styleKey } from '../core/theme.js';
 export const iso = (a, b, c, s = 58) =>
   `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 56 19 32 32 8 19Z" fill="${a}"/><path d="M8 19 32 32V58L8 45Z" fill="${b}"/><path d="M56 19 32 32V58L56 45Z" fill="${c}"/></svg>`;
 
-export const X3C = ['#e0765c', '#e9b949', '#5f9c78', '#6a9a62', '#5fae72', '#e583ad'];
-
 export let X3tok = 0;
-
-export const x3hx = n => '#' + (n >>> 0).toString(16).padStart(6, '0');
 
 function x3PalBase(dk) {
   return dk
