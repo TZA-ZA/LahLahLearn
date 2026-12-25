@@ -37,7 +37,7 @@ Object.entries({
   SUPABASE_URL: `http://127.0.0.1:${PORT}`, SUPABASE_ANON_KEY: ANON, SUPABASE_SERVICE_ROLE_KEY: SERVICE,
   SITE_URL: SITE, RESEND_API_KEY: "re_test",
   EMAIL_FROM: "LahLahLearn <hello@lahlahlearn.test>", ANTHROPIC_API_KEY: "sk-ant-test", CRON_SECRET: "cron-test",
-  ADMIN_EMAILS: "admin@lahlahlearn.test", AI_DAILY_LIMIT: "3",
+  ADMIN_EMAILS: "admin@lahlahlearn.test", AI_DAILY_LIMIT: "6",
 }).forEach(([k, v]) => Deno.env.set(k, v));
 
 // ---- outbound mocks
@@ -51,7 +51,13 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   if (url.startsWith("https://api.resend.com/")) { calls.push({ url, method, body }); return J({ id: "email_" + calls.length }); }
   if (url.startsWith("https://api.anthropic.com/")) {
     calls.push({ url, method, body });
-    return J({ content: [{ type: "text", text: "Hello! Trains are fun. What colour is your train?" }] });
+    // a word in the question chooses what the pretend helper does, so every path can be tried
+    const last = JSON.parse(body).messages?.at(-1)?.content ?? "";
+    if (last.includes("#decline")) return J({ stop_reason: "refusal", content: [] });
+    if (last.includes("#link")) return J({ stop_reason: "end_turn", content: [{ type: "text", text: "Look at https://example.com" }] });
+    if (last.includes("#broken")) return J({ error: { message: "overloaded" } }, 529);
+    if (last.includes("#long")) return J({ stop_reason: "max_tokens", content: [{ type: "thinking", thinking: "" }, { type: "text", text: "Trains run on rails. The wheels are" }] });
+    return J({ stop_reason: "end_turn", content: [{ type: "text", text: "Hello! Trains are fun. What colour is your train?" }] });
   }
   return realFetch(input as any, init);
 };
