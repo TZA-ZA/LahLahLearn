@@ -8,8 +8,7 @@ export let KIDS = null;
 
 export let billCycle = 'month';
 
-/* ---- Prices in the family's own currency (worked out from the device time zone, changeable on the Plans page).
-   The same price points are set on the Stripe prices, so families are charged exactly what they see. ---- */
+/* ---- Prices in the family's own currency (worked out from the device time zone, changeable on the Plans page). ---- */
 export const CUR_P = {
   MYR: [[60, 105, 135], 20, 'RM'],
   SGD: [[18, 30, 39], 6, 'S$'],
@@ -136,7 +135,7 @@ function curDetect() {
 }
 
 /* Essentials = build your own plan: a lower base price, and parents switch extras on or off.
-   Prices are in MYR for 1 child a month and scale to other currencies by the Family price. The same numbers are in scripts/stripe-setup.mjs. */
+   Prices are in MYR for 1 child a month and scale to other currencies by the Family price. */
 export const ESS_BASE = 25;
 
 export const ESS_X = [
@@ -249,16 +248,6 @@ export const rmTxt = v => curSym() + curNum(v);
 export function set_KIDS(value) {
   return (KIDS = value);
 }
-export function setBillCycle(value) {
-  return (billCycle = value);
-}
-export function setSchN(value) {
-  return (schN = value);
-}
-export function setSchAI(value) {
-  return (schAI = value);
-}
-
 export function init() {
   /* the old "preview a plan" mode is gone now that every plan is free to switch on */
   try {

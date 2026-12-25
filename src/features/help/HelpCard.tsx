@@ -66,4 +66,3 @@ export function showHelp(k: string): void {
   if (!HELP[k]) return;
   close = mountIn(document.body, <HelpCard k={k} onClose={() => close()} />);
 }
-export const hideHelp = (): void => close();

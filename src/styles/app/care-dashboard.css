@@ -1,7 +1,4 @@
 /* ===== Care Circle dashboard ===== */
-.cc.ov .cc-rings {
-  display: none;
-}
 .dc {
   background: var(--surf);
   border: 1px solid var(--line);
@@ -112,78 +109,6 @@ body.kid #foot {
   }
 }
 /* care circle polish */
-#page[data-r='care'] .cc-hero {
-  position: relative;
-  overflow: hidden;
-  border: 0;
-  color: #fff;
-  background:
-    radial-gradient(520px 260px at 100% 0, rgba(255, 214, 102, 0.3), transparent 60%),
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--brand) 42%, #06120d),
-      color-mix(in srgb, var(--brand) 62%, #000) 65%,
-      color-mix(in srgb, var(--brand) 78%, #000)
-    );
-  box-shadow: 0 26px 50px -30px rgba(20, 60, 40, 0.8);
-}
-#page[data-r='care'] .cc-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1.2px, transparent 1.4px);
-  background-size: 20px 20px;
-  pointer-events: none;
-}
-#page[data-r='care'] .cc-hero > * {
-  position: relative;
-  z-index: 1;
-}
-#page[data-r='care'] .cc-hero h2,
-#page[data-r='care'] .cc-hero .stack {
-  color: #fff;
-}
-#page[data-r='care'] .cc-hero .muted {
-  color: rgba(255, 255, 255, 0.78);
-}
-#page[data-r='care'] .cc-hero .cc-ring b {
-  color: #fff;
-}
-#page[data-r='care'] .cc-hero .cc-ring span {
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 600;
-}
-#page[data-r='care'] .cc-hero .cc-ring svg circle:first-child {
-  stroke: rgba(255, 255, 255, 0.25);
-}
-#page[data-r='care'] .cc-hero .cc-ring:nth-child(1) svg circle:last-child {
-  stroke: #a8e6c3;
-}
-#page[data-r='care'] .cc-hero .cc-ring:nth-child(2) svg circle:last-child {
-  stroke: #ffd966;
-}
-#page[data-r='care'] .cc-hero .cc-ring:nth-child(3) svg circle:last-child {
-  stroke: #ffb4a0;
-}
-#page[data-r='care'] .cc-av {
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
-}
-#page[data-r='care'] .cc-hero .btn {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.32);
-  backdrop-filter: blur(6px);
-}
-#page[data-r='care'] .cc-hero .btn:hover {
-  background: rgba(255, 255, 255, 0.26);
-}
-#page[data-r='care'] .cc-hero .chip,
-#page[data-r='care'] .cc-hero .tag,
-#page[data-r='care'] .cc-hero [class*='pill'] {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-}
 .dc {
   border-radius: 26px;
   box-shadow: 0 14px 34px -26px rgba(0, 0, 0, 0.45);
@@ -194,10 +119,6 @@ body.kid #foot {
   text-transform: uppercase;
   color: var(--muted);
   background: color-mix(in srgb, var(--brand) 6%, var(--surf));
-}
-.cc-more .acc {
-  border-radius: 22px;
-  box-shadow: 0 10px 26px -24px rgba(0, 0, 0, 0.4);
 }
 
 /* plans */
@@ -378,11 +299,6 @@ body.noanim .au2-fox img {
 .au2-hd p {
   margin: 6px 0 0;
   color: var(--muted);
-}
-.au2-soc {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 .au2-f {
   display: flex;

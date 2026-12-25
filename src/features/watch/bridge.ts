@@ -23,7 +23,3 @@ export const focusPct = (): string => {
 };
 export const restOffers = (): number =>
   (today('breath')?.[0] ?? 0) + ((progress()?.focusN as Record<string, number> | undefined)?.[todayStr()] ?? 0);
-export const breathAvg = (): string => {
-  const b = today('breath');
-  return b?.[1] ? Math.round(b[2]! / b[1]) + ' /min' : '–';
-};

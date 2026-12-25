@@ -100,16 +100,6 @@ input[type='checkbox']:focus-visible {
   width: 64px;
   height: 64px;
 }
-html[data-theme='dark'] #page[data-r='care'] .cc-hero {
-  background:
-    radial-gradient(520px 260px at 100% 0, rgba(255, 214, 102, 0.22), transparent 60%),
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--brand) 24%, #05080c),
-      color-mix(in srgb, var(--brand) 36%, #000) 65%,
-      color-mix(in srgb, var(--brand) 48%, #000)
-    );
-}
 /* learn tiles: white cards with clear colour edges so they stand out from the background */
 .em-err {
   margin: -4px 0 4px;
@@ -137,7 +127,6 @@ input[aria-invalid='true'] {
 h1,
 h2,
 h3,
-.cc-who h2,
 .au2-hd h1 {
   overflow-wrap: anywhere;
 }

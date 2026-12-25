@@ -5,9 +5,6 @@ import { P } from '../core/state.js';
 /* 'simple' = big pictures with short names, 'full' = pictures with a line of words. Chosen in Settings. */
 export const lvSimple = () => !!(P && P.prefs && P.prefs.lview !== 'full');
 
-export const BACK_SVG =
-  '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M17 8 5 20l12 12v-7.5h9.5a5.5 5.5 0 0 0 0-11H17z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>';
-
 /* every address that starts with #learn */
 function pageLearn(arg) {
   if (!arg) return R.class('');

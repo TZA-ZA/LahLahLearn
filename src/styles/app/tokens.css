@@ -730,16 +730,6 @@ details.acc[open] > summary::after {
 details.acc[open] {
   border-color: var(--brand2);
 }
-.accb {
-  padding: 0 18px 18px;
-  animation: pop 640ms var(--ease);
-}
-.tblw {
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--surf);
-}
 table {
   border-collapse: collapse;
   width: 100%;

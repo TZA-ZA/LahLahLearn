@@ -61,20 +61,6 @@ body.carepro .cc h4 {
   font-weight: 600;
   letter-spacing: -0.025em;
 }
-body.carepro .cc-hero {
-  color: #fff;
-  background:
-    radial-gradient(640px 300px at 100% 0, rgba(233, 196, 106, 0.2), transparent 62%),
-    radial-gradient(500px 260px at 0 100%, rgba(127, 183, 163, 0.16), transparent 60%),
-    linear-gradient(135deg, #0e1613, #18251f 58%, #20342c) !important;
-  box-shadow: 0 30px 60px -36px rgba(8, 20, 14, 0.85);
-}
-body.carepro .cc-hero .chip,
-body.carepro .cc-hero [class*='chip'] {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e8efe9;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
 #lpcur {
   position: fixed;
   left: 0;

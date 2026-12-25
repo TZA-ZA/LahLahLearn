@@ -2,21 +2,6 @@
 body.carepro .cc {
   gap: 18px;
 }
-body.carepro .cc-hero {
-  padding: 18px 24px !important;
-  gap: 10px !important;
-  border-radius: 24px;
-}
-body.carepro .cc-hero .cc-rings {
-  display: none !important;
-}
-body.carepro .cc-hero h2 {
-  font-size: clamp(1.5rem, calc(2.6vw / var(--z, 1)), 2.1rem) !important;
-}
-body.carepro .cc-hero .cc-av {
-  width: 54px !important;
-  height: 54px !important;
-}
 body.carepro .gr-n {
   display: none !important;
 }
