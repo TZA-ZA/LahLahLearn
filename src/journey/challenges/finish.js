@@ -19,6 +19,7 @@ function cleanChallenge() {
   CAM.runner = null;
   set_CH(null);
   $('#chud').hidden = true;
+  document.body.classList.remove('playing');
   $('#mini').style.visibility = '';
   if (PL.mode === 'ground') PL.mode = 'air';
 }

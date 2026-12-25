@@ -54,7 +54,8 @@ describe('Pip reads numbers', () => {
     for (const [q, l, a] of cases) expect(numbers(q, l)?.text ?? 'nothing', q).toMatch(a);
   });
   it('leaves other questions alone', () => {
-    for (const q of ['how many legs does a spider have', 'I am 5 years old', 'my birthday is on 12 may', 'tell me a story about 3 bears']) expect(numbers(q, 0), q).toBe(null);
+    for (const q of ['how many legs does a spider have', 'I am 5 years old', 'my birthday is on 12 may', 'tell me a story about 3 bears'])
+      expect(numbers(q, 0), q).toBe(null);
   });
 });
 

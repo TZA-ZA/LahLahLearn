@@ -42,8 +42,7 @@ describe('the question maker', () => {
         if (q.kind === 'sum' && q.line) expect(right, where).toBe(Number(q.line[0]) + Number(q.line[2]));
         if (q.kind === 'minus') expect(right, where).toBe(Number(q.line![0]) - Number(q.line![2]));
         if (q.kind === 'next') expect(right, where).toBe(2 * Number(q.line![2]) - Number(q.line![1]));
-        if (q.kind === 'more')
-          expect(right, where).toBe((q.ask.includes('biggest') ? Math.max : Math.min)(...q.options.map(o => o.n!)));
+        if (q.kind === 'more') expect(right, where).toBe((q.ask.includes('biggest') ? Math.max : Math.min)(...q.options.map(o => o.n!)));
       }
     });
   });
@@ -63,15 +62,28 @@ describe('the question maker', () => {
     every((set, where) => {
       for (const q of set.filter(x => x.kind === 'who')) {
         const wrong = q.options.filter((_, i) => i !== q.answer).map(o => THINGS[o.pic!]!);
-        if (q.ask.includes('four legs')) expect(wrong.some(x => legs4.includes(x.w) || x.is?.includes('legs4')), where).toBe(false);
-        if (q.ask.includes('fly')) expect(wrong.some(x => x.is?.includes('fly')), where).toBe(false);
+        if (q.ask.includes('four legs'))
+          expect(
+            wrong.some(x => legs4.includes(x.w) || x.is?.includes('legs4')),
+            where,
+          ).toBe(false);
+        if (q.ask.includes('fly'))
+          expect(
+            wrong.some(x => x.is?.includes('fly')),
+            where,
+          ).toBe(false);
       }
     });
   });
 
   it('counts first tries only, and ignores nonsense', () => {
     const set = makeSet(5, 'numbers', 1);
-    expect(mark(set, set.map(q => q.answer))).toBe(10);
+    expect(
+      mark(
+        set,
+        set.map(q => q.answer),
+      ),
+    ).toBe(10);
     expect(mark(set, [])).toBe(0);
     expect(mark(set, ['0', null, {}, 99, -1])).toBe(0);
   });

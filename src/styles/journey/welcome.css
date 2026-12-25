@@ -1,0 +1,159 @@
+/* The first screen of the Journey: a film, one sentence, one button. The same card is used for the crown and the trophy. */
+#intro {
+  z-index: 40;
+  background: linear-gradient(#8ed3f2, #cdeefa 62%, #f4e3b6 62%);
+  transition: opacity 0.3s;
+}
+#intro.out {
+  opacity: 0;
+  pointer-events: none;
+}
+.card.wel {
+  width: min(640px, 100%, calc((100dvh - 260px) * 1.5));
+  min-width: min(100%, 300px);
+  padding: 0 0 22px;
+}
+.wel > :not(.jfilm) {
+  margin-inline: 22px;
+}
+.jfilm {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 32px 32px 0 0;
+  background: #bfe6f6;
+}
+.jfilm > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jfilm video {
+  opacity: 0;
+}
+.jfilm video.on {
+  opacity: 1;
+}
+.wel h2 {
+  min-height: 2.3em;
+  margin-block: 14px 8px;
+  font-size: 1.7rem;
+  text-wrap: balance;
+}
+.wel-d {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+.wel-d i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 16%, var(--paper));
+}
+.wel-d i.on {
+  background: var(--brand);
+}
+.wel > .rowc:last-child {
+  flex-wrap: wrap-reverse;
+  bottom: -22px;
+  margin: 10px 0 -22px;
+  padding: 10px 22px 22px;
+}
+@media (max-width: 640px) {
+  .wel h2 {
+    font-size: 1.45rem;
+  }
+}
+/* a phone held sideways: the film on the left */
+@media (max-height: 480px) and (min-width: 560px) {
+  .card.wel {
+    display: grid;
+    grid-template: 1fr auto auto auto 1fr / minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    width: min(720px, 100%);
+    padding: 0;
+  }
+  .wel > .jfilm {
+    grid-area: 1 / 1 / -1;
+    height: 100%;
+    max-height: calc(100dvh - 28px);
+    aspect-ratio: auto;
+    min-height: 230px;
+    border-radius: 32px 0 0 32px;
+  }
+  .wel > :not(.jfilm) {
+    grid-column: 2;
+  }
+  .wel > h2 {
+    grid-row: 2;
+    min-height: 0;
+    font-size: 1.35rem;
+  }
+  .wel > :is(.wel-d, p) {
+    grid-row: 3;
+  }
+  .wel > .rowc:last-child {
+    position: static;
+    grid-row: 4;
+    margin: 6px 0 0;
+    padding: 10px 14px 0;
+  }
+}
+
+/* the little clips that show how a game works */
+.demo {
+  position: relative;
+  height: 170px;
+  margin: 10px 0 8px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--dbg);
+}
+.demo .gr {
+  position: absolute;
+  inset: auto 0 0;
+  height: 34px;
+  background: var(--dgr);
+}
+.demo :is(.it, .wk, .fx) {
+  position: absolute;
+  line-height: 1;
+  transform: translate(-50%, 0);
+}
+.demo .it {
+  bottom: var(--y);
+  font-size: 38px;
+}
+.demo .wk {
+  z-index: 2;
+  bottom: 24px;
+  font-size: 46px;
+}
+.demo .fx {
+  font-size: 28px;
+  opacity: 0;
+}
+.demo .cnt {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 88%);
+}
+.demo .cnt i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #d6dcdc;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo * {
+    animation-play-state: paused !important;
+  }
+}

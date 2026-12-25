@@ -55,7 +55,7 @@
 }
 .mgrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
   gap: 14px;
   margin-top: 10px;
 }
@@ -209,5 +209,24 @@
   }
   .intro .plan small {
     font-size: 0.84rem;
+  }
+}
+/* the smallest phones: all five at once */
+@media (max-width: 400px) and (max-height: 640px) {
+  .mcard {
+    padding: 8px 6px 10px;
+  }
+  .mcard .mk {
+    display: none;
+  }
+  .mcard .mi {
+    height: 58px;
+  }
+  .mcard .mi .art {
+    width: 46px;
+    height: 56px;
+  }
+  .mcard b {
+    font-size: 1.1rem;
   }
 }

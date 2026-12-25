@@ -5,7 +5,10 @@ import measured from './sim/measured-hands.json';
 
 type Store = Record<string, Record<string, { r?: number[][]; l?: number[][] }>>;
 const all = hands as unknown as Store;
-const oneHand = (lang: string) => Object.entries(all[lang]!).filter(([, h]) => h.r && !h.l).map(([id, h]) => [id, h.r as unknown as Hand] as const);
+const oneHand = (lang: string) =>
+  Object.entries(all[lang]!)
+    .filter(([, h]) => h.r && !h.l)
+    .map(([id, h]) => [id, h.r as unknown as Hand] as const);
 
 let seed = 7;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
@@ -63,7 +66,30 @@ describe('hand shape check', () => {
     const list = oneHand('en').filter(([id]) => id.startsWith('L-') && !'jz'.includes(id[2]!));
     const mixed: string[] = [];
     // these pairs differ only in where the thumb hides, which a camera cannot see well
-    const near = new Set(['a-s', 'a-t', 's-t', 'm-n', 'n-t', 'm-t', 'm-s', 'n-s', 'e-s', 'a-m', 'a-n', 'e-o', 'c-o', 'a-e', 'e-m', 'e-n', 'e-t', 'g-l', 'k-v', 'k-u', 'u-v', 'r-u']);
+    const near = new Set([
+      'a-s',
+      'a-t',
+      's-t',
+      'm-n',
+      'n-t',
+      'm-t',
+      'm-s',
+      'n-s',
+      'e-s',
+      'a-m',
+      'a-n',
+      'e-o',
+      'c-o',
+      'a-e',
+      'e-m',
+      'e-n',
+      'e-t',
+      'g-l',
+      'k-v',
+      'k-u',
+      'u-v',
+      'r-u',
+    ]);
     for (const [a, ha] of list)
       for (const [b, hb] of list) {
         const [x, y] = [a[2]!, b[2]!];
@@ -83,7 +109,8 @@ describe('hand shape check', () => {
     };
     for (const lang of ['en', 'ms', 'zh', 'ta']) {
       expect(ok('victory', lang, 'N-2'), lang).toBe(true);
-      for (const n of ['pointing', 'pointing 03', 'pointing 04', 'pointing 05', 'pointing 06', 'pointing 07', 'pointing 08']) expect(ok(n, lang, 'N-1'), `${lang} ${n}`).toBe(true);
+      for (const n of ['pointing', 'pointing 03', 'pointing 04', 'pointing 05', 'pointing 06', 'pointing 07', 'pointing 08'])
+        expect(ok(n, lang, 'N-1'), `${lang} ${n}`).toBe(true);
       for (const n of ['N-1', 'N-4', 'N-5']) expect(ok('victory', lang, n), `victory as ${lang} ${n}`).toBe(false);
       for (const n of ['N-2', 'N-4', 'N-5']) expect(ok('pointing', lang, n), `pointing as ${lang} ${n}`).toBe(false);
     }

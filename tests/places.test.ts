@@ -60,7 +60,13 @@ describe('finding help', () => {
   it('asks the live map with a rough position and leaves out spas', () => {
     expect(query(3.07391, 101.60711, 12000)).toContain('(around:12000,3.07,101.61)');
     const got = toPlaces([
-      { type: 'node', id: 1, lat: 3, lon: 101, tags: { name: 'Bright Speech Therapy', healthcare: 'speech_therapist', phone: '+60 3 1234' } },
+      {
+        type: 'node',
+        id: 1,
+        lat: 3,
+        lon: 101,
+        tags: { name: 'Bright Speech Therapy', healthcare: 'speech_therapist', phone: '+60 3 1234' },
+      },
       { type: 'node', id: 2, lat: 3, lon: 101, tags: { name: 'Thai Massage Therapy' } },
       { type: 'way', id: 3, center: { lat: 3.1, lon: 101.1 }, tags: { name: 'Pusat Terapi Ceria', 'operator:type': 'ngo' } },
       { type: 'node', id: 4, tags: { name: 'Nowhere' } },

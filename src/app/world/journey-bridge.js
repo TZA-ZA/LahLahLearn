@@ -209,8 +209,6 @@ export function init() {
         award(30);
         save();
         nfyAdd('game', `${P.name} finished a whole 3D Journey!`);
-      } else if (d.type === 'sticker') {
-        toast('New sticker: ' + (d.name || ''));
       } else if (d.type === 'treasure-ask' || d.type === 'treasure-found') jrTreasure(d.type);
       else if (d.type === 'intro' || d.type === 'cover') $('.jr-wrap')?.classList.toggle(d.type, !!d.on);
       else if (d.type === 'map-piece') {

@@ -3,7 +3,7 @@ import { $, TAU, esc, pick, rand } from '../core/helpers.js';
 import { MODE } from '../core/play-styles.js';
 import { S, emit, nextStop, save } from '../core/save.js';
 import { confetti, fireworks, particle, trailTex } from '../effects/particles.js';
-import { reelRun } from '../intro/film.js';
+import { film } from '../intro/welcome';
 import { camCut, camRelease } from '../player/camera.js';
 import { CAM, PL, stopWalking, teleport, walkToStop } from '../player/player.js';
 import { lockLook } from '../quests/finds.js';
@@ -166,12 +166,16 @@ export function journeyComplete(done) {
     S.chap = 0;
     save();
     for (let i = 0; i < N_STOPS; i++) drawStopSign(i);
-    enqueue(d =>
-      reelRun(true, () => {
+    enqueue(d => {
+      showOv(
+        `<div class="card reward wel" role="dialog" aria-modal="true">${film('win')}<h2>You did it!</h2><p>Sixty games and twelve islands. What a journey!</p><div class="rowc"><button class="btn go" data-focus id="jeOk">Hooray!</button></div></div>`,
+      );
+      speak('You did it! Sixty games and twelve islands. What a journey!');
+      $('#jeOk').onclick = () => {
         hideOv();
         d();
-      }),
-    );
+      };
+    });
     if (won) revealItem('t-comet', 'You won the comet trail!');
     revealCoins(S.round > 2 ? 80 : 150, 'Journey bonus!', 'Journey ' + S.round + ' starts now. The games get a little trickier!');
     revealCoins(5, 'Journey bonus!', 'Gems for something special!', true);

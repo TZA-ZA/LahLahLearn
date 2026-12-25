@@ -189,6 +189,12 @@ h3,
   justify-content: center;
 }
 
+/* a game is on: its own bar and the buttons it needs, nothing else */
+.playing :is(#top, #ride, .purse, #mini),
+body:has(.rk-count) :is(#joy, #jump, #dive) {
+  display: none;
+}
+
 /* the menu */
 #drawer {
   position: fixed;
@@ -599,6 +605,7 @@ h3,
     padding: 0 18px;
   }
   #chud {
+    top: max(14px, env(safe-area-inset-top));
     justify-content: space-between;
   }
   .h2 .purse {

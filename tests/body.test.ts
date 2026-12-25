@@ -20,7 +20,8 @@ function watch(make: (r: () => number) => Scene, seed: number, rate: number): { 
   }
   return { scene, said };
 }
-const many = (make: (r: () => number) => Scene, seed: number) => Array.from({ length: TIMES }, (_, i) => watch(make, seed + i * 7, RATES[i % RATES.length]!));
+const many = (make: (r: () => number) => Scene, seed: number) =>
+  Array.from({ length: TIMES }, (_, i) => watch(make, seed + i * 7, RATES[i % RATES.length]!));
 
 describe('safety watch', () => {
   it('stays quiet while children play', () => {
@@ -31,7 +32,11 @@ describe('safety watch', () => {
 
   it('notices accidents it can see', () => {
     // half out of the picture, or hidden behind a table, there is only so much to see
-    const hard: Record<string, number> = { 'falls out of the picture': 0.3, 'falls off the chair behind the table': 0, 'slumps over at the table': 0.4 };
+    const hard: Record<string, number> = {
+      'falls out of the picture': 0.3,
+      'falls off the chair behind the table': 0,
+      'slumps over at the table': 0.4,
+    };
     BAD.forEach((make, k) => {
       const all = many(make, 7000 * (k + 1)),
         name = all[0]!.scene.name,
@@ -70,7 +75,16 @@ describe('safety watch', () => {
         over = { ...sit, back: [0.1, 0.75, 0.65] as [number, number, number], neck: [0, 0.2, 1] as [number, number, number] };
       let t = 0;
       const said: Danger[] = [];
-      for (const f of film(sit, [[3, sit], [1.5, end === 'slump' ? over : stand(-2.4)]], cam, r, 10)) {
+      for (const f of film(
+        sit,
+        [
+          [3, sit],
+          [1.5, end === 'slump' ? over : stand(-2.4)],
+        ],
+        cam,
+        r,
+        10,
+      )) {
         const x = body.step(f);
         if (x.danger) said.push(x.danger);
         t = f.t;

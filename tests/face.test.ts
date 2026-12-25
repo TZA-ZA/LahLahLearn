@@ -19,7 +19,13 @@ const face = (l: Look): Point[] => {
   const w = l.width ?? 0.24,
     x = l.x ?? 0.5,
     p: Point[] = Array.from({ length: 478 }, () => ({ x, y: 0.5 }));
-  Object.assign(p, { 234: { x: x - w / 2, y: 0.5 }, 454: { x: x + w / 2, y: 0.5 }, 10: { x, y: 0.5 - w * 0.75 }, 152: { x, y: 0.5 + w * 0.75 }, 1: { x, y: 0.53 } });
+  Object.assign(p, {
+    234: { x: x - w / 2, y: 0.5 },
+    454: { x: x + w / 2, y: 0.5 },
+    10: { x, y: 0.5 - w * 0.75 },
+    152: { x, y: 0.5 + w * 0.75 },
+    1: { x, y: 0.53 },
+  });
   const gap = 0.3 * (1 - (l.shut ?? 0) * 0.85);
   for (const [a, b, c, d, s] of [
     [159, 145, 33, 133, -1],
@@ -35,7 +41,12 @@ const face = (l: Look): Point[] => {
   return p;
 };
 /** plays looks for some seconds each and returns the readings of the last part */
-function play(reader: FaceReader, parts: [seconds: number, look: Look | ((t: number) => Look) | null][], hz = 12, seed = 4): { all: FaceReading[]; last: FaceReading } {
+function play(
+  reader: FaceReader,
+  parts: [seconds: number, look: Look | ((t: number) => Look) | null][],
+  hz = 12,
+  seed = 4,
+): { all: FaceReading[]; last: FaceReading } {
   const r = dice(seed),
     n = () => (r() + r() + r() - 1.5) * 0.04;
   const clock = reader as unknown as { at?: number };
@@ -68,7 +79,24 @@ function play(reader: FaceReader, parts: [seconds: number, look: Look | ((t: num
           ...l.shapes,
         };
         for (const k in s) s[k] = Math.min(1, Math.max(0, s[k]! + n()));
-        const m = [Math.cos(y), 0, -Math.sin(y), 0, 0, Math.cos(p), 0, 0, Math.sin(y), -Math.sin(p), Math.cos(y) * Math.cos(p), 0, 0, 0, -40, 1];
+        const m = [
+          Math.cos(y),
+          0,
+          -Math.sin(y),
+          0,
+          0,
+          Math.cos(p),
+          0,
+          0,
+          Math.sin(y),
+          -Math.sin(p),
+          Math.cos(y) * Math.cos(p),
+          0,
+          0,
+          0,
+          -40,
+          1,
+        ];
         f = { ...f, face: face(l), shapes: s, matrix: m, light: l.light ?? 120 };
       }
       all.push(reader.step(f));
@@ -140,10 +168,14 @@ describe('reading a face', () => {
 
   it('sees a smile as happy, also when it pulls the brows', () => {
     const r = ready();
-    const { last } = play(r, [[4, { jaw: 0.13, shapes: { ...both('mouthSmile', 0.93), ...both('browDown', 0.8), ...both('eyeSquint', 0.72) } }]]);
+    const { last } = play(r, [
+      [4, { jaw: 0.13, shapes: { ...both('mouthSmile', 0.93), ...both('browDown', 0.8), ...both('eyeSquint', 0.72) } }],
+    ]);
     expect(last.feeling).toBe('happy');
     expect(last.scores.calm).toBeGreaterThan(0.8);
-    const laugh = play(r, [[5, { jaw: 0.6, shapes: { ...both('mouthSmile', 0.9), ...both('eyeSquint', 0.85), ...both('browDown', 0.6) } }]]).last;
+    const laugh = play(r, [
+      [5, { jaw: 0.6, shapes: { ...both('mouthSmile', 0.9), ...both('eyeSquint', 0.85), ...both('browDown', 0.6) } }],
+    ]).last;
     expect(laugh.feeling).toBe('happy');
     expect(laugh.upset).toBe(false);
   });
@@ -156,12 +188,16 @@ describe('reading a face', () => {
     play(r, [[5, {}]]);
     const cross = play(r, [[3, { shapes: { ...both('browDown', 0.7), ...both('mouthPress', 0.6), ...both('noseSneer', 0.35) } }]]).last;
     expect(cross.feeling).toBe('frustrated');
-    expect(play(r, [[9, { shapes: { ...both('browDown', 0.7), ...both('mouthPress', 0.6), ...both('noseSneer', 0.35) } }]]).last.upset).toBe(true);
+    expect(
+      play(r, [[9, { shapes: { ...both('browDown', 0.7), ...both('mouthPress', 0.6), ...both('noseSneer', 0.35) } }]]).last.upset,
+    ).toBe(true);
   });
 
   it('notices crying with an open mouth, and a sad face', () => {
     const r = ready();
-    const cry = play(r, [[5, { jaw: 0.6, shapes: { ...both('eyeSquint', 0.9), ...both('browDown', 0.55), ...both('mouthStretch', 0.5) } }]]).last;
+    const cry = play(r, [
+      [5, { jaw: 0.6, shapes: { ...both('eyeSquint', 0.9), ...both('browDown', 0.55), ...both('mouthStretch', 0.5) } }],
+    ]).last;
     expect(cry.feeling).toBe('upset');
     const s = ready();
     expect(play(s, [[4, { shapes: { browInnerUp: 0.7, ...both('mouthFrown', 0.4), mouthShrugLower: 0.6 } }]]).last.feeling).toBe('sad');

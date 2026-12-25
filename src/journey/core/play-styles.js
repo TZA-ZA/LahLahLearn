@@ -10,7 +10,7 @@ import { S } from './save.js';
    sound   0 soft (gentle sounds, lower music), 1 medium, 2 lively
    colour  0 soft colours, 1 bright
    length  0 short games (3 rounds, small hunts close by, short tunes, fewer cards), 1 normal
-   timers  0 no timers or races, 1 on
+   timers  0 no clock (nobody is hurried), 1 a clock during the games
    busy    0 quiet world (no birds, weather, fireflies, jumping fish), 1 lively
    startle 0 gentle versions of games that can startle (moles wave instead of being bopped, balloons float instead of popping, the slide has no bumps), 1 normal
    reading 0 off, 1 reading help (clear spaced font, lower-case words, no b d p q, every word read aloud and lit up, fewer letter choices, first letter given in spelling)
@@ -32,7 +32,7 @@ export const MODES = {
       sound: 2,
       colour: 1,
       length: 1,
-      timers: 1,
+      timers: 0,
       busy: 1,
       startle: 1,
       reading: 0,
@@ -161,7 +161,7 @@ function modeCalc() {
   m.items = k.length ? 1 : 0.7;
   m.short = !k.length;
   m.timer = k.timers;
-  m.rival = k.timers;
+  m.rival = k.startle;
   m.weather = k.busy;
   m.life = k.busy;
   m.minimal = k.hud === 0 ? 1 : 0;

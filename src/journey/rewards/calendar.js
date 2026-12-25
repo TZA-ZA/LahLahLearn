@@ -17,7 +17,8 @@ const CAL_R = [
   ['i', 420],
 ];
 
-export function calendar() {
+/** @param {boolean} [quiet] the present goes straight into the bag, without a window */
+export function calendar(quiet) {
   const d = todayStr();
   if (S.cal.last === d) return;
   S.cal.n++;
@@ -26,7 +27,7 @@ export function calendar() {
   const k = (S.cal.n - 1) % 7,
     R = CAL_R[k];
   if (S.cal.n >= 7) giveSticker('x-week');
-  if (MODE().pops < 2) {
+  if (quiet || MODE().pops < 2) {
     let what = '';
     if (R[0] === 'c') {
       addCoins(R[1]);
@@ -44,7 +45,7 @@ export function calendar() {
         what = '+80 🪙';
       }
     }
-    if (MODE().pops > 0) setTimeout(() => toast('Daily gift: ' + what), 1200);
+    if (!quiet && MODE().pops > 0) setTimeout(() => toast('Daily gift: ' + what), 1200);
     return;
   }
   enqueue(done => {

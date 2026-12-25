@@ -6,6 +6,7 @@ import { CAM, DIVE_T, INPUT, PL, rideBtn } from './player.js';
 import { giveSticker } from '../rewards/levels.js';
 import { followSea } from '../scene/water.js';
 import { T, W, camera, sunL } from '../three/core.js';
+import { lookAtFriend } from '../three/see-through';
 import { banner, toast } from '../ui/messages.js';
 import { Y_W, ZONES, terrainH, zoneAt } from '../world/zones.js';
 
@@ -48,7 +49,11 @@ export function breathHud() {
     dv.hidden = !show;
   }
   dv.classList.toggle('up', PL.mode === 'dive');
-  dv.querySelector('span').textContent = PL.mode === 'dive' ? 'Up' : 'Dive';
+  const way = PL.mode === 'dive' ? 'Up' : 'Dive';
+  if (dv.dataset.way !== way) {
+    dv.dataset.way = way;
+    dv.querySelector('span').textContent = way;
+  }
   if ((PL._rb || '') !== PL.mode + PL.vk) {
     PL._rb = PL.mode + PL.vk;
     rideBtn();
@@ -174,6 +179,8 @@ export function updateCamera(dt) {
     if (Math.abs(CAM.vo.x) > 0.5 || Math.abs(CAM.vo.y) > 0.5) camera.setViewOffset(W0, H0, CAM.vo.x, CAM.vo.y, W0, H0);
     else if (camera.view && camera.view.enabled) camera.clearViewOffset();
   }
+  camera.updateMatrixWorld();
+  lookAtFriend(P.x, P.y, P.z, !CAM.ovr && !CAM.runner);
   W.sky.position.copy(camera.position);
   followSea();
   const sx = Math.round(P.x),

@@ -8,6 +8,7 @@ import { MODE } from '../core/play-styles.js';
 import { diff } from '../core/save.js';
 import { confetti, particle, trailTex } from '../effects/particles.js';
 import { floatScreen } from '../player/input.js';
+import { wayBack } from '../player/gears.js';
 import { CAM, INPUT, PL } from '../player/player.js';
 import { questAdd } from '../quests/daily.js';
 import { babyMesh, coinMesh } from '../scene/collectibles.js';
@@ -35,6 +36,8 @@ export function chud() {
     h = $('#chud');
   $('#mini').style.visibility = c ? 'hidden' : '';
   jcard(false);
+  document.body.classList.toggle('playing', !!c);
+  wayBack();
   if (!c) {
     h.hidden = true;
     return;

@@ -4,7 +4,7 @@ import { CH } from '../challenges/pieces.js';
 import { $, SR, TAU, esc, pick } from '../core/helpers.js';
 import { S, earnedMax, emit, save, zoneOpen } from '../core/save.js';
 import { confetti } from '../effects/particles.js';
-import { OP_SVG } from '../intro/film.js';
+import { film } from '../intro/welcome';
 import { PL, stopWalking, toggleRide } from '../player/player.js';
 import { confettiCard, runQuiz } from '../quiz/quiz.js';
 import { giveSticker } from '../rewards/levels.js';
@@ -366,7 +366,7 @@ function opCard(kind, d) {
   }[kind] || ['', ''];
   enqueue(done => {
     showOv(
-      `<div class="card reward op-card">${OP_SVG}<h2>${kind === 'won' ? '👑 ' : ''}${esc(T2[0])}</h2><p>${esc(T2[1])}</p>${T2[2] ? `<p><b>${T2[2]}</b></p>` : ''}<button class="btn go" data-focus id="opOk">${ICON('check', 24)}<span class="lb">OK</span></button></div>`,
+      `<div class="card reward wel">${film('crown')}<h2>${kind === 'won' ? '👑 ' : ''}${esc(T2[0])}</h2><p>${esc(T2[1])}</p>${T2[2] ? `<p><b>${T2[2]}</b></p>` : ''}<button class="btn go" data-focus id="opOk">${ICON('check', 24)}<span class="lb">OK</span></button></div>`,
     );
     if (kind === 'won') confettiCard();
     try {

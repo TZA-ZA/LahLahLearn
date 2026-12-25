@@ -68,7 +68,10 @@ describe('chapter 2 of the Journey', () => {
             expect(q.opts.map(o => o.o).sort()).toEqual(q.opts.map((_, k) => k));
             continue;
           }
-          expect(q.opts.filter(o => o.ok), q.p).toHaveLength(1);
+          expect(
+            q.opts.filter(o => o.ok),
+            q.p,
+          ).toHaveLength(1);
           expect(q.opts.length).toBeGreaterThan(1);
           const looks = q.opts.map(o => o.t ?? o.h.replace(/pl\d+/g, ''));
           expect(new Set(looks).size, `${q.p} ${looks.join(' | ')}`).toBe(looks.length);
@@ -84,12 +87,17 @@ describe('chapter 2 of the Journey', () => {
       for (const l of levels)
         for (let i = 0; i < 120; i++) {
           const q = make(l, stop);
-          [q.p, q.stage ?? '', ...(q.seq || name === 'rhyme' ? [] : q.opts.map(o => o.h))].flatMap(words).forEach(t => /^RM\d+$/.test(t) || check(t));
+          [q.p, q.stage ?? '', ...(q.seq || name === 'rhyme' ? [] : q.opts.map(o => o.h))]
+            .flatMap(words)
+            .forEach(t => /^RM\d+$/.test(t) || check(t));
           [q.say, q.x.hint, q.x.wrong].forEach(check);
           if (!/^[\d+−= ]+$/.test(q.x.why) && !/^\d+:\d+$/.test(q.x.why) && !q.seq && name !== 'rhyme') check(q.x.why);
           if (name !== 'rhyme' && !q.seq) q.opts.forEach(o => o.t && /[a-z]{2}/.test(o.t) && check(o.t));
         }
-    (PLAN as [string, string, string][][]).slice(8).flat().forEach(p => check(p[1]));
+    (PLAN as [string, string, string][][])
+      .slice(8)
+      .flat()
+      .forEach(p => check(p[1]));
     ISLES.slice(8).forEach(z => check(z.name));
     expect([...missing]).toEqual([]);
   });

@@ -40,7 +40,14 @@ describe('one child on two devices', () => {
     Object.assign(tablet.wear.got, { cape: 2 });
     // the phone, online on the 22nd
     const phone = copy();
-    Object.assign(phone, { pts: 21, lessons: 11, streak: 1, last: '2026-12-22', days: [...start.days, '2026-12-22'], notes: 'Likes cats and trains' });
+    Object.assign(phone, {
+      pts: 21,
+      lessons: 11,
+      streak: 1,
+      last: '2026-12-22',
+      days: [...start.days, '2026-12-22'],
+      notes: 'Likes cats and trains',
+    });
     Object.assign(phone.mins, { '2026-12-22': 300 });
     phone.mastery.read = 42;
     phone.mastery.num = 47;

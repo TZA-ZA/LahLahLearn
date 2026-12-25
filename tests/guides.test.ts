@@ -1,8 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { NEEDS, SOURCES } from '../src/features/guides/needs';
 import { type L, SITUATIONS } from '../src/features/guides/situations';
+import { pictureOf } from '../src/shared/pictures';
 
 const lines: L[] = [
   ...SITUATIONS.flatMap(s => [s.title, s.why, ...s.now, s.say, ...Object.values(s.next)]),
@@ -27,7 +28,10 @@ describe('guides', () => {
     for (const s of Object.values(SOURCES)) expect(s.url).toMatch(/^https:\/\//);
   });
   it('have a picture each', () => {
-    const pics = readFileSync(join(__dirname, '../src/app/learn/pixels.js'), 'utf8');
-    for (const x of [...SITUATIONS, ...NEEDS]) expect(pics).toContain(x.e);
+    for (const x of [...SITUATIONS, ...NEEDS]) {
+      const pic = pictureOf(x.e, '');
+      expect(pic, x.e).toBeTruthy();
+      expect(existsSync(join(__dirname, '../public', pic!)), pic).toBe(true);
+    }
   });
 });

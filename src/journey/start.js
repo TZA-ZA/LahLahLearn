@@ -5,8 +5,7 @@ import { ICON, MASCOT_ART } from './art/icons.js';
 import { loadPics, watchPics } from './art/pics';
 import { $, $$, todayStr } from './core/helpers.js';
 import { S, SAVE_KEY, lsSet, needXP, save } from './core/save.js';
-import { fmBuddyShots } from './intro/film-shots.js';
-import { introPage, welcome } from './intro/pages.js';
+import { openWelcome, welcome } from './intro/welcome';
 import { setupInput } from './player/input.js';
 import { setupFriends } from './player/friends.js';
 import { makePlayer, rideBtn } from './player/player.js';
@@ -19,6 +18,7 @@ import { buildIslands } from './scene/islands.js';
 import { applyMagic } from './scene/magic.js';
 import { buildPath, buildTransitions } from './scene/path.js';
 import { buildDecor, buildLandmarks } from './scene/plants.js';
+import { seeThrough } from './three/see-through';
 import { buildPlatforms } from './scene/platforms.js';
 import { buildSky } from './scene/sky-dome.js';
 import { buildSigns, buildStops, drawStopSign } from './scene/stops.js';
@@ -129,7 +129,7 @@ function buildWorld() {
   step('Building the islands…');
   buildStops();
   buildTransitions();
-  buildLandmarks();
+  seeThrough(buildLandmarks);
   buildPlatforms();
   buildGarden();
   buildBabies();
@@ -137,7 +137,7 @@ function buildWorld() {
   buildPearls();
   buildSigns();
   step('Planting trees…');
-  buildDecor();
+  seeThrough(buildDecor);
   buildCoins();
   buildFish();
   try {
@@ -266,16 +266,13 @@ export function init() {
   })();
   window.LahLahJourney = window.LahLahJourney || {};
   try {
-    introPage();
+    openWelcome();
   } catch (e) {
     console.warn(e);
   }
   loadThree()
     .then(TH => {
       set_T(TH);
-      try {
-        fmBuddyShots(true);
-      } catch (e) {}
       return fontsReady(2200);
     })
     .then(() => {

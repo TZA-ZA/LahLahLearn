@@ -108,7 +108,12 @@ export const bend = (x = 0, z = 0): Shape => ({
 });
 const parts = ['thigh', 'shin', 'upper', 'fore'] as const;
 export function between(a: Shape, b: Shape, u: number): Shape {
-  const o = { hips: mixV(a.hips, b.hips, u), back: unit(mixV(a.back, b.back, u)), neck: unit(mixV(a.neck, b.neck, u)), side: unit(mixV(a.side, b.side, u)) } as Shape;
+  const o = {
+    hips: mixV(a.hips, b.hips, u),
+    back: unit(mixV(a.back, b.back, u)),
+    neck: unit(mixV(a.neck, b.neck, u)),
+    side: unit(mixV(a.side, b.side, u)),
+  } as Shape;
   for (const k of parts) o[k] = [unit(mixV(unit(a[k][0]), unit(b[k][0]), u)), unit(mixV(unit(a[k][1]), unit(b[k][1]), u))];
   return o;
 }

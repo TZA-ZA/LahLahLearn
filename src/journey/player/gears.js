@@ -104,11 +104,15 @@ function gaugeBuild() {
 const WINDOWS = ['#ov', '#mapov', '#shop', '#panel', '#drawer', '#setp'];
 let covered = false;
 
+export function wayBack() {
+  const now = !!CH || WINDOWS.some(q => !$(q).hidden);
+  if (now !== covered) emit('cover', { on: (covered = now) });
+}
+
 export function updHudExtra() {
   const P = PL;
   if (!P) return;
-  const now = WINDOWS.some(q => !$(q).hidden);
-  if (now !== covered) emit('cover', { on: (covered = now) });
+  wayBack();
   const sp = $('#gauge');
   if (!sp) return;
   const on = P.vk === 'car' && P.veh && !P.veh.userData.pony && !CH;
