@@ -1,6 +1,9 @@
 -- Test-only: the bits of a Supabase project that the migration relies on (roles, auth schema, default grants).
 -- Never run this on a real Supabase project; it already has all of this.
-create extension if not exists pgcrypto;
+-- on the live server pgcrypto is in a schema of its own, so a function that forgets it fails here too
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
+grant usage on schema extensions to public;
 do $$ begin
   if not exists (select 1 from pg_roles where rolname='anon') then create role anon nologin noinherit; end if;
   if not exists (select 1 from pg_roles where rolname='authenticated') then create role authenticated nologin noinherit; end if;

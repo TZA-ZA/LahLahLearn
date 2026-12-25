@@ -1097,3 +1097,17 @@ to authenticated;
 -- visitors can see the world challenge and its board, and the treasure and launch list as before
 grant execute on function public.challenge_now(), public.challenge_board(uuid) to anon;
 grant execute on function public.treasure_status(text), public.launch_signup(text, text, text) to anon, authenticated;
+
+-- ================================================================ rights that no rule uses
+
+-- The row rules refuse all of this already. Without the right itself, a rule that somebody forgets later cannot open a table either.
+do $$ declare t record; begin
+  for t in select tablename from pg_tables where schemaname = 'public' loop
+    execute format('revoke truncate, references, trigger on public.%I from anon, authenticated', t.tablename);
+  end loop;
+end $$;
+alter default privileges in schema public revoke truncate, references, trigger on tables from anon, authenticated;
+revoke all on public.ai_credits, public.journey_treasure, public.launch_signups from anon;
+revoke all on public.journey_treasure, public.launch_signups from authenticated;
+revoke insert, update, delete on public.ai_credits, public.daily_activity from authenticated;
+revoke delete on public.appointments, public.shared_notes from authenticated;

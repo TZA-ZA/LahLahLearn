@@ -281,7 +281,7 @@ check("visitors cannot post", fails("insert into public.community_posts(board, a
 as_user("pb"); pid = one("select id from public.community_posts where board = 'parents'")
 conn.execute("delete from public.community_posts where id = %s", (pid,))
 check("nobody can delete the post of another person", one("select count(id) from public.community_posts where board = 'parents'") == 1)
-check("nor change it", conn.execute("update public.community_posts set body = 'x' where id = %s", (pid,)).rowcount == 0)
+check("nor change it", fails("update public.community_posts set body = 'x' where id = %s", (pid,)))
 conn.execute("select public.community_report(%s)", (pid,)); conn.execute("select public.community_report(%s)", (pid,))
 check("one person alone cannot hide a post", one("select count(id) from public.community_posts where board = 'parents'") == 1)
 as_user("pc"); conn.execute("select public.community_report(%s)", (pid,))
@@ -325,5 +325,14 @@ loose = q("""select p.proname from pg_proc p join pg_namespace n on n.oid = p.pr
 check(f"every privileged function has a fixed search path {loose}", not loose)
 anon_fn = {r[0] for r in q("""select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute')""")}
 check(f"visitors can call only the open functions {anon_fn}", anon_fn == {"challenge_now", "challenge_board", "treasure_status", "launch_signup"})
+left = [tuple(r) for r in q("""select t.relname, r.role, k.cmd from pg_class t join pg_namespace n on n.oid = t.relnamespace
+  cross join unnest(array['anon', 'authenticated']) r(role) cross join unnest(array['TRUNCATE', 'REFERENCES', 'TRIGGER']) k(cmd)
+  where n.nspname = 'public' and t.relkind = 'r' and has_table_privilege(r.role, t.oid, k.cmd)""")]
+check(f"nobody in a browser may empty a table {left[:3]}", not left)
+unruled = [tuple(r) for r in q("""select t.relname, r.role, k.cmd from pg_class t join pg_namespace n on n.oid = t.relnamespace
+  cross join unnest(array['anon', 'authenticated']) r(role) cross join unnest(array['SELECT', 'INSERT', 'UPDATE', 'DELETE']) k(cmd)
+  where n.nspname = 'public' and t.relkind = 'r' and has_table_privilege(r.role, t.oid, k.cmd) and not exists (
+    select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = t.relname and p.cmd in (k.cmd, 'ALL') and p.roles && array[r.role::name, 'public'::name])""")]
+check(f"every right on a table has a rule that limits it {unruled[:3]}", not unruled)
 print(f"{ok} passed, {fail} failed")
 sys.exit(1 if fail else 0)
