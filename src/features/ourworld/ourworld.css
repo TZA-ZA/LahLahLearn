@@ -1,0 +1,201 @@
+/* our world: pictures made of a place and the things in it */
+.gw-full {
+  background: #e3f1ea;
+  --soft: #c9e2d5;
+}
+.gw-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #cfe6f7 center / cover;
+  container-type: inline-size;
+}
+.gw-stage.p-lemon {
+  background: radial-gradient(circle at 50% 42%, #fff6d3, #fbe08f);
+}
+.gw-stage.p-mint {
+  background: radial-gradient(circle at 50% 42%, #e6f7ec, #a9dcbf);
+}
+.gw-stage.p-blue {
+  background: radial-gradient(circle at 50% 42%, #e6f5fd, #a5d5f3);
+}
+.gw-stage.p-rose {
+  background: radial-gradient(circle at 50% 42%, #ffedf1, #f8bccb);
+}
+.gw-stage.p-lilac {
+  background: radial-gradient(circle at 50% 42%, #f2edfd, #cbbdf0);
+}
+.gw-stage.p-peach {
+  background: radial-gradient(circle at 50% 42%, #ffefe3, #fbc9a5);
+}
+.gw-thing {
+  position: absolute;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.gw-thing > :is(img, .fx-pic) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gw-word {
+  padding: 0.35em 0.8em 0.4em;
+  border-radius: 99px;
+  background: #fff;
+  color: #20312a;
+  font: 700 clamp(12px, 5.4cqw, 34px) / 1.1 var(--f-d);
+  white-space: nowrap;
+}
+.le-show .gw-stage {
+  border-radius: 28px;
+}
+.le-badge .gw-stage {
+  aspect-ratio: 1;
+  border: 8px solid #fff;
+  border-radius: 50%;
+}
+.le-badge .gw-thing img {
+  border: 0;
+  border-radius: 0;
+}
+.gw-goal .le-look p {
+  white-space: pre-line;
+}
+/* small movements, never fast */
+.gw-thing.float > * {
+  animation: gw-float 4.6s ease-in-out infinite alternate;
+  animation-delay: inherit;
+}
+.gw-thing.sway > * {
+  transform-origin: 50% 85%;
+  animation: gw-sway 3.6s ease-in-out infinite alternate;
+  animation-delay: inherit;
+}
+.gw-thing.drift > * {
+  animation: gw-drift 6.5s ease-in-out infinite alternate;
+  animation-delay: inherit;
+}
+.gw-thing.pulse > * {
+  animation: gw-pulse 3s ease-in-out infinite alternate;
+  animation-delay: inherit;
+}
+.gw-thing.spin > * {
+  animation: gw-turn 40s linear infinite;
+}
+.gw-thing.away > * {
+  translate: calc(2900% / var(--w)) 0;
+}
+.gw-thing.orbit {
+  animation: gw-turn 22s linear infinite;
+}
+.gw-thing.orbit > * {
+  animation: gw-turn 22s linear infinite reverse;
+  animation-delay: inherit;
+}
+@keyframes gw-float {
+  from {
+    translate: 0 4%;
+  }
+  to {
+    translate: 0 -5%;
+  }
+}
+@keyframes gw-sway {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+@keyframes gw-drift {
+  from {
+    translate: -9% 0;
+  }
+  to {
+    translate: 9% 0;
+  }
+}
+@keyframes gw-pulse {
+  from {
+    scale: 0.97;
+  }
+  to {
+    scale: 1.04;
+  }
+}
+@keyframes gw-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+/* the list */
+.gw .fx-tabs {
+  margin-bottom: 4px;
+}
+.gw .rm-door :is(.gw-stage, .gw-thing) {
+  padding: 0;
+  border-radius: 0;
+}
+.gw .rm-door .gw-thing :is(img, .fx-pic) {
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.gw .rm-door .gw-word {
+  padding: 0.35em 0.8em 0.4em;
+  font: 700 5.4cqw/1.1 var(--f-d);
+}
+.gw-no {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: #2f7d4f;
+  color: #fff;
+  font: 700 1.25rem/1 var(--f-d);
+}
+.gw-no.c1 {
+  background: #a4503f;
+}
+.gw-no.c2 {
+  background: #8a6412;
+}
+.gw-no.c3 {
+  background: #23776e;
+}
+.gw-no.c4 {
+  background: #2f69a8;
+}
+.gw-no.c5 {
+  background: #7a4f9e;
+}
+.gw .rm-door > .gw-no {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 0 6px;
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.gw-ask {
+  justify-self: start;
+}
+.gw-name {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: 700 clamp(1.1rem, 4.6vw, 1.5rem) / 1.1 var(--f-d);
+}

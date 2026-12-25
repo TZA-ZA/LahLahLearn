@@ -412,14 +412,14 @@ main {
     filter 1280ms var(--ease);
   transition-delay: calc(var(--d, 0) * 70ms);
 }
-.w {
+.sp-w {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
   padding-bottom: 0.12em;
   margin-bottom: -0.12em;
 }
-.w > span {
+.sp-w > span {
   display: inline-block;
   transform: translateY(105%);
   animation: up 1440ms var(--ease) forwards;
@@ -1841,11 +1841,6 @@ html body .foot {
 .prize .m.you {
   border-color: var(--sun);
   background: var(--mint);
-}
-.was {
-  text-decoration: line-through;
-  opacity: 0.6;
-  font-weight: 500;
 }
 .modal {
   position: fixed;

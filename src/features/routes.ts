@@ -39,6 +39,8 @@ export function addRoutes(): void {
   pages.make = make;
   // "learn-grow-life", "learn-grow-talk" and "learn-grow-int" come through the learn page
   pages.grow = lazyPage(() => import('./life/open'));
+  pages.world = lazyPage(() => import('./ourworld/WorldPage'));
+  titles.world = 'Our world - LahLahLearn';
   // "learn-quest" comes through the learn page
   pages.quest = lazyPage(() => import('./quest/QuestPage'));
   pages.challenge = lazyPage(() => import('./challenge/ChallengePage'));

@@ -9,7 +9,7 @@ export function sp(text, base = 0) {
   let i = 0;
   return text
     .split(' ')
-    .map(w => `<span class="w"><span style="--i:${i++};--b:${base}ms">${esc(w)}</span></span>`)
+    .map(w => `<span class="sp-w"><span style="--i:${i++};--b:${base}ms">${esc(w)}</span></span>`)
     .join(' ');
 }
 

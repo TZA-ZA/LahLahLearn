@@ -84,13 +84,6 @@ function placeOf(base, arg) {
   return ['learn', 'signs', 'world', 'clips', 'study'].includes(base) ? 'room-learn' : '';
 }
 
-/* While a child is busy with one thing, the bars step aside and only that thing is on the screen. */
-const busy = (base, arg) =>
-  (base === 'learn' && !!arg && !/^(plan|make-(dance|move|act|story)(-(book|life|feel))?|grow-(emo|talk|life|int))$/.test(arg)) ||
-  base === 'play' ||
-  (base === 'explore' && !!arg && arg !== 'island' && !arg.startsWith('sec-')) ||
-  (base === 'world' && !!arg && arg !== 'sdg');
-
 const parseHash = () => {
   const h = (location.hash || '').slice(1),
     i = h.indexOf('-');
@@ -173,7 +166,6 @@ export function chrome() {
         `<button class="dk ${k}${place === k ? ' on' : ''}" data-go="${k}"${place === k ? ' aria-current="page"' : ''}><i>${ic(i, 24)}</i><span data-notr>${tr(l)}</span></button>`,
     )
     .join('');
-  document.documentElement.classList.toggle('busy', !!session && busy(cur, curArg));
   document.documentElement.classList.toggle(
     'game',
     cur === 'play' || (cur === 'learn' && curArg === 'quest') || (cur === 'explore' && !!curArg && !curArg.startsWith('sec-')),

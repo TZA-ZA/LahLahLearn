@@ -1,15 +1,16 @@
 import { TF } from '../account/onboarding.js';
 import { calmOpen } from '../calm/state.js';
 import { openCalm } from '../../features/calm/bridge';
-import { $, $$, lsGet } from '../core/dom.js';
+import { $, $$ } from '../core/dom.js';
 import { ic } from '../core/icons.js';
-import { guideClose, guideKey, guideOpen } from '../core/page-guide.js';
 import { save, today } from '../core/progress.js';
 import { FULL, kidMode } from '../core/router.js';
 import { cur, teardowns } from '../core/routes.js';
 import { G, session } from '../core/state.js';
 import { calmMotion } from '../core/theme.js';
+import { helpFor } from '../../features/help/lines';
 import { tr } from '../i18n/translate.js';
+import { curArg } from '../pip/config.js';
 
 /* ===== Motion primitives, plain JS: wave, roll, scramble, loop, numbers, slider, scroll bar, blur, accordion ===== */
 export const mpOn = () => !calmMotion();
@@ -289,24 +290,18 @@ export function mpEnhance() {
   } catch (e) {}
 }
 
+/* The "?" at the top of a child's page, and a calm heart in the games for children who are often overwhelmed. */
 export function guideSync() {
-  guideClose();
-  const o = $('#guidebtn');
-  if (o) o.remove();
-  {
-    const cf = $('#calmfab');
-    if (cf) cf.remove();
-  }
+  $('#guidebtn')?.remove();
+  $('#calmfab')?.remove();
   if (!session || !G || FULL.includes(cur) || calmOpen) return;
-  const k = guideKey();
-  if (!k) return;
-  /* a child who is often overwhelmed can always reach a calm break, also while the bars are away */
-  if (TF().big && kidMode() && document.documentElement.classList.contains('busy')) {
+  // the lessons, books and cards have their own heart, and the 3D World has it in its menu
+  if (TF().big && kidMode() && document.documentElement.classList.contains('game') && curArg !== 'island') {
     const c = document.createElement('button');
     c.id = 'calmfab';
     c.className = 'calmfab';
     c.setAttribute('aria-label', tr('I need a calm break'));
-    c.innerHTML = ic('heart', 22);
+    c.innerHTML = ic('heart', 24);
     c.onclick = () => {
       G.breaks++;
       today().breaks++;
@@ -315,19 +310,19 @@ export function guideSync() {
     };
     document.body.appendChild(c);
   }
+  const k = helpFor(cur, curArg);
+  if (!k) return;
   const b = document.createElement('button');
   b.id = 'guidebtn';
   b.className = 'ibtn guidebtn';
   b.setAttribute('aria-label', tr('Help from Pip'));
-  b.setAttribute('aria-expanded', 'false');
+  b.setAttribute('aria-haspopup', 'dialog');
   b.setAttribute('data-notr', '');
   b.textContent = '?';
   b.onclick = () => {
-    $('#guidepop') ? guideClose() : guideOpen(k);
+    void import('../../features/help/HelpCard').then(m => {
+      if (helpFor(cur, curArg) === k) m.showHelp(k);
+    });
   };
   $('.rtools').prepend(b);
-  if (!lsGet('ll.g.' + k) && ['learn', 'lesson', 'game', 'island', 'play', 'study'].includes(k))
-    setTimeout(() => {
-      if (guideKey() === k && !calmOpen && !$('#guidepop')) guideOpen(k);
-    }, 900);
 }

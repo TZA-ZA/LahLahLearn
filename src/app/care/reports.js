@@ -10,7 +10,7 @@ import { G, P, SKN } from '../core/state.js';
 import { satVal } from '../core/theme.js';
 import { curName } from '../learn/course-state.js';
 import { breathAvg, focusPct, restOffers } from '../../features/watch/bridge';
-import { WTOP } from '../world/goals-data.js';
+import { NAMES } from '../../features/ourworld/names';
 
 export const ev = k => (k === 'talk' ? G.speaks : G.st[k] ? G.st[k][0] : 0);
 
@@ -67,7 +67,7 @@ function weekChart() {
 
 function reportText() {
   const lv = curName();
-  return `LahLahLearn progress summary for ${P.name}\nLevel: ${lv}\nLearning time today: ${minsToday()} min\nLessons completed: ${G.lessons}\nWorld topics explored: ${Object.keys(G.wd || {}).length} of ${WTOP.length + 1}\n\nSkills:\n${Object.keys(
+  return `LahLahLearn progress summary for ${P.name}\nLevel: ${lv}\nLearning time today: ${minsToday()} min\nLessons completed: ${G.lessons}\nWorld topics explored: ${Object.keys(G.wd || {}).length} of ${Object.keys(NAMES).length + 1}\n\nSkills:\n${Object.keys(
     SKN,
   )
     .map(k => `- ${SKN[k]}: ${Math.round(G.mastery[k])}%`)

@@ -14,6 +14,8 @@ export interface Look {
   scene?: string;
   /** a film from films/books */
   film?: string;
+  /** an emoji with a soft 3D picture */
+  emo?: string;
   /** a face from assets/faces */
   face?: string;
   /** a colour swatch */

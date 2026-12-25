@@ -122,8 +122,6 @@ html[data-theme='dark'] .dk:not(.on) i {
 html.game header.top,
 html.game #dock,
 html.game #foot,
-html.busy #dock,
-html.busy #foot,
 body.jr-full #dock,
 body.jr-full header.top {
   display: none !important;
@@ -141,36 +139,14 @@ body.kid .rtools > :not(#guidebtn, #meb, #helperchip) {
 .rtools .guidebtn {
   font: 700 1.3rem/1 var(--f-d);
 }
-.rtools .guidebtn[aria-expanded='true'] {
-  background: var(--ink);
-  color: var(--bg);
-}
-.guidepop {
-  position: fixed;
-  top: 76px;
-  right: 14px;
-  bottom: auto;
-}
-@media (max-width: 640px) {
-  html.busy .top .logo,
-  html.busy .top .navlinks,
-  html.busy .rtools > :not(#guidebtn, #helperchip) {
-    display: none;
-  }
-  html.busy .top {
-    position: absolute;
-    right: 0;
-    left: auto;
-  }
-}
 /* a calm break is always within reach for children who are often overwhelmed */
 .calmfab {
   position: fixed;
-  right: 14px;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  z-index: 58;
-  width: 56px;
-  height: 56px;
+  top: 12px;
+  left: 76px;
+  z-index: 75;
+  width: 50px;
+  height: 50px;
   display: grid;
   place-items: center;
   border: 0;

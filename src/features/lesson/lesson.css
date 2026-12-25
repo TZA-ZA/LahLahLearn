@@ -374,6 +374,9 @@
 .le-opts.pics.n4 {
   grid-template-columns: repeat(2, minmax(0, 210px));
 }
+.le-opts.pics.n2 {
+  grid-template-columns: repeat(2, minmax(0, min(44vw, 240px)));
+}
 .le-opt {
   position: relative;
   min-height: 72px;
@@ -1116,6 +1119,23 @@
   .le-opts.pics.n4,
   .le-slots {
     width: min(860px, 100%);
+  }
+}
+/* a tablet held upright: larger answers, close to the question */
+@media (min-width: 600px) and (min-height: 800px) and (orientation: portrait) {
+  .le {
+    --opt: min(29vw, 240px);
+  }
+  .le-do {
+    align-content: start;
+    padding-top: calc(7 * var(--vh));
+  }
+  .le-opt .le-thing,
+  .le-opt .le-shape {
+    width: min(86%, 176px);
+  }
+  .le-opt b {
+    font-size: 1.5rem;
   }
 }
 @media (min-width: 900px) and (min-height: 600px) {

@@ -7,7 +7,8 @@ import { cur, teardowns } from '../core/routes.js';
 import { G } from '../core/state.js';
 import { themeHooks } from '../core/theme.js';
 import { bgmPlay, bgmStop } from '../sound/music.js';
-import { WTOP } from '../world/goals-data.js';
+import { lineOf } from '../../features/kit/voice';
+import { NAMES } from '../../features/ourworld/names';
 import { set_ISLPOS } from './characters.js';
 import { islandBuild } from './island.js';
 import { loadThree } from './loader.js';
@@ -62,8 +63,9 @@ export function jnStops(n) {
     const lm = JN_L[k % JN_L.length],
       v = Math.floor(k / JN_L.length);
     if (lm === 'world') {
-      const t = WTOP[v % WTOP.length];
-      out.push({ lm, go: 'world-' + t.id, n: t.n });
+      const ids = Object.keys(NAMES),
+        id = ids[v % ids.length];
+      out.push({ lm, go: 'world-' + id, n: lineOf(NAMES[id]) });
     } else {
       const g = JN_G[lm][v % JN_G[lm].length];
       out.push({ lm, go: 'explore-' + g[0], n: g[1] });

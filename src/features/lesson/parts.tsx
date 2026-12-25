@@ -101,11 +101,14 @@ export const Rest = () => (
 
 export function Card({
   card,
+  art,
   first,
   onNext,
   onBack,
 }: {
-  card: { show: Look; text: T3 };
+  card: { show?: Look; text: T3 };
+  /** a picture that is not made from a Look */
+  art?: ReactNode;
   first?: Line;
   onNext: () => void;
   onBack?: () => void;
@@ -119,8 +122,8 @@ export function Card({
   }, [card, first]);
   return (
     <div className="le-look">
-      <div className={'le-show' + (card.show.film || card.show.scene ? ' wide' : '')} aria-hidden="true">
-        <Show o={card.show} />
+      <div className={'le-show' + (art || card.show?.film || card.show?.scene ? ' wide' : '')} aria-hidden="true">
+        {art ?? (card.show && <Show o={card.show} />)}
       </div>
       <p aria-live="polite">{lineOf(card.text)}</p>
       <nav className="le-keys">
@@ -161,12 +164,15 @@ export function AtHome({ text, onDone }: { text: T3; onDone: () => void }) {
 
 export function End({
   pic,
+  art,
   title,
   children,
   prize,
   buttons,
 }: {
-  pic: string;
+  pic?: string;
+  /** a picture that is not a file */
+  art?: ReactNode;
   title: string;
   children?: ReactNode;
   prize?: Prize | null;
@@ -181,7 +187,7 @@ export function End({
   return (
     <div className="le-end">
       <div className="le-badge">
-        <img src={pic} alt="" width={640} height={480} draggable={false} />
+        {art ?? <img src={pic} alt="" width={640} height={480} draggable={false} />}
         <i>
           <Icon name="check" size={34} />
         </i>

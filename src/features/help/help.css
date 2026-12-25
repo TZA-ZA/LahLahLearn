@@ -1,0 +1,67 @@
+/* the "?" card: Pip, one to three lines, two buttons */
+.he {
+  width: min(460px, 100%);
+}
+.he > header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -4px 0 14px;
+}
+.he > header img {
+  height: 84px;
+  object-fit: contain;
+}
+.he h2 {
+  font: 700 clamp(1.6rem, 6vw, 2rem) / 1.1 var(--f-d);
+}
+.he ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.he li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: var(--surf2);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.he li svg {
+  justify-self: center;
+}
+.he li.on {
+  background: #ffe9a8;
+  color: #20312a;
+}
+.he > footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.he > footer .fx-round {
+  flex: none;
+  width: 58px;
+  height: 58px;
+}
+.he > footer .btn {
+  flex: 1;
+  justify-content: center;
+}
+@media (max-height: 460px) {
+  .he > header img {
+    height: 48px;
+    width: 48px;
+  }
+  .he li {
+    padding: 5px 10px;
+  }
+}

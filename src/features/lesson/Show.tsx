@@ -1,6 +1,7 @@
 /* Pictures, colours, shapes, clocks and money, drawn from the same small description everywhere in a lesson. */
 import { Fragment } from 'react';
 import { REDUCED } from '../kit/app';
+import { Pic } from '../kit/Pic';
 import { lineOf } from '../kit/voice';
 import type { Look } from './types';
 
@@ -186,6 +187,7 @@ export function Show({ o, words = true }: { o: Look; words?: boolean }) {
       {o.film && <Film id={o.film} />}
       {o.scene && <img src={`assets/scenes/${o.scene}.webp`} alt="" width={640} height={480} className="le-scene" draggable={false} />}
       {o.pic && (o.n ? <Many pic={o.pic} n={o.n} out={o.out} per={o.size} /> : <Thing id={o.pic} size={o.size} />)}
+      {o.emo && <Pic e={o.emo} size={220} className="le-thing" />}
       {o.face && <img src={`assets/faces/${o.face}.webp`} alt="" width={256} height={256} className="le-face" draggable={false} />}
       {o.shape && <Shape is={o.shape} col={o.col} />}
       {o.col && !o.shape && <span className="le-col" style={{ background: o.col }} />}
@@ -206,4 +208,5 @@ export function Show({ o, words = true }: { o: Look; words?: boolean }) {
   );
 }
 /** Is there something to see, besides words? */
-export const seen = (o: Look): boolean => !!(o.film || o.scene || o.pic || o.face || o.shape || o.col || o.clock || o.money !== undefined);
+export const seen = (o: Look): boolean =>
+  !!(o.film || o.scene || o.pic || o.emo || o.face || o.shape || o.col || o.clock || o.money !== undefined);
