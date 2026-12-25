@@ -508,6 +508,20 @@ html[data-theme='dark'] .sc-ok .fx-ic {
   }
 }
 
+/* the smallest phones: the sign above the word, so that four choices stay in one row */
+@media (max-width: 420px) {
+  .sc-marks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sc-marks button {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 54px;
+    padding: 4px 2px;
+    font-size: 0.84rem;
+  }
+}
+
 /* homework on the child's own page */
 .sc-strip {
   display: flex;

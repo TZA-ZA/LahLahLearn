@@ -281,7 +281,7 @@
 @media (orientation: landscape) and (max-height: 560px) {
   .dw {
     grid-template-columns: 196px minmax(0, 1fr);
-    gap: 6px 12px;
+    gap: 12px;
     padding-block: 8px;
   }
   .dw-top {
@@ -298,8 +298,8 @@
     gap: 8px;
   }
   .dw-row {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 9px 4px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px 6px;
   }
   .dw-row button {
     height: 38px;
@@ -308,7 +308,7 @@
     width: 34px;
   }
   .dw .dot {
-    width: 28px;
+    width: 34px;
   }
   .tools {
     grid-template-columns: repeat(4, 1fr);
