@@ -39,7 +39,7 @@ html {
   position: absolute;
   inset: 3px;
   border-radius: 50%;
-  background: var(--card, #fff);
+  background: linear-gradient(var(--surf), var(--surf)), var(--bg);
 }
 .totop svg {
   position: relative;

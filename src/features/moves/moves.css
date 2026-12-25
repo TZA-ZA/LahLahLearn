@@ -33,6 +33,9 @@
   background: linear-gradient(var(--top) 40%, var(--low) 60%);
   color: #20312a;
   overflow: hidden;
+  /* the films carry the colours of this room, so the room is the same by day and by night */
+  --round: #fff;
+  --on-round: #20312a;
 }
 .mv-top {
   width: min(760px, 100%);
@@ -276,4 +279,8 @@
   .mv-count {
     animation: none;
   }
+}
+
+html[data-theme='dark'] .mv {
+  filter: brightness(0.84);
 }

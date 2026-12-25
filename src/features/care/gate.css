@@ -5,7 +5,7 @@
   justify-items: center;
   padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
   background: #e9f0ec;
-  color: #20312a;
+  color: var(--on-tile);
 }
 .gt > header {
   width: min(760px, 100%);
@@ -54,11 +54,11 @@
 .gt-dots i {
   width: 20px;
   height: 20px;
-  border: 3px solid #20312a;
+  border: 3px solid currentColor;
   border-radius: 50%;
 }
 .gt-dots .on {
-  background: #20312a;
+  background: currentColor;
 }
 .gt .gt-note {
   min-height: 1.5em;
@@ -77,12 +77,12 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: #fff;
-  color: inherit;
+  background: var(--round);
+  color: var(--on-round);
   font: 600 1.8rem/1 var(--f-d);
 }
 .gt-pad button:active {
-  background: #cfe0d6;
+  background: color-mix(in srgb, var(--on-round) 18%, var(--round));
 }
 .gt-pad button:disabled {
   opacity: 0.45;
@@ -100,10 +100,10 @@
   gap: 5px;
   min-height: 72px;
   padding: 8px 6px;
-  border: 3px solid #fff;
+  border: 3px solid var(--tile);
   border-radius: 20px;
-  background: #fff;
-  color: inherit;
+  background: var(--tile);
+  color: var(--on-tile);
   line-height: 1.15;
 }
 .gt-who [aria-checked='true'] {
@@ -112,7 +112,8 @@
 .gt-code {
   padding: 14px 24px;
   border-radius: 20px;
-  background: #fff;
+  background: var(--tile);
+  color: var(--on-tile);
   font:
     700 clamp(1.8rem, 9vw, 2.6rem) / 1.1 ui-monospace,
     Menlo,
@@ -166,4 +167,15 @@
     grid-template-columns: repeat(3, 58px);
     gap: 7px 14px;
   }
+}
+
+html[data-theme='dark'] .gt {
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-theme='dark'] .gt .gt-note {
+  color: #ffb4a8;
+}
+html[data-theme='dark'] .gt .gt-small {
+  color: var(--muted);
 }

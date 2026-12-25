@@ -18,7 +18,7 @@ const SHARED = /^(fx(-|$)|le(-|$)|rm(-|$)|gu-|sc-|mh-|se-row$|jr-full$|noanim$|l
 it('a class name belongs to one part of the app', () => {
   const owner = new Map<string, Set<string>>();
   for (const f of [...files(join(src, 'features'), /\.css$/), ...files(join(src, 'styles/app'), /\.css$/)]) {
-    const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\/|\([^()]*\)/g, '');
     for (const m of css.matchAll(/(?:^|[{},])\s*\.([A-Za-z][\w-]*)/g)) {
       if (SHARED.test(m[1]!)) continue;
       if (!owner.has(m[1]!)) owner.set(m[1]!, new Set());
@@ -38,4 +38,17 @@ it('a class name belongs to one part of the app', () => {
       }
     }
   expect([...borrowed]).toEqual([]);
+});
+
+it('every page that fills the screen has colours for the dark', () => {
+  const css = files(join(src, 'features'), /\.css$/)
+    .map(f => readFileSync(f, 'utf8'))
+    .join('\n');
+  // the forest and the calm corner are night by themselves, and the questions for new families use the colours of the app
+  const night = new Set(['ny']);
+  const pages = new Set<string>();
+  for (const f of files(join(src, 'features'), /\.tsx$/))
+    for (const m of readFileSync(f, 'utf8').matchAll(/<Full\s[^>]*?className=(?:"([a-z]+)|\{'([a-z]+))/g)) pages.add(m[1] ?? m[2]!);
+  expect(pages.size).toBeGreaterThan(6);
+  expect([...pages].filter(c => !night.has(c) && !css.includes(`html[data-theme='dark'] .${c} {`))).toEqual([]);
 });

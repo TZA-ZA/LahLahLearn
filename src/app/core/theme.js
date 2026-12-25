@@ -4,19 +4,27 @@ import { P } from './state.js';
 import { styleMenu } from './style-menu.js';
 import { LIGHT_ONLY } from '../../shared/older';
 
-export const isDark = () => {
-  const a = document.documentElement.dataset.theme;
-  return a ? a === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-};
+const night = matchMedia('(prefers-color-scheme: dark)');
+
+/** What the family chose, or else what the phone or computer is set to. The page always carries the answer. */
+export function applyTheme() {
+  const s = lsGet('ll.theme');
+  document.documentElement.dataset.theme = LIGHT_ONLY ? 'light' : s === 'light' || s === 'dark' ? s : night.matches ? 'dark' : 'light';
+}
+
+export const isDark = () => document.documentElement.dataset.theme === 'dark';
 
 export function setTheme(v) {
   if (LIGHT_ONLY) return;
-  document.documentElement.dataset.theme = v;
   lsSet('ll.theme', v);
+  applyTheme();
   themeSync();
 }
 
 export function themeSync() {
+  // the bar of the browser takes the colour of the page
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if (bg) $('meta[name="theme-color"]')?.setAttribute('content', bg);
   $('#themebtn').innerHTML = ic(isDark() ? 'sun' : 'moon');
   $('#themebtn').hidden = LIGHT_ONLY;
   themeHooks.forEach(f => {
@@ -106,10 +114,11 @@ export function init() {
     const v = lsGet('ll.style');
     document.documentElement.dataset.style = STYLES.some(x => x[0] === v) ? v : 'classic';
   }
-  {
-    const s = lsGet('ll.theme');
-    if (!LIGHT_ONLY && (s === 'light' || s === 'dark')) document.documentElement.dataset.theme = s;
-  }
+  applyTheme();
+  night.addEventListener?.('change', () => {
+    applyTheme();
+    themeSync();
+  });
   IO = new IntersectionObserver(
     es =>
       es.forEach(e => {

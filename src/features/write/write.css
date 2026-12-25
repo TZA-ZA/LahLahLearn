@@ -9,7 +9,8 @@
   padding: 14% 16% 8%;
   border: 0;
   border-radius: 22px;
-  background: #fff;
+  background: var(--tile);
+  color: var(--on-tile);
   box-shadow: 0 0 0 1px var(--line);
 }
 .wr-grid button:active {
@@ -91,4 +92,8 @@
   .wr-sheet {
     width: min(100%, calc(78 * var(--vh)));
   }
+}
+
+html[data-theme='dark'] .wr-sheet line {
+  stroke: #a5b6ad;
 }

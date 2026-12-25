@@ -78,8 +78,8 @@ html.fx-quiet #foot {
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: #fff;
-  color: #20312a;
+  background: var(--round);
+  color: var(--on-round);
 }
 .fx-round:active {
   transform: scale(0.95);

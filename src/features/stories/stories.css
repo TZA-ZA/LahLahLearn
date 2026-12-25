@@ -5,7 +5,7 @@
   gap: clamp(8px, calc(1.6 * var(--vh)), 18px);
   padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px));
   background: #dfeee6;
-  color: #20312a;
+  color: var(--on-tile);
 }
 .st-top {
   width: min(980px, 100%);
@@ -43,8 +43,8 @@
   padding: 0 16px;
   border: 0;
   border-radius: 99px;
-  background: #fff;
-  color: #20312a;
+  background: var(--tile);
+  color: var(--on-tile);
   font: 600 1rem/1.1 var(--f-d);
 }
 .st-read.on {
@@ -79,7 +79,8 @@
   display: grid;
   grid-template-rows: auto 1fr;
   border-radius: 10px 26px 26px 10px;
-  background: #fffdf6;
+  background: var(--paper);
+  color: var(--on-tile);
   box-shadow: 0 0 0 1px #d9cfb6;
   overflow: hidden;
 }
@@ -175,10 +176,10 @@
   justify-content: center;
   gap: 12px;
   padding: 12px 20px;
-  border: 3px solid #fff;
+  border: 3px solid var(--tile);
   border-radius: 24px;
-  background: #fff;
-  color: #20312a;
+  background: var(--tile);
+  color: var(--on-tile);
   font: 600 1.3rem/1.25 var(--f-d);
 }
 .st-faces {
@@ -228,8 +229,8 @@
   padding: 0;
   border: 0;
   border-radius: 10px 24px 24px 10px;
-  background: #fffdf6;
-  color: #20312a;
+  background: var(--paper);
+  color: var(--on-tile);
   overflow: hidden;
   text-align: center;
   box-shadow: 0 0 0 1px #d9cfb6;
@@ -274,4 +275,17 @@
   .st-keys .go.ready {
     animation: none;
   }
+}
+
+html[data-theme='dark'] .st {
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-theme='dark'] .st-dots li:not(.was, .on) {
+  background: color-mix(in srgb, var(--ink) 30%, var(--bg));
+}
+html[data-theme='dark'] .st-book::before,
+html[data-theme='dark'] .st-book::after {
+  background: #cdc5b1;
+  box-shadow: 0 0 0 1px #a89f88;
 }

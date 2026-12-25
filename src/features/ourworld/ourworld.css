@@ -48,8 +48,8 @@
 .gw-word {
   padding: 0.35em 0.8em 0.4em;
   border-radius: 99px;
-  background: #fff;
-  color: #20312a;
+  background: var(--tile);
+  color: var(--on-tile);
   font: 700 clamp(12px, 5.4cqw, 34px) / 1.1 var(--f-d);
   white-space: nowrap;
 }

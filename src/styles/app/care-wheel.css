@@ -27,7 +27,7 @@ body.carepro {
   --surf: #151c19;
   --surf2: #1b2320;
   --bg: #0d1210;
-  --glass: rgba(21, 28, 25, 0.86);
+  --glass: rgba(35, 45, 41, 0.97);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) body.carepro {
@@ -41,7 +41,7 @@ body.carepro {
     --surf: #151c19;
     --surf2: #1b2320;
     --bg: #0d1210;
-    --glass: rgba(21, 28, 25, 0.86);
+    --glass: rgba(35, 45, 41, 0.97);
   }
 }
 #lpcur {

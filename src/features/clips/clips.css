@@ -110,6 +110,10 @@
   background: #12352b;
   color: #17352a;
 }
+/* every clip has its own bright paper; in the dark it is turned down */
+html[data-theme='dark'] .cl-stage {
+  filter: brightness(0.84);
+}
 .cl-feed {
   width: min(calc(100 * var(--vw)), calc(56.25 * var(--vh)));
   height: calc(100 * var(--vh));

@@ -1,7 +1,6 @@
-import { LIGHT_ONLY } from '../../shared/older';
 import { save } from './progress.js';
 import { P, session } from './state.js';
-import { applyA11y, themeSync } from './theme.js';
+import { applyA11y, applyTheme, themeSync } from './theme.js';
 import { musSync } from '../sound/music.js';
 
 export const $ = (s, r = document) => r.querySelector(s);
@@ -121,10 +120,7 @@ export function devRestore() {
   });
   if (ch) {
     try {
-      const t = d['ll.theme'];
-      if (LIGHT_ONLY) document.documentElement.dataset.theme = 'light';
-      else if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-      else delete document.documentElement.dataset.theme;
+      applyTheme();
     } catch (e) {}
     try {
       const st = d['ll.style'];

@@ -34,7 +34,7 @@
   padding: 0 16px;
   border: 0;
   border-radius: 99px;
-  background: #fff;
+  background: var(--tile);
   color: #29536b;
   font: 600 1rem/1 var(--f-d);
   font-variant-numeric: tabular-nums;
@@ -91,7 +91,7 @@
   min-height: 62px;
   padding: 15px 60px 15px 20px;
   border-radius: 26px;
-  background: #fff;
+  background: var(--tile);
 }
 .pi-say::after {
   content: '';
@@ -100,7 +100,7 @@
   bottom: -11px;
   width: 26px;
   height: 12px;
-  background: #fff;
+  background: var(--tile);
   clip-path: polygon(0 0, 100% 0, 38% 100%);
 }
 .pi-say p {
@@ -185,7 +185,7 @@
 }
 .pi-picks button {
   border: 0;
-  background: #fff;
+  background: var(--tile);
   color: inherit;
   font: 600 1.05rem/1.25 var(--f-d);
 }
@@ -299,7 +299,7 @@
   padding: 0 20px;
   border: 2px solid transparent;
   border-radius: 99px;
-  background: #fff;
+  background: var(--tile);
   color: inherit;
   font: 500 1.08rem/1 var(--f-b, inherit);
 }
@@ -713,4 +713,13 @@
   .pi-go.mic.on {
     animation: none;
   }
+}
+
+/* night on Pip's hill */
+html[data-theme='dark'] .pi {
+  --ground: var(--schill1);
+  background: var(--scsky);
+}
+html[data-theme='dark'] .pi-top .fx-round {
+  color: var(--ink);
 }

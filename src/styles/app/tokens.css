@@ -19,6 +19,12 @@
   --glass: rgba(255, 255, 255, 0.94);
   --blob1: rgba(134, 185, 154, 0.16);
   --blob2: rgba(255, 196, 150, 0.22);
+  /* tiles with a picture or an answer on them, pages of a book, round picture buttons */
+  --tile: #fff;
+  --on-tile: #20312a;
+  --paper: #fffdf6;
+  --round: #fff;
+  --on-round: #20312a;
   --r: 24px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --f-d: 'Fredoka', 'Baloo 2', 'Nunito', 'Trebuchet MS', system-ui, sans-serif;
@@ -46,6 +52,10 @@
     --glass: rgba(41, 39, 33, 0.94);
     --blob1: rgba(134, 185, 154, 0.18);
     --blob2: rgba(246, 203, 108, 0.06);
+    --tile: #d3dce2;
+    --paper: #e2dbca;
+    --round: var(--surf2);
+    --on-round: var(--ink);
     color-scheme: dark;
   }
 }
@@ -70,9 +80,17 @@
   --glass: rgba(41, 39, 33, 0.94);
   --blob1: rgba(134, 185, 154, 0.18);
   --blob2: rgba(246, 203, 108, 0.06);
+  /* pictures and their words stay on something light, only less bright */
+  --tile: #d3dce2;
+  --paper: #e2dbca;
+  --round: var(--surf2);
+  --on-round: var(--ink);
   color-scheme: dark;
 }
 html[data-contrast='1'] {
+  --tile: #ffffff;
+  --on-tile: #000000;
+  --paper: #ffffff;
   --ink: #000000;
   --muted: #26372b;
   --line: rgba(0, 0, 0, 0.55);

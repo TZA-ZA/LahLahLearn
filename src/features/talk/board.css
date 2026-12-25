@@ -7,7 +7,7 @@
   height: 100%;
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
   background: #eef3fa;
-  color: #20312a;
+  color: var(--on-tile);
 }
 .tk h1 {
   font: 700 clamp(1.15rem, 4.6vw, 1.6rem) / 1.1 var(--f-d);
@@ -40,8 +40,8 @@
   padding: 6px 8px;
   border: 0;
   border-radius: 22px;
-  background: #fff;
-  color: inherit;
+  background: var(--tile);
+  color: var(--on-tile);
   overflow: hidden;
 }
 .tk-row em {
@@ -88,8 +88,8 @@
   padding: 7px 6px 8px;
   border: 4px solid var(--hue);
   border-radius: 20px;
-  background: color-mix(in srgb, var(--hue) 36%, #fff);
-  color: #20312a;
+  background: color-mix(in srgb, var(--hue) 36%, var(--tile));
+  color: var(--on-tile);
 }
 .tk-grid button > span {
   position: relative;
@@ -130,7 +130,8 @@
   text-align: left;
 }
 .tk-grid .on {
-  background: #fff;
+  background: var(--tile);
+  color: var(--on-tile);
   border-color: #1c8f54;
 }
 .tk-tabs {
@@ -148,7 +149,7 @@
   border: 3px solid transparent;
   border-radius: 18px;
   background: var(--hue);
-  color: #20312a;
+  color: var(--on-tile);
 }
 .tk-tabs img {
   width: 100%;
@@ -161,7 +162,8 @@
 }
 .tk-tabs [aria-current] {
   border-color: #20312a;
-  background: #fff;
+  background: var(--tile);
+  color: var(--on-tile);
 }
 .tk-show > div {
   display: flex;
@@ -287,4 +289,15 @@
     width: 80px;
     height: 80px;
   }
+}
+
+html[data-theme='dark'] .tk {
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-theme='dark'] .tk-tabs [aria-current] {
+  border-color: var(--ink);
+}
+html[data-theme='dark'] .tk-back {
+  color: #ffb4a8;
 }
