@@ -63,20 +63,6 @@
   box-shadow: 0 26px 50px -36px rgba(40, 30, 10, 0.5);
 }
 @media (max-width: 760px) {
-  .sk-board {
-    grid-template-columns: 1fr;
-  }
-  .sk-teacher {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    width: 84px;
-    opacity: 0.95;
-  }
-  .sk-chalk {
-    padding: 22px 20px 24px;
-    padding-right: 96px;
-  }
   .tc {
     padding: 18px;
   }

@@ -12,7 +12,6 @@ import { G, P, session } from './state.js';
 import { tr } from '../i18n/translate.js';
 import { reveal } from './theme.js';
 import { lbStart } from '../family/stars.js';
-import { grGoSync } from '../grow/grow.js';
 import { lvSimple } from '../learn/learn-page.js';
 import { pixWatch } from '../learn/pixels.js';
 import { arcSVG } from '../learn/topic-icons.js';
@@ -347,9 +346,6 @@ export function render(base, arg) {
   }
   reveal(pg);
   window.scrollTo(0, 0);
-  try {
-    grGoSync();
-  } catch (e) {}
   lbStart();
   guideSync();
   trialSync();

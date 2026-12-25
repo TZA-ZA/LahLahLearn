@@ -39,19 +39,6 @@
 .eb:not(.sel):hover {
   background: color-mix(in srgb, var(--brand) 14%, transparent);
 }
-.kq-top {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-.kq-top h2 {
-  margin: 0;
-}
-.kq-back {
-  min-width: 130px;
-  justify-content: center;
-}
 
 .btn > svg,
 .btn > span > svg {

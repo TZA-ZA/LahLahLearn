@@ -1,6 +1,8 @@
 /* Soft pictures for emoji (Microsoft Fluent Emoji 3D, MIT licence), kept in public/assets/pics. They look the same on every
    device and work without a connection. Used by the app and by the 3D Journey. */
 const FILES: Record<string, string> = {
+  '🩻': '1fa7b',
+  '🕶️': '1f576-fe0f',
   '👍': '1f44d',
   '👎': '1f44e',
   '🫵': '1faf5',

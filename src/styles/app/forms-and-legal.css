@@ -43,33 +43,8 @@
   font-style: normal;
   margin: 0 0.22em;
 }
-.sk-go.alt {
-  background: rgba(255, 255, 255, 0.14);
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  box-shadow: none;
-  color: #fff;
-}
-.lv-s .sk-eb,
-.lv-s .sk-chalk h2,
-.lv-s .sk-prog small,
 .lv-s .lv-w {
   display: none !important;
-}
-.lv-s .sk-chalk {
-  align-items: center;
-  text-align: center;
-  gap: 14px;
-}
-.lv-s .sk-go {
-  min-width: 96px;
-  min-height: 96px;
-  border-radius: 50%;
-  padding: 0;
-  justify-content: center;
-  align-self: center;
-}
-.lv-s .sk-go:not(.alt) {
-  animation: lvPulse 3200ms ease-in-out infinite;
 }
 @keyframes lvPulse {
   0%,

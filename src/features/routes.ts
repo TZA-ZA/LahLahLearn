@@ -3,6 +3,7 @@ import { R, teardowns } from '../app/core/routes.js';
 import { go, PAGE_TITLE } from '../app/core/router.js';
 import { cloud } from './kit/cloud';
 import { lazyPage } from './kit/lazy';
+import { open as make } from './make';
 import { startOffline } from './offline/start';
 
 const pages = R as Record<string, (arg: string) => void>;
@@ -33,6 +34,9 @@ export function addRoutes(): void {
   titles.wardrobe = 'Dress up - LahLahLearn';
   pages.play = lazyPage(() => import('./pairs/PairsPage'));
   pages.talk = lazyPage(() => import('./talk/BoardPage'));
+  // "learn-discover-…" and "learn-make-…" come through the learn page
+  pages.look = lazyPage(() => import('./look/LookPage'));
+  pages.make = make;
   // "learn-grow-life", "learn-grow-talk" and "learn-grow-int" come through the learn page
   pages.grow = lazyPage(() => import('./life/open'));
   // "learn-quest" comes through the learn page

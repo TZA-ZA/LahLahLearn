@@ -199,61 +199,6 @@ body.noanim .panel.au {
   animation: grin 480ms;
 }
 /* circle gallery */
-.dr-rad {
-  position: relative;
-  height: min(calc(92vw / var(--z, 1)), 440px);
-  display: grid;
-  place-items: center;
-  touch-action: pan-y;
-  cursor: grab;
-  user-select: none;
-}
-.dr-rad:active {
-  cursor: grabbing;
-}
-.dr-rc {
-  width: min(46%, 200px);
-  aspect-ratio: 1/1;
-  border-radius: 26px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.45);
-  border: 4px solid var(--surf);
-  z-index: 1;
-  animation: grin 640ms;
-}
-.dr-rc img,
-.dr-rt img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  pointer-events: none;
-}
-.dr-rt {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 62px;
-  height: 62px;
-  margin: -31px 0 0 -31px;
-  padding: 3px;
-  border-radius: 16px;
-  background: var(--surf);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.4);
-  cursor: pointer;
-  overflow: hidden;
-  transition: box-shadow 320ms;
-}
-.dr-rt.on {
-  box-shadow:
-    0 0 0 3px var(--brand),
-    0 8px 18px -8px rgba(0, 0, 0, 0.4);
-}
-.dr-rt img {
-  border-radius: 12px;
-}
 
 body.kid [data-go='pricing'],
 body.kid [data-go='profile'],

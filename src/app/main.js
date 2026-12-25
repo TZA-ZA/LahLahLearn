@@ -26,8 +26,6 @@ import { init as signsData } from './signs/data.js';
 import { init as signsPage } from './signs/page.js';
 import { init as learnLearnPage } from './learn/learn-page.js';
 import { init as learnStarRush } from './learn/star-rush.js';
-import { init as growScenes } from './grow/scenes.js';
-import { init as growGrow } from './grow/grow.js';
 import { init as createStrokes } from './create/strokes.js';
 import { init as soundMusic } from './sound/music.js';
 import { init as soundEffects } from './sound/effects.js';
@@ -74,8 +72,6 @@ for (const run of [
   signsPage,
   learnLearnPage,
   learnStarRush,
-  growScenes,
-  growGrow,
   createStrokes,
   soundMusic,
   soundEffects,

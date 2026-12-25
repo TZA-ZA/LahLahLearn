@@ -54,8 +54,8 @@ const OFF = [
     'join',
     'locked',
   ],
-  /** pages that only lead somewhere */
-  PLACES = ['dashboard', 'room', 'myworld'];
+  /** pages that only lead somewhere: home, the rooms and every page where the child picks something */
+  PLACE = /^#(dashboard|room(-|$)|(myworld|learn|signs|world|explore|clips)$|learn-(make|grow)-[a-z]+(-low)?$)/;
 /** Here fast fingers, shaking and dancing are the game. */
 const wild = (): boolean =>
   ['myworld', 'journey', 'explore', 'play', 'friends', 'wardrobe'].includes(cur) ||
@@ -172,7 +172,7 @@ export function init(): void {
     down = 0;
   addEventListener('hashchange', () => {
     const by = ways.page(now(), location.hash, place);
-    place = PLACES.some(p => location.hash.startsWith('#' + p));
+    place = PLACE.test(location.hash);
     feel('switch', by);
   });
   document.addEventListener('visibilitychange', () => {
