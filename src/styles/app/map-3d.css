@@ -17,21 +17,6 @@
   cursor: pointer;
   touch-action: manipulation;
 }
-.islmap-b {
-  position: absolute;
-  right: -4px;
-  bottom: -4px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--surf);
-  color: var(--ink);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
 .islmap.big {
   left: 50%;
   top: 50%;

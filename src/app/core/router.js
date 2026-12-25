@@ -175,6 +175,7 @@ export function chrome() {
     )
     .join('');
   document.documentElement.classList.toggle('busy', !!session && busy(cur, curArg));
+  document.documentElement.classList.toggle('game', cur === 'explore' && curArg === 'island');
   /* on a wide screen a grown-up has the menu at the top, so the children's bar does not cover these pages */
   document.documentElement.classList.toggle('grown', !kid && (cur === 'care' || curArg === 'plan' || GROWN.includes(cur)));
   const many = KIDS && KIDS.list.length > 1;

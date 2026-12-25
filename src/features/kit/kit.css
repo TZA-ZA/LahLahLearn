@@ -290,6 +290,10 @@ html[data-theme='dark'] .fx-err {
   background: color-mix(in srgb, #10231a 46%, transparent);
   animation: fx-in 0.2s;
 }
+/* the box itself takes the focus when it opens; the ring belongs to the buttons inside */
+.fx-dialog:focus {
+  outline: none;
+}
 .fx-dialog {
   position: relative;
   width: min(560px, 100%);

@@ -163,7 +163,7 @@ function pageJourney() {
   document.body.classList.add('jr-full');
   $('#page').innerHTML =
     `<div class="jr-wrap"><iframe id="jrF" aria-label="3D Journey" src="journey/index.html" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
-   <button class="lpx-back jr-back" data-go="myworld" aria-label="Back to My World">${BACK_SVG}</button></div>`;
+   <button class="lpx-back jr-back" data-go="room-play" aria-label="Back">${BACK_SVG}</button></div>`;
   teardowns.push(relay($('#jrF')));
   setTimeout(() => {
     try {

@@ -1,0 +1,645 @@
+/* On top of the 3D World. Solid, quiet shapes: the world itself is colourful enough. */
+.mh {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  font-family: var(--f-d);
+  color: var(--ink);
+}
+.mh > * {
+  pointer-events: auto;
+}
+/* a phone held sideways is lower than any other game */
+html.game .x3stage {
+  min-height: 0;
+}
+html.game {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.game #page {
+  padding-block: 0;
+}
+.mh img {
+  -webkit-user-drag: none;
+}
+.mh-r {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surf);
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgb(30 60 50 / 16%);
+  cursor: pointer;
+}
+.mh-r:active {
+  translate: 0 2px;
+  box-shadow: none;
+}
+.mh-back {
+  position: absolute;
+  left: max(14px, env(safe-area-inset-left));
+  top: max(14px, env(safe-area-inset-top));
+}
+.mh-back .fx-ic {
+  rotate: 180deg;
+}
+.mh-right {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right));
+  top: max(14px, env(safe-area-inset-top));
+  display: flex;
+  gap: 10px;
+}
+
+/* the one place for words */
+.mh > .mh-slot {
+  position: absolute;
+  left: 86px;
+  right: 152px;
+  top: max(14px, env(safe-area-inset-top));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.mh-slot > * {
+  pointer-events: auto;
+  background: var(--surf);
+  border-radius: 28px;
+  box-shadow: 0 3px 0 rgb(30 60 50 / 16%);
+  animation: mh-in 260ms ease-out;
+}
+@keyframes mh-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+.mh-goal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 560px;
+  min-height: 72px;
+  padding: 8px 10px 8px 8px;
+}
+.mh-goal > img {
+  width: 76px;
+  height: 57px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+.mh-goal > span {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.mh-goal.done > span {
+  padding-left: 14px;
+}
+.mh-goal small {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+.mh-goal b {
+  font-size: 1.22rem;
+  line-height: 1.15;
+}
+.mh-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  margin-left: 6px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--brand);
+  color: #fff;
+  font: 700 1.2rem var(--f-d);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mh-go.stop {
+  background: color-mix(in srgb, var(--ink) 9%, var(--surf));
+  color: var(--ink);
+}
+.mh-dots {
+  display: inline-flex;
+  gap: 7px;
+}
+.mh-dots i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 14%, var(--surf));
+}
+.mh-dots .now {
+  background: var(--surf);
+  box-shadow: inset 0 0 0 3.5px var(--brand);
+}
+.mh-dots .on {
+  background: #f2b632;
+}
+
+.mh-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 16px;
+  max-width: 740px;
+  padding: 12px 14px;
+}
+.mh-pic {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.mh-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mh-pic .fx-pic,
+.mh-pic .fx-pic img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+.mh-say {
+  grid-column: 2;
+  min-width: 0;
+}
+.mh-say small {
+  color: var(--brand);
+  font-weight: 700;
+}
+.mh-say b {
+  display: block;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+.mh-say p {
+  margin: 3px 0 0;
+  max-width: 40ch;
+  font-family: var(--f-b, inherit);
+  font-size: 1rem;
+  line-height: 1.38;
+}
+.mh-hear {
+  grid-column: 3;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand) 12%, var(--surf));
+  color: var(--brand);
+  cursor: pointer;
+}
+.mh-acts {
+  grid-column: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mh-acts .btn {
+  min-height: 52px;
+  white-space: nowrap;
+}
+.mh-marks {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mh-marks li {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--c, var(--brand)) 16%, var(--surf));
+  color: var(--muted);
+  font: 700 0.98rem/1 var(--f-d);
+}
+.mh-marks li.on {
+  background: var(--c, #ffd95a);
+  color: #22312a;
+}
+.mh-stars {
+  position: absolute;
+  left: max(14px, env(safe-area-inset-left));
+  top: calc(max(14px, env(safe-area-inset-top)) + 68px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 18px 0 14px;
+  border-radius: 99px;
+  background: var(--surf);
+  font-size: 1.12rem;
+  pointer-events: none;
+  animation: mh-in 300ms ease-out;
+}
+.mh-stars svg {
+  color: #f2b632;
+  fill: currentColor;
+}
+
+/* fingers */
+.mh-stick {
+  position: absolute;
+  left: max(22px, env(safe-area-inset-left));
+  bottom: max(26px, calc(env(safe-area-inset-bottom) + 14px));
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 46%);
+  touch-action: none;
+}
+.mh-stick i {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.mh-jump {
+  position: absolute;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(38px, calc(env(safe-area-inset-bottom) + 26px));
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 104px;
+  height: 104px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surf);
+  color: var(--brand);
+  font: 700 1.05rem/1 var(--f-d);
+  box-shadow: 0 4px 0 rgb(30 60 50 / 18%);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mh-jump .fx-ic {
+  rotate: -90deg;
+}
+.mh-jump:active {
+  translate: 0 3px;
+  box-shadow: none;
+}
+
+/* the map */
+.fx .mh-map h2,
+.fx .mh-menu h2 {
+  margin: 0;
+  padding-right: 52px;
+  font-size: 1.6rem;
+}
+.fx .mh-map h3,
+.fx .mh-menu h3 {
+  margin: 10px 0 0;
+  font-size: 1.16rem;
+}
+.mh-map,
+.mh-menu {
+  display: grid;
+  gap: 12px;
+}
+.mh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 12px;
+}
+.mh-grid button {
+  position: relative;
+  display: grid;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--brand) 9%, var(--surf));
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+}
+.mh-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.mh-grid b {
+  padding: 9px 8px 11px;
+  font: 700 1.06rem/1.15 var(--f-d);
+}
+.mh-grid i {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffd34d;
+  color: #6b4a00;
+}
+.mh-grid i svg {
+  fill: currentColor;
+}
+.mh-grid button:focus-visible,
+.mh-tile:focus-visible,
+.mh-buds button:focus-visible,
+.mh-r:focus-visible,
+.mh-go:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* the menu */
+.mh-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+}
+.mh-tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 112px;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--brand) 9%, var(--surf));
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+}
+.mh-tile .fx-ic {
+  color: var(--brand);
+}
+.mh-tile b {
+  font: 700 1.04rem/1.15 var(--f-d);
+}
+.mh-tile small {
+  color: var(--muted);
+}
+.mh-tile[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--brand);
+}
+.mh-tile i {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+.mh-svg svg {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+.mh-buds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.mh-buds button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--brand) 9%, var(--surf));
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.mh-buds button[aria-checked='true'] {
+  box-shadow: inset 0 0 0 3px var(--brand);
+}
+.mh-buds button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.mh-help {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mh-help li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  align-items: center;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+.mh-help .fx-ic {
+  color: var(--brand);
+}
+
+/* the explorer's book and the photo */
+.mw-pages,
+.mw-photo {
+  display: grid;
+  gap: 14px;
+}
+.mw-pages ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mw-pages li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 10px 10px 14px;
+  border: 1.5px dashed var(--line);
+  border-radius: 24px;
+}
+.mw-pages li.has {
+  border-style: solid;
+  background: var(--surf);
+}
+.mw-pages li b {
+  margin-top: 4px;
+  font: 700 1.08rem/1.2 var(--f-d);
+}
+.mw-pages li p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.42;
+}
+.mw-thing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 40%, #fff7da, #dff0d2);
+}
+.mw-thing img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.mw-pages li:not(.has) .mw-thing {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.mw-pages li:not(.has) img {
+  filter: brightness(0) opacity(0.16);
+}
+.mw-hear {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surf);
+  color: var(--brand);
+  cursor: pointer;
+}
+.mw-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+/* a phone held upright: the card gets its own row */
+@media (max-width: 700px) {
+  .mh-r {
+    width: 52px;
+    height: 52px;
+  }
+  .mh-stars {
+    left: 78px;
+    top: max(14px, env(safe-area-inset-top));
+  }
+  .mh > .mh-slot {
+    left: 12px;
+    right: 12px;
+    top: calc(max(14px, env(safe-area-inset-top)) + 64px);
+  }
+  .mh-goal {
+    width: 100%;
+  }
+  .mh-goal > span {
+    flex: 1;
+  }
+  .mh-go {
+    padding: 0 18px;
+  }
+  .mh-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    width: 100%;
+  }
+  .mh-pic {
+    width: 68px;
+    height: 54px;
+  }
+  .mh-acts {
+    grid-column: 1 / -1;
+  }
+  .mh-acts .btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .mh-grid,
+  .mw-pages ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .mh-tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* an odd one out gets the whole row, but stays low */
+  .mh-tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+  }
+}
+@media (max-width: 350px) {
+  .mh-goal > img {
+    width: 60px;
+    height: 50px;
+  }
+  .mh-goal b {
+    font-size: 1.05rem;
+  }
+}
+/* a phone held sideways */
+@media (max-height: 480px) {
+  .mh-stick {
+    width: 112px;
+    height: 112px;
+    bottom: 14px;
+  }
+  .mh-stick i {
+    width: 54px;
+    height: 54px;
+  }
+  .mh-jump {
+    width: 86px;
+    height: 86px;
+    bottom: 20px;
+  }
+  .mh-goal {
+    min-height: 56px;
+    padding-block: 5px;
+  }
+  .mh-goal > img {
+    width: 62px;
+    height: 46px;
+    border-radius: 16px;
+  }
+  .mh-go {
+    min-height: 46px;
+  }
+  .mh-card {
+    padding: 8px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mh-slot > *,
+  .mh-stars {
+    animation: none;
+  }
+}

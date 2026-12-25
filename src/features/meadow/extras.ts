@@ -2,9 +2,9 @@
 import type * as Three from 'three';
 import { t } from '../kit/i18n';
 import { free } from './ground';
-import { angleOf, cards, drawn, ease, EDGE, fitText, type Island, type Place, ROAD, Stand } from './world';
+import { angleOf, cards, drawn, ease, EDGE, type Eye, fitText, type Island, type Place, ROAD, Stand } from './world';
 
-export function photoCorner(w: Island, shoot: () => void): Place {
+export function photoCorner(w: Island, shoot: (eye: Eye) => void): Place {
   const { T } = w,
     x = 0,
     z = 50.5,
@@ -33,25 +33,39 @@ export function photoCorner(w: Island, shoot: () => void): Place {
     }
     s.add(new T.SphereGeometry(0.17, 12, 10), '#f6d56a', px!, y!, -1.28);
   });
-  // the camera on three legs
+  // the camera on three legs, beside the path and turned to the frame
+  const cam = new T.Group();
+  cam.position.set(3.7, 0, 3.6);
+  cam.rotation.y = Math.atan2(3.7, 4.2);
+  s.g.add(cam);
   [0, 2.1, 4.2].forEach(a => {
-    const leg = s.add(new T.CylinderGeometry(0.05, 0.06, 1.75, 8), '#7a5a40', Math.sin(a) * 0.36, 0.84, 4.4 + Math.cos(a) * 0.36);
+    const leg = s.add(new T.CylinderGeometry(0.05, 0.06, 1.75, 8), '#7a5a40', Math.sin(a) * 0.36, 0.84, Math.cos(a) * 0.36, cam);
     leg.rotation.set(-Math.cos(a) * 0.4, 0, Math.sin(a) * 0.4);
   });
-  s.add(new T.BoxGeometry(1.05, 0.72, 0.6), '#3b4a5c', 0, 1.98, 4.4);
-  const lens = s.add(new T.CylinderGeometry(0.26, 0.3, 0.36, 24), '#22303c', 0, 1.98, 4);
+  s.add(new T.BoxGeometry(1.05, 0.72, 0.6), '#3b4a5c', 0, 1.98, 0, cam);
+  const lens = s.add(new T.CylinderGeometry(0.26, 0.3, 0.36, 24), '#22303c', 0, 1.98, -0.4, cam);
   lens.rotation.x = Math.PI / 2;
-  const glass = s.add(new T.CylinderGeometry(0.19, 0.19, 0.05, 24), '#8fd0ee', 0, 1.98, 3.81);
+  const glass = s.add(new T.CylinderGeometry(0.19, 0.19, 0.05, 24), '#8fd0ee', 0, 1.98, -0.59, cam);
   glass.rotation.x = Math.PI / 2;
-  s.add(new T.BoxGeometry(0.3, 0.2, 0.3), '#e8584a', -0.26, 2.42, 4.4);
-  s.solid(0, 4.4, 0.9);
+  s.add(new T.BoxGeometry(0.3, 0.2, 0.3), '#e8584a', -0.26, 2.42, 0, cam);
+  s.solid(3.7, 3.6, 0.9);
   const bulb = s.add(
     new T.SphereGeometry(0.11, 12, 10),
     s.mat('#fff2b8', { emissive: new T.Color('#ffd95a'), emissiveIntensity: 0.4 }),
     0.34,
     2.4,
-    4.3,
+    -0.1,
+    cam,
   );
+  // the picture looks straight through the frame; `wide` is how much the screen shows from side to side
+  const take = (): void => {
+    const far = Math.max(7.4, 3.5 / (Math.tan(0.454) * (innerWidth / innerHeight))) - 1.6,
+      [ex, ez] = s.world(0, far),
+      [tx, tz] = s.world(0, -1.6);
+    shoot({ x: ex, y: 2.6, z: ez, tx, ty: 2.3, tz });
+  };
+  const [fx, fz] = s.world(0, -0.7);
+  let smile = -1;
   let here = false;
   return {
     id: 'photo',
@@ -60,7 +74,16 @@ export function photoCorner(w: Island, shoot: () => void): Place {
     z,
     reach: 5.4,
     colour: '#f0b648',
-    step(_dt, time, near) {
+    at: [fx, fz],
+    step(dt, time, near) {
+      // first into the frame, then a short moment to smile
+      if (smile >= 0) {
+        if (!near) smile = -1;
+        else if (Math.hypot(w.me.position.x - fx, w.me.position.z - fz) < 1.3 && (smile -= dt) < 0) {
+          smile = -1;
+          take();
+        }
+      }
       (bulb.material as Three.MeshStandardMaterial).emissiveIntensity = 0.4 + (near ? Math.max(0, Math.sin(time * 4)) * 0.8 : 0);
       if (near === here) return;
       here = near;
@@ -68,7 +91,17 @@ export function photoCorner(w: Island, shoot: () => void): Place {
         cards.set({
           title: t('Photo corner'),
           say: t('Stand in the frame. Friends fit in too.'),
-          buttons: [{ label: t('Take a picture'), act: shoot, main: true, icon: 'eye' }],
+          buttons: [
+            {
+              label: t('Take a picture'),
+              act: () => {
+                if (Math.hypot(w.me.position.x - fx, w.me.position.z - fz) > 1) w.walk(fx, fz);
+                smile = 0.45;
+              },
+              main: true,
+              icon: 'eye',
+            },
+          ],
         });
     },
   };

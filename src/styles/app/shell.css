@@ -119,6 +119,9 @@ html[data-theme='dark'] .dk:not(.on) i {
   }
 }
 /* one thing at a time */
+html.game header.top,
+html.game #dock,
+html.game #foot,
 html.busy #dock,
 html.busy #foot,
 body.jr-full #dock,

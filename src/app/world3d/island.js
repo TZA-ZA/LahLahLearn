@@ -1,28 +1,27 @@
 import { calmOpen } from '../calm/state.js';
 import { stride } from '../../shared/buddies.js';
 import { dress } from '../../shared/outfits';
-import { t as tx } from '../../features/kit/i18n';
+import { view } from '../../features/meadow/view';
+import { clearView, plant } from '../../features/meadow/trees';
+import { along, startAt, wayTo } from '../../features/meadow/ways';
 import { friendsIn } from '../../features/together/scene';
 import { wearing } from '../../features/wardrobe/wear';
-import { openCalm } from '../../features/calm/bridge';
 import { buddy } from '../core/buddy.js';
-import { $, $$, esc, toast, todayStr } from '../core/dom.js';
-import { ic } from '../core/icons.js';
+import { $, toast, todayStr } from '../core/dom.js';
 import { save } from '../core/progress.js';
 import { go } from '../core/router.js';
-import { teardowns } from '../core/routes.js';
 import { G } from '../core/state.js';
 import { calmMotion } from '../core/theme.js';
 import { award, touchDay } from '../family/stars.js';
 import { tr } from '../i18n/translate.js';
 import { setFromIsl } from '../pip/config.js';
-import { JR_STAR, rwGet, rwHas } from '../rewards/treasures.js';
+import { rwGet, rwHas } from '../rewards/treasures.js';
 import { sfxJump, sfxLand, sfxNear, sfxStar, sfxStep, sfxWind } from '../sound/effects.js';
-import { ISL, ISLPOS, buddyMesh, islLandmark, islNew, set_ISLPOS } from './characters.js';
+import { ISL, ISLPOS, buddyMesh, islNew, set_ISLPOS } from './characters.js';
 import { x3Pal } from './palette.js';
-import { x3Blob, x3Heavens, x3Shade, x3Sky, x3Trees, x3World } from './scenery.js';
+import { x3Blob, x3Shade, x3World } from './scenery.js';
 import { x3Mat } from './stage.js';
-import { x3GlowTex, x3SkyTex } from './textures.js';
+import { x3GlowTex } from './textures.js';
 import { JNWIN, JN_N, jnDay, jnGet, jnLocked, jnStops, set_JNRUN, set_JNWIN } from './trail.js';
 import { rwDecoMesh, rwHatMesh, rwPalMesh } from './treasures.js';
 
@@ -45,7 +44,6 @@ export function islandBuild(T, M) {
   box.appendChild(cv);
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(52, w0 / h0, 0.1, 260);
-  scene.background = x3SkyTex(T, p);
   scene.fog = new T.Fog(p.fog, 34, 125);
   scene.add(new T.AmbientLight(p.ambC, p.amb));
   const sun = new T.DirectionalLight(p.sunC, p.sun);
@@ -69,7 +67,7 @@ export function islandBuild(T, M) {
   const fl = new T.DirectionalLight(p.fillC, p.fill);
   fl.position.set(-14, 8, -12);
   scene.add(fl);
-  const S = { T, p, scene, camera, rt: [], dead: false, blob: x3Blob(T) };
+  const S = { T, p, scene, camera, rt: [], labels: [], dead: false, blob: x3Blob(T) };
   const NEW = islNew();
   let pitch = Math.atan2(9, 14),
     fcs = 0,
@@ -99,26 +97,10 @@ export function islandBuild(T, M) {
         : true,
     reg: f => S.rt.push(f),
   });
-  x3Sky(S);
-  x3Heavens(S);
+  M.sky(S, 235, f => S.rt.push(f));
 
-  const hub = new T.Mesh(new T.CylinderGeometry(3.2, 3.4, 0.3, 40), x3Mat(T, p.plat, { roughness: 0.8 }));
-  hub.position.y = 0.15;
-  scene.add(hub);
-  const hr = new T.Mesh(new T.TorusGeometry(3.2, 0.07, 8, 56), new T.MeshBasicMaterial({ color: p.rim }));
-  hr.rotation.x = Math.PI / 2;
-  hr.position.y = 0.31;
-  scene.add(hr);
-  const tk = new T.Mesh(new T.CylinderGeometry(0.3, 0.42, 2, 10), x3Mat(T, p.trunk));
-  tk.position.set(0, 1.2, -0.6);
-  scene.add(tk);
-  [[2.1, 3.4, 0]].forEach(([r, y]) => {
-    const c = new T.Mesh(new T.SphereGeometry(r, 26, 20), x3Mat(T, p.crown, { roughness: 0.7, emissive: p.dark ? 0x0f2a2a : 0x000000 }));
-    c.scale.y = 0.92;
-    c.position.set(0, y, -0.6);
-    scene.add(c);
-  });
-  S.tcol = (S.tcol || []).concat([[0, -0.6, 2.5]]);
+  M.bigTree(S);
+  S.tcol = (S.tcol || []).concat([[0, 0, 2.1]]);
 
   const RAD = 21,
     LM = [];
@@ -126,20 +108,8 @@ export function islandBuild(T, M) {
     const a = (i / ISL.length) * 6.2832 - Math.PI / 2,
       x = Math.cos(a) * RAD,
       z = Math.sin(a) * RAD;
-    const len = RAD - 6.6,
-      pth = new T.Mesh(
-        new T.PlaneGeometry(2.3, len),
-        new T.MeshBasicMaterial({ color: p.path, transparent: true, opacity: p.pathA * 0.9, depthWrite: false }),
-      );
-    pth.rotation.x = -Math.PI / 2;
-    pth.rotation.z = -Math.atan2(x, z) + Math.PI;
-    pth.position.set((x * (3.4 + len / 2)) / RAD, 0.04, (z * (3.4 + len / 2)) / RAD);
-    pth.rotation.set(-Math.PI / 2, 0, 0);
-    pth.rotation.order = 'YXZ';
-    pth.rotation.y = Math.atan2(x, z);
-    scene.add(pth);
     const n0 = S.scene.children.length;
-    islLandmark(T, S, L, x, z);
+    M.middlePlace(S, { ...L, n: tr(L.n) }, x, z);
     {
       const g = S.scene.children[n0],
         hm = [];
@@ -185,7 +155,7 @@ export function islandBuild(T, M) {
         )
       )
         continue;
-      if (list.some(q => Math.hypot(q[0] - x, q[1] - z) < 4.2)) continue;
+      if (!M.free(x, z, 1.4) || list.some(q => Math.hypot(q[0] - x, q[1] - z) < 4.2)) continue;
       list.push([x, z]);
     }
     /* and more trees in the meadow, in small groups */
@@ -204,7 +174,7 @@ export function islandBuild(T, M) {
       if (!M.free(x, z, 1.6) || list.some(q => Math.hypot(q[0] - x, q[1] - z) < 2.7)) continue;
       list.push([x, z]);
     }
-    x3Trees(S, list, 0);
+    plant(S, list, 0);
     if (p.dark) {
       const lg = x3GlowTex(T, '#ffd36b');
       LM.forEach(l => {
@@ -243,201 +213,7 @@ export function islandBuild(T, M) {
     stars.push({ m, on: !had, ph: Math.random() * 6, i });
   }
 
-  let mmDraw = null,
-    mead = null;
-  {
-    const w = $('#islmapw'),
-      cv2 = $('#islmap'),
-      bt = $('#islmapb');
-    if (cv2) {
-      const c2 = cv2.getContext('2d');
-      let big = false,
-        sz = 0;
-      const fit = () => {
-        const s = big ? Math.min(innerWidth * 0.86, innerHeight * 0.62, 420) : innerWidth < 640 ? 104 : 136;
-        if (Math.abs(s - sz) < 1) return;
-        sz = s;
-        const d = Math.min(devicePixelRatio || 1, 2);
-        cv2.width = s * d;
-        cv2.height = s * d;
-        cv2.style.width = s + 'px';
-        cv2.style.height = s + 'px';
-        c2.setTransform(d, 0, 0, d, 0, 0);
-      };
-      const ink = () => getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#1f3328';
-      mmDraw = (me2, fc) => {
-        fit();
-        const s = sz,
-          R0 = M.LAND,
-          k = s / 2 / (R0 + 2),
-          cx = s / 2,
-          cy = s / 2,
-          X = x => cx + x * k,
-          Z = z => cy + z * k;
-        c2.clearRect(0, 0, s, s);
-        c2.fillStyle = p.dark ? 'rgba(24,30,58,.78)' : 'rgba(240,250,244,.82)';
-        c2.beginPath();
-        c2.arc(cx, cy, s / 2 - 1, 0, 6.2832);
-        c2.fill();
-        c2.save();
-        c2.beginPath();
-        c2.arc(cx, cy, s / 2 - 1, 0, 6.2832);
-        c2.clip();
-        c2.fillStyle = p.dark ? '#2c5a4a' : '#a8d8b4';
-        c2.beginPath();
-        c2.arc(cx, cy, R0 * k, 0, 6.2832);
-        c2.fill();
-        c2.strokeStyle = p.dark ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.9)';
-        c2.lineWidth = Math.max(1.5, k * 1.4);
-        c2.lineCap = 'round';
-        LM.forEach(l => {
-          c2.beginPath();
-          c2.moveTo(X(0), Z(0));
-          c2.lineTo(X(l.x), Z(l.z));
-          c2.stroke();
-        });
-        c2.fillStyle = p.dark ? '#6c7fb8' : '#7fbf9a';
-        c2.beginPath();
-        c2.arc(cx, cy, 3.4 * k, 0, 6.2832);
-        c2.fill();
-        /* the meadow: its road, the railway, the places and the little train */
-        c2.beginPath();
-        c2.arc(cx, cy, 35 * k, 0, 6.2832);
-        c2.stroke();
-        c2.save();
-        c2.setLineDash([3, 3]);
-        c2.lineWidth = 1.6;
-        c2.strokeStyle = p.dark ? 'rgba(255,230,170,.6)' : 'rgba(120,90,60,.55)';
-        c2.beginPath();
-        c2.arc(cx, cy, 57.5 * k, 0, 6.2832);
-        c2.stroke();
-        c2.restore();
-        if (mead) {
-          mead.places.forEach(l => {
-            c2.fillStyle = l.colour;
-            c2.strokeStyle = '#fff';
-            c2.lineWidth = 1.6;
-            c2.beginPath();
-            if (c2.roundRect) c2.roundRect(X(l.x) - (big ? 8 : 4.5), Z(l.z) - (big ? 8 : 4.5), big ? 16 : 9, big ? 16 : 9, big ? 5 : 3);
-            else c2.arc(X(l.x), Z(l.z), big ? 8 : 4.5, 0, 6.2832);
-            c2.fill();
-            c2.stroke();
-            if (big) {
-              c2.font = '600 11px Fredoka, system-ui, sans-serif';
-              c2.textAlign = 'center';
-              c2.fillStyle = ink();
-              c2.fillText(l.name, Math.max(46, Math.min(s - 46, X(l.x))), Z(l.z) + 20);
-            }
-          });
-          const q = mead.train();
-          c2.fillStyle = '#e8584a';
-          c2.strokeStyle = '#fff';
-          c2.lineWidth = 1.6;
-          c2.beginPath();
-          c2.arc(X(q.x), Z(q.z), big ? 6 : 3.8, 0, 6.2832);
-          c2.fill();
-          c2.stroke();
-        }
-        LM.forEach((l, i) => {
-          const L = ISL[i];
-          c2.fillStyle = L ? L.c : '#e9b949';
-          c2.strokeStyle = '#fff';
-          c2.lineWidth = 2;
-          c2.beginPath();
-          c2.arc(X(l.x), Z(l.z), big ? 9 : 5.5, 0, 6.2832);
-          c2.fill();
-          c2.stroke();
-          if (big && L) {
-            c2.font = '600 12px system-ui,sans-serif';
-            c2.textAlign = 'center';
-            c2.fillStyle = ink();
-            c2.fillText(L.n.split(' and ')[0], X(l.x), Z(l.z) + 22);
-          }
-        });
-        stars.forEach(s2 => {
-          if (!s2.on) return;
-          const sx = X(s2.m.position.x),
-            sy = Z(s2.m.position.z);
-          c2.fillStyle = '#f2c14e';
-          c2.beginPath();
-          for (let q = 0; q < 10; q++) {
-            const r2 = q % 2 ? 2 : 4.6,
-              a = q * 0.6283 - 1.5708;
-            c2.lineTo(sx + Math.cos(a) * r2, sy + Math.sin(a) * r2);
-          }
-          c2.closePath();
-          c2.fill();
-        });
-        friends.places().forEach(f => {
-          c2.fillStyle = '#4d8fe0';
-          c2.strokeStyle = '#fff';
-          c2.lineWidth = 1.8;
-          c2.beginPath();
-          c2.arc(X(f.x), Z(f.z), 5, 0, 6.2832);
-          c2.fill();
-          c2.stroke();
-        });
-        const px = X(me2.position.x),
-          pz = Z(me2.position.z);
-        c2.save();
-        c2.translate(px, pz);
-        c2.rotate(Math.PI - fc);
-        c2.fillStyle = '#e0594a';
-        c2.strokeStyle = '#fff';
-        c2.lineWidth = 1.8;
-        c2.beginPath();
-        c2.moveTo(0, -7);
-        c2.lineTo(5.4, 6);
-        c2.lineTo(0, 3);
-        c2.lineTo(-5.4, 6);
-        c2.closePath();
-        c2.fill();
-        c2.stroke();
-        c2.restore();
-        c2.restore();
-      };
-      const tog = () => {
-        big = !big;
-        w.classList.toggle('big', big);
-        bt.setAttribute('aria-expanded', big);
-        bt.setAttribute('aria-label', big ? 'Make the map smaller' : 'Make the map bigger');
-        sz = 0;
-      };
-      bt.onclick = tog;
-      cv2.addEventListener('pointerdown', e => {
-        e.stopPropagation();
-        if (!big) {
-          tog();
-          return;
-        }
-        const r = cv2.getBoundingClientRect(),
-          k = sz / 2 / (M.LAND + 2),
-          mx = (e.clientX - r.left - sz / 2) / k,
-          mz = (e.clientY - r.top - sz / 2) / k;
-        let best = null,
-          bd = 6;
-        LM.concat(mead ? mead.places : []).forEach(l => {
-          const d = Math.hypot(l.x - mx, l.z - mz);
-          if (d < bd) {
-            bd = d;
-            best = l;
-          }
-        });
-        const dd = Math.hypot(mx, mz);
-        const t2 = best ? { x: best.x * 0.86, z: best.z * 0.86 } : dd < M.EDGE ? { x: mx, z: mz } : null;
-        if (t2) {
-          quit();
-          tgt = t2;
-        }
-        tog();
-      });
-      const kd = e => {
-        if ((e.key === 'm' || e.key === 'M') && !e.target.closest('input,textarea')) tog();
-      };
-      addEventListener('keydown', kd);
-      teardowns.push(() => removeEventListener('keydown', kd));
-    }
-  }
+  let mead = null;
   const selL = new T.PointLight(0xffe2a8, 0, 22, 1.6);
   selL.position.set(0, 5, 0);
   scene.add(selL);
@@ -562,6 +338,8 @@ export function islandBuild(T, M) {
   const st0 = ISLPOS || { x: 0, z: 5.5, yaw: 0 };
   me.position.set(st0.x, 0, st0.z);
   if (st0.face != null) me.rotation.y = st0.face;
+  let slow = 0;
+  const was = { x: 0, z: 0 };
   let jumpReq = false,
     yaw = st0.yaw,
     zoom = 1,
@@ -692,136 +470,82 @@ export function islandBuild(T, M) {
     finish: x3Shade,
   });
   S.rt.push((dt, t) => friends.step(dt, t, calmMotion()));
-  const st = $('#islst');
-  if (st) st.textContent = found;
 
-  /* the daily trail: the buddy walks from stop to stop by itself */
-  const route = [];
-  let walk = null,
+  /* the buddy walks by itself: to the next game of today's trail, or to a place on the map */
+  let route = [],
+    walk = null /* {k, place, name, go}: a game of today's trail */,
+    goal = null /* {id, name}: any other place */,
     arrived = false,
     nearL = null;
-  /* the child takes over: stop the trail walk */
-  const quit = () => {
-    if (route.length || (walk && !arrived) || tgt) {
-      route.length = 0;
-      tgt = null;
-      if (walk && !arrived) {
-        walk = null;
-        jnDraw();
-      }
-    }
-  };
-  const jnDraw = () => {
-    const el = $('#jnbar'),
-      pr = $('#islp');
-    if (!el || !pr) return;
+  const today3 = () => {
     const st = jnStops(jnDay()),
-      lock = jnLocked(),
-      idx = lock ? JN_N : jnGet().i,
-      arw = ic('arrow', 18),
-      nameOf = q => esc(tr(q.n));
-    const dots = st
-      .map((q, k) =>
-        k < idx
-          ? `<button class="jn-d on" data-jn="${k}" aria-label="${esc(tx('Stop {n}: {name}. Done. Play it again', { n: k + 1, name: tr(q.n) }))}">${JR_STAR.replace(/36/g, '20')}</button>`
-          : `<span class="jn-d${k === idx ? ' now' : ''}" aria-hidden="true">${k + 1}</span>`,
-      )
-      .join('');
-    const going = walk && !arrived,
-      here = walk && arrived ? walk : null,
-      place = nearL && nearL.L;
-    let now,
-      btn = '';
-    if (going) {
-      now = nameOf(walk);
-      btn = `<button class="btn pri sm" disabled>${tx('On the way…')}</button>`;
-    } else if (here) now = nameOf(here);
-    else if (lock) now = tx('Done for today. A new trail opens tomorrow.');
-    else {
-      now = nameOf(st[idx]);
-      btn = `<button class="btn pri sm" id="jngo">${tx('Walk there')} ${arw}</button>`;
-    }
-    el.innerHTML = `<div class="glass tr-bar" data-notr><b>${tx('Trail day {n}', { n: jnDay() })}</b><span class="jn-dots">${dots}</span><span class="tr-now" aria-live="polite">${now}</span>${btn}</div>`;
-    /* the place at the buddy's feet */
-    const go1 = here ? `<button class="btn pri" id="jnplay">${tx('Play')} ${arw}</button>` : '',
-      go2 =
-        place && !(here && here.lm === place.id)
-          ? `<button class="btn${here ? '' : ' pri'}" id="jnin">${place.go === 'calm' ? tx('Breathe') : tx('Go in')} ${arw}</button>`
-          : '';
-    pr.innerHTML =
-      here || place
-        ? `<section class="mw-card" data-notr><div class="mw-say"><b>${here ? nameOf(here) : esc(tr(place.n))}</b><p>${here ? tx('Stop {k} of {n} on today’s trail', { k: here.k + 1, n: JN_N }) : esc(tr(place.d))}</p></div><div class="mw-acts">${go1}${go2}</div></section>`
-        : '';
-    const ji = $('#jnin');
-    if (ji) ji.onclick = goIn;
-    requestAnimationFrame(() => {
-      const c = $('.mw-card');
-      document.documentElement.style.setProperty('--jnh', Math.max(el.offsetHeight, c ? c.offsetHeight : 0) + 'px');
+      next = jnLocked() ? JN_N : jnGet().i;
+    return { st, next };
+  };
+  const front = m => ({ x: (m.x * (RAD - 4.4)) / RAD, z: (m.z * (RAD - 4.4)) / RAD });
+  const tell = () => {
+    const { st, next } = today3();
+    view.set({
+      day: jnDay(),
+      stops: st.map((q, k) => ({ place: q.lm, name: tr(q.n), done: k < next })),
+      next,
+      way: walk && !arrived ? { place: walk.lm, name: tr(walk.n) } : goal ? { place: goal.id, name: goal.name } : null,
+      stop: walk && arrived ? walk.k : null,
+      near: nearL ? { place: nearL.L.id, name: tr(nearL.L.n), say: tr(nearL.L.d) } : null,
+      stars: found,
     });
-    const g = $('#jngo');
-    if (g) g.onclick = () => walkTo(idx);
-    const pl = $('#jnplay');
-    if (pl) pl.onclick = play;
-    $$('[data-jn]', el).forEach(b => (b.onclick = () => walkTo(+b.dataset.jn)));
   };
-  /* along the paths: back to the middle, round the big tree, then out to the stop */
-  const ring = (x, z) => {
-    const d = Math.hypot(x, z) || 1;
-    return { x: (x / d) * 5.4, z: (z / d) * 5.4 };
+  const set = list => {
+    route = list;
+    tgt = route.shift() || null;
+    slow = 0;
   };
-  const viaHub = (tx, tz) => {
-    route.length = 0;
-    const R1 = Math.hypot(me.position.x, me.position.z),
-      a0 = Math.atan2(me.position.z, me.position.x),
-      a1 = Math.atan2(tz, tx);
-    if (R1 > 6.5) route.push(ring(me.position.x, me.position.z));
-    let da = Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0));
-    const n = Math.ceil(Math.abs(da) / 1.05);
-    for (let q = 1; q < n; q++) {
-      const a = a0 + (da * q) / n;
-      route.push({ x: Math.cos(a) * 5.4, z: Math.sin(a) * 5.4 });
-    }
-    route.push(ring(tx, tz));
+  /* the child takes over */
+  const quit = () => {
+    if (!route.length && !tgt && !goal) return;
+    route = [];
+    tgt = goal = null;
+    if (walk && !arrived) walk = null;
+    tell();
   };
   const walkTo = k => {
-    const q = jnStops(jnDay())[k],
+    const q = today3().st[k],
       m = q && LM.find(l => l.L.id === q.lm);
     if (!m) return;
+    goal = null;
     walk = Object.assign({ k }, q);
     arrived = false;
-    const k2 = (RAD - 4.4) / RAD;
-    if (Math.hypot(me.position.x - m.x * k2, me.position.z - m.z * k2) < 1) {
-      route.length = 0;
-      tgt = null;
-      arrive();
-      return;
-    }
-    viaHub(m.x, m.z);
-    route.push({ x: m.x * k2, z: m.z * k2 });
-    tgt = route.shift();
-    jnDraw();
+    const to = front(m);
+    if (Math.hypot(me.position.x - to.x, me.position.z - to.z) < 1) return arrive();
+    set(wayTo(me.position, to));
+    tell();
   };
-  const walkHome = () => {
+  const spots = () =>
+    ISL.map((L, i) => ({ id: L.id, name: tr(L.n), ...front({ x: LMPOS[i][0], z: LMPOS[i][1] }), group: 'learn' })).concat(
+      mead ? mead.spots : [],
+    );
+  const goTo = id => {
+    const { st, next } = today3();
+    if (st[next] && st[next].lm === id) return walkTo(next);
+    const q = spots().find(x => x.id === id);
+    if (!q) return;
     walk = null;
     arrived = false;
-    viaHub(0, 1);
-    route.push({ x: 0, z: 5.5 });
-    tgt = route.shift();
-    jnDraw();
+    goal = { id, name: q.name };
+    set(wayTo(me.position, q));
+    tell();
+  };
+  const walkHome = () => {
+    walk = goal = null;
+    arrived = false;
+    set(wayTo(me.position, { x: 0, z: 5.5 }));
+    tell();
   };
   const arrive = () => {
-    if (walk) {
-      arrived = true;
-      try {
-        sfxNear();
-      } catch (e) {}
-    }
-    jnDraw();
-    const b = $('#jnplay');
-    if (b)
-      try {
-        b.focus({ preventScroll: true });
-      } catch (e) {}
+    if (walk) arrived = true;
+    if (walk || goal) sfxNear();
+    goal = null;
+    tell();
   };
   const play = () => {
     if (!walk) return;
@@ -834,53 +558,45 @@ export function islandBuild(T, M) {
     if (!nearL) return;
     set_ISLPOS(S.snap());
     setFromIsl(true);
-    if (nearL.L.go === 'calm') openCalm();
-    else go(nearL.L.go);
+    go(nearL.L.go);
   };
-  /* E or Enter: play the trail stop if the buddy is there, otherwise go into the place you are standing at */
+  /* E or Enter: play when the buddy stands at today's game, go into the place, or walk to the next game */
   const enter = () => {
-    const b = $('#jnplay');
-    if (b) {
-      b.click();
-      return;
-    }
-    if (nearL) {
-      goIn();
-      return;
-    }
-    const g = $('#jngo');
-    if (g) g.click();
+    if (walk && arrived) play();
+    else if (nearL) goIn();
+    else if (!walk && !goal) walkTo(today3().next);
   };
   const setP = n => {
     nearL = n || null;
-    jnDraw();
+    if (!n && walk && arrived) walk = null;
+    tell();
   };
   /* back from a game: the buddy is still standing at that stop */
   {
-    const lock = jnLocked(),
-      st = jnStops(jnDay()),
-      idx = lock ? JN_N : jnGet().i,
-      k2 = (RAD - 4.4) / RAD;
+    const { st, next } = today3();
     if (JNWIN) {
       set_JNWIN(false);
-      const n = jnGet().done;
       setTimeout(() => {
         if (S.dead) return;
-        toast('Trail day ' + n + ' is done! A new flower is growing by the big tree.');
-        try {
-          sfxStar(5, true);
-        } catch (e) {}
+        toast(tr('Today’s trail is done! A new flower is growing by the big tree.'));
+        sfxStar(5, true);
       }, 700);
       walkHome();
-    } else if (!lock) {
-      const q = st[idx],
-        m = LM.find(l => l.L.id === q.lm);
-      if (m && Math.hypot(me.position.x - m.x * k2, me.position.z - m.z * k2) < 1.2) {
-        walk = Object.assign({ k: idx }, q);
+    } else if (st[next]) {
+      const q = st[next],
+        m = LM.find(l => l.L.id === q.lm),
+        to = m && front(m);
+      if (to && !ISLPOS) {
+        const s = startAt(to);
+        me.position.set(s.x, 0, s.z);
+        yaw = s.yaw;
+        me.rotation.y = face = s.face;
+      } else if (to && Math.hypot(me.position.x - to.x, me.position.z - to.z) < 1.2) {
+        walk = Object.assign({ k: next }, q);
         arrived = true;
       }
     }
-    jnDraw();
+    tell();
   }
   /* the trail garden: one flower by the big tree for every trail day finished */
   {
@@ -919,63 +635,13 @@ export function islandBuild(T, M) {
       if (!e.repeat) jumpReq = true;
       return;
     }
-    if ((k === 'e' && NEW) || ((k === 'e' || k === 'enter') && !(e.target.matches && e.target.matches('button')))) {
-      enter();
-    }
+    if (k === 'e' || (k === 'enter' && !(e.target.matches && e.target.matches('button')))) enter();
   };
   const ku = e => {
     delete keys[e.key.toLowerCase()];
   };
   addEventListener('keydown', kd);
   addEventListener('keyup', ku);
-  const jb = $('#isljump');
-  if (jb) {
-    jb.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      jumpReq = true;
-      jb.classList.add('dn');
-    });
-    const up = () => jb.classList.remove('dn');
-    jb.addEventListener('pointerup', up);
-    jb.addEventListener('pointercancel', up);
-    jb.addEventListener('pointerleave', up);
-    jb.addEventListener('click', e => {
-      if (e.detail === 0) jumpReq = true;
-    });
-  }
-  const jy = $('#isljoy'),
-    kn = jy && $('i', jy);
-  let jp = null;
-  if (jy) {
-    const set = e => {
-      const r = jy.getBoundingClientRect();
-      let dx = (e.clientX - r.left - r.width / 2) / (r.width * 0.393),
-        dy = (e.clientY - r.top - r.height / 2) / (r.width * 0.393);
-      const l = Math.hypot(dx, dy);
-      if (l > 1) {
-        dx /= l;
-        dy /= l;
-      }
-      joy = { x: dx, y: dy };
-      kn.style.transform = `translate(${dx * r.width * 0.27}px,${dy * r.width * 0.27}px)`;
-      quit();
-    };
-    jy.addEventListener('pointerdown', e => {
-      jp = e.pointerId;
-      jy.setPointerCapture(jp);
-      set(e);
-    });
-    jy.addEventListener('pointermove', e => {
-      if (e.pointerId === jp) set(e);
-    });
-    const end = () => {
-      jp = null;
-      joy = { x: 0, y: 0 };
-      kn.style.transform = '';
-    };
-    jy.addEventListener('pointerup', end);
-    jy.addEventListener('pointercancel', end);
-  }
   let down = null;
   const rc = new T.Raycaster(),
     v2 = new T.Vector2();
@@ -1077,19 +743,102 @@ export function islandBuild(T, M) {
     quit();
     tgt = { x, z };
   };
-  /* a picture of the buddy from the front */
-  S.shot = () => {
+  /* a picture taken from one spot; the buddy looks into the camera */
+  S.shot = e => {
     const at = camera.position.clone(),
       q = camera.quaternion.clone(),
-      a = me.rotation.y,
-      far = camera.aspect < 0.9 ? 11 : 8.4;
-    camera.position.set(me.position.x + Math.sin(a) * far, me.position.y + 2.7, me.position.z + Math.cos(a) * far);
-    camera.lookAt(me.position.x, me.position.y + 1.75, me.position.z);
+      a = me.rotation.y;
+    camera.position.set(e.x, e.y, e.z);
+    camera.lookAt(e.tx, e.ty, e.tz);
+    me.rotation.y = Math.atan2(e.x - me.position.x, e.z - me.position.z);
     renderer.render(scene, camera);
     const url = cv.toDataURL('image/jpeg', 0.92);
     camera.position.copy(at);
     camera.quaternion.copy(q);
+    me.rotation.y = a;
     return url;
+  };
+  /* a row of small lights on the ground shows the way to the next game */
+  {
+    const N = 9,
+      lights = new T.InstancedMesh(
+        new T.CircleGeometry(0.27, 20),
+        new T.MeshBasicMaterial({ color: p.dark ? 0xffe9a0 : 0xfffbe0, transparent: true, opacity: 0.95, depthWrite: false }),
+        N,
+      ),
+      o = new T.Object3D();
+    o.rotation.x = -Math.PI / 2;
+    lights.frustumCulled = false;
+    lights.renderOrder = 2;
+    lights.userData = { ns: 1, rs: 1 };
+    scene.add(lights);
+    let pts = [],
+      to = null,
+      wait = 0;
+    S.rt.push((dt, t) => {
+      if ((wait -= dt) < 0) {
+        wait = 0.3;
+        const { st, next } = today3(),
+          m = walk ? null : st[next] && LM.find(l => l.L.id === st[next].lm),
+          goalAt = walk && !arrived ? route[route.length - 1] || tgt : goal ? route[route.length - 1] || tgt : m && front(m);
+        const lost = pts.length && Math.hypot(pts[0].x - me.position.x, pts[0].z - me.position.z) > 5;
+        if (!goalAt || S.carry) pts = [];
+        else if (!to || lost || Math.hypot(goalAt.x - to.x, goalAt.z - to.z) > 0.5)
+          pts = along(me.position, wayTo(me.position, goalAt), 1.75, 90);
+        to = goalAt || null;
+      }
+      while (pts.length && Math.hypot(pts[0].x - me.position.x, pts[0].z - me.position.z) < 1.5) pts.shift();
+      const still = calmMotion();
+      for (let i = 0; i < N; i++) {
+        const q = pts[i];
+        if (q) o.position.set(q.x, 0.06, q.z);
+        o.scale.setScalar(q ? Math.min(1, (N - i) / 4) * (still ? 1 : 0.78 + 0.4 * Math.max(0, Math.sin(t * 3 - i * 0.75))) : 0.0001);
+        o.updateMatrix();
+        lights.setMatrixAt(i, o.matrix);
+      }
+      lights.instanceMatrix.needsUpdate = true;
+    });
+  }
+  /* name boards: only the two nearest places, never the one the buddy stands at */
+  {
+    const at = new T.Vector3();
+    let wait = 0,
+      list = null;
+    S.rt.push(dt => {
+      list ??= S.labels.map(m => {
+        m.getWorldPosition(at);
+        return { m, x: at.x, z: at.z, d: 0, on: 0, v: 0 };
+      });
+      if ((wait -= dt) < 0) {
+        wait = 0.2;
+        list.forEach(l => (l.d = Math.hypot(l.x - me.position.x, l.z - me.position.z)));
+        const near2 = list.filter(l => l.d > 7.5 && l.d < 34).sort((a, b) => a.d - b.d);
+        list.forEach(l => (l.on = near2[0] === l || near2[1] === l ? 1 : 0));
+      }
+      list.forEach(l => {
+        l.v += (l.on - l.v) * Math.min(1, dt * 5);
+        l.m.visible = l.v > 0.03;
+        l.m.material.opacity = l.v;
+      });
+    });
+  }
+  S.moves = {
+    spots,
+    goStop: k => walkTo(k === undefined ? today3().next : k),
+    goTo,
+    halt: quit,
+    play,
+    enter,
+    jump: S.jump,
+    steer: (x, y) => {
+      joy = { x, y };
+      if (x || y) quit();
+    },
+    buddy: k => S.setBuddy(k),
+    wear: () => S.wear(),
+    pal: () => S.pal(),
+    put: id => S.decoPut(id),
+    takeAway: id => S.decoOff(id),
   };
   mead = M.buildMeadow(S, () => {
     set_ISLPOS(S.snap());
@@ -1117,8 +866,17 @@ export function islandBuild(T, M) {
       } else {
         dx = ex / d;
         dz = ez / d;
+        // something is in the way: a step to the side, then on
+        slow = Math.hypot(me.position.x - was.x, me.position.z - was.z) < dt * 2 ? slow + dt : 0;
+        if (slow > 0.5) {
+          route.unshift(tgt);
+          tgt = { x: me.position.x - dz * 2.6 + dx, z: me.position.z + dx * 2.6 + dz };
+          slow = 0;
+        }
       }
     }
+    was.x = me.position.x;
+    was.z = me.position.z;
     /* something carries the buddy, for example the train; walking or jumping gets off */
     let ride = null;
     if (S.carry) {
@@ -1126,7 +884,7 @@ export function islandBuild(T, M) {
       else ride = S.carry(dt);
       jumpReq = false;
       tgt = null;
-      route.length = 0;
+      route = [];
     }
     if (ride) {
       dx = 0;
@@ -1264,15 +1022,7 @@ export function islandBuild(T, M) {
         s.on = false;
         scene.remove(s.m);
         found++;
-        if (st) {
-          st.textContent = found;
-          const sw = $('#islstw');
-          if (sw) {
-            sw.classList.remove('bump');
-            void sw.offsetWidth;
-            sw.classList.add('bump');
-          }
-        }
+        tell();
         sfxStar(found, found === 5);
         if (G) {
           const d = todayStr();
@@ -1286,10 +1036,8 @@ export function islandBuild(T, M) {
             save();
           }
         }
-        if (found === 5) toast('You found all 5 stars today! Come back tomorrow for more.');
       }
     });
-    if (mmDraw) mmDraw(me, face);
     let nn = null,
       best = 5.6;
     LM.forEach(m => {
@@ -1392,7 +1140,7 @@ export function islandBuild(T, M) {
       camera.position.set(me.position.x + Math.sin(yaw) * D, H, me.position.z + Math.cos(yaw) * D);
       camera.lookAt(me.position.x, 3.3, me.position.z);
     }
-    S.skyUpdate(t);
+    clearView(S, me.position, dt);
     renderer.render(scene, camera);
   };
   loop();
@@ -1415,7 +1163,6 @@ export function islandBuild(T, M) {
           m.dispose();
         });
     });
-    if (scene.background) scene.background.dispose();
     S.blob.dispose();
     renderer.dispose();
     try {

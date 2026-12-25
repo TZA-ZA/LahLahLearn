@@ -1,15 +1,26 @@
-import { type ReactElement, useEffect, useState, useSyncExternalStore } from 'react';
-import { firstName, hear, say, sayIfOn } from '../kit/app';
-import { locale, t } from '../kit/i18n';
+/* What lies on top of the 3D World: a way back, one card at the top, a map and a menu. On a phone also a stick and a jump button.
+   There is only one place for words. It says where to go next, or what to do at the place where the buddy stands. */
+import { type ReactElement, type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { ISLDECO, set_ISLDECO } from '../../app/rewards/treasures.js';
+import { go, hear, say, sayIfOn } from '../kit/app';
+import { t } from '../kit/i18n';
 import { Pic } from '../kit/Pic';
-import { Dialog, Icon } from '../kit/ui';
-import { book, type Find, FINDS, portraits } from './finds';
-import './meadow.css';
-import { cards } from './world';
+import { Icon } from '../kit/ui';
+import { BookSheet } from './BookSheet';
+import { type Find, portraits } from './finds';
+import './hud.css';
+import { MapSheet, picOf } from './MapSheet';
+import { MenuSheet } from './MenuSheet';
+import { Photo } from './Photo';
+import { Stick } from './Stick';
+import { Things } from './Things';
+import { type Moves, view } from './view';
+import { cards, type Button } from './world';
 
-type Extra = { k: 'found'; f: Find; isNew: boolean } | { k: 'photo'; src: string } | { k: 'book' } | null;
+export type Sheet = 'map' | 'menu' | 'book' | 'things' | null;
+type Extra = { k: 'found'; f: Find; isNew: boolean } | { k: 'photo'; src: string } | null;
 
-export function hud(): { el: ReactElement; found(f: Find, isNew: boolean): void; photo(src: string): void } {
+export function hud(moves: Moves): { el: ReactElement; found(f: Find, isNew: boolean): void; photo(src: string): void } {
   let extra: Extra = null;
   const hears = new Set<() => void>();
   const set = (e: Extra) => {
@@ -21,7 +32,7 @@ export function hud(): { el: ReactElement; found(f: Find, isNew: boolean): void;
     return () => hears.delete(f);
   };
   return {
-    el: <Hud on={on} get={() => extra} set={set} />,
+    el: <Hud moves={moves} on={on} get={() => extra} set={set} />,
     found: (f, isNew) => {
       set({ k: 'found', f, isNew });
       sayIfOn(t(f.text));
@@ -30,191 +41,243 @@ export function hud(): { el: ReactElement; found(f: Find, isNew: boolean): void;
   };
 }
 
-function Hud({ on, get, set }: { on: (f: () => void) => () => void; get: () => Extra; set: (e: Extra) => void }) {
-  const card = useSyncExternalStore(cards.on, cards.get),
-    extra = useSyncExternalStore(on, get),
-    [pics, setPics] = useState<Record<string, string>>({}),
-    count = Object.keys(book()).length;
-
-  // cards stand just above the buttons at the bottom of the screen, whatever its size
+const coarse = matchMedia('(pointer: coarse)');
+/** Fingers or a mouse? A laptop with a touch screen gets the stick with the first touch. */
+function useTouch(): boolean {
+  const [on, setOn] = useState(coarse.matches);
   useEffect(() => {
-    const stage = document.getElementById('x3st'),
-      dock = document.getElementById('dock');
-    if (!stage || !dock) return;
-    const place = () => {
-      const a = stage.getBoundingClientRect(),
-        b = dock.getBoundingClientRect();
-      if (a.height && b.height)
-        stage.style.setProperty('--over-dock', `${Math.max(16, ((a.bottom - b.top) * stage.offsetHeight) / a.height + 12)}px`);
-    };
-    const see = new ResizeObserver(place);
-    see.observe(stage);
-    see.observe(dock);
-    place();
-    return () => see.disconnect();
-  }, []);
+    if (on) return;
+    const f = (e: PointerEvent) => e.pointerType === 'touch' && setOn(true);
+    addEventListener('pointerdown', f, true);
+    return () => removeEventListener('pointerdown', f, true);
+  }, [on]);
+  return on;
+}
 
+function Hud(p: { moves: Moves; on: (f: () => void) => () => void; get: () => Extra; set: (e: Extra) => void }) {
+  const { moves, on, get, set } = p,
+    v = useSyncExternalStore(view.on, view.get),
+    card = useSyncExternalStore(cards.on, cards.get),
+    extra = useSyncExternalStore(on, get),
+    touch = useTouch(),
+    [sheet, setSheet] = useState<Sheet>(() => (ISLDECO ? 'things' : null));
+
+  // a treasure chest sent the child here to put something down
+  useEffect(() => void set_ISLDECO(false), []);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if ((e.target as Element).closest?.('input,textarea') || e.ctrlKey || e.metaKey) return;
+      if (e.key.toLowerCase() === 'm') setSheet(s => (s === 'map' ? null : 'map'));
+    };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, []);
   // the small "found it" note leaves by itself
   useEffect(() => {
     if (extra?.k !== 'found') return;
-    const id = setTimeout(() => set(null), 9000);
+    const id = setTimeout(() => set(null), 8000);
     return () => clearTimeout(id);
   }, [extra, set]);
 
-  // portraits are drawn once, when they are first needed
-  const want = extra?.k === 'found' ? extra.f.id : extra?.k === 'book' ? 'all' : '';
-  useEffect(() => {
-    if (!want) return;
-    const ids = (want === 'all' ? FINDS.map(f => f.id) : [want]).filter(i => !pics[i]);
-    if (!ids.length) return;
-    let here = true;
-    void import('three').then(T => {
-      if (here) setPics(p => ({ ...p, ...portraits(T, ids) }));
-    });
-    return () => {
-      here = false;
-    };
-  }, [want, pics]);
+  const stop = v.stop === null ? null : v.stops[v.stop];
+  let slot: ReactNode;
+  if (extra?.k === 'found') slot = <Found f={extra.f} isNew={extra.isNew} onClose={() => set(null)} />;
+  else if (card)
+    slot = (
+      <Slot pic={card.pic && <Pic e={card.pic} size={56} />} title={card.title} text={card.say} marks={card.marks} buttons={card.buttons} />
+    );
+  else if (stop)
+    slot = (
+      <Slot
+        pic={<img src={picOf(stop.place)} alt="" />}
+        title={stop.name}
+        text={t('Game {n} of {all} today', { n: v.stop! + 1, all: v.stops.length })}
+        buttons={[{ label: t('Play'), act: () => moves.play(), main: true, icon: 'arrow' }]}
+      />
+    );
+  else if (v.near)
+    slot = (
+      <Slot
+        pic={<img src={picOf(v.near.place)} alt="" />}
+        title={v.near.name}
+        text={v.near.say}
+        buttons={[{ label: t('Go in'), act: () => moves.enter(), main: true, icon: 'arrow' }]}
+      />
+    );
+  else slot = <Goal moves={moves} openMap={() => setSheet('map')} />;
 
   return (
-    <>
-      <button
-        className="mw-book"
-        onClick={() => set({ k: 'book' })}
-        aria-label={t('Explorer’s book, {n} of {all} found', { n: count, all: FINDS.length })}
-      >
-        <Icon name="book" size={19} />
-        <span>
-          {count}/{FINDS.length}
-        </span>
+    <div className={'mh' + (touch ? ' touch' : '')}>
+      <button className="mh-r mh-back" aria-label={t('Back')} onClick={() => go('room-play')}>
+        <Icon name="arrow" size={26} />
       </button>
+      <div className="mh-right">
+        <button className="mh-r" aria-label={t('Map')} onClick={() => setSheet('map')}>
+          <Icon name="compass" size={27} />
+        </button>
+        <button className="mh-r" aria-label={t('Menu')} onClick={() => setSheet('menu')}>
+          <Icon name="dots" size={27} />
+        </button>
+      </div>
+      <div className="mh-slot">{slot}</div>
+      <Stars n={v.stars} />
+      {touch && <Stick moves={moves} />}
 
-      {extra?.k === 'found' && (
-        <aside className="mw-found" role="status">
-          <span className="mw-thing">{pics[extra.f.id] ? <img src={pics[extra.f.id]} alt="" width={96} height={96} /> : null}</span>
-          <div>
-            <small>{extra.isNew ? t('New in your book') : t('You found it again')}</small>
-            <b>{t(extra.f.name)}</b>
-            <p>{t(extra.f.text)}</p>
-          </div>
-          <button className="mw-x" aria-label={t('Close')} onClick={() => set(null)}>
-            <Icon name="x" size={16} />
-          </button>
-        </aside>
-      )}
-
-      {card && extra?.k !== 'found' && (
-        <section className="mw-card" aria-live="polite">
-          {card.pic && <Pic e={card.pic} size={56} />}
-          <div className="mw-say">
-            <b>{card.title}</b>
-            <p>{card.say}</p>
-          </div>
-          <button className="mw-hear" aria-label={t('Hear it')} onClick={() => (say(card.say) === false ? hear(card.say) : undefined)}>
-            <Icon name="vol" size={18} />
-          </button>
-          {card.marks && card.marks.length > 0 && (
-            <ol className="mw-marks">
-              {card.marks.map((m, i) => (
-                <li key={i} className={m.on ? 'on' : ''} style={m.colour ? { ['--c' as string]: m.colour } : undefined}>
-                  {m.text}
-                </li>
-              ))}
-            </ol>
-          )}
-          {card.buttons && card.buttons.length > 0 && (
-            <div className="mw-acts">
-              {card.buttons.map(b => (
-                <button key={b.label} className={'btn' + (b.main ? ' pri' : '')} onClick={b.act}>
-                  {b.icon && <Icon name={b.icon} size={18} />} {b.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
-
-      {extra?.k === 'book' && (
-        <Dialog label={t('Explorer’s book')} onClose={() => set(null)} wide className="mw-pages">
-          <h2>{t('Explorer’s book')}</h2>
-          <p>{t('Five small things hide in the meadow every day. Look for the sparkles.')}</p>
-          <ul>
-            {FINDS.map(f => {
-              const has = !!book()[f.id];
-              return (
-                <li key={f.id} className={has ? 'has' : ''}>
-                  <span className="mw-thing">{pics[f.id] && <img src={pics[f.id]} alt="" width={110} height={110} />}</span>
-                  <b>{has ? t(f.name) : '?'}</b>
-                  {has ? <p>{t(f.text)}</p> : <p className="fx-small">{t('Not found yet')}</p>}
-                  {has && (
-                    <button
-                      className="mw-hear"
-                      aria-label={t('Hear about the {name}', { name: t(f.name) })}
-                      onClick={() => hear(t(f.text))}
-                    >
-                      <Icon name="vol" size={16} />
-                    </button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </Dialog>
-      )}
-
+      {sheet === 'map' && <MapSheet moves={moves} onClose={() => setSheet(null)} />}
+      {sheet === 'menu' && <MenuSheet moves={moves} open={setSheet} />}
+      {sheet === 'book' && <BookSheet onClose={() => setSheet(null)} />}
+      {sheet === 'things' && <Things moves={moves} onClose={() => setSheet(null)} />}
       {extra?.k === 'photo' && <Photo src={extra.src} onClose={() => set(null)} />}
-    </>
+    </div>
   );
 }
 
-function Photo({ src, onClose }: { src: string; onClose: () => void }) {
-  const [done, setDone] = useState('');
+/** Where to go next: a picture, a name and one button. */
+function Goal({ moves, openMap }: { moves: Moves; openMap: () => void }) {
+  const v = useSyncExternalStore(view.on, view.get);
+  if (!v.stops.length) return null;
+  if (v.way)
+    return (
+      <section className="mh-goal" aria-live="polite">
+        <img src={picOf(v.way.place)} alt="" />
+        <span>
+          <small>{t('On the way to')}</small>
+          <b>{v.way.name}</b>
+        </span>
+        <button className="mh-go stop" onClick={() => moves.halt()}>
+          <Icon name="x" size={20} /> <span>{t('Stop')}</span>
+        </button>
+      </section>
+    );
+  const s = v.stops[v.next];
+  if (!s)
+    return (
+      <section className="mh-goal done">
+        <span>
+          <small>
+            <Dots />
+          </small>
+          <b>{t('All three games done today!')}</b>
+        </span>
+        <button className="mh-go" onClick={openMap}>
+          <Icon name="compass" size={22} /> <span>{t('Look around')}</span>
+        </button>
+      </section>
+    );
+  return (
+    <section className="mh-goal">
+      <img src={picOf(s.place)} alt="" />
+      <span>
+        <small>
+          <Dots />
+        </small>
+        <b>{s.name}</b>
+      </span>
+      <button className="mh-go" onClick={() => moves.goStop()}>
+        <span>{t('Go')}</span> <Icon name="arrow" size={22} />
+      </button>
+    </section>
+  );
+}
+function Dots() {
+  const v = useSyncExternalStore(view.on, view.get);
+  return (
+    <span className="mh-dots" role="img" aria-label={t('{n} of {all} games done today', { n: v.next, all: v.stops.length })}>
+      {v.stops.map((s, i) => (
+        <i key={s.place + i} className={s.done ? 'on' : i === v.next ? 'now' : ''} />
+      ))}
+    </span>
+  );
+}
+
+function Slot(p: {
+  pic?: ReactNode;
+  title: string;
+  text: string;
+  marks?: { text?: string; on: boolean; colour?: string }[];
+  buttons?: Button[];
+}) {
+  return (
+    <section className="mh-card" aria-live="polite">
+      {p.pic && <span className="mh-pic">{p.pic}</span>}
+      <div className="mh-say">
+        <b>{p.title}</b>
+        <p>{p.text}</p>
+      </div>
+      <button
+        className="mh-hear"
+        aria-label={t('Hear it')}
+        onClick={() => (say(p.title + '. ' + p.text) === false ? hear(p.title + '. ' + p.text) : undefined)}
+      >
+        <Icon name="vol" size={20} />
+      </button>
+      {!!p.marks?.length && (
+        <ol className="mh-marks">
+          {p.marks.map((m, i) => (
+            <li key={i} className={m.on ? 'on' : ''} style={m.colour ? { ['--c' as string]: m.colour } : undefined}>
+              {m.text}
+            </li>
+          ))}
+        </ol>
+      )}
+      {!!p.buttons?.length && (
+        <div className="mh-acts">
+          {p.buttons.map(b => (
+            <button key={b.label} className={'btn' + (b.main ? ' pri' : '')} onClick={b.act}>
+              {b.icon && b.icon !== 'arrow' && <Icon name={b.icon} size={18} />} {b.label}{' '}
+              {b.icon === 'arrow' && <Icon name="arrow" size={18} />}
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Found({ f, isNew, onClose }: { f: Find; isNew: boolean; onClose: () => void }) {
+  const [src, setSrc] = useState('');
   useEffect(() => {
     let here = true;
-    const im = new Image();
-    im.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = 1200;
-      c.height = 1000;
-      const x = c.getContext('2d')!;
-      x.fillStyle = '#fffdf7';
-      x.fillRect(0, 0, c.width, c.height);
-      const w = 1120,
-        h = 800,
-        k = Math.max(w / im.width, h / im.height);
-      x.save();
-      x.beginPath();
-      x.roundRect(40, 40, w, h, 26);
-      x.clip();
-      x.drawImage(im, 40 + (w - im.width * k) / 2, 40 + (h - im.height * k) / 2, im.width * k, im.height * k);
-      x.restore();
-      x.fillStyle = '#24332c';
-      x.textAlign = 'left';
-      x.textBaseline = 'middle';
-      x.font = '700 58px Fredoka, "Noto Sans SC", system-ui, sans-serif';
-      x.fillText(firstName() ? t('{name} in the meadow', { name: firstName() }) : t('In the meadow'), 56, 915, 780);
-      x.textAlign = 'right';
-      x.font = '500 34px Fredoka, "Noto Sans SC", system-ui, sans-serif';
-      x.fillStyle = '#5a6b62';
-      x.fillText(new Date().toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' }), 1144, 918, 340);
-      if (here) setDone(c.toDataURL('image/jpeg', 0.92));
-    };
-    im.src = src;
+    void import('three').then(T => here && setSrc(portraits(T, [f.id])[f.id] ?? ''));
     return () => {
       here = false;
     };
-  }, [src]);
+  }, [f]);
   return (
-    <Dialog label={t('Your picture')} onClose={onClose} className="mw-photo">
-      {done && <img src={done} alt={t('Your picture')} width={1200} height={1000} />}
-      <div className="fx-row">
-        <a className="btn pri" href={done} download="LahLahLearn meadow.jpg">
-          <Icon name="download" size={18} /> {t('Save the picture')}
-        </a>
-        <button className="btn" onClick={onClose}>
-          {t('Back to the meadow')}
-        </button>
+    <aside className="mh-card found" role="status">
+      <span className="mh-pic">{src && <img src={src} alt="" />}</span>
+      <div className="mh-say">
+        <small>{isNew ? t('New in your book') : t('You found it again')}</small>
+        <b>{t(f.name)}</b>
+        <p>{t(f.text)}</p>
       </div>
-    </Dialog>
+      <button className="mh-hear" aria-label={t('Close')} onClick={onClose}>
+        <Icon name="x" size={18} />
+      </button>
+    </aside>
+  );
+}
+
+/** The stars of the day show for a moment when one is picked up. */
+function Stars({ n }: { n: number }) {
+  const [shown, setShown] = useState(false),
+    lastRef = useRef(n);
+  useEffect(() => {
+    const more = n > lastRef.current;
+    lastRef.current = n;
+    if (!more) return;
+    const a = setTimeout(() => setShown(true), 0),
+      b = setTimeout(() => setShown(false), 2800);
+    return () => {
+      clearTimeout(a);
+      clearTimeout(b);
+    };
+  }, [n]);
+  if (!shown) return null;
+  return (
+    <div className="mh-stars" role="status" aria-label={t('{n} of 5 stars today', { n })}>
+      <Icon name="star" size={24} />
+      <b data-notr>{Math.min(n, 5)} / 5</b>
+    </div>
   );
 }

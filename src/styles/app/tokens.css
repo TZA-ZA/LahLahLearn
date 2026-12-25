@@ -2178,40 +2178,6 @@ button.clockchip {
   position: absolute;
   inset: 0;
 }
-.x3v canvas {
-  filter: contrast(0.96) saturate(1.14) brightness(0.95);
-}
-.x3v::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: rgba(255, 255, 255, 0.015);
-  mix-blend-mode: screen;
-}
-.x3v[data-mood='night']::before {
-  background: rgba(150, 130, 255, 0.13);
-}
-.x3v::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0) 55%, rgba(255, 250, 235, 0.1) 100%),
-    radial-gradient(ellipse at 85% 0%, rgba(255, 240, 190, 0.16), rgba(255, 240, 190, 0) 45%);
-  -webkit-backdrop-filter: blur(2.5px);
-  backdrop-filter: blur(2.5px);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, transparent 58%, #000 100%);
-  mask-image: radial-gradient(ellipse at 50% 50%, transparent 58%, #000 100%);
-}
-.x3v[data-mood='night']::after {
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(110, 80, 210, 0) 50%, rgba(105, 75, 205, 0.26) 100%),
-    radial-gradient(ellipse at 10% 0%, rgba(255, 225, 150, 0.16), rgba(255, 225, 150, 0) 40%);
-}
 .x3load {
   position: absolute;
   inset: 0;

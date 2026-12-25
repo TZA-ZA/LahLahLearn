@@ -1,4 +1,4 @@
-import { $, $$, esc } from '../core/dom.js';
+import { $, esc } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { today } from '../core/progress.js';
 import { go } from '../core/router.js';
@@ -6,8 +6,6 @@ import { R } from '../core/routes.js';
 import { G, P, session } from '../core/state.js';
 import { tr } from '../i18n/translate.js';
 import { curNext } from '../learn/course-state.js';
-import { lvSimple } from '../learn/learn-page.js';
-import { say } from '../voice/say.js';
 
 /* ---- My World opens after learning: one finished lesson each day unlocks 3D World and 3D Journey until midnight ---- */
 export const QXM = {
@@ -41,42 +39,6 @@ export function playGate() {
   $('#pglGo').onclick = () => go(nx ? 'learn-cu-' + nx.id : 'learn');
 }
 
-function pageMyworld() {
-  if (playLocked()) return playGate();
-  const opt = [
-    [
-      'explore-island',
-      '3D World',
-      'Walk the island trail with your buddy, play at each stop and decorate it with your treasures.',
-      `<img src="assets/img/world3d.webp" alt="" loading="lazy" width="960" height="497">`,
-      'var(--brand)',
-    ],
-    [
-      'journey',
-      '3D Journey',
-      'Travel across 12 islands: drive, row a boat, swim, dive and fly a rocket, with learning games at 60 stops.',
-      `<img src="assets/img/journey.webp" alt="" loading="lazy" width="960" height="497">`,
-      '#2f7fc4',
-    ],
-  ];
-  $('#page').innerHTML = `<div class="wrap mw${lvSimple() ? ' lv-s' : ''}">
-   <header class="mw-hd"><span class="es-eb lv-w">My World</span><h1 class="lv-w">Where shall we go?</h1></header>
-   <div class="mw-g">${opt.map(([k, n, d, art, c], i) => `<button class="mw-c" data-go="${k}" style="--c:${c};--i:${i}" aria-label="${esc(n)}"><span class="mw-art">${art}<span class="mw-play" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span></span><span class="mw-t"><b>${esc(n)}</b><small class="lv-w">${esc(d)}</small></span></button>`).join('')}</div></div>`;
-  $$('.mw-c').forEach(b => {
-    let t = 0;
-    b.addEventListener('pointerenter', e => {
-      if (e.pointerType !== 'mouse') return;
-      clearTimeout(t);
-      t = setTimeout(() => {
-        try {
-          if (P && P.prefs.voice) say(b.getAttribute('aria-label'));
-        } catch (x) {}
-      }, 400);
-    });
-    b.addEventListener('pointerleave', () => clearTimeout(t));
-  });
-}
-
 export function init() {
-  R.myworld = pageMyworld;
+  R.myworld = () => go('room-play'); /* an old address */
 }

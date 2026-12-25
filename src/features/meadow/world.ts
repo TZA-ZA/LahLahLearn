@@ -2,8 +2,11 @@
 import type * as Three from 'three';
 import { sfxCtx, uiSndOn } from '../../app/sound/effects.js';
 import { award, chime, progress, save, today, todayStr, touchDay } from '../kit/app';
+import { drawn, FACE, fitText, type T3 } from './canvas';
+import type { Moves } from './view';
 
-export type T3 = typeof Three;
+export { drawn, FACE, fitText, type T3 };
+
 /** The palette of the 3D World changes with the time of day and the child's style. */
 export interface Palette {
   dark: 0 | 1;
@@ -26,6 +29,15 @@ export interface Ride {
   /** which way the buddy looks */
   face: number;
 }
+/** Where a camera stands and what it looks at. */
+export interface Eye {
+  x: number;
+  y: number;
+  z: number;
+  tx: number;
+  ty: number;
+  tz: number;
+}
 /** The part of the 3D World (src/app/world3d/island.js) that the meadow may use. */
 export interface Island {
   T: T3;
@@ -43,8 +55,12 @@ export interface Island {
   letGo: (() => void) | null;
   /** colour of the footprints, or null for plain ones */
   foot: string | null;
-  /** the picture on the screen right now */
-  shot(): string;
+  /** a picture taken from this spot, with the buddy looking into the camera */
+  shot(eye: Eye): string;
+  /** what the buttons on the screen may ask for */
+  moves: Moves;
+  /** name boards; only the nearest ones are shown */
+  labels: Three.Object3D[];
 }
 
 /** The meadow is a wide ring around the old island. */
@@ -53,6 +69,9 @@ export const LAND = 65;
 export const ROAD = 35;
 export const PLACES = 46.5;
 export const RAILS = 57.5;
+
+/** The three ways from the middle out to the round road, each between two of the inner places. */
+export const EXITS: readonly number[] = [0, (2 * Math.PI) / 3, (-2 * Math.PI) / 3];
 
 export const angleOf = (k: number): number => ((-67.5 + 45 * k) * Math.PI) / 180;
 export const at = (k: number, r = PLACES): [x: number, z: number] => [Math.cos(angleOf(k)) * r, Math.sin(angleOf(k)) * r];
@@ -77,6 +96,8 @@ export interface Place {
   name: string;
   x: number;
   z: number;
+  /** where the buddy stops when it is sent here; without it, a few steps in front */
+  at?: [x: number, z: number];
   /** how near the child must come before the card opens */
   reach: number;
   colour: string;
@@ -159,28 +180,6 @@ export class Stand {
   }
 }
 
-type Draw = (c: CanvasRenderingContext2D, w: number, h: number) => void;
-export function drawn(T: T3, w: number, h: number, draw: Draw): Three.CanvasTexture {
-  const c = document.createElement('canvas');
-  c.width = w;
-  c.height = h;
-  draw(c.getContext('2d')!, w, h);
-  const x = new T.CanvasTexture(c);
-  x.anisotropy = 4;
-  return x;
-}
-export const FACE = 'Fredoka, "Noto Sans SC", ui-rounded, system-ui, sans-serif';
-
-/** Words that fit into a box, as large as they can be. */
-export function fitText(c: CanvasRenderingContext2D, text: string, x: number, y: number, room: number, size: number, weight = 600): void {
-  let s = size;
-  c.font = `${weight} ${s}px ${FACE}`;
-  while (s > 10 && c.measureText(text).width > room) c.font = `${weight} ${--s}px ${FACE}`;
-  c.textAlign = 'center';
-  c.textBaseline = 'middle';
-  c.fillText(text, x, y + s * 0.05);
-}
-
 /** The name above a place, always turned to the child. */
 export function nameSign(w: Island, text: string, colour: string): Three.Sprite {
   const { T, p } = w;
@@ -197,17 +196,8 @@ export function nameSign(w: Island, text: string, colour: string): Three.Sprite 
   });
   const s = new T.Sprite(new T.SpriteMaterial({ map, transparent: true, depthWrite: false, depthTest: false, fog: false }));
   s.renderOrder = 10;
-  const at = new T.Vector3(),
-    size = () => {
-      s.getWorldPosition(at);
-      const d = Math.hypot(at.x - w.me.position.x, at.z - w.me.position.z),
-        k = Math.min(2.4, Math.max(1, d / 17));
-      s.scale.set(5.2 * k, 1.3 * k, 1);
-      // close by, the card at the bottom of the screen says the name
-      s.material.opacity = Math.max(0, Math.min(1, (d - 12) / 5));
-      s.visible = s.material.opacity > 0.02;
-    };
-  w.rt.push(size);
+  s.scale.set(5.2, 1.3, 1);
+  w.labels.push(s);
   return s;
 }
 

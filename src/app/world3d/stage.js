@@ -1,3 +1,4 @@
+import { sky } from '../../features/meadow/sky';
 import { calmOpen } from '../calm/state.js';
 import { qCount } from '../account/onboarding.js';
 import { pip } from '../core/buddy.js';
@@ -16,8 +17,7 @@ import { hear, say } from '../voice/say.js';
 import { X3SEC } from './explore.js';
 import { loadThree } from './loader.js';
 import { X3tok, setX3tok, x3Pal } from './palette.js';
-import { x3Blob, x3Shade, x3Sky, x3World } from './scenery.js';
-import { x3SkyTex } from './textures.js';
+import { x3Blob, x3Shade, x3World } from './scenery.js';
 import { jnStopDone } from './trail.js';
 
 export function x3Stage(box, T, { cam = [0, 3.4, 7.4], look = [0, 0.7, 0], maxRot = 0 } = {}) {
@@ -37,7 +37,6 @@ export function x3Stage(box, T, { cam = [0, 3.4, 7.4], look = [0, 0.7, 0], maxRo
   box.appendChild(cv);
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(50, w0 / h0, 0.1, 200);
-  scene.background = x3SkyTex(T, p);
   scene.fog = new T.Fog(p.fog, 26, 80);
   scene.add(new T.AmbientLight(p.ambC, p.amb));
   const sun = new T.DirectionalLight(p.sunC, p.sun);
@@ -93,7 +92,7 @@ export function x3Stage(box, T, { cam = [0, 3.4, 7.4], look = [0, 0.7, 0], maxRo
     ok: (x, z, r, fl) => (fl ? r > (S.platR || 5.6) : !(z > 3 && Math.abs(x) < 9)),
     reg: f => S.env.push(f),
   });
-  x3Sky(S);
+  sky(S, 150, f => S.env.push(f));
   const pg = new T.SphereGeometry(0.09, 8, 6);
   for (let i = 0; i < 40; i++) {
     const m = new T.Mesh(pg, new T.MeshBasicMaterial({ color: 0xffffff }));
@@ -216,7 +215,6 @@ export function x3Stage(box, T, { cam = [0, 3.4, 7.4], look = [0, 0.7, 0], maxRo
     });
     S.rt.forEach(f => f(dt, S.t));
     S.env.forEach(f => f(dt, S.t));
-    S.skyUpdate(S.t);
     {
       const gc = group.children.length;
       if (gc !== S._gn) {
@@ -242,7 +240,6 @@ export function x3Stage(box, T, { cam = [0, 3.4, 7.4], look = [0, 0.7, 0], maxRo
           m.dispose();
         });
     });
-    if (scene.background) scene.background.dispose();
     S.blob.dispose();
     renderer.dispose();
     try {

@@ -280,124 +280,10 @@ h3,
   justify-content: space-between;
   gap: 12px;
 }
-.isl-l {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-  pointer-events: none;
-}
-.isl-l > * {
-  pointer-events: auto;
-}
-.isl-c {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  justify-content: center;
-}
-.isl-c .row {
-  pointer-events: auto;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-  max-width: 100%;
-  padding: 4px 2px;
-  gap: 8px;
-  justify-content: flex-start;
-}
-.isl-c .row::-webkit-scrollbar {
-  display: none;
-}
-.isl-c .btn {
-  white-space: nowrap;
-  flex: none;
-}
-.islstars {
-  flex: none;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 20px 9px 16px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ffeaa6, #ffcf55);
-  border: 2px solid #f2b52e;
-  color: #4a2f00;
-  box-shadow:
-    0 0 0 3px rgba(255, 214, 90, 0.28),
-    0 0 22px rgba(255, 200, 70, 0.65),
-    var(--shadow);
-}
-.islstars svg {
-  color: #c27a00;
-  fill: #ffb81f;
-  filter: drop-shadow(0 0 4px rgba(255, 190, 40, 0.8));
-}
-.isls-t {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-  text-align: left;
-}
-.isls-t > span {
-  font: 700 1.3rem var(--f-d);
-}
-.isls-t b {
-  font: 700 1.3rem var(--f-d);
-}
-.isls-t small {
-  font: 700 0.72rem var(--f-b);
-  opacity: 0.8;
-}
-.islstars.bump {
-  animation: isbump 960ms var(--ease);
-}
-@keyframes isbump {
-  30% {
-    transform: scale(1.12);
-  }
-}
-.isl-ib {
-  pointer-events: auto;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  cursor: pointer;
-}
-.isl-ib .pip {
-  height: 32px;
-  width: auto;
-}
 @media (max-width: 1180px) {
   .isltop {
     flex-wrap: wrap;
     row-gap: 8px;
-  }
-  .isl-c {
-    order: 3;
-    flex: 1 1 100%;
-    justify-content: flex-start;
-  }
-}
-@media (max-width: 640px) {
-  .islstars {
-    padding: 6px 14px 6px 12px;
-  }
-  .isls-t > span,
-  .isls-t b {
-    font-size: 1.1rem;
-  }
-  .isl-l {
-    gap: 6px;
-  }
-  .isl-ib {
-    width: 42px;
-    height: 42px;
   }
 }
 
@@ -547,14 +433,6 @@ body:not(.noanim) .pkcard.on .pkart {
   .pkcard .muted {
     max-width: none;
   }
-}
-.isl-c .btn {
-  padding: 6px 12px;
-  min-height: 40px;
-  font-size: 0.84rem;
-}
-.isl-c .row {
-  gap: 6px;
 }
 
 .lgred {

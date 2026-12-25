@@ -54,41 +54,6 @@
 .kt:hover .ko {
   transform: translateX(-62%) scale(1.08) rotate(-3deg);
 }
-.kbd {
-  position: absolute;
-  z-index: 2;
-  right: 6px;
-  bottom: 44px;
-  transform-origin: 50% 100%;
-}
-.kbd .pip {
-  display: block;
-  height: 96px;
-  width: auto;
-  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.22));
-}
-.kt.big .kbd {
-  right: 40px;
-  bottom: 70px;
-}
-.kt.big .kbd .pip {
-  height: 230px;
-}
-.kt:hover .kbd {
-  animation: ktw 1120ms var(--ease);
-}
-@keyframes ktw {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(-7deg) translateY(-4px);
-  }
-  60% {
-    transform: rotate(6deg);
-  }
-}
 .kplay {
   position: absolute;
   z-index: 5;
@@ -199,9 +164,6 @@
     grid-row: auto;
     min-height: 360px;
   }
-  .kt.big .kbd .pip {
-    height: 190px;
-  }
 }
 @media (max-width: 640px) {
   .kt,
@@ -214,19 +176,6 @@
   .kt .ko {
     width: 140px;
   }
-  .kt .kbd {
-    bottom: 60px;
-  }
-  .kt .kbd .pip {
-    height: 120px;
-  }
-  .kt.big .kbd {
-    right: 24px;
-    bottom: 84px;
-  }
-  .kt.big .kbd .pip {
-    height: 190px;
-  }
   .kc:last-child {
     grid-column: 1/-1;
     min-height: 200px;
@@ -234,32 +183,6 @@
 }
 
 /* island keys */
-.kcap {
-  display: inline-grid;
-  place-items: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 5px;
-  border-radius: 6px;
-  font: 700 0.72rem var(--f-b);
-  color: var(--ink);
-  background: var(--surf2);
-  border: 1px solid var(--line);
-  box-shadow: 0 2px 0 var(--line);
-}
-.kcap.big {
-  min-width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  font-size: 1.3rem;
-  box-shadow: 0 3px 0 var(--line);
-  animation: kcp 2240ms ease-in-out infinite;
-}
-@keyframes kcp {
-  50% {
-    transform: translateY(-3px);
-  }
-}
 
 /* sun (light) / moon (dark) in the dashboard sky card */
 .dsky-orb {

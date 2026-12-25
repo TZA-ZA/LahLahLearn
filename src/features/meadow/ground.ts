@@ -1,6 +1,6 @@
 /* The ground of the big meadow, painted once: soft grass, a patch of its own colour for every place, roads and the railway. */
 import type * as Three from 'three';
-import { angleOf, at, LAND, type Palette, PLACES, RAILS, ROAD, type T3 } from './world';
+import { angleOf, at, EXITS, LAND, type Palette, PLACES, RAILS, ROAD, type T3 } from './world';
 
 /** What lies under each place, in the order they stand around the island. */
 const PATCH: [day: string, night: string, size: number][] = [
@@ -30,22 +30,24 @@ export function groundOf(T: T3, p: Palette): Three.CanvasTexture {
     X = (v: number) => (v + LAND) * k;
   x.fillStyle = p.ground;
   x.fillRect(0, 0, S, S);
-  // light and shade in the grass, wide and calm
-  for (let i = 0; i < 8; i += 2) {
-    x.fillStyle = p.ground2;
-    x.beginPath();
-    x.moveTo(S / 2, S / 2);
-    x.arc(S / 2, S / 2, S, angleOf(i) - 0.39, angleOf(i) + 0.39);
-    x.fill();
+  // light and shade in the grass: wide, soft and only just visible
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.39996,
+      r = Math.sqrt((i + 0.5) / 26) * LAND * k,
+      w = (9 + ((i * 0.618) % 1) * 9) * k,
+      cx = S / 2 + Math.cos(a) * r,
+      cz = S / 2 + Math.sin(a) * r,
+      g = x.createRadialGradient(cx, cz, 0, cx, cz, w);
+    g.addColorStop(0, p.ground2);
+    g.addColorStop(1, p.ground2 + '00');
+    x.globalAlpha = 0.55;
+    x.fillStyle = g;
+    x.fillRect(cx - w, cz - w, w * 2, w * 2);
   }
-  const g = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-  g.addColorStop(0, p.dark ? 'rgba(150,130,255,.12)' : 'rgba(255,255,230,.2)');
-  g.addColorStop(1, 'rgba(255,255,255,0)');
-  x.fillStyle = g;
-  x.fillRect(0, 0, S, S);
+  x.globalAlpha = 1;
 
   x.lineCap = 'round';
-  x.globalAlpha = p.pathA;
+  x.globalAlpha = p.dark ? p.pathA : 1;
   const road = (w: number, draw: () => void) => {
     x.strokeStyle = p.path;
     x.lineWidth = w * k;
@@ -53,9 +55,7 @@ export function groundOf(T: T3, p: Palette): Three.CanvasTexture {
     draw();
     x.stroke();
   };
-  const round = (r: number) => () => x.arc(S / 2, S / 2, r * k, 0, 7);
-  road(2.4, round(21));
-  road(2.8, round(ROAD));
+  road(2.6, () => x.arc(S / 2, S / 2, ROAD * k, 0, 7));
   for (let i = 0; i < 8; i++) {
     const [ax, az] = at(i, ROAD),
       [bx, bz] = at(i, PLACES);
@@ -64,14 +64,20 @@ export function groundOf(T: T3, p: Palette): Three.CanvasTexture {
       x.lineTo(X(bx), X(bz));
     });
   }
-  // four roads from the old island to the new one
-  for (let i = 0; i < 4; i++) {
-    const a = i * 1.5708;
-    road(2.4, () => {
-      x.moveTo(X(Math.cos(a) * 21), X(Math.sin(a) * 21));
-      x.lineTo(X(Math.cos(a) * ROAD), X(Math.sin(a) * ROAD));
+  // from the big tree to the six learning places
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * 6.2832 - Math.PI / 2;
+    road(1.8, () => {
+      x.moveTo(X(Math.cos(a) * 3), X(Math.sin(a) * 3));
+      x.lineTo(X(Math.cos(a) * 18), X(Math.sin(a) * 18));
     });
   }
+  // three ways from the middle out to the round road
+  for (const a of EXITS)
+    road(1.6, () => {
+      x.moveTo(X(Math.cos(a) * 3), X(Math.sin(a) * 3));
+      x.lineTo(X(Math.cos(a) * ROAD), X(Math.sin(a) * ROAD));
+    });
   // and on to the two stations and the photo corner
   for (const [a, far] of SPURS)
     road(2.4, () => {
@@ -108,7 +114,7 @@ export function groundOf(T: T3, p: Palette): Three.CanvasTexture {
 /** Is this spot free of roads, places and rails? For trees and flowers. */
 export function free(x: number, z: number, room = 1): boolean {
   const r = Math.hypot(x, z);
-  if (Math.abs(r - 21) < 1.6 + room || Math.abs(r - ROAD) < 1.7 + room || Math.abs(r - RAILS) < 2.2 + room) return false;
+  if (Math.abs(r - ROAD) < 1.7 + room || Math.abs(r - RAILS) < 2.2 + room) return false;
   for (let i = 0; i < 8; i++) {
     const [px, pz] = at(i),
       d = Math.hypot(px - x, pz - z);
@@ -118,7 +124,9 @@ export function free(x: number, z: number, room = 1): boolean {
       side = Math.abs(-x * Math.sin(a) + z * Math.cos(a));
     if (along > ROAD - 1 && along < PLACES && side < 1.8 + room) return false;
   }
-  if (r > 20 && r < ROAD + 1 && Math.min(Math.abs(x), Math.abs(z)) < 1.6 + room) return false;
+  if (r < ROAD + 1)
+    for (const a of EXITS)
+      if (x * Math.cos(a) + z * Math.sin(a) > 0 && Math.abs(z * Math.cos(a) - x * Math.sin(a)) < 1.5 + room) return false;
   for (const [a, far] of SPURS) {
     const along = x * Math.cos(a) + z * Math.sin(a),
       side = Math.abs(-x * Math.sin(a) + z * Math.cos(a));

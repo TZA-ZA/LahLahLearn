@@ -13,17 +13,20 @@ import { paintPuddles } from './paint';
 import { quietGarden } from './quiet';
 import { letterSand } from './sand';
 import { signStage } from './stage';
+import { t } from '../kit/i18n';
 import './strings';
 import { train } from './train';
+import type { Spot } from './view';
 import { musicPath } from './tune';
 import { cards, EDGE, type Island, LAND, levelOf, type Place } from './world';
 export { free, groundOf } from './ground';
+export { bigTree, middlePlace } from './middle';
+export { sky } from './sky';
 export { EDGE, LAND };
 
 export interface Meadow {
-  places: { x: number; z: number; name: string; colour: string }[];
-  /** the train on the map */
-  train(): { x: number; z: number };
+  /** where the buddy can walk to by itself */
+  spots: Spot[];
   dispose(): void;
 }
 
@@ -32,7 +35,7 @@ export function buildMeadow(w: Island, keep: () => void): Meadow {
   const age = levelOf(child()?.age),
     found: { f: Find; isNew: boolean }[] = [];
   let shot: string | null = null;
-  const ui = hud();
+  const ui = hud(w.moves);
   const stage = signStage(w, 6, keep);
   const places: Place[] = [
     musicPath(w, 0, age),
@@ -43,8 +46,8 @@ export function buildMeadow(w: Island, keep: () => void): Meadow {
     paintPuddles(w, 5, age),
     stage,
     quietGarden(w, 7),
-    photoCorner(w, () => {
-      shot = w.shot();
+    photoCorner(w, eye => {
+      shot = w.shot(eye);
       ui.photo(shot);
     }),
   ];
@@ -57,7 +60,7 @@ export function buildMeadow(w: Island, keep: () => void): Meadow {
     });
 
   let at: Place | null = null;
-  w.rt.push((dt, t) => {
+  w.rt.push((dt, time) => {
     const calm = calmMotion(),
       m = w.me.position;
     let best: Place | null = null,
@@ -75,18 +78,25 @@ export function buildMeadow(w: Island, keep: () => void): Meadow {
       if (!best) cards.set(null);
     }
     const now = best;
-    for (const p of places) p.step(dt, calm ? t * 0.35 : t, p === now, Math.hypot(p.x - m.x, p.z - m.z));
+    for (const p of places) p.step(dt, calm ? time * 0.35 : time, p === now, Math.hypot(p.x - m.x, p.z - m.z));
     at = now;
-    rail.step(dt, t, !!at);
-    live(dt, t, calm);
-    finds.step(dt, t);
+    rail.step(dt, time, !!at);
+    live(dt, time, calm);
+    finds.step(dt, time);
   });
 
   const stageBox = document.getElementById('x3st');
   const off = stageBox ? mountIn(stageBox, ui.el, teardowns as (() => void)[]) : () => undefined;
   return {
-    places: places.map(p => ({ x: p.x, z: p.z, name: p.name, colour: p.colour })),
-    train: () => ({ x: Math.cos(rail.angle()) * 57.5, z: Math.sin(rail.angle()) * 57.5 }),
+    spots: [
+      ...places.map(p => {
+        // stop in front of a place, on the side of the middle
+        const k = 1 - 6.2 / Math.hypot(p.x, p.z),
+          [x, z] = p.at ?? [p.x * k, p.z * k];
+        return { id: p.id, name: p.name, x, z, group: p.id === 'quiet' ? ('rest' as const) : ('play' as const) };
+      }),
+      { id: 'train', name: t('Little train'), x: 51.4, z: 0, group: 'play' as const },
+    ],
     dispose() {
       cards.set(null);
       stage.dispose();

@@ -503,10 +503,6 @@
   max-width: min(360px, calc(50% - 260px)) !important;
   transition: opacity 640ms;
 }
-.x3stage:has(.mw-card, .mw-found) .islhint {
-  opacity: 0;
-  pointer-events: none;
-}
 @media (max-width: 1180px) {
   .islhint {
     display: none !important;
