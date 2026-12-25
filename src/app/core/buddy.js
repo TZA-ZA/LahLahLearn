@@ -74,7 +74,7 @@ export function budCheck() {
         G.ub.push(k);
         setTimeout(() => {
           try {
-            toast('New friend unlocked: ' + n + '!');
+            toast(tr('New friend unlocked!') + ' ' + n);
             sfxStar(3);
           } catch (e) {}
         }, 900);

@@ -853,6 +853,12 @@ table.cmp td:first-child {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+/* on a whole-screen lesson, story or dance the message sits over the top bar, so it never covers the question */
+html.fx-lock .toast {
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  padding: 11px 20px;
+  font-size: 0.98rem;
+}
 .foot {
   position: relative;
   z-index: 2;

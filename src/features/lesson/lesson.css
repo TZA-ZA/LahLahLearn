@@ -1067,6 +1067,25 @@
   display: block;
 }
 
+@media (max-width: 370px) {
+  .le-top {
+    gap: 6px;
+  }
+  .le-top .fx-round {
+    width: 46px;
+    height: 46px;
+  }
+  .le-parts li:not(.on) {
+    min-width: 13px;
+    height: 13px;
+  }
+  .le-parts li .fx-ic {
+    display: none;
+  }
+  .le-parts li.on {
+    padding: 0 12px;
+  }
+}
 @media (max-width: 639px) {
   .le-parts li.was .fx-ic,
   .le-parts li.on .fx-ic,
