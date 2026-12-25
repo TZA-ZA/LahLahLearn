@@ -386,6 +386,24 @@ describe('Pip keeps the thread', () => {
     expect(t.reply.text).toMatch(/66 million/);
     expect(t.talk.tale).toEqual(s.talk.tale);
   });
+  it('does not take a question for the answer, even when the answer is in it', () => {
+    const colour = (ask: string, answers: string[]): Talk => ({
+      ...newTalk(0),
+      wait: {
+        kind: 'word',
+        answers,
+        show: ['Blue.', 'Biru.', '蓝色。'],
+        help: ['Look up.', 'Tengok atas.', '看天上。'],
+        choices: [{ text: 'blue' }, { text: 'red' }],
+        game: { name: 'quiz', round: 1, right: 0, level: 1, row: 0, used: [] },
+      },
+      open: { ask, choices: [{ text: 'blue' }, { text: 'red' }] },
+    });
+    const sea = colour('What colour is the sea?', ['blue']);
+    expect(ask('why is the sky blue', 0, sea).reply.text).toMatch(/spreads the blue/);
+    expect(ask('why is the sky blue', 0, sea).reply.text).toContain('What colour is the sea?');
+    for (const x of ['blue', 'it is blue', 'is it blue?', 'Blue!']) expect(ask(x, 0, sea).reply.right, x).toBe(true);
+  });
   it('lets a child find the homework answer', () => {
     const r = think('what is 8 + 5', newTalk(0), 0, kid, lib, now, 'homework').reply;
     expect(r.wait).toMatchObject({ kind: 'number', answer: 13 });

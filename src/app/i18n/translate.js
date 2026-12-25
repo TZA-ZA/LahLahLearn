@@ -33,7 +33,7 @@ export function tr(s, l) {
       if (o.some((x, k) => x !== ps[k])) r = o.join(' · ');
     }
     if (r === null && /[.!?]\s+\S/.test(t)) {
-      const ps = t.split(/(?<=[.!?])\s+/),
+      const ps = t.replace(/([.!?])\s+/g, '$1\n').split('\n'),
         o = ps.map(x => tr(x, l));
       if (ps.length > 1 && o.some((x, k) => x !== ps[k])) r = o.join(l === 'zh' ? '' : ' ');
     }

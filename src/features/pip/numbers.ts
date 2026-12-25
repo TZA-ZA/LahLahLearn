@@ -166,13 +166,14 @@ const work = (a: number, op: Op, b: number): number => (op === '+' ? a + b : op 
 const OPS: [RegExp, Op][] = [
   [/\+|\bplus\b|\badd(?:ed to)?\b|\btambah\b|\bcampur\b|加上|加/g, '+'],
   [/\bminus\b|\btake ?away\b|\bsubtract\b|\bless\b|\btolak\b|减去|减/g, '-'],
-  [/×|\*|(?<=\d\s?)x(?=\s?\d)|\btimes\b|\bmultiplied by\b|\bmultiply by\b|\bdarab\b|\bkali\b|乘以|乘/g, '×'],
+  [/×|\*|\btimes\b|\bmultiplied by\b|\bmultiply by\b|\bdarab\b|\bkali\b|乘以|乘/g, '×'],
   [/÷|\/|\bdivided by\b|\bshared (?:by|between)\b|\bbahagi\b|除以/g, '÷'],
 ];
 
 /** "7 + 5", "what is 3 plus 4 minus 2", "tiga tambah dua" */
 function sum(s: string, l: L): Reply | null {
   let t = s;
+  t = t.replace(/(\d\s?)x(?=\s?\d)/g, '$1×'); // 6 x 4
   for (const [re, op] of OPS) t = t.replace(re, ` ${op} `);
   t = t.replace(/\band\b(?=\s*\d)/g, /\b(add|plus|together|altogether|sum)\b/.test(s) ? '+' : 'and').replace(/\s+/g, ' ');
   // a missing number: 3 + ? = 10, what plus 3 is 7

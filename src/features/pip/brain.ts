@@ -133,7 +133,9 @@ function together(r: Reply, l: L): Reply {
   const n = numberIn((/(?:=|answer is|jawapannya|答案是)\s*(-?\d+)/i.exec(r.text) ?? [])[1] ?? '');
   if (n === null) return r;
   // everything Pip would say about the way, without the numbers of the answer
-  const steps = r.text.split(/(?<=[.。!])\s*/).filter(s => s && !/=|answer is|Jawapannya|答案是|\?|？/.test(s)),
+  const steps = (r.text.match(/[^.。!]+[.。!]*/g) ?? [])
+      .map(x => x.trim())
+      .filter(s => s && !/=|answer is|Jawapannya|答案是|\?|？/.test(s)),
     cut = (steps[0] ?? '').replace(/[:：].*$/, l === 2 ? '。' : '.'),
     help = (
       cut && !new RegExp(`\\b${n}\\b`).test(cut)
@@ -242,7 +244,9 @@ function decide(raw: string, s: string, l: L, talk: Talk, kid: Kid, lib: Library
   if (!s) return say(take(TX.listen));
 
   /* stop, again */
-  const fit = !!talk.wait && fits(raw, talk.wait);
+  // "why is the sky blue?" is a new question, also when the answer to the quiz is "blue"
+  const asks = isQuestion(raw, l) && s.length > (l === 2 ? 5 : 13),
+    fit = !!talk.wait && !asks && fits(raw, talk.wait);
   if (!fit && SAID.stop.test(s)) return say(TX.stopped, {}, { next: [TX.story[l], TX.riddle[l], TX.quiz[l]] });
   if (SAID.again.test(s) && talk.last)
     return { kind: 'talk', sure: 1, text: talk.last, wait: talk.wait ?? undefined, about: talk.about ?? undefined, tale: talk.tale };
