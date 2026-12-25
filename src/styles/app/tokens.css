@@ -407,61 +407,6 @@ body:has(#page[data-r='welcome']) .top::before {
 .calmbtn:hover {
   background: #386f50;
 }
-.dock {
-  position: fixed;
-  left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  transform: translate(-50%, 140%);
-  z-index: 40;
-  display: flex;
-  gap: 2px;
-  padding: 6px;
-  border-radius: 999px;
-  background: var(--glass);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  transition: transform 960ms var(--ease);
-  max-width: calc(100% - 20px);
-}
-.dock.on {
-  transform: translate(-50%, 0);
-}
-.dk {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  min-width: 62px;
-  padding: 8px 10px 6px;
-  border: 0;
-  background: none;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.7rem;
-  font-weight: 700;
-  transition: color 400ms;
-}
-.dk span {
-  white-space: nowrap;
-  max-width: 72px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 0.74rem;
-}
-.dk svg {
-  width: 22px;
-  height: 22px;
-}
-.dk:hover {
-  color: var(--brand);
-}
-.dk.on {
-  color: var(--on-brand);
-  background: var(--brand);
-}
 main {
   position: relative;
   z-index: 1;
@@ -2299,12 +2244,6 @@ h2 {
     0 1px 0 rgba(255, 255, 255, 0.6) inset,
     var(--shadow);
 }
-.dk {
-  border-radius: 20px;
-}
-.dock {
-  border-radius: 28px;
-}
 .btn {
   transition:
     transform 320ms var(--ease),
@@ -2975,18 +2914,6 @@ body.noanim .orbc {
     padding: 6px 10px;
     font-size: 0.85rem;
   }
-  .dock {
-    gap: 0;
-    padding: 5px;
-  }
-  .dk {
-    padding: 7px 4px;
-    min-width: 0;
-  }
-  .dk span {
-    font-size: 0.6rem;
-    max-width: 50px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -3086,7 +3013,6 @@ body {
   --glass: var(--surf);
 }
 .bar,
-.dock,
 .glass,
 .orbtag,
 .navpill {
@@ -3428,14 +3354,12 @@ html[data-theme='dark'] body.inworld .rtools .calmbtn {
     padding: 0 6px 0 2px;
   }
 }
-html[data-theme='dark'] body.inworld .x3hud .glass,
-html[data-theme='dark'] body.inworld .dock {
+html[data-theme='dark'] body.inworld .x3hud .glass {
   background: rgba(40, 34, 84, 0.72);
   border-color: rgba(190, 170, 255, 0.28);
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme='light']) body.inworld .x3hud .glass,
-  html:not([data-theme='light']) body.inworld .dock {
+  html:not([data-theme='light']) body.inworld .x3hud .glass {
     background: rgba(40, 34, 84, 0.72);
     border-color: rgba(190, 170, 255, 0.28);
   }

@@ -5,9 +5,7 @@
 body.pics .tli {
   display: inline-flex;
 }
-body.pics .tlw,
-body.pics .dk span,
-body.pics .calmfab span {
+body.pics .tlw {
   display: none;
 }
 body.pics #topnav .tl {
@@ -1714,8 +1712,6 @@ body.noanim .fu-c * {
   }
 }
 body.jr-full #foot,
-body.jr-full #dock,
-body.jr-full header.top,
 body.jr-full #swBadge,
 body.jr-full #ptBadge {
   display: none !important;

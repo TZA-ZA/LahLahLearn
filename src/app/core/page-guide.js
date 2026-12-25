@@ -155,10 +155,7 @@ export function guideOpen(k) {
   d.setAttribute('role', 'dialog');
   d.setAttribute('aria-label', 'Guide');
   d.innerHTML = `<div class="gp-h"><span class="gp-pip" aria-hidden="true">${pip(52)}</span><b>${tr(G0[0])}</b><button class="gp-x" aria-label="Close">${ic('x', 16)}</button></div>${guideDemo(k)}<ol>${G0[1].map(s => `<li>${tr(s)}</li>`).join('')}</ol><button class="btn pri sm" id="gpok">Got it</button>`;
-  {
-    const q = $('#qtool');
-    q ? q.insertBefore(d, q.firstChild) : document.body.appendChild(d);
-  }
+  document.body.appendChild(d);
   $('#guidebtn') && $('#guidebtn').setAttribute('aria-expanded', 'true');
   if (mpOn())
     d.animate(

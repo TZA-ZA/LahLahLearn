@@ -9,6 +9,7 @@ import { ic } from './icons.js';
 import { setSync } from './progress.js';
 import { R, cur, setTeardowns, set_cur, teardowns } from './routes.js';
 import { G, P, session } from './state.js';
+import { tr } from '../i18n/translate.js';
 import { reveal } from './theme.js';
 import { lbStart } from '../family/stars.js';
 import { grGoSync } from '../grow/grow.js';
@@ -63,13 +64,33 @@ const HELPERS = [
 
 export const FULL = ['welcome', 'onboard', 'pick', 'who'];
 
+/* The bottom bar: home and the four rooms (src/features/rooms). Grown-ups get the Care Circle in the last place. */
 const DOCK = [
   ['dashboard', 'Home', 'home'],
-  ['learn', 'Learn', 'book'],
-  ['myworld', 'My World', 'globe'],
-  ['together', 'Leaderboard', 'trophy'],
+  ['room-learn', 'Learn', 'book'],
+  ['room-play', 'Play', 'game'],
+  ['room-make', 'Make', 'palette'],
+  ['room-calm', 'Calm', 'heart'],
   ['care', 'Care Circle', 'chart'],
 ];
+
+/* which place in the bottom bar a page belongs to */
+function placeOf(base, arg) {
+  if (base === 'dashboard' || base === 'care') return base;
+  if (base === 'room') return { look: 'room-learn', practice: 'room-learn', treasures: 'room-calm' }[arg] || 'room-' + (arg || 'learn');
+  if (['myworld', 'journey', 'explore', 'play', 'friends', 'challenge', 'together'].includes(base)) return 'room-play';
+  if (base === 'wardrobe' || (base === 'learn' && /^make-(?!story)/.test(arg || ''))) return 'room-make';
+  if (base === 'talk' || (base === 'learn' && /^(grow|make-story-feel)/.test(arg || ''))) return 'room-calm';
+  if (base === 'learn' && arg === 'quest') return 'room-play';
+  return ['learn', 'signs', 'world', 'clips', 'study'].includes(base) ? 'room-learn' : '';
+}
+
+/* While a child is busy with one thing, the bars step aside and only that thing is on the screen. */
+const busy = (base, arg) =>
+  (base === 'learn' && !!arg && !/^(make-(dance|move|act|story)(-(book|life|feel))?|grow-(emo|talk|life|int))$/.test(arg)) ||
+  base === 'play' ||
+  (base === 'explore' && !!arg && arg !== 'island') ||
+  (base === 'world' && !!arg && arg !== 'sdg');
 
 const parseHash = () => {
   const h = (location.hash || '').slice(1),
@@ -146,32 +167,23 @@ export function chrome() {
     'on',
     !!(session && !(CLOUD.helperOnly || CLOUD.readonly) && !['welcome', 'auth', 'onboard', 'pick', 'who', 'helping'].includes(cur)),
   );
-  const dockCur =
-    cur === 'profile'
-      ? ''
-      : cur === 'myworld' || cur === 'journey' || cur === 'explore' || cur === 'play'
-        ? 'myworld'
-        : cur === 'world' || cur === 'signs'
-          ? 'learn'
-          : cur;
-  $('#dock').innerHTML = DOCK.filter(d => d[0] !== 'learn' && !(kid && d[0] === 'care'))
+  const place = placeOf(cur, curArg);
+  $('#dock').innerHTML = DOCK.filter(d => d[0] !== (kid ? 'care' : 'room-calm'))
     .map(
       ([k, l, i]) =>
-        `<button class="dk ${dockCur === k || (k === 'dashboard' && dockCur === 'learn') ? 'on' : ''}" data-go="${k}" aria-label="${l}">${ic(i, 22)}<span>${l}</span></button>`,
+        `<button class="dk ${k}${place === k ? ' on' : ''}" data-go="${k}"${place === k ? ' aria-current="page"' : ''}><i>${ic(i, 24)}</i><span>${tr(l)}</span></button>`,
     )
     .join('');
-  let links = (session ? [['dashboard', 'My page']].concat(KIDS && KIDS.list.length > 1 ? [['who', 'Switch child']] : []) : [])
-    .concat(session && !kid ? [['care', 'Care Circle']] : [])
-    .concat(
-      kid
-        ? [['community', 'Friends']]
-        : [
-            ['pricing', 'Plans'],
-            ['community', 'Community'],
-            ['home', 'About'],
-            ['team', 'Our team'],
-          ],
-    );
+  document.documentElement.classList.toggle('busy', !!session && busy(cur, curArg));
+  const many = KIDS && KIDS.list.length > 1;
+  let links = !session
+    ? []
+    : kid
+      ? many
+        ? [['who', 'Switch child']]
+        : []
+      : [['dashboard', 'My page'], ...(many ? [['who', 'Switch child']] : []), ['care', 'Care Circle']];
+  if (!kid) links.push(['pricing', 'Plans'], ['community', 'Community'], ['home', 'About'], ['team', 'Our team']);
   if (CLOUD.on && CLOUD.user) {
     if (CLOUD.helperOnly || CLOUD.readonly)
       links = (cloudHelps().length ? [['helping', 'Children']] : []).concat(CLOUD.readonly ? [['care', 'Care Circle']] : []).concat([
@@ -182,12 +194,12 @@ export function chrome() {
       ]);
     else if (!kid && cloudHelps().length) links.push(['helping', 'Children you support']);
   }
-  const TLI = { dashboard: 'home', learn: 'book', who: 'users', community: 'users' };
+  const TLI = { dashboard: 'home', who: 'users', community: 'users' };
   document.body.classList.toggle('pics', !!(session && kid && typeof lvSimple === 'function' && lvSimple()));
   $('#topnav').innerHTML = links
     .map(
       ([k, l]) =>
-        `<button class="tl ${(k === 'learn' ? dockCur === 'learn' : k === 'dashboard' ? cur === k || dockCur === 'learn' : cur === k) ? 'on' : ''}" data-go="${k}" aria-label="${l}">${TLI[k] ? `<span class="tli">${ic(TLI[k], 20)}</span>` : ''}<span class="tlw">${l}</span></button>`,
+        `<button class="tl ${cur === k ? 'on' : ''}" data-go="${k}" aria-label="${l}">${TLI[k] ? `<span class="tli">${ic(TLI[k], 20)}</span>` : ''}<span class="tlw">${l}</span></button>`,
     )
     .join('');
   document.body.classList.toggle('inworld', cur === 'explore');

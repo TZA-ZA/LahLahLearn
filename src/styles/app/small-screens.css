@@ -77,34 +77,6 @@ body {
   min-height: 44px;
 }
 
-/* the bottom bar: full words, and nothing from the page showing through behind them */
-@media (max-width: 640px) {
-  .dock.on {
-    width: min(400px, calc(100vw - 20px));
-    transform: translate(-50%, 0) !important;
-    background: color-mix(in srgb, var(--surf) 95%, transparent) !important;
-    justify-content: space-between;
-  }
-  .dock.on .dk {
-    flex: 1 1 0;
-    justify-content: center;
-    min-height: 52px;
-  }
-  .dock.on .dk {
-    min-width: 0;
-    padding-inline: 2px;
-  }
-  .dock.on .dk span {
-    max-width: none;
-    overflow: visible;
-    font-size: 0.66rem;
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-    text-align: center;
-    white-space: normal;
-  }
-}
-
 /* tablets: the menu gives up its last words when there is no room, so the buttons on the right always stay */
 @media (min-width: 641px) and (max-width: 1020px) {
   .top .bar,

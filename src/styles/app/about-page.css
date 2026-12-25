@@ -291,45 +291,6 @@ body.calming {
     grid-template-columns: 1fr;
   }
 }
-.guidebtn {
-  position: fixed;
-  right: 16px;
-  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-  z-index: 60;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--sun);
-  color: #3a2a00;
-  font: 700 1.4rem var(--f-d);
-  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
-}
-.guidebtn:hover {
-  transform: scale(1.06);
-}
-.calmfab {
-  position: fixed;
-  right: 16px;
-  bottom: calc(142px + env(safe-area-inset-bottom, 0px));
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 46px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 0;
-  background: var(--coral);
-  color: #fff;
-  font: 600 1rem var(--f-d);
-  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
-}
-body.calming .calmfab {
-  display: none !important;
-}
 .thinkf {
   background: color-mix(in srgb, var(--sun) 25%, var(--surf));
 }
@@ -392,7 +353,6 @@ body.calming .calmfab {
 .guidepop .btn {
   align-self: flex-end;
 }
-body.calming .guidebtn,
 body.calming .guidepop {
   display: none !important;
 }

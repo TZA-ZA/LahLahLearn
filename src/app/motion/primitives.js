@@ -9,6 +9,7 @@ import { FULL, kidMode } from '../core/router.js';
 import { cur, teardowns } from '../core/routes.js';
 import { G, session } from '../core/state.js';
 import { calmMotion } from '../core/theme.js';
+import { tr } from '../i18n/translate.js';
 
 /* ===== Motion primitives, plain JS: wave, roll, scramble, loop, numbers, slider, scroll bar, blur, accordion ===== */
 export const mpOn = () => !calmMotion();
@@ -296,44 +297,35 @@ export function guideSync() {
     const cf = $('#calmfab');
     if (cf) cf.remove();
   }
-  {
-    const q0 = $('#qtool');
-    if (q0) q0.remove();
-  }
   if (!session || !G || FULL.includes(cur) || calmOpen) return;
   const k = guideKey();
   if (!k) return;
-  const qt = document.createElement('div');
-  qt.id = 'qtool';
-  qt.className = 'qtool';
-  qt.innerHTML = '<div class="qt-bar" role="toolbar" aria-label="Quick help"></div>';
-  document.body.appendChild(qt);
-  const bar = $('.qt-bar', qt);
-  if (TF().big && kidMode() && !$('#calmfab')) {
+  /* a child who is often overwhelmed can always reach a calm break, also while the bars are away */
+  if (TF().big && kidMode() && document.documentElement.classList.contains('busy')) {
     const c = document.createElement('button');
     c.id = 'calmfab';
     c.className = 'calmfab';
-    c.setAttribute('aria-label', 'I need a calm break');
-    c.innerHTML = ic('heart', 20) + '<span>Calm</span>';
+    c.setAttribute('aria-label', tr('I need a calm break'));
+    c.innerHTML = ic('heart', 22);
     c.onclick = () => {
       G.breaks++;
       today().breaks++;
       save();
       openCalm();
     };
-    bar.appendChild(c);
+    document.body.appendChild(c);
   }
   const b = document.createElement('button');
   b.id = 'guidebtn';
-  b.className = 'guidebtn';
-  b.setAttribute('aria-label', 'Help from Pip');
+  b.className = 'ibtn guidebtn';
+  b.setAttribute('aria-label', tr('Help from Pip'));
   b.setAttribute('aria-expanded', 'false');
   b.setAttribute('data-notr', '');
   b.textContent = '?';
   b.onclick = () => {
     $('#guidepop') ? guideClose() : guideOpen(k);
   };
-  bar.appendChild(b);
+  $('.rtools').prepend(b);
   if (!lsGet('ll.g.' + k) && ['learn', 'lesson', 'game', 'island', 'play', 'study'].includes(k))
     setTimeout(() => {
       if (guideKey() === k && !calmOpen && !$('#guidepop')) guideOpen(k);

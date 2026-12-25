@@ -1083,23 +1083,6 @@ html[data-theme='dark'] .dsky-sky i {
     height: 42px;
   }
 }
-/* brighter dock in light theme */
-.dock {
-  background: rgba(255, 255, 255, 0.86);
-}
-body.inworld .dock {
-  background: rgba(255, 255, 255, 0.88);
-}
-html[data-theme='dark'] .dock,
-html[data-theme='dark'] body.inworld .dock {
-  background: rgba(22, 15, 58, 0.8);
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme='light']) .dock,
-  html:not([data-theme='light']) body.inworld .dock {
-    background: rgba(22, 15, 58, 0.8);
-  }
-}
 @media (pointer: coarse) {
   .islprompt .kcap.big {
     display: none;

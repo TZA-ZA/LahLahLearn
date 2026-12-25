@@ -1269,11 +1269,6 @@ img {
     max-height: 38px;
     width: auto;
   }
-  .dock {
-    transform: translate(-50%, 0) scale(0.8) !important;
-    transform-origin: bottom center;
-    bottom: calc(4px + env(safe-area-inset-bottom, 0px));
-  }
   .hp-sky {
     min-height: 0 !important;
     height: min(300px, 62vh);

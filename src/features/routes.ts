@@ -11,6 +11,11 @@ const titles = PAGE_TITLE as Record<string, string>;
 export function addRoutes(): void {
   startOffline();
 
+  const rooms = lazyPage(() => import('./rooms/Rooms'));
+  pages.room = rooms;
+  titles.room = 'LahLahLearn';
+  pages.dashboard = () => rooms('home');
+
   pages.wardrobe = lazyPage(() => import('./wardrobe/WardrobePage'));
   titles.wardrobe = 'Dress up - LahLahLearn';
   pages.challenge = lazyPage(() => import('./challenge/ChallengePage'));

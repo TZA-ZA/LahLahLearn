@@ -2561,8 +2561,7 @@ body.noanim .au2-fox img {
   }
 }
 /* liquid glass chrome */
-.top .navpill,
-.dock {
+.top .navpill {
   background: color-mix(in srgb, var(--surf) 52%, transparent) !important;
   backdrop-filter: blur(14px) saturate(1.5) !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.5) !important;
@@ -2572,11 +2571,7 @@ body.noanim .au2-fox img {
     0 10px 28px -16px rgba(10, 30, 20, 0.35) !important;
   position: relative;
 }
-.dock {
-  position: fixed;
-}
-.top .navpill::before,
-.dock::before {
+.top .navpill::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -2598,8 +2593,7 @@ body.noanim .au2-fox img {
   pointer-events: none;
   opacity: 0.9;
 }
-html[data-theme='dark'] .top .navpill::before,
-html[data-theme='dark'] .dock::before {
+html[data-theme='dark'] .top .navpill::before {
   opacity: 0.45;
 }
 .top .navlinks .tl {

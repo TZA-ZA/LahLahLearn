@@ -1,7 +1,6 @@
 import { esc, lsGet, lsSet, toast } from './dom.js';
 import { save } from './progress.js';
 import { G, P } from './state.js';
-import { pipSVG } from '../home/mascots.js';
 import { tr } from '../i18n/translate.js';
 import { sfxStar } from '../sound/effects.js';
 
@@ -14,10 +13,6 @@ export function sp(text, base = 0) {
     .join(' ');
 }
 
-function pipOrig(s = 96) {
-  return pipSVG('pip').replace('<svg class="pip"', '<svg class="pip" width="' + s + '" height="' + s + '"');
-}
-
 export const BUDDIES = [
   ['pip', 'Pip', 'Leafy bunny'],
   ['cloud', 'Cloud', 'Sleepy cloud bunny'],
@@ -25,6 +20,13 @@ export const BUDDIES = [
 ];
 
 export const BUD_IMG = {
+  pip: {
+    hello: 'assets/img/pip-hello.webp',
+    read: 'assets/img/pip-read.webp',
+    teach: 'assets/img/pip-teach.webp',
+    calm: 'assets/img/pip-calm.webp',
+    cheer: 'assets/img/pip-cheer.webp',
+  },
   fox: {
     hello: 'assets/img/fox-hello.webp',
     read: 'assets/img/fox-read.webp',
@@ -95,11 +97,8 @@ export const setBuddyPref = k => {
 };
 
 export function buddySVG(k, s = 96, pose = 'hello') {
-  if (k === 'fox' || k === 'cloud') {
-    const im = BUD_IMG[k];
-    return `<img class="pip" src="${im[pose] || im.hello}" width="${s}" height="${s}" style="object-fit:contain" alt="" aria-hidden="true" draggable="false">`;
-  }
-  return pipOrig(s);
+  const im = BUD_IMG[k] || BUD_IMG.pip;
+  return `<img class="pip" src="${im[pose] || im.hello}" width="${s}" height="${s}" style="object-fit:contain" alt="" aria-hidden="true" draggable="false">`;
 }
 
 export function pip(s = 96) {

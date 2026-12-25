@@ -12,10 +12,22 @@
   "Hornbill Forest is open!": ["Hutan Enggang sudah dibuka!", "犀鸟森林开放了！"],
   "Golden Dunes is open!": ["Bukit Pasir Emas sudah dibuka!", "金色沙丘开放了！"],
   "Moon Harbour is open!": ["Pelabuhan Bulan sudah dibuka!", "月亮港开放了！"],
-  "Look! The beavers are building a bridge to Kampung Bay!": ["Lihat! Memerang sedang membina jambatan ke Teluk Kampung!", "看！海狸正在建一座通往甘榜湾的桥！"],
-  "Look! The beavers are building a bridge to Hornbill Forest!": ["Lihat! Memerang sedang membina jambatan ke Hutan Enggang!", "看！海狸正在建一座通往犀鸟森林的桥！"],
-  "Look! The beavers are building a bridge to Golden Dunes!": ["Lihat! Memerang sedang membina jambatan ke Bukit Pasir Emas!", "看！海狸正在建一座通往金色沙丘的桥！"],
-  "Look! The beavers are building a bridge to Moon Harbour!": ["Lihat! Memerang sedang membina jambatan ke Pelabuhan Bulan!", "看！海狸正在建一座通往月亮港的桥！"],
+  "Look! The beavers are building a bridge to Kampung Bay!": [
+    "Lihat! Memerang sedang membina jambatan ke Teluk Kampung!",
+    "看！海狸正在建一座通往甘榜湾的桥！"
+  ],
+  "Look! The beavers are building a bridge to Hornbill Forest!": [
+    "Lihat! Memerang sedang membina jambatan ke Hutan Enggang!",
+    "看！海狸正在建一座通往犀鸟森林的桥！"
+  ],
+  "Look! The beavers are building a bridge to Golden Dunes!": [
+    "Lihat! Memerang sedang membina jambatan ke Bukit Pasir Emas!",
+    "看！海狸正在建一座通往金色沙丘的桥！"
+  ],
+  "Look! The beavers are building a bridge to Moon Harbour!": [
+    "Lihat! Memerang sedang membina jambatan ke Pelabuhan Bulan!",
+    "看！海狸正在建一座通往月亮港的桥！"
+  ],
   "All Kampung Bay babies home": ["Semua anak Teluk Kampung sudah pulang", "甘榜湾的宝宝都回家了"],
   "All Hornbill Forest babies home": ["Semua anak Hutan Enggang sudah pulang", "犀鸟森林的宝宝都回家了"],
   "All Golden Dunes babies home": ["Semua anak Bukit Pasir Emas sudah pulang", "金色沙丘的宝宝都回家了"],
@@ -42,11 +54,17 @@
   "Fly the rocket": ["Terbangkan roket", "开火箭"],
   "How many sen is this?": ["Berapa sen ini?", "这是多少仙？"],
   "Start with the biggest coin.": ["Mulakan dengan syiling yang paling besar.", "从最大的硬币开始数。"],
-  "Start with the biggest coin, then count on in tens.": ["Mulakan dengan syiling paling besar, kemudian kira sepuluh-sepuluh.", "从最大的硬币开始，然后十个十个地数。"],
+  "Start with the biggest coin, then count on in tens.": [
+    "Mulakan dengan syiling paling besar, kemudian kira sepuluh-sepuluh.",
+    "从最大的硬币开始，然后十个十个地数。"
+  ],
   "Count the coins again, one by one.": ["Kira syiling sekali lagi, satu demi satu.", "再把硬币一个一个数一遍。"],
   "How much money is this?": ["Berapa banyak wang ini?", "这是多少钱？"],
   "Start with the biggest note.": ["Mulakan dengan wang kertas yang paling besar.", "从最大的纸币开始数。"],
-  "Start with the biggest note, then count on.": ["Mulakan dengan wang kertas paling besar, kemudian teruskan kiraan.", "从最大的纸币开始，接着往上数。"],
+  "Start with the biggest note, then count on.": [
+    "Mulakan dengan wang kertas paling besar, kemudian teruskan kiraan.",
+    "从最大的纸币开始，接着往上数。"
+  ],
   "Count the notes again, one by one.": ["Kira wang kertas sekali lagi, satu demi satu.", "再把纸币一张一张数一遍。"],
   "How many altogether?": ["Berapa semuanya?", "一共有多少？"],
   "Say the first number, then count on.": ["Sebut nombor pertama, kemudian teruskan kiraan.", "先说第一个数，再接着往上数。"],
@@ -55,9 +73,15 @@
   "The pale ones are gone. Count the others.": ["Yang pudar sudah tiada. Kira yang lain.", "变淡的已经拿走了。数一数其他的。"],
   "Put the words in order": ["Susun perkataan mengikut urutan", "把词语排好"],
   "Tap the words in order to make a sentence.": ["Ketik perkataan mengikut urutan untuk membina ayat.", "按顺序点词语，组成一句话。"],
-  "Which word starts with a big letter? Say the sentence out loud.": ["Perkataan mana bermula dengan huruf besar? Sebut ayat itu dengan kuat.", "哪个词应该在最前面？把句子大声读出来。"],
+  "Which word starts with a big letter? Say the sentence out loud.": [
+    "Perkataan mana bermula dengan huruf besar? Sebut ayat itu dengan kuat.",
+    "哪个词应该在最前面？把句子大声读出来。"
+  ],
   "Which word starts with a big letter?": ["Perkataan mana bermula dengan huruf besar?", "哪个词应该在最前面？"],
-  "Not that word yet. Say the sentence out loud.": ["Belum lagi perkataan itu. Sebut ayat itu dengan kuat.", "还没轮到这个词。把句子大声读出来。"],
+  "Not that word yet. Say the sentence out loud.": [
+    "Belum lagi perkataan itu. Sebut ayat itu dengan kuat.",
+    "还没轮到这个词。把句子大声读出来。"
+  ],
   "Not that word yet.": ["Belum lagi perkataan itu.", "还没轮到这个词。"],
   "Say the sentence out loud.": ["Sebut ayat itu dengan kuat.", "把句子大声读出来。"],
   "Who says moo?": ["Siapa berbunyi moo?", "谁会哞哞叫？"],
@@ -71,11 +95,17 @@
   "Who hisses?": ["Siapa berdesis?", "谁会嘶嘶叫？"],
   "The snake hisses when it wants to be left alone.": ["Ular berdesis apabila ia tidak mahu diganggu.", "蛇不想被打扰时会嘶嘶叫。"],
   "Who says hoo, hoo at night?": ["Siapa berbunyi huu, huu pada waktu malam?", "谁在夜里咕咕叫？"],
-  "The owl is awake at night and calls hoo, hoo.": ["Burung hantu berjaga pada waktu malam dan berbunyi huu, huu.", "猫头鹰夜里不睡觉，会咕咕叫。"],
+  "The owl is awake at night and calls hoo, hoo.": [
+    "Burung hantu berjaga pada waktu malam dan berbunyi huu, huu.",
+    "猫头鹰夜里不睡觉，会咕咕叫。"
+  ],
   "Who croaks by the pond?": ["Siapa berbunyi di tepi kolam?", "谁在池塘边呱呱叫？"],
   "The frog croaks to call other frogs.": ["Katak berbunyi untuk memanggil katak lain.", "青蛙呱呱叫，是在呼唤别的青蛙。"],
   "Who buzzes from flower to flower?": ["Siapa berdengung dari bunga ke bunga?", "谁在花丛中嗡嗡飞？"],
-  "The bee beats its wings so fast that they buzz.": ["Lebah mengepak sayapnya begitu laju hingga berdengung.", "蜜蜂扇翅膀扇得很快，所以嗡嗡响。"],
+  "The bee beats its wings so fast that they buzz.": [
+    "Lebah mengepak sayapnya begitu laju hingga berdengung.",
+    "蜜蜂扇翅膀扇得很快，所以嗡嗡响。"
+  ],
   "Who neighs?": ["Siapa meringkik?", "谁会嘶鸣？"],
   "The horse neighs to say hello to other horses.": ["Kuda meringkik untuk menyapa kuda lain.", "马儿嘶鸣，是在和别的马打招呼。"],
   "Who says meow?": ["Siapa berbunyi miau?", "谁会喵喵叫？"],
@@ -83,7 +113,10 @@
   "Who says woof?": ["Siapa menyalak?", "谁会汪汪叫？"],
   "The dog says woof.": ["Anjing menyalak.", "小狗会汪汪叫。"],
   "Who has a long trunk?": ["Siapa ada belalai panjang?", "谁有长长的鼻子？"],
-  "The elephant drinks and picks things up with its trunk.": ["Gajah minum dan mengambil barang dengan belalainya.", "大象用鼻子喝水，也用鼻子拿东西。"],
+  "The elephant drinks and picks things up with its trunk.": [
+    "Gajah minum dan mengambil barang dengan belalainya.",
+    "大象用鼻子喝水，也用鼻子拿东西。"
+  ],
   "Who has a very long neck?": ["Siapa ada leher yang sangat panjang?", "谁有很长很长的脖子？"],
   "The giraffe eats leaves from the top of tall trees.": ["Zirafah makan daun dari puncak pokok yang tinggi.", "长颈鹿吃大树顶上的叶子。"],
   "Who has black and white stripes?": ["Siapa ada belang hitam putih?", "谁身上有黑白条纹？"],
@@ -91,14 +124,26 @@
   "Who carries a shell on its back?": ["Siapa membawa cangkerang di belakangnya?", "谁背着壳？"],
   "The shell keeps the turtle safe.": ["Cangkerang melindungi kura-kura.", "壳能保护乌龟。"],
   "Who swings from tree to tree?": ["Siapa berayun dari pokok ke pokok?", "谁在树和树之间荡来荡去？"],
-  "The monkey has strong arms and hands that hold on tight.": ["Monyet ada lengan yang kuat dan tangan yang memegang erat.", "猴子的手臂有力，双手能紧紧抓住树枝。"],
+  "The monkey has strong arms and hands that hold on tight.": [
+    "Monyet ada lengan yang kuat dan tangan yang memegang erat.",
+    "猴子的手臂有力，双手能紧紧抓住树枝。"
+  ],
   "Who sleeps upside down?": ["Siapa tidur terbalik?", "谁倒挂着睡觉？"],
   "The bat hangs by its feet when it sleeps.": ["Kelawar bergantung pada kakinya semasa tidur.", "蝙蝠睡觉时用脚倒挂着。"],
-  "Who has a big mouth full of teeth and lives in the river?": ["Siapa ada mulut besar penuh gigi dan tinggal di sungai?", "谁有一张长满牙齿的大嘴，住在河里？"],
-  "The crocodile lies still in the water like a log.": ["Buaya berbaring diam di dalam air seperti kayu balak.", "鳄鱼一动不动地躺在水里，像一根木头。"],
+  "Who has a big mouth full of teeth and lives in the river?": [
+    "Siapa ada mulut besar penuh gigi dan tinggal di sungai?",
+    "谁有一张长满牙齿的大嘴，住在河里？"
+  ],
+  "The crocodile lies still in the water like a log.": [
+    "Buaya berbaring diam di dalam air seperti kayu balak.",
+    "鳄鱼一动不动地躺在水里，像一根木头。"
+  ],
   "Who has no legs at all?": ["Siapa tiada kaki langsung?", "谁一条腿也没有？"],
   "The snake slides along on its belly.": ["Ular bergerak dengan perutnya.", "蛇用肚子滑着走。"],
-  "Make the sound out loud. Who sounds like that?": ["Buat bunyi itu dengan kuat. Siapa berbunyi begitu?", "大声学一学这个声音。谁是这样叫的？"],
+  "Make the sound out loud. Who sounds like that?": [
+    "Buat bunyi itu dengan kuat. Siapa berbunyi begitu?",
+    "大声学一学这个声音。谁是这样叫的？"
+  ],
   "Make the sound out loud.": ["Buat bunyi itu dengan kuat.", "大声学一学这个声音。"],
   "Who sounds like that?": ["Siapa berbunyi begitu?", "谁是这样叫的？"],
   "Look at the body of each animal.": ["Lihat badan setiap haiwan.", "看看每只动物的身体。"],
@@ -131,7 +176,10 @@
   "strawberry": ["strawberi", "草莓"],
   "whale": ["ikan paus", "鲸鱼"],
   "Which one rhymes with": ["Yang mana berima dengan", "哪一个押韵："],
-  "Say both words slowly. Listen to the end.": ["Sebut kedua-dua perkataan perlahan-lahan. Dengar hujungnya.", "慢慢念这两个字，听一听结尾的声音。"],
+  "Say both words slowly. Listen to the end.": [
+    "Sebut kedua-dua perkataan perlahan-lahan. Dengar hujungnya.",
+    "慢慢念这两个字，听一听结尾的声音。"
+  ],
   "Say both words slowly.": ["Sebut kedua-dua perkataan perlahan-lahan.", "慢慢念这两个字。"],
   "Listen to the end.": ["Dengar hujungnya.", "听一听结尾的声音。"],
   "The end sounds different. Listen again.": ["Hujungnya berbunyi lain. Dengar lagi.", "结尾的声音不一样。再听听。"],
@@ -157,7 +205,10 @@
   "That one is heavier.": ["Yang itu lebih berat.", "那个更重。"],
   "What time is it? Look at the short hand first.": ["Pukul berapa sekarang? Lihat jarum pendek dahulu.", "现在几点？先看短针。"],
   "Look at the short hand first.": ["Lihat jarum pendek dahulu.", "先看短针。"],
-  "The short hand shows the hour. The long hand shows the minutes.": ["Jarum pendek menunjukkan jam. Jarum panjang menunjukkan minit.", "短针表示小时，长针表示分钟。"],
+  "The short hand shows the hour. The long hand shows the minutes.": [
+    "Jarum pendek menunjukkan jam. Jarum panjang menunjukkan minit.",
+    "短针表示小时，长针表示分钟。"
+  ],
   "The short hand shows the hour.": ["Jarum pendek menunjukkan jam.", "短针表示小时。"],
   "The long hand shows the minutes.": ["Jarum panjang menunjukkan minit.", "长针表示分钟。"],
   "Look at the short hand again.": ["Lihat jarum pendek sekali lagi.", "再看看短针。"],
@@ -167,9 +218,15 @@
   "Which arrow points up?": ["Anak panah mana menunjuk ke atas?", "哪个箭头指向上面？"],
   "Which arrow points down?": ["Anak panah mana menunjuk ke bawah?", "哪个箭头指向下面？"],
   "The tip of the arrow shows the way.": ["Hujung anak panah menunjukkan arah.", "箭头的尖尖指着方向。"],
-  "Hold up your hands. Your left hand makes an L with the thumb out.": ["Angkat kedua-dua tangan. Tangan kiri membentuk huruf L apabila ibu jari dibuka.", "举起双手。左手张开大拇指，会变成字母 L。"],
+  "Hold up your hands. Your left hand makes an L with the thumb out.": [
+    "Angkat kedua-dua tangan. Tangan kiri membentuk huruf L apabila ibu jari dibuka.",
+    "举起双手。左手张开大拇指，会变成字母 L。"
+  ],
   "Hold up your hands.": ["Angkat kedua-dua tangan.", "举起双手。"],
-  "Your left hand makes an L with the thumb out.": ["Tangan kiri membentuk huruf L apabila ibu jari dibuka.", "左手张开大拇指，会变成字母 L。"],
+  "Your left hand makes an L with the thumb out.": [
+    "Tangan kiri membentuk huruf L apabila ibu jari dibuka.",
+    "左手张开大拇指，会变成字母 L。"
+  ],
   "That arrow points another way.": ["Anak panah itu menunjuk arah lain.", "那个箭头指向别的方向。"],
   "On which side of the tree is the camel?": ["Di sebelah mana pokok unta itu berada?", "骆驼在树的哪一边？"],
   "The camel is on the left.": ["Unta itu di sebelah kiri.", "骆驼在左边。"],
@@ -185,17 +242,26 @@
   "Which planet has big rings?": ["Planet mana ada gelang besar?", "哪个行星有大大的光环？"],
   "Its rings are made of ice and stones.": ["Gelangnya terdiri daripada ais dan batu.", "它的光环由冰块和石头组成。"],
   "Which planet is red?": ["Planet mana berwarna merah?", "哪个行星是红色的？"],
-  "Its ground is full of rust, so it looks red.": ["Tanahnya penuh karat, jadi ia kelihatan merah.", "它的地面有很多铁锈，所以看起来是红色的。"],
+  "Its ground is full of rust, so it looks red.": [
+    "Tanahnya penuh karat, jadi ia kelihatan merah.",
+    "它的地面有很多铁锈，所以看起来是红色的。"
+  ],
   "Which planet is the biggest?": ["Planet mana yang paling besar?", "哪个行星最大？"],
   "More than a thousand Earths would fit inside.": ["Lebih seribu Bumi boleh muat di dalamnya.", "它里面能装下一千多个地球。"],
   "Which planet is closest to the Sun?": ["Planet mana paling dekat dengan Matahari?", "哪个行星离太阳最近？"],
   "It is also the smallest planet.": ["Ia juga planet yang paling kecil.", "它也是最小的行星。"],
   "What do all the planets go round?": ["Semua planet mengelilingi apa?", "所有行星都绕着什么转？"],
-  "The Sun is a star. It gives us light and warmth.": ["Matahari ialah bintang. Ia memberi kita cahaya dan kehangatan.", "太阳是一颗恒星，它给我们光和热。"],
+  "The Sun is a star. It gives us light and warmth.": [
+    "Matahari ialah bintang. Ia memberi kita cahaya dan kehangatan.",
+    "太阳是一颗恒星，它给我们光和热。"
+  ],
   "What goes round the Earth?": ["Apa yang mengelilingi Bumi?", "什么绕着地球转？"],
   "It takes about a month to go round once.": ["Ia mengambil masa kira-kira sebulan untuk satu pusingan.", "它绕一圈大约要一个月。"],
   "Which planet is dark blue and the furthest away?": ["Planet mana berwarna biru tua dan paling jauh?", "哪个行星是深蓝色，而且最远？"],
-  "It is so far away that the Sun looks like a bright star.": ["Ia begitu jauh hingga Matahari kelihatan seperti bintang yang terang.", "它离得太远了，从那里看太阳就像一颗亮星星。"],
+  "It is so far away that the Sun looks like a bright star.": [
+    "Ia begitu jauh hingga Matahari kelihatan seperti bintang yang terang.",
+    "它离得太远了，从那里看太阳就像一颗亮星星。"
+  ],
   "Which planet is the hottest?": ["Planet mana yang paling panas?", "哪个行星最热？"],
   "Thick clouds keep the heat in.": ["Awan tebal memerangkap haba.", "厚厚的云把热量留住了。"],
   "Look at the colours and the shape.": ["Lihat warna dan bentuknya.", "看看颜色和形状。"],
@@ -219,11 +285,23 @@
   "thanks": ["terima kasih", "谢谢"],
   "eat": ["makan", "吃"],
   "play": ["main", "玩"],
-  "Run and steer your kite through the rings in the sky.": ["Lari dan kemudikan wau melalui gelung di langit.", "跑起来，让风筝穿过天上的圆环。"],
+  "Run and steer your kite through the rings in the sky.": [
+    "Lari dan kemudikan wau melalui gelung di langit.",
+    "跑起来，让风筝穿过天上的圆环。"
+  ],
   "Walk over every square to plant the rice.": ["Jalan di atas setiap petak untuk menanam padi.", "走过每一块田来种水稻。"],
-  "Dig in the sand. The sound gets faster when you are close.": ["Gali pasir. Bunyi semakin laju apabila anda hampir.", "在沙子里挖。离得越近，声音越快。"],
-  "Walk to the stars in number order to draw a picture.": ["Jalan ke bintang mengikut urutan nombor untuk melukis gambar.", "按数字顺序走到星星那里，画出一幅图。"],
-  "Count down, then steer the rocket through the stars.": ["Kira undur, kemudian kemudikan roket melalui bintang.", "先倒数，再开着火箭穿过星星。"],
+  "Dig in the sand. The sound gets faster when you are close.": [
+    "Gali pasir. Bunyi semakin laju apabila anda hampir.",
+    "在沙子里挖。离得越近，声音越快。"
+  ],
+  "Walk to the stars in number order to draw a picture.": [
+    "Jalan ke bintang mengikut urutan nombor untuk melukis gambar.",
+    "按数字顺序走到星星那里，画出一幅图。"
+  ],
+  "Count down, then steer the rocket through the stars.": [
+    "Kira undur, kemudian kemudikan roket melalui bintang.",
+    "先倒数，再开着火箭穿过星星。"
+  ],
   "Run and steer your kite through the rings!": ["Lari dan kemudikan wau melalui gelung!", "跑起来，让风筝穿过圆环！"],
   "Walk over every patch to plant the rice!": ["Jalan di atas setiap petak untuk menanam padi!", "走过每一块田，种下水稻！"],
   "The rice is ripe!": ["Padi sudah masak!", "水稻成熟了！"],
@@ -249,7 +327,10 @@
   "Jump high! You are light on the moon.": ["Lompat tinggi! Anda ringan di bulan.", "跳高一点！在月球上你很轻。"],
   "Jump high!": ["Lompat tinggi!", "跳高一点！"],
   "You are light on the moon.": ["Anda ringan di bulan.", "在月球上你很轻。"],
-  "Race to every flag! Can you beat the camel?": ["Lumba ke setiap bendera! Bolehkah anda menewaskan unta?", "跑到每面旗子那里！你能赢过骆驼吗？"],
+  "Race to every flag! Can you beat the camel?": [
+    "Lumba ke setiap bendera! Bolehkah anda menewaskan unta?",
+    "跑到每面旗子那里！你能赢过骆驼吗？"
+  ],
   "Can you beat the camel?": ["Bolehkah anda menewaskan unta?", "你能赢过骆驼吗？"],
   "Kites in the sky!": ["Wau di langit!", "天上有风筝！"],
   "Moon kites over every island": ["Wau bulan di atas setiap pulau", "每座岛上空都有月亮风筝"],
@@ -260,7 +341,10 @@
   "The comet is here!": ["Komet sudah tiba!", "彗星来了！"],
   "A comet that crosses the sky": ["Komet yang melintasi langit", "划过天空的彗星"],
   "Moon kites over every island have come to the islands.": ["Wau bulan di atas setiap pulau sudah datang.", "每座岛上空都有了月亮风筝。"],
-  "Little lantern boats that glow at night have come to the islands.": ["Bot tanglung kecil yang bercahaya pada waktu malam sudah datang.", "夜里会发光的小灯船来了。"],
+  "Little lantern boats that glow at night have come to the islands.": [
+    "Bot tanglung kecil yang bercahaya pada waktu malam sudah datang.",
+    "夜里会发光的小灯船来了。"
+  ],
   "Big planets in the night sky have come to the islands.": ["Planet besar di langit malam sudah muncul.", "夜空中出现了大行星。"],
   "A comet that crosses the sky have come to the islands.": ["Komet yang melintasi langit sudah muncul.", "彗星来到了群岛的天空。"],
   "Camel": ["Unta", "骆驼"],
@@ -287,9 +371,15 @@
   "You won the comet trail!": ["Anda memenangi jejak komet!", "你赢得了彗星尾迹！"],
   "Four new islands!": ["Empat pulau baharu!", "四座新岛屿！"],
   "Four new islands": ["Empat pulau baharu", "四座新岛屿"],
-  "A bridge now leads from the castle to the islands beyond the rainbow.": ["Kini ada jambatan dari istana ke pulau-pulau di sebalik pelangi.", "现在有一座桥，从城堡通往彩虹另一边的岛屿。"],
+  "A bridge now leads from the castle to the islands beyond the rainbow.": [
+    "Kini ada jambatan dari istana ke pulau-pulau di sebalik pelangi.",
+    "现在有一座桥，从城堡通往彩虹另一边的岛屿。"
+  ],
   "It opens when you reach the castle.": ["Ia dibuka apabila anda sampai ke istana.", "到达城堡后就能打开。"],
-  "💎 The Lost Starlight Crown! It opens when you reach the castle.": ["💎 Mahkota Cahaya Bintang yang Hilang! Ia dibuka apabila anda sampai ke istana.", "💎 失落的星光皇冠！到达城堡后就能打开。"],
+  "💎 The Lost Starlight Crown! It opens when you reach the castle.": [
+    "💎 Mahkota Cahaya Bintang yang Hilang! Ia dibuka apabila anda sampai ke istana.",
+    "💎 失落的星光皇冠！到达城堡后就能打开。"
+  ],
   "12 islands": ["12 pulau", "12座岛"],
   "12 islands. 60 games.": ["12 pulau. 60 permainan.", "12座岛，60个游戏。"],
   "Twelve islands, sixty games!": ["Dua belas pulau, enam puluh permainan!", "十二座岛，六十个游戏！"],
@@ -300,5 +390,8 @@
   "Right": ["Kanan", "右"],
   "Up": ["Atas", "上"],
   "Down": ["Bawah", "下"],
-  "Travel across 12 islands: drive, row a boat, swim, dive and fly a rocket, with learning games at 60 stops.": ["Mengembara merentasi 12 pulau: memandu, mendayung, berenang, menyelam dan menerbangkan roket, dengan permainan pembelajaran di 60 hentian.", "穿越12座岛屿：开车、划船、游泳、潜水、开火箭，60个站点都有学习游戏。"]
+  "Travel across 12 islands: drive, row a boat, swim, dive and fly a rocket, with learning games at 60 stops.": [
+    "Mengembara merentasi 12 pulau: memandu, mendayung, berenang, menyelam dan menerbangkan roket, dengan permainan pembelajaran di 60 hentian.",
+    "穿越12座岛屿：开车、划船、游泳、潜水、开火箭，60个站点都有学习游戏。"
+  ]
 }
