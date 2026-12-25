@@ -21,7 +21,6 @@ import { R, cur, teardowns } from '../core/routes.js';
 import { G, P, SKN } from '../core/state.js';
 import { reveal } from '../core/theme.js';
 import { ageLabel } from '../family/children.js';
-import { careUnpro } from '../home/widgets.js';
 import { curName } from '../learn/course-state.js';
 
 /* ---- Care Circle overview, laid out like a finance dashboard: sidebar, four summary cards, progress chart, practice donut, skills table, smart tips ---- */
@@ -296,6 +295,9 @@ function pcTable() {
 function pcOverview() {
   return `<div class="pc-ov"><div class="pc-row4">${pcCards(PCP.per)}</div><div class="pc-row3">${pcPerf(PCP.per)}${pcDonut()}</div><div class="pc-row3">${pcTable()}</div></div>`;
 }
+
+/* the Care Circle's own look goes when the page goes */
+const careUnpro = () => document.body.classList.remove('carepro');
 
 /* the pages around the Care Circle that have their own address */
 export const PC_LINKS = [

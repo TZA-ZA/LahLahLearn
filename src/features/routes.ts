@@ -68,6 +68,11 @@ export function addRoutes(): void {
     if (cloud()) void import('./chat/unread').then(m => m.showUnread()).catch(() => undefined);
   });
 
+  const about = lazyPage(() => import('./start/AboutPage'));
+  pages.welcome = lazyPage(() => import('./start/StartPage'));
+  pages.home = about;
+  pages.team = () => about('team');
+
   // homework from a class, on the child's own page
   addEventListener('dash:ready', () => {
     const list = teardowns as (() => void)[];

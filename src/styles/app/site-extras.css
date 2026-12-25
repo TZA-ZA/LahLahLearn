@@ -1,46 +1,4 @@
 /* ===== About: spiral gallery ===== */
-.ab-spiral {
-  position: relative;
-  min-height: 42rem;
-  width: 100%;
-  overflow: hidden;
-  touch-action: pan-y;
-  cursor: grab;
-}
-.ab-spiral .sp3-cv {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.ab-spiral.nogl {
-  min-height: 0;
-}
-.ab-sph2 {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  translate: -50% 0;
-  margin: 0;
-  font: 600 0.72rem var(--f-b);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  opacity: 0.75;
-  pointer-events: none;
-}
-.sr-only {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
 /* ===== minimal scroll bar ===== */
 html {
   scrollbar-width: none;
@@ -113,37 +71,3 @@ body::-webkit-scrollbar {
 }
 
 /* ===== intro: scroll velocity band ===== */
-.lp-sv {
-  overflow: hidden;
-  padding-block: clamp(18px, calc(3vw / var(--z, 1)), 34px);
-  background: var(--bg);
-  border-block: 1px solid var(--lp-line);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(2px, 0.6vw, 8px);
-}
-.sv-row {
-  overflow: hidden;
-  cursor: grab;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.sv-row.drag {
-  cursor: grabbing;
-}
-.sv-tr {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-.sv-tr span {
-  font: 700 clamp(1.6rem, calc(3.6vw / var(--z, 1)), 50px)/1.1 var(--f-d);
-  letter-spacing: 0.01em;
-  color: var(--ink);
-  white-space: nowrap;
-  padding-right: 0.5em;
-}
-.sv-row.alt span {
-  color: var(--brand);
-}

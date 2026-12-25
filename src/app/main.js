@@ -14,8 +14,6 @@ import { init as coreStyleMenu } from './core/style-menu.js';
 import { init as calmWatch } from '../features/calm/watcher';
 import { init as minutes } from './family/minutes.js';
 import { init as calmBreaks } from './calm/breaks.js';
-import { init as homeLanding } from './home/landing.js';
-import { init as homeAbout } from './home/about.js';
 import { init as accountSignIn } from './account/sign-in.js';
 import { init as accountOnboarding } from './account/onboarding.js';
 import { init as communityCommunity } from './community/community.js';
@@ -57,8 +55,6 @@ for (const run of [
   calmWatch,
   minutes,
   calmBreaks,
-  homeLanding,
-  homeAbout,
   accountSignIn,
   accountOnboarding,
   communityCommunity,

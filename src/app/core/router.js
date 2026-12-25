@@ -174,13 +174,19 @@ export function chrome() {
   document.documentElement.classList.toggle('grown', !kid && (cur === 'care' || curArg === 'plan' || GROWN.includes(cur)));
   const many = KIDS && KIDS.list.length > 1;
   let links = !session
-    ? []
+    ? [
+        ['guides', 'Guides'],
+        ['places', 'Find help'],
+        ['school', 'School'],
+        ['pricing', 'Plans'],
+        ['home', 'About'],
+      ]
     : kid
       ? many
         ? [['who', 'Switch child']]
         : []
       : [['dashboard', 'My page'], ...(many ? [['who', 'Switch child']] : []), ['care', 'Care Circle']];
-  if (!kid) links.push(['pricing', 'Plans'], ['community', 'Community'], ['home', 'About'], ['team', 'Our team']);
+  if (session && !kid) links.push(['pricing', 'Plans'], ['community', 'Community'], ['home', 'About']);
   if (CLOUD.on && CLOUD.user) {
     if (CLOUD.helperOnly || CLOUD.readonly)
       links = (cloudHelps().length ? [['helping', 'Children']] : []).concat(CLOUD.readonly ? [['care', 'Care Circle']] : []).concat([
@@ -250,7 +256,7 @@ export function chrome() {
       pb.title = 'Stop previewing';
     } else if (pb) pb.remove();
   }
-  $('#foot').style.display = FULL.includes(cur) || (cur === 'explore' && parseHash().arg) ? 'none' : '';
+  $('#foot').style.display = (FULL.includes(cur) && cur !== 'welcome') || (cur === 'explore' && parseHash().arg) ? 'none' : '';
   setSync();
   updateClock();
   musSync();

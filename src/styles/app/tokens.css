@@ -865,7 +865,7 @@ html.fx-lock .toast {
 }
 html body .foot > .wrap.ft {
   display: grid;
-  grid-template-columns: 1.7fr 1fr 1.1fr 1.5fr;
+  grid-template-columns: 1.7fr 1fr 1fr 1.1fr;
   gap: 26px 40px;
   align-items: start;
   width: min(1180px, calc(100% - 32px));
@@ -1033,25 +1033,6 @@ html body .foot {
   .ft-x {
     justify-content: center;
     text-align: center;
-  }
-}
-.lpf-b {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.lp-foot .ft-mail {
-  background: var(--surf);
-  color: var(--ink) !important;
-  border: 1px solid var(--line);
-  box-shadow: none;
-}
-.lp-foot .ft-mail svg {
-  color: var(--brand);
-}
-@media (max-width: 760px) {
-  .lpf-b {
-    align-items: center;
   }
 }
 .ring {

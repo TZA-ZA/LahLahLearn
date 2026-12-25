@@ -11,7 +11,6 @@ import { go, setCareNext } from '../core/router.js';
 import { R } from '../core/routes.js';
 import { P, setMode, setSession, set_DB, set_G, set_P, set_UID } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
-import { LOGO_SRC } from '../home/landing.js';
 import { tr } from '../i18n/translate.js';
 import { mpScramble } from '../motion/primitives.js';
 
@@ -140,7 +139,7 @@ export function loginLoad(msg) {
   el.setAttribute('role', 'status');
   el.setAttribute('aria-live', 'polite');
   el.setAttribute('aria-label', msg || tr('Loading'));
-  el.innerHTML = `<div class="sp-in">${LOGO_SRC ? `<img class="sp-logo" src="${LOGO_SRC}" alt="LahLahLearn" width="360" height="171">` : ''}<div class="sp-m">${tr('Empowering a brighter future for every child')}</div><div class="sp-d" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
+  el.innerHTML = `<div class="sp-in"><img class="sp-logo" src="assets/img/logo-full.webp" alt="LahLahLearn" width="360" height="171"><div class="sp-m">${tr('Empowering a brighter future for every child')}</div><div class="sp-d" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
   document.body.appendChild(el);
   try {
     const m = $('.sp-m', el);

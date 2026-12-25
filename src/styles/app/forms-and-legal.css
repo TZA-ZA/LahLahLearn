@@ -2,20 +2,6 @@
 
 /* phone: tidy page endings */
 @media (max-width: 640px) {
-  .lp-foot {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 16px;
-    padding: 28px 0 calc(88px + env(safe-area-inset-bottom, 0px));
-  }
-  .lp-foot nav {
-    justify-content: center;
-    gap: 10px;
-  }
-  .lp-foot nav button {
-    padding: 8px 16px;
-  }
   .foot {
     padding-top: 8px;
     padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
@@ -38,10 +24,6 @@
   main:has(#foot:not([style*='none'])) #page {
     padding-bottom: 12px;
   }
-}
-.ab-facts .ab-dash {
-  font-style: normal;
-  margin: 0 0.22em;
 }
 .lv-s .lv-w {
   display: none !important;

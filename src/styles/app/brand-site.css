@@ -6,9 +6,6 @@
   --tint-c: color-mix(in srgb, var(--coral) 18%, var(--surf));
   --tint-d: color-mix(in srgb, var(--brand2) 26%, var(--surf));
 }
-.ab-sec {
-  padding-block: clamp(44px, calc(7vw / var(--z, 1)), 92px);
-}
 /* intro */
 .mt {
   position: relative;
@@ -37,90 +34,8 @@
   font-size: clamp(0.98rem, calc(1.5vw / var(--z, 1)), 1.14rem);
 }
 /* about */
-.ab-hero {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(24px, calc(5vw / var(--z, 1)), 64px);
-  align-items: center;
-  padding-top: clamp(96px, calc(12vw / var(--z, 1)), 130px);
-  padding-bottom: clamp(30px, calc(5vw / var(--z, 1)), 60px);
-}
-.ab-hero h1 {
-  font-size: clamp(2.4rem, calc(5.6vw / var(--z, 1)), 4.4rem);
-  line-height: 1.04;
-  margin: 16px 0;
-}
-.ab-cta {
-  border-radius: 36px;
-  background: linear-gradient(120deg, var(--brand), color-mix(in srgb, var(--brand) 60%, var(--brand2)));
-  color: var(--on-brand);
-  padding: clamp(26px, calc(5vw / var(--z, 1)), 60px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  position: relative;
-  overflow: hidden;
-}
-.ab-cta h2 {
-  color: inherit;
-  max-width: 16ch;
-  font-size: clamp(1.8rem, calc(4vw / var(--z, 1)), 2.8rem);
-}
-.ab-cta .m {
-  width: clamp(110px, calc(18vw / var(--z, 1)), 200px);
-  animation: mtFloat 8000ms ease-in-out infinite;
-  flex: none;
-}
-.ab-cta .m img {
-  width: 100%;
-  height: auto;
-}
-.ab-cta::after {
-  content: '';
-  position: absolute;
-  right: -60px;
-  top: -60px;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  border: 2px dashed rgba(255, 255, 255, 0.28);
-  animation: mtSpin 80000ms linear infinite;
-}
-@keyframes mtFloat {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0);
-  }
-  50% {
-    transform: translateY(-12px) rotate(2deg);
-  }
-}
-@keyframes mtSpin {
-  to {
-    transform: translate(0, 0) rotate(360deg);
-  }
-}
 @keyframes mtMarq {
   to {
     transform: translateX(-50%);
   }
-}
-@media (max-width: 900px) {
-  .ab-hero {
-    grid-template-columns: 1fr;
-  }
-  .ab-cta {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ab-cta .m,
-  .ab-cta::after {
-    animation: none !important;
-  }
-}
-body.noanim .ab-cta .m {
-  animation: none !important;
 }

@@ -9,8 +9,6 @@ import { R } from '../core/routes.js';
 import { mkSeg, segPill } from '../core/segments.js';
 import { P, setSession } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
-import { mtImg } from '../home/about.js';
-import { LOGO_SRC } from '../home/landing.js';
 import { tr } from '../i18n/translate.js';
 import { sndBind, sndBtn } from '../sound/music.js';
 
@@ -36,7 +34,7 @@ function pageAuth(arg) {
   $('#page').innerHTML = `<div class="au2">${reg ? sndBtn() : ''}
    <section class="au2-l" aria-hidden="false"><div class="au2-top"><span class="au2-badge">${ic('heart', 15)} Built for calm learning</span>
      <h2 class="au2-h"><span>Learn calmly.</span><span>Grow every day.</span></h2></div>
-     ${rb}<div class="au2-hill"></div>${LOGO_SRC ? `<img class="au2-logo" src="${LOGO_SRC}" alt="LahLahLearn" draggable="false">` : ''}<div class="au2-fox">${mtImg('hello')}</div></section>
+     ${rb}<div class="au2-hill"></div><img class="au2-logo" src="assets/img/logo.webp" alt="LahLahLearn" draggable="false"><div class="au2-fox"><img src="assets/img/fox-hello.webp" alt="" draggable="false" ></div></section>
    <section class="au2-r"><div class="au2-card">
     ${mkSeg(
       'aseg',

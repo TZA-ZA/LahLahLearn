@@ -175,9 +175,6 @@ html[data-theme='dark'] .modal {
   display: inline-block;
   transform-origin: 50% 100%;
 }
-.lp-chip {
-  perspective: 400px;
-}
 .msn {
   display: inline-flex;
 }

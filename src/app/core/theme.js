@@ -57,8 +57,10 @@ export const satVal = p => {
 
 export function applySat(p, v) {
   v = v == null ? satVal(p) : v;
-  document.documentElement.style.filter =
-    'saturate(' + ((v / 100) * 1.3).toFixed(3) + ') contrast(' + (p && p.contrast ? 1.16 : 1.03) + ')';
+  /* 100 means the colours as they are: no filter, so nothing has to be drawn twice */
+  document.documentElement.style.filter = [v !== 100 && `saturate(${(v / 100).toFixed(2)})`, p && p.contrast && 'contrast(1.16)']
+    .filter(Boolean)
+    .join(' ');
   document.documentElement.dataset.sat = v < 100 ? 'low' : v > 100 ? 'high' : 'mid';
 }
 
