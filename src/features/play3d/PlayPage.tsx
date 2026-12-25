@@ -53,5 +53,7 @@ export function open(arg: string): void {
   const game = GAMES[arg],
     sec = arg.startsWith('sec-') ? arg.slice(4) : '';
   if (game) return mountPage(<GamePlay key={arg} game={game} group={groupOf(arg)} />);
+  // an old or mistyped address: the list, without the look of a game
+  if (arg && !sec) return void location.replace('#explore');
   mountPage(<List only={GROUPS.some(g => g.id === sec) ? sec : undefined} />);
 }

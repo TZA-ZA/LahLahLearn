@@ -19,7 +19,7 @@ export interface Child {
   age: string;
   plan: 'free' | 'learn' | 'family';
   buddy: 'pip' | 'cloud' | 'fox';
-  prefs: Record<string, unknown> & { voice?: boolean; lview?: 'words' | 'simple' };
+  prefs: Record<string, unknown> & { voice?: boolean; lview?: 'simple' | 'full' };
   [k: string]: unknown;
 }
 

@@ -17,7 +17,7 @@ import './rooms.css';
 import './strings';
 
 /** Pictures view shows a picture and its name; words view adds a line about it. */
-const words = (): boolean => (child()?.prefs?.lview as string) === 'full';
+const words = (): boolean => child()?.prefs?.lview === 'full';
 
 export function startCalm(): void {
   const g = progress() as { breaks?: number } | null;

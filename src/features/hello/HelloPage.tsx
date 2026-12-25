@@ -79,7 +79,13 @@ function answersOf(p: Record<string, unknown> | null): Answers {
     comm: (p?.comm as Tell) ?? 'words',
     ways: (p?.ways as string[]) ?? [],
     loves: (p?.interests as string[]) ?? [],
-    prefs: { voice: p ? !!prefs.voice : null, big: !!prefs.big, dys: !!prefs.dys, calm: !!prefs.calm, lview: prefs.lview ?? 'simple' },
+    prefs: {
+      voice: p ? !!prefs.voice : null,
+      big: !!prefs.big,
+      dys: !!prefs.dys,
+      calm: !!prefs.calm,
+      lview: prefs.lview === 'full' ? 'full' : 'simple',
+    },
     style: p ? (styleKey() as string) : 'sunmoon',
   };
 }

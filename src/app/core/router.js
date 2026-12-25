@@ -81,7 +81,7 @@ function placeOf(base, arg) {
   if (['myworld', 'journey', 'explore', 'play', 'friends', 'challenge', 'together'].includes(base)) return 'room-play';
   if (base === 'wardrobe' || (base === 'learn' && /^make-(?!story)/.test(arg || ''))) return 'room-make';
   if (base === 'talk' || (base === 'learn' && /^(grow|make-story-feel)/.test(arg || ''))) return 'room-calm';
-  if (base === 'learn' && arg === 'quest') return 'room-play';
+  if (base === 'quest' || (base === 'learn' && arg === 'quest')) return 'room-play';
   return ['learn', 'signs', 'world', 'clips', 'study'].includes(base) ? 'room-learn' : '';
 }
 
@@ -169,7 +169,10 @@ export function chrome() {
     .join('');
   document.documentElement.classList.toggle(
     'game',
-    cur === 'play' || (cur === 'learn' && curArg === 'quest') || (cur === 'explore' && !!curArg && !curArg.startsWith('sec-')),
+    cur === 'play' ||
+      cur === 'quest' ||
+      (cur === 'learn' && curArg === 'quest') ||
+      (cur === 'explore' && !!curArg && !curArg.startsWith('sec-')),
   );
   /* on a wide screen a grown-up has the menu at the top, so the children's bar does not cover these pages */
   document.documentElement.classList.toggle('grown', !kid && (cur === 'care' || curArg === 'plan' || GROWN.includes(cur)));

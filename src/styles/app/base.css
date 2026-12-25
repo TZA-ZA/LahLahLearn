@@ -17,6 +17,7 @@
 /* what the page scrolls to (a field with an error, a guide, a heading) stays clear of the bars above and below */
 html {
   scroll-padding: calc(90px + env(safe-area-inset-top, 0px)) 0 calc(96px + env(safe-area-inset-bottom, 0px));
+  accent-color: var(--brand);
 }
 body {
   margin: 0;

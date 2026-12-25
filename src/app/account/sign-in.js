@@ -45,11 +45,7 @@ function pageAuth(arg) {
       reg ? 'register' : 'login',
     )}
     <div class="au2-hd"><h1>${reg ? 'Create your account' : 'Welcome back!'}</h1><p>${reg ? 'Free to start. It takes about a minute.' : has ? 'Continue where ' + esc(P.name) + ' left off.' : 'Log in to continue.'}</p></div>
-    ${
-      reg
-        ? `<p class="au2-now">This account is for you, the grown-up. Your child never needs an email or password.</p>`
-        : ''
-    }
+    ${reg ? `<p class="au2-now">This account is for you, the grown-up. Your child never needs an email or password.</p>` : ''}
     <label class="au2-f"><span>${reg ? 'Your email' : 'Email'}${reg ? '<small>We send a code to check it.</small>' : ''}</span><input class="au2-in" id="aEm" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-label="Email address" aria-describedby="aEmErr"></label><p class="em-err" id="aEmErr" role="alert" hidden></p>
     ${reg ? `<div class="au2-agree"><b class="au2-agh">Before you start</b><label class="au2-ck"><input type="checkbox" id="aOk" aria-describedby="aOkErr"><span>${tr('I am 18 or older and the child’s parent or legal guardian.')} ${tr('I agree to the')} <a href="#terms" target="_blank" rel="noopener">${tr('terms of service')}</a> ${tr('and the')} <a href="#privacy" target="_blank" rel="noopener">${tr('privacy policy')}</a>${tr(', and LahLahLearn may keep what I tell it about my child’s needs.')}</span></label></div><p class="em-err" id="aOkErr" role="alert" hidden></p>` : ''}
     <button class="au2-go" id="aGo" type="button"><span>${reg ? 'Create account' : has ? 'Continue as ' + esc(P.name) : 'Log in'}</span>${ic('arrow', 18)}</button>

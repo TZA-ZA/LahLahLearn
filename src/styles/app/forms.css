@@ -21,7 +21,7 @@
   .foot .sp {
     display: none;
   }
-  main:has(#foot:not([style*='none'])) #page {
+  html:not(.game) main:has(#foot:not([style*='none'])) #page {
     padding-bottom: 12px;
   }
 }

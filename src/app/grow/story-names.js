@@ -3,7 +3,7 @@ import { ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
 import { P } from '../core/state.js';
 import { storyOf, teller } from '../../features/stories/data';
-import { tr } from '../i18n/translate.js';
+import { LANG, tr } from '../i18n/translate.js';
 
 /* ===== Grow every day: feelings in real life, my interests, talking, daily life ===== */
 /* ---- names in stories: parents choose what their child calls them, and can make their child the hero ---- */
@@ -39,7 +39,7 @@ export function namesBind(box) {
     P.names = N;
     const S = storyOf('test'),
       tell = teller(S),
-      line = tell(S.pages[0].text) + ' ' + tell(S.pages[3].text);
+      line = tell(S.pages[0].text) + (LANG === 'zh' ? '' : ' ') + tell(S.pages[3].text);
     P.names = old;
     const e = $('#nmPv', box);
     if (e) e.textContent = line;

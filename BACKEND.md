@@ -52,6 +52,7 @@ Payments are off. `billing` and `stripe-webhook` only answer that they are switc
 bash supabase/tests/local/start.sh                 # a fresh local copy: Postgres, PostgREST, functions
 python3 supabase/tests/test_rls.py                 # who may read and change what
 python3 supabase/tests/test_together.py            # friends, schools, challenge, chat, limits
+python3 supabase/tests/test_upgrade.py             # families who are already there keep everything
 cd supabase/tests && node functions.test.mjs       # the server functions, with fake mail and a fake AI service
 ```
 
