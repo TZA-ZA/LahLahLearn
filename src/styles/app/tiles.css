@@ -1,12 +1,4 @@
 /* ===== kid tiles ===== */
-.kt-tiles {
-  display: grid;
-  gap: 16px;
-}
-.kt-tiles.sb {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 218px;
-}
 .kt {
   position: relative;
   overflow: hidden;
@@ -62,17 +54,6 @@
 .kt:hover .ko {
   transform: translateX(-62%) scale(1.08) rotate(-3deg);
 }
-.kchip {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  font: 600 0.72rem var(--f-b);
-  padding: 4px 11px;
-  border-radius: 99px;
-  background: #fff;
-  color: #3b2f5e;
-  z-index: 3;
-}
 .kbd {
   position: absolute;
   z-index: 2;
@@ -108,42 +89,6 @@
     transform: rotate(6deg);
   }
 }
-.krib {
-  position: absolute;
-  z-index: 4;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
-  background: #fff;
-  color: #2a2340;
-  border-radius: 20px;
-  padding: 9px 62px 9px 16px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
-}
-.krib b {
-  font: 700 1.1rem/1.1 var(--f-d);
-}
-.krib span {
-  font: 500 0.8rem var(--f-b);
-  opacity: 0.72;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.kt.big .krib {
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
-  padding: 14px 90px 14px 22px;
-}
-.kt.big .krib b {
-  font-size: 1.9rem;
-}
-.kt.big .krib span {
-  font-size: 1rem;
-}
 .kplay {
   position: absolute;
   z-index: 5;
@@ -177,64 +122,7 @@
 .kt.t3 {
   background: #8b84f5;
 }
-.kt.t4 {
-  background: #25b7a4;
-}
-.kt.t5 {
-  background: #ffc43d;
-}
 /* game buttons */
-.kt-tiles.sc {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 18px;
-}
-.kc-head {
-  grid-column: 1/-1;
-  position: relative;
-  min-height: 112px;
-  border-radius: calc(var(--r) * 1.25);
-  background: var(--surf);
-  border: 2px dashed var(--line);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 20px 0 12px;
-}
-.kc-head .pip {
-  height: 128px;
-  width: auto;
-  margin-top: -26px;
-  flex: none;
-  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.2));
-}
-.kc-bub {
-  position: relative;
-  background: #fff;
-  color: #2a2340;
-  border-radius: 22px;
-  padding: 12px 20px;
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 8px;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
-}
-.kc-bub:before {
-  content: '';
-  position: absolute;
-  left: -9px;
-  top: 50%;
-  margin-top: -9px;
-  border: 9px solid transparent;
-  border-right-color: #fff;
-  border-left: 0;
-}
-.kc-bub b {
-  font: 700 1.35rem var(--f-d);
-}
-.kc-bub span {
-  font: 500 0.95rem var(--f-b);
-  opacity: 0.7;
-}
 .kc {
   position: relative;
   min-height: 232px;
@@ -280,52 +168,10 @@
     0 6px 10px -4px rgba(0, 0, 0, 0.4),
     inset 0 4px 0 rgba(255, 255, 255, 0.4);
 }
-.kc-ic {
-  position: relative;
-  width: 118px;
-  transition: transform 560ms var(--ease);
-}
-.kc-ic svg {
-  display: block;
-  width: 100%;
-  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.2));
-}
-.kc-ic:before {
-  content: '';
-  position: absolute;
-  inset: -14px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
-  z-index: -1;
-}
-.kc:hover .kc-ic {
-  transform: scale(1.1) rotate(-4deg);
-}
 .kc b {
   position: relative;
   font: 700 1.3rem var(--f-d);
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
-}
-.kc-chip {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  font: 600 0.72rem var(--f-b);
-  padding: 3px 10px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #3b2f5e;
-  z-index: 2;
-}
-.kc-go {
-  position: relative;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--b);
-  display: grid;
-  place-items: center;
 }
 .kc.t1 {
   --t: #7fe08c;
@@ -342,21 +188,7 @@
   --b: #6b73f0;
   --e: #464fc4;
 }
-.kc.t4 {
-  --t: #7fd0ff;
-  --b: #3d9ae8;
-  --e: #2a6fb8;
-}
-.kc.t5 {
-  --t: #ffd85a;
-  --b: #ffaa2b;
-  --e: #c98012;
-}
 @media (max-width: 900px) {
-  .kt-tiles.sb {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: auto;
-  }
   .kt {
     min-height: 230px;
   }
@@ -370,26 +202,8 @@
   .kt.big .kbd .pip {
     height: 190px;
   }
-  .kt.big .krib b {
-    font-size: 1.6rem;
-  }
-  .kt-tiles.sc {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 @media (max-width: 640px) {
-  .kt-tiles.sb {
-    display: grid;
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 84%;
-    grid-auto-rows: auto;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 14px;
-    padding: 2px 2px 14px;
-    -webkit-overflow-scrolling: touch;
-  }
   .kt,
   .kt.big {
     grid-column: auto;
@@ -413,30 +227,9 @@
   .kt.big .kbd .pip {
     height: 190px;
   }
-  .krib b,
-  .kt.big .krib b {
-    font-size: 1.35rem;
-  }
-  .kt.big .krib b {
-    font-size: 1.6rem;
-  }
-  .kt-tiles.sc {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
   .kc:last-child {
     grid-column: 1/-1;
     min-height: 200px;
-  }
-  .kc-head {
-    min-height: 100px;
-  }
-  .kc-head .pip {
-    height: 104px;
-    margin-top: -20px;
-  }
-  .kc-bub b {
-    font-size: 1.15rem;
   }
 }
 
@@ -466,9 +259,6 @@
   50% {
     transform: translateY(-3px);
   }
-}
-.islprompt .glass {
-  padding: 12px 16px;
 }
 
 /* sun (light) / moon (dark) in the dashboard sky card */

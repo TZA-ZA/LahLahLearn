@@ -16,9 +16,24 @@ export interface Class {
   units: Unit[];
 }
 export const CLASSES: Class[] = [
-  { id: 'seed', name: ['Seed class', 'Kelas Benih', '种子班'], line: ['First words, counting and my day.', 'Perkataan pertama, mengira dan hari saya.', '第一批单词、数数和我的一天。'], units: SEED },
-  { id: 'sprout', name: ['Sprout class', 'Kelas Tunas', '嫩芽班'], line: ['Sentences, sums, money and time.', 'Ayat, kira-kira, wang dan masa.', '句子、算术、钱和时间。'], units: SPROUT },
-  { id: 'bloom', name: ['Bloom class', 'Kelas Mekar', '花开班'], line: ['Reading, real life and our world.', 'Membaca, kehidupan harian dan dunia kita.', '阅读、生活和我们的世界。'], units: BLOOM },
+  {
+    id: 'seed',
+    name: ['Seed class', 'Kelas Benih', '种子班'],
+    line: ['First words, counting and my day.', 'Perkataan pertama, mengira dan hari saya.', '第一批单词、数数和我的一天。'],
+    units: SEED,
+  },
+  {
+    id: 'sprout',
+    name: ['Sprout class', 'Kelas Tunas', '嫩芽班'],
+    line: ['Sentences, sums, money and time.', 'Ayat, kira-kira, wang dan masa.', '句子、算术、钱和时间。'],
+    units: SPROUT,
+  },
+  {
+    id: 'bloom',
+    name: ['Bloom class', 'Kelas Mekar', '花开班'],
+    line: ['Reading, real life and our world.', 'Membaca, kehidupan harian dan dunia kita.', '阅读、生活和我们的世界。'],
+    units: BLOOM,
+  },
 ];
 export const AREAS: Record<Area, T3> = {
   social: ['Feelings and friends', 'Sosioemosi', '社交与情绪'],

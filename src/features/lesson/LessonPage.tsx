@@ -5,7 +5,20 @@ import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Full, Icon } from '../kit/ui';
 import { lineOf } from '../kit/voice';
-import { CLASSES, course, find, finishLesson, finishTest, isDone, letterDone, markOf, nextIn, type Prize, TEST_PASS, TEST_Q } from './classes';
+import {
+  CLASSES,
+  course,
+  find,
+  finishLesson,
+  finishTest,
+  isDone,
+  letterDone,
+  markOf,
+  nextIn,
+  type Prize,
+  TEST_PASS,
+  TEST_Q,
+} from './classes';
 import './lesson.css';
 import { some } from './make';
 import { AtHome, Card, cook, End, picOf, Rest, short, type Stage, START, Top } from './parts';
@@ -58,7 +71,10 @@ function Lesson({ u, lv }: { u: Unit; lv: number }) {
   const [at, setAt] = useState(() => {
     const k = store.get<Partial<Kept>>(KEEP, {});
     if (k.id !== u.id || k.day !== todayStr() || k.kid !== child()?.kid) return 0;
-    return Math.max(0, steps.findIndex(s => s.in === k.stage));
+    return Math.max(
+      0,
+      steps.findIndex(s => s.in === k.stage),
+    );
   });
   const [end, setEnd] = useState<{ chest: Prize | null; right: number; all: number } | null>(null);
   const score = useRef({ right: 0, all: 0 });
@@ -121,7 +137,13 @@ function Lesson({ u, lv }: { u: Unit; lv: number }) {
     <Full className={'le c-' + CLASSES[lv]!.id} label={lineOf(u.name)}>
       <Top steps={steps} at={at} back="learn" />
       {step.card ? (
-        <Card key={at} card={step.card} first={starts ? START.look : undefined} onNext={next} onBack={at && steps[at - 1]!.card ? () => setAt(at - 1) : undefined} />
+        <Card
+          key={at}
+          card={step.card}
+          first={starts ? START.look : undefined}
+          onNext={next}
+          onBack={at && steps[at - 1]!.card ? () => setAt(at - 1) : undefined}
+        />
       ) : step.task ? (
         <TaskView key={at} task={step.task} help={step.help!} intro={starts ? START[stage] : undefined} onDone={answered} />
       ) : (
@@ -172,7 +194,8 @@ function Test({ lv }: { lv: number }) {
           }
         >
           <p>
-            {t('{n} of {m} right.', { n: end.right, m: TEST_Q })} {!end.passed && t('{n} right opens the next class. You can try as often as you like.', { n: TEST_PASS })}
+            {t('{n} of {m} right.', { n: end.right, m: TEST_Q })}{' '}
+            {!end.passed && t('{n} right opens the next class. You can try as often as you like.', { n: TEST_PASS })}
           </p>
         </End>
       </Full>

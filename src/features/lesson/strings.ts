@@ -95,7 +95,10 @@ addWords({
     'Satu soalan daripada pelajaran lepas, dipilih daripada yang paling sukar.',
     '一道以前学过的题，从最难的课里选。',
   ],
-  'Two to four pictures or short films, read aloud.': ['Dua hingga empat gambar atau filem pendek, dibaca kuat.', '两到四张图片或短片，会读出来。'],
+  'Two to four pictures or short films, read aloud.': [
+    'Dua hingga empat gambar atau filem pendek, dibaca kuat.',
+    '两到四张图片或短片，会读出来。',
+  ],
   'Hands-on tasks with help. After one wrong try, the right answer lights up.': [
     'Aktiviti dengan bantuan. Selepas satu cubaan salah, jawapan betul akan menyala.',
     '有帮助的动手活动。错一次后，正确答案会亮起来。',

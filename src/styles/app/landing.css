@@ -61,58 +61,6 @@
   z-index: 0;
   transition: opacity 1920ms var(--ease);
 }
-.lp-3d {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  display: block;
-  opacity: 0;
-  transition: opacity 2240ms var(--ease);
-}
-.lp-3d.on {
-  opacity: 1;
-}
-.lp-hero.has3d .lp-scene,
-.lp-hero.has3d .lp-front {
-  opacity: 0;
-  transition: opacity 1920ms var(--ease);
-}
-.lp-hero.has3d::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 120px;
-  background: linear-gradient(transparent, var(--bg));
-  z-index: 1;
-  pointer-events: none;
-}
-.lp-hero.has3d .lp-copy::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: -40px;
-  width: min(900px, calc(92vw / var(--z, 1)));
-  height: calc(100% + 90px);
-  translate: -50% 0;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  pointer-events: none;
-}
-:root[data-theme='dark'] .lp-hero.has3d .lp-copy::before {
-  background: radial-gradient(closest-side, rgba(20, 28, 70, 0.42), rgba(20, 28, 70, 0));
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .lp-hero.has3d .lp-copy::before {
-    background: radial-gradient(closest-side, rgba(20, 28, 70, 0.42), rgba(20, 28, 70, 0));
-  }
-}
-.lp-hero.has3d .lp-pip {
-  filter: drop-shadow(0 18px 18px rgba(20, 60, 30, 0.28));
-}
 .lp-scene .ly {
   transition: none;
   will-change: transform;
@@ -254,21 +202,6 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .lp-h1 em {
     color: #9fe0b4;
-  }
-}
-.lp-sub {
-  color: #2a4a36;
-  opacity: 0.88;
-  font: 600 clamp(0.92rem, calc(1.5vw / var(--z, 1)), 1.08rem)/1.5 var(--f-b);
-  max-width: 46ch;
-  margin-top: -2px;
-}
-:root[data-theme='dark'] .lp-sub {
-  color: #dce8f0;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .lp-sub {
-    color: #dce8f0;
   }
 }
 .lp-cta {
@@ -456,137 +389,9 @@
   align-items: center;
   padding: clamp(16px, calc(2.4vw / var(--z, 1)), 26px) !important;
 }
-.stk-art {
-  width: 96px;
-  height: 104px;
-}
-.stk-art svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.stk-main h3 {
-  margin: 0;
-  font: 700 clamp(1.25rem, calc(2.2vw / var(--z, 1)), 1.6rem) var(--f-d);
-}
-.stk-main > p {
-  margin: 4px 0 12px;
-}
-.stk-wk {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: clamp(6px, calc(1.2vw / var(--z, 1)), 12px);
-  flex-wrap: wrap;
-}
-.stk-wk li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--muted, #6b7a72);
-}
-.stk-wk i {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 2px dashed rgba(120, 110, 100, 0.45);
-  color: #fff;
-}
-.stk-wk li.on i {
-  background: #ff8a4c;
-  border: 2px solid #c95b2a;
-}
-.stk-wk li.now span {
-  color: var(--ink);
-}
-.stk-wk li.now i {
-  outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent);
-  outline-offset: 2px;
-}
-.stk-note {
-  margin: 12px 0 0;
-  font-size: 0.82rem;
-  color: var(--muted, #6b7a72);
-}
-.stk-side {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: stretch;
-  min-width: 150px;
-}
-.stk-best {
-  text-align: center;
-  padding: 10px 14px;
-  border-radius: 16px;
-  background: color-mix(in srgb, #ffb347 18%, transparent);
-  border: 2px solid color-mix(in srgb, #ff8a4c 40%, transparent);
-}
-.stk-best b {
-  display: block;
-  font: 700 1.8rem/1 var(--f-d);
-}
-.stk-best span {
-  font-size: 0.78rem;
-  font-weight: 700;
-  opacity: 0.8;
-}
-.stk-chest {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-.stk-chest small {
-  font-weight: 600;
-  opacity: 0.75;
-}
-.stk-chest.done {
-  opacity: 0.75;
-}
-.stk-chest .meter {
-  height: 8px;
-  border-radius: 9px;
-  background: color-mix(in srgb, currentColor 12%, transparent);
-  overflow: hidden;
-  display: block;
-}
-.stk-chest .meter i {
-  display: block;
-  height: 100%;
-  background: #f2c14e;
-  border-radius: 9px;
-  width: 0;
-}
 @media (max-width: 700px) {
-  .stk-wk {
-    gap: 5px;
-    flex-wrap: nowrap;
-  }
-  .stk-wk i {
-    width: 28px;
-    height: 28px;
-  }
   .stk {
     grid-template-columns: auto 1fr;
-  }
-  .stk-side {
-    grid-column: 1/-1;
-    flex-direction: row;
-  }
-  .stk-side > * {
-    flex: 1;
-  }
-  .stk-art {
-    width: 72px;
-    height: 80px;
   }
 }
 
@@ -692,10 +497,6 @@
     right: 14px;
     bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   }
-}
-
-.lp-hero.has3d .lp-spark {
-  display: none;
 }
 /* My World: keep the help hint and the place card apart */
 .islhint {

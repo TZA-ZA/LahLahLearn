@@ -41,19 +41,6 @@
 #page[data-r='profile'] .wrap {
   gap: 28px !important;
 }
-#page[data-r='care'] .promo,
-#page[data-r='pricing'] .promo {
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--sun) 28%, var(--surf));
-  color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--sun) 60%, transparent) !important;
-  padding: 14px 18px;
-}
-#page[data-r='care'] .promo .ti2,
-#page[data-r='pricing'] .promo .ti2 {
-  background: var(--sun);
-  color: var(--on-sun);
-}
 #page[data-r='care'] .kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));

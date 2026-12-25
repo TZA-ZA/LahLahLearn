@@ -24,7 +24,7 @@ interface Part<K extends Task['k']> {
   miss: (why?: Txt) => void;
   win: (...said: (Txt | undefined)[]) => void;
 }
-const L = (): 0 | 1 | 2 => ({ en: 0, ms: 1, zh: 2 }) [language()] as 0 | 1 | 2;
+const L = (): 0 | 1 | 2 => ({ en: 0, ms: 1, zh: 2 })[language()] as 0 | 1 | 2;
 /** the way a text is read out: sums and prices in words; English stays English */
 const aloud = (x: Txt): Line => {
   const s = lineOf(x);
@@ -40,7 +40,12 @@ function Choice(props: { o: Opt; onClick: () => void; state?: 'yes' | 'no' | 'gl
     text = o.text === undefined ? '' : lineOf(o.text);
   return (
     <button
-      className={'le-opt' + (seen(o) ? ' pic' : text.length < 4 ? ' big' : '') + (state ? ' ' + state : '') + (props.className ? ' ' + props.className : '')}
+      className={
+        'le-opt' +
+        (seen(o) ? ' pic' : text.length < 4 ? ' big' : '') +
+        (state ? ' ' + state : '') +
+        (props.className ? ' ' + props.className : '')
+      }
       onClick={props.onClick}
       disabled={state === 'no'}
       aria-label={nameOf(o) || undefined}
@@ -198,8 +203,16 @@ function Give({ task, glow, over, miss, win }: Part<'give'>) {
               : miss(
                   fill(
                     n < task.n
-                      ? ['That is {a}. Pip asked for {b}. Give some more.', 'Itu {a}. Pip minta {b}. Beri lagi.', '现在是{a}个，Pip要{b}个，再给一些。']
-                      : ['That is {a}. Pip asked for {b}. Take some back.', 'Itu {a}. Pip minta {b}. Ambil semula sedikit.', '现在是{a}个，Pip要{b}个，拿回一些。'],
+                      ? [
+                          'That is {a}. Pip asked for {b}. Give some more.',
+                          'Itu {a}. Pip minta {b}. Beri lagi.',
+                          '现在是{a}个，Pip要{b}个，再给一些。',
+                        ]
+                      : [
+                          'That is {a}. Pip asked for {b}. Take some back.',
+                          'Itu {a}. Pip minta {b}. Ambil semula sedikit.',
+                          '现在是{a}个，Pip要{b}个，拿回一些。',
+                        ],
                     { a: String(n), b: String(task.n) },
                   ),
                 )
@@ -354,7 +367,10 @@ function Match({ task, glow, over, miss, win }: Part<'match'>) {
           {!now[0].text && <span className="fx-sr">{nameOf(now[0])}</span>}
         </span>
       </div>
-      <div className={'le-opts' + (now[1].text && !seen(now[1]) ? (lineOf(now[1].text).length < 8 ? ' short' : '') : ' pics n3')} role="group">
+      <div
+        className={'le-opts' + (now[1].text && !seen(now[1]) ? (lineOf(now[1].text).length < 8 ? ' short' : '') : ' pics n3')}
+        role="group"
+      >
         {order.map(i => {
           const o = task.pairs[i]![1],
             done = i < at || over;
@@ -499,7 +515,12 @@ function Pay({ task, glow, over, miss, win }: Part<'pay'>) {
       <div className="le-till" aria-label={t('On the counter: {m}', { m: say(sum) })}>
         <div>
           {down.map((v, i) => (
-            <button key={i} disabled={over} aria-label={t('Take back {m}', { m: moneyName(v) })} onClick={() => setDown(down.filter((_, k) => k !== i))}>
+            <button
+              key={i}
+              disabled={over}
+              aria-label={t('Take back {m}', { m: moneyName(v) })}
+              onClick={() => setDown(down.filter((_, k) => k !== i))}
+            >
               <Cash sen={v} />
             </button>
           ))}
@@ -532,7 +553,14 @@ function Pay({ task, glow, over, miss, win }: Part<'pay'>) {
                 : miss(
                     need > 0
                       ? fill(['You need {m} more.', 'Kamu perlu {m} lagi.', '还差{m}。'], { m: say(need) })
-                      : fill(['That is {m} too much. Tap the money to take it back.', 'Itu lebih {m}. Tekan wang untuk ambil semula.', '多了{m}，点一下钱就能拿回来。'], { m: say(-need) }),
+                      : fill(
+                          [
+                            'That is {m} too much. Tap the money to take it back.',
+                            'Itu lebih {m}. Tekan wang untuk ambil semula.',
+                            '多了{m}，点一下钱就能拿回来。',
+                          ],
+                          { m: say(-need) },
+                        ),
                   )
             }
           >
@@ -569,10 +597,25 @@ function SetClock({ task, glow, over, miss, win }: Part<'clock'>) {
                 ? win()
                 : miss(
                     h !== task.h
-                      ? fill(['Tap the number {n}. The short hand shows the hour.', 'Tekan nombor {n}. Jarum pendek menunjukkan jam.', '点数字{n}，短针指小时。'], { n: String(task.h) })
+                      ? fill(
+                          [
+                            'Tap the number {n}. The short hand shows the hour.',
+                            'Tekan nombor {n}. Jarum pendek menunjukkan jam.',
+                            '点数字{n}，短针指小时。',
+                          ],
+                          { n: String(task.h) },
+                        )
                       : want
-                        ? ['At half past, the long hand points down. Tap “half past”.', 'Pada setengah jam, jarum panjang ke bawah. Tekan “setengah”.', '半点时长针朝下，点“半”。']
-                        : ['At o’clock, the long hand points up. Tap “o’clock”.', 'Pada jam tepat, jarum panjang ke atas. Tekan “tepat”.', '整点时长针朝上，点“整”。'],
+                        ? [
+                            'At half past, the long hand points down. Tap “half past”.',
+                            'Pada setengah jam, jarum panjang ke bawah. Tekan “setengah”.',
+                            '半点时长针朝下，点“半”。',
+                          ]
+                        : [
+                            'At o’clock, the long hand points up. Tap “o’clock”.',
+                            'Pada jam tepat, jarum panjang ke atas. Tekan “tepat”.',
+                            '整点时长针朝上，点“整”。',
+                          ],
                   )
             }
           >
@@ -692,7 +735,10 @@ function Trace({ task, over, win }: Part<'trace'>) {
       {ball && i > 0 && <polyline points={pts(line.slice(0, i + 1))} className="ink" />}
       {ball && <polyline points={pts(line)} className="dots" />}
       {ball && ahead && (
-        <g transform={`translate(${ball[0]} ${ball[1]}) rotate(${(Math.atan2(ahead[1] - ball[1], ahead[0] - ball[0]) * 180) / Math.PI})`} className="ball">
+        <g
+          transform={`translate(${ball[0]} ${ball[1]}) rotate(${(Math.atan2(ahead[1] - ball[1], ahead[0] - ball[0]) * 180) / Math.PI})`}
+          className="ball"
+        >
           <circle r="9" />
           <path d="M-3.4-4.6 3.8 0-3.4 4.6" />
         </g>
@@ -723,7 +769,9 @@ export function TaskView(props: { task: Task; help: Help; intro?: Line; onDone: 
     next = useRef<HTMLButtonElement>(null);
   const shown = task.show?.text !== undefined && task.show.pic !== 'row' ? task.show.text : undefined;
   /* what the child should read alone is not read out before the first try */
-  const alone = typeof shown === 'string' && (shown.length < 3 || (task.hint !== undefined && lineOf(task.hint) === shown) || lineOf(task.q).includes(shown));
+  const alone =
+    typeof shown === 'string' &&
+    (shown.length < 3 || (task.hint !== undefined && lineOf(task.hint) === shown) || lineOf(task.q).includes(shown));
   const lines: Line[] = [aloud(task.q), ...(shown !== undefined && !alone ? [aloud(shown)] : [])];
 
   const start = useRef(() => undefined as (() => void) | undefined);
@@ -779,7 +827,11 @@ export function TaskView(props: { task: Task; help: Help; intro?: Line; onDone: 
   return (
     <div className={'le-task k-' + task.k + (side ? ' side' : '')} ref={box}>
       <header className="le-q">
-        <button className="le-hear" onClick={() => (quiet.current = read([...lines, ...(alone && misses ? [aloud(shown!)] : [])], undefined, true))} aria-label={t('Hear it again')}>
+        <button
+          className="le-hear"
+          onClick={() => (quiet.current = read([...lines, ...(alone && misses ? [aloud(shown!)] : [])], undefined, true))}
+          aria-label={t('Hear it again')}
+        >
           <Icon name="vol" size={24} />
         </button>
         <h1>{lineOf(task.q)}</h1>

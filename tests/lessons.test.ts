@@ -44,7 +44,8 @@ const look = (o: Look | undefined, where: string) => {
   text(o.text, where);
 };
 const face = (o: Opt): string => JSON.stringify([o.pic, o.n, o.scene, o.film, o.face, o.col, o.shape, o.text, o.size]);
-const apart = (list: Opt[], where: string) => expect(new Set(list.map(face)).size, where + ' has two answers that look the same').toBe(list.length);
+const apart = (list: Opt[], where: string) =>
+  expect(new Set(list.map(face)).size, where + ' has two answers that look the same').toBe(list.length);
 
 function check(x: Task, where: string) {
   text(x.q, where);
@@ -123,7 +124,11 @@ describe('lessons', () => {
   for (const u of all)
     it(`${u.id} asks good questions`, () => {
       [u.name, u.goal, u.real].forEach(x => text(x, u.id));
-      expect(rooms.has(u.pic + '.webp') || (u.pic.startsWith('s:') && scenes.has(u.pic.slice(2) + '.webp')) || (u.pic.startsWith('f:') && films.has(u.pic.slice(2)))).toBe(true);
+      expect(
+        rooms.has(u.pic + '.webp') ||
+          (u.pic.startsWith('s:') && scenes.has(u.pic.slice(2) + '.webp')) ||
+          (u.pic.startsWith('f:') && films.has(u.pic.slice(2))),
+      ).toBe(true);
       expect(u.look.length).toBeGreaterThan(0);
       u.look.forEach(c => {
         look(c.show, u.id);

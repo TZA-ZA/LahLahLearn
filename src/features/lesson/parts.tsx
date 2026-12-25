@@ -52,7 +52,11 @@ export const short = (): boolean => (qCount() as number) <= 3;
 
 /** The picture for a lesson: from the rooms, a scene ("s:road") or a film ("f:drop-1"). */
 export const picOf = (u: Unit): string =>
-  u.pic.startsWith('s:') ? `assets/scenes/${u.pic.slice(2)}.webp` : u.pic.startsWith('f:') ? `films/books/${u.pic.slice(2)}.webp` : `assets/rooms/${u.pic}.webp`;
+  u.pic.startsWith('s:')
+    ? `assets/scenes/${u.pic.slice(2)}.webp`
+    : u.pic.startsWith('f:')
+      ? `films/books/${u.pic.slice(2)}.webp`
+      : `assets/rooms/${u.pic}.webp`;
 
 export function Top({ steps, at, back, onBack }: { steps: { in: Stage }[]; at: number; back: string; onBack?: () => void }) {
   const now = steps[at]!.in,
@@ -95,7 +99,17 @@ export const Rest = () => (
   </button>
 );
 
-export function Card({ card, first, onNext, onBack }: { card: { show: Look; text: T3 }; first?: Line; onNext: () => void; onBack?: () => void }) {
+export function Card({
+  card,
+  first,
+  onNext,
+  onBack,
+}: {
+  card: { show: Look; text: T3 };
+  first?: Line;
+  onNext: () => void;
+  onBack?: () => void;
+}) {
   const quiet = useRef<() => void>(stopSay);
   const next = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -145,7 +159,19 @@ export function AtHome({ text, onDone }: { text: T3; onDone: () => void }) {
   );
 }
 
-export function End({ pic, title, children, prize, buttons }: { pic: string; title: string; children?: ReactNode; prize?: Prize | null; buttons: ReactNode }) {
+export function End({
+  pic,
+  title,
+  children,
+  prize,
+  buttons,
+}: {
+  pic: string;
+  title: string;
+  children?: ReactNode;
+  prize?: Prize | null;
+  buttons: ReactNode;
+}) {
   useEffect(() => {
     chime(5, true);
     sayIfOn(title);
@@ -182,4 +208,3 @@ export function End({ pic, title, children, prize, buttons }: { pic: string; tit
     </div>
   );
 }
-

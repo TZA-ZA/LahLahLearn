@@ -36,10 +36,7 @@ export function Shape({ is, col = '#3f86d8' }: { is: NonNullable<Look['shape']>;
   );
 }
 
-const at = (turn: number, r: number): [number, number] => [
-  100 + r * Math.sin(turn * Math.PI * 2),
-  100 - r * Math.cos(turn * Math.PI * 2),
-];
+const at = (turn: number, r: number): [number, number] => [100 + r * Math.sin(turn * Math.PI * 2), 100 - r * Math.cos(turn * Math.PI * 2)];
 /** A big plain clock. The hour hand is short and dark, the minute hand is long and red. */
 export function Clock({ h, half, onHour }: { h: number; half?: boolean; onHour?: (h: number) => void }) {
   const hour = at(((h % 12) + (half ? 0.5 : 0)) / 12, 44),

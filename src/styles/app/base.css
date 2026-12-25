@@ -79,48 +79,6 @@ img {
     justify-self: start;
   }
 }
-.brk-rule {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--brand) 8%, var(--surf));
-  border: 1px solid var(--line);
-}
-.brk-rule > span:first-child {
-  font-size: 1.4rem;
-}
-.signbig.sabox {
-  width: 150px;
-  height: 150px;
-  background: none;
-  border-radius: 28px;
-  overflow: hidden;
-}
-.signcard .signbig.sabox {
-  width: 150px;
-  height: 150px;
-}
-.signbig.sabig {
-  width: 240px;
-  height: 240px;
-  background: none;
-  overflow: hidden;
-  border-radius: 36px;
-}
-.signbig.sabig svg,
-.signbig.sabox svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-@media (max-width: 480px) {
-  .signbig.sabig {
-    width: 200px;
-    height: 200px;
-  }
-}
 .gd {
   position: relative;
   width: 100%;
@@ -309,122 +267,10 @@ img {
     animation: none;
   }
 }
-.swp .sf-hero {
-  background: radial-gradient(120% 140% at 0% 0%, #2b3a67 0%, #141c38 55%, #0d1226 100%) !important;
-  border: 1px solid rgba(212, 175, 95, 0.45);
-  box-shadow:
-    0 24px 50px -24px rgba(13, 18, 38, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-.swp .sf-hero h3 {
-  font-size: 1.6rem;
-  letter-spacing: 0.01em;
-  background: linear-gradient(90deg, #fff, #f3dca6);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.swp .sf-hero .sf-chips span {
-  border: 1px solid rgba(212, 175, 95, 0.4);
-}
-.sf-stat {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-.sf-stat > div {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 12px 14px;
-  border-radius: 18px;
-  background: var(--surf);
-  border: 1px solid var(--line);
-}
-.sf-stat i {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--surf2);
-  color: var(--muted);
-  font-style: normal;
-  font-weight: 800;
-}
-.sf-stat .ok i {
-  background: linear-gradient(135deg, #d4af5f, #f3dca6);
-  color: #3b2b06;
-}
-.sf-stat b {
-  display: block;
-  font-size: 0.85rem;
-}
-.sf-stat small {
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-@media (max-width: 820px) {
-  .sf-stat {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.sf-ch {
-  flex-wrap: wrap;
-}
-.sf-cty {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-.sf-cty select {
-  min-height: 40px;
-  padding: 6px 10px;
-  max-width: 230px;
-}
-.sf-ph {
-  display: flex;
-  gap: 6px;
-  align-items: stretch;
-}
-.swp .sf-ph select.sf-cc {
-  flex: 0 0 92px;
-  width: 92px !important;
-  min-width: 0;
-  min-height: 46px;
-  padding: 6px 4px;
-  font-size: 0.85rem;
-}
-.swp .sf-ph .sf-f {
-  flex: 1 1 auto;
-  min-width: 0;
-  width: auto;
-}
 .sf-err {
   min-height: 1em;
   font-size: 0.78rem;
   color: var(--muted);
-}
-.swp .in.bad {
-  border-color: #d9534f;
-  box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.15);
-}
-.sf-call {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--brand);
-  text-decoration: none;
-}
-.sf-call svg {
-  width: 14px;
-  height: 14px;
 }
 .swp-c {
   border: 1px solid transparent;
@@ -765,61 +611,6 @@ img {
   height: 100%;
   background: linear-gradient(90deg, #7bd389, #ffd23f);
 }
-.hsign {
-  position: relative;
-  display: inline-flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-.hsign .hand {
-  display: block;
-  filter: drop-shadow(0 4px 4px rgba(120, 70, 30, 0.15));
-}
-.hpair {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-}
-.hsign .hs-l {
-  position: absolute;
-  right: -6px;
-  top: -4px;
-  min-width: 30px;
-  height: 30px;
-  padding: 0 6px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  background: var(--brand);
-  color: #fff;
-  font: 700 1rem/1 var(--f-d);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-}
-.hand .hmv {
-  animation: hmv 2560ms linear infinite;
-}
-@keyframes hmv {
-  to {
-    stroke-dashoffset: -16;
-  }
-}
-.signbig.hbox {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 50% 40%, #fffaf2, #ffeacc);
-  border-radius: 28px;
-}
-.signbig.hbox .hand {
-  width: auto !important;
-  height: 90% !important;
-  max-width: 100%;
-}
-.signbig.sabig.hbox .hand {
-  height: 86% !important;
-}
-.signbig.hbox .hpair .hand {
-  height: 78% !important;
-}
 .tpb {
   white-space: pre-line;
 }
@@ -1071,16 +862,6 @@ img {
   font-size: 0.8rem;
   color: var(--muted);
 }
-.sx-link {
-  border: 0;
-  background: none;
-  color: var(--brand);
-  font: 700 0.95rem inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-  padding: 0;
-}
 .sx-note {
   margin: 0;
   color: var(--muted);
@@ -1268,15 +1049,6 @@ img {
   .top img {
     max-height: 38px;
     width: auto;
-  }
-  .hp-sky {
-    min-height: 0 !important;
-    height: min(300px, 62vh);
-    padding: 12px;
-    border-radius: 28px;
-  }
-  .hp-t {
-    aspect-ratio: 16/9;
   }
   #page {
     padding-bottom: 70px;

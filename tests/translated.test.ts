@@ -25,7 +25,8 @@ describe('new screens', () => {
     // names kept in tables and shown through t(x.name)
     const named = /\b(?:name|label|title|place|hint|text):\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g;
     for (const f of files(root)) {
-      if (/(strings|words|types)\.ts$|\/data\//.test(f)) continue;
+      // English sentences in the lessons are what the child is learning; lessons.test.ts checks the rest
+      if (/(strings|words|types)\.ts$|\/data\/|\/lesson\/units\//.test(f)) continue;
       const src = readFileSync(f, 'utf8');
       for (const re of [said, named])
         for (const m of src.matchAll(re)) {

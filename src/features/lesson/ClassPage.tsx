@@ -79,7 +79,17 @@ function Path({ lv }: { lv: number }) {
           if (s.k === 'chest')
             return (
               <li key={'c' + s.n} style={style} className={'cl-stone chest ' + s.st}>
-                <button disabled={s.st !== 'ready'} onClick={() => openChest(s.x)} aria-label={s.st === 'ready' ? t('Open the treasure chest') : s.st === 'open' ? t('Treasure found') : t('A treasure chest. It opens after {n} lessons.', { n: s.n })}>
+                <button
+                  disabled={s.st !== 'ready'}
+                  onClick={() => openChest(s.x)}
+                  aria-label={
+                    s.st === 'ready'
+                      ? t('Open the treasure chest')
+                      : s.st === 'open'
+                        ? t('Treasure found')
+                        : t('A treasure chest. It opens after {n} lessons.', { n: s.n })
+                  }
+                >
                   <img src="assets/rooms/treasure.webp" alt="" width={640} height={480} draggable={false} />
                   {s.st === 'open' && <Tick />}
                 </button>
@@ -102,7 +112,12 @@ function Path({ lv }: { lv: number }) {
             now = mine && s.u === here;
           const name = lineOf(s.u.name);
           return (
-            <li key={s.u.id} style={style} className={'cl-stone' + (done ? ' done' : now ? ' now' : open ? '' : ' shut')} aria-current={now ? 'step' : undefined}>
+            <li
+              key={s.u.id}
+              style={style}
+              className={'cl-stone' + (done ? ' done' : now ? ' now' : open ? '' : ' shut')}
+              aria-current={now ? 'step' : undefined}
+            >
               <button
                 disabled={!open}
                 onClick={() => {

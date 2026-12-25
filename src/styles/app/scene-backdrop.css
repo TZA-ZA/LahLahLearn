@@ -49,19 +49,6 @@ html[data-style='sunmoon'] body.scene #bgfx {
 html[data-style='sunmoon'] body.scene .dsky-orb:not(.sc-orb) {
   display: none;
 }
-html[data-style='sunmoon'] body.scene .dsky {
-  background: rgba(255, 255, 255, 0.3);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-html[data-style='sunmoon'][data-theme='dark'] body.scene .dsky {
-  background: rgba(24, 18, 70, 0.38);
-}
-@media (prefers-color-scheme: dark) {
-  html[data-style='sunmoon']:not([data-theme='light']) body.scene .dsky {
-    background: rgba(24, 18, 70, 0.38);
-  }
-}
 html[data-style='sunmoon'] body.scene .foot {
   border-top: 0;
   padding-top: 14px;
@@ -78,10 +65,6 @@ html[data-style='sunmoon'] body.scene .foot > .wrap:not(.ft) {
 }
 html[data-style='sunmoon'] body.scene .foot {
   padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
-}
-html[data-style='sunmoon'] body.scene .dsky-sky,
-html[data-style='sunmoon'] body.scene .dsky-hill {
-  display: none;
 }
 .sc-orb {
   top: 16px;

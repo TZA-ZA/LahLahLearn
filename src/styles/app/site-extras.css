@@ -111,13 +111,6 @@ body::-webkit-scrollbar {
     right: 6px;
   }
 }
-.pl-btn {
-  transition:
-    translate 0s,
-    transform 320ms var(--ease),
-    background 400ms,
-    box-shadow 400ms;
-}
 
 /* ===== intro: scroll velocity band ===== */
 .lp-sv {

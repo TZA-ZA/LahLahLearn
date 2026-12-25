@@ -75,64 +75,6 @@ body.carepro .cc-hero [class*='chip'] {
   color: #e8efe9;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
-body.carepro .cc-tabs {
-  display: none;
-}
-.cc-body {
-  display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
-  gap: clamp(18px, calc(2.4vw / var(--z, 1)), 30px);
-  align-items: start;
-  margin-top: 4px;
-}
-.cc-main {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-.cc-nav {
-  position: sticky;
-  top: 92px;
-}
-.cc-navin {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 22px 0 18px;
-  border-radius: 26px;
-  background: linear-gradient(165deg, #0f1714, #17231e 70%, #1c2c25);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 26px 50px -32px rgba(8, 20, 14, 0.9);
-}
-.cc-navk {
-  padding-inline: 26px;
-  font:
-    600 0.68rem/1 'Lexend',
-    system-ui;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #7f8b84;
-}
-.cc-navh {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding-inline: 26px;
-  font:
-    500 0.72rem 'Lexend',
-    system-ui;
-  color: #7f8b84;
-}
-.cc-navh svg {
-  transform: rotate(90deg);
-}
-.cc-wheel {
-  height: 300px;
-}
-.cc-body .dh-m {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-}
 .ow {
   position: relative;
   overflow: hidden;
@@ -147,75 +89,6 @@ body.carepro .cc-tabs {
 }
 .ow.drag {
   cursor: grabbing;
-}
-.ow-i {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: calc(var(--ow-fs) * 1.3);
-  margin-top: calc(var(--ow-fs) * -0.65);
-  display: flex;
-  align-items: center;
-  padding: 0 12px 0 var(--ow-in);
-  background: none;
-  border: 0;
-  border-radius: 0;
-  text-align: left;
-  font:
-    600 var(--ow-fs)/1 'Lexend',
-    system-ui,
-    sans-serif;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-  cursor: pointer;
-  transform-origin: left center;
-  will-change: transform, filter, opacity;
-  -webkit-tap-highlight-color: transparent;
-}
-.ow[data-side='right'] .ow-i {
-  justify-content: flex-end;
-  padding: 0 var(--ow-in) 0 12px;
-  transform-origin: right center;
-}
-.ow-i:focus {
-  outline: none;
-}
-.ow-band {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  top: 50%;
-  height: calc(var(--ow-fs) * 1.5);
-  translate: 0 -50%;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  pointer-events: none;
-}
-.ow-band::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 22%;
-  bottom: 22%;
-  width: 3px;
-  border-radius: 3px;
-  background: #e9c46a;
-}
-.ow:focus-visible .ow-band {
-  box-shadow: 0 0 0 2px rgba(233, 196, 106, 0.7);
-}
-@media (max-width: 900px) {
-  .cc-body {
-    grid-template-columns: 1fr;
-  }
-  .cc-nav {
-    display: none;
-  }
-  body.carepro .cc-tabs {
-    display: flex;
-  }
 }
 
 .lp-w {
@@ -318,23 +191,6 @@ body.carepro .cc-tabs {
   color: var(--muted);
   font-weight: 600;
   font-size: 0.92rem;
-}
-.lp-car {
-  position: relative;
-  overflow: hidden;
-  padding-block: 8px 20px;
-  cursor: grab;
-  touch-action: pan-y;
-  user-select: none;
-}
-.lp-car.drag {
-  cursor: grabbing;
-}
-.lp-trk {
-  display: flex;
-  gap: clamp(14px, calc(2vw / var(--z, 1)), 24px);
-  padding-inline: max(18px, calc((calc(100vw / var(--z, 1)) - 1180px) / 2 + 18px));
-  will-change: transform;
 }
 .lp-card {
   flex: none;
@@ -747,39 +603,6 @@ body.carepro .cc-tabs {
   border-radius: 50%;
   background: var(--brand);
 }
-.lp-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  background: var(--bg);
-  display: grid;
-  place-items: center;
-  transition:
-    transform 1440ms var(--ease),
-    opacity 640ms 960ms;
-}
-.lp-splash.out {
-  transform: translateY(-100%);
-  opacity: 0;
-}
-.lp-splash div {
-  font: 600 clamp(2.4rem, calc(8vw / var(--z, 1)), 5rem) var(--f-d);
-  letter-spacing: -0.03em;
-  display: flex;
-  gap: 0.02em;
-  overflow: hidden;
-}
-.lp-splash span {
-  display: inline-block;
-  transform: translateY(110%);
-  animation: lpUp 1280ms var(--ease) forwards;
-  animation-delay: calc(var(--i) * 55ms);
-}
-@keyframes lpUp {
-  to {
-    transform: none;
-  }
-}
 @media (max-width: 860px) {
   .lp-scroll {
     display: none;
@@ -836,8 +659,5 @@ body.noanim .lp-pip {
   .lp-pip,
   .lp-scroll i::after {
     animation: none !important;
-  }
-  .lp-splash {
-    display: none;
   }
 }

@@ -39,4 +39,6 @@ export const quiz = (rows: Row[]): Make => {
 };
 export const pick = (q: Txt, opts: Opt[], more: Partial<Extract<Task, { k: 'pick' }>> = {}): Task => ({ k: 'pick', q, opts, ...more });
 export const fill = (x: T3, v: Record<string, Txt>): T3 =>
-  [0, 1, 2].map(i => Object.entries(v).reduce((s, [k, y]) => s.replaceAll(`{${k}}`, typeof y === 'string' ? y : y[i]!), x[i]!)) as unknown as T3;
+  [0, 1, 2].map(i =>
+    Object.entries(v).reduce((s, [k, y]) => s.replaceAll(`{${k}}`, typeof y === 'string' ? y : y[i]!), x[i]!),
+  ) as unknown as T3;

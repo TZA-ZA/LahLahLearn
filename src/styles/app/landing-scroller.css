@@ -6,12 +6,6 @@
   height: clamp(190px, 31vh, 360px);
   bottom: clamp(80px, 14vh, 150px);
 }
-.lp-story2 {
-  margin-top: clamp(18px, calc(2.4vw / var(--z, 1)), 30px);
-  max-width: 54ch;
-  font-size: clamp(1rem, calc(1.3vw / var(--z, 1)), 1.14rem);
-  line-height: 1.7;
-}
 .lp-stat {
   grid-template-columns: repeat(4, 1fr);
 }
@@ -374,102 +368,6 @@ body.noanim .ab-fp img {
   will-change: transform;
 }
 /* plans */
-.pl-rb {
-  z-index: 4;
-}
-.pl-rb::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
-  background-size: 220% 100%;
-  animation: plShine 5120ms ease-in-out infinite;
-}
-@keyframes plShine {
-  0% {
-    background-position: 160% 0;
-  }
-  60%,
-  100% {
-    background-position: -60% 0;
-  }
-}
-body.noanim .pl-rb::after {
-  animation: none;
-}
-.pl-rb {
-  overflow: hidden;
-}
 .plan.hot .bt {
   z-index: 1;
-}
-.pl-sk {
-  position: absolute;
-  fill: #ffe38a;
-  opacity: 0.8;
-  animation: lpTw 5440ms ease-in-out infinite;
-  animation-delay: var(--d);
-  pointer-events: none;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-body.noanim .pl-sk {
-  animation: none;
-}
-.pl-hero > * {
-  position: relative;
-  z-index: 1;
-}
-.pl-hero > .pl-sk {
-  position: absolute;
-  z-index: 0;
-}
-.pl-c .pl-f li {
-  transition:
-    opacity 800ms,
-    transform 960ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(400ms + var(--k, 0) * 70ms);
-}
-.pl-c.pre .pl-f li {
-  opacity: 0;
-  transform: translateX(-14px);
-}
-.pl-f li:nth-child(1) {
-  --k: 0;
-}
-.pl-f li:nth-child(2) {
-  --k: 1;
-}
-.pl-f li:nth-child(3) {
-  --k: 2;
-}
-.pl-f li:nth-child(4) {
-  --k: 3;
-}
-.pl-f li:nth-child(5) {
-  --k: 4;
-}
-.pl-f li:nth-child(6) {
-  --k: 5;
-}
-.pl-f li:nth-child(7) {
-  --k: 6;
-}
-.pl-c .pl-amt b {
-  font-variant-numeric: tabular-nums;
-}
-.pl-f li svg path {
-  stroke-dasharray: 20;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 960ms ease 720ms;
-}
-.pl-c.pre .pl-f li svg path {
-  stroke-dashoffset: 20;
-}
-body.noanim .pl-c .pl-f li {
-  transition: none;
-}
-body.noanim .pl-f li svg path {
-  transition: none;
 }

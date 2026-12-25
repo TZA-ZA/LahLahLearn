@@ -3,9 +3,6 @@ body.carepro #scenefx,
 body.carepro #bgfx {
   display: none !important;
 }
-body.carepro .cc-tabs {
-  display: none !important;
-}
 body.carepro #page[data-r='care'] .cc-hero {
   background: var(--surf) !important;
   color: var(--ink) !important;
@@ -39,56 +36,6 @@ body.carepro #page[data-r='care'] .cc-hero [class*='chip'] {
   color: var(--ink) !important;
   border: 0 !important;
 }
-body.carepro .cc-body > .cc-nav {
-  display: block !important;
-  position: sticky;
-  top: 92px;
-}
-.cc-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px;
-  border-radius: 20px;
-  background: var(--surf);
-  border: 1px solid var(--line);
-}
-.cc-list button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 11px 14px;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: var(--muted);
-  font: 600 0.95rem var(--f-b);
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background 320ms,
-    color 320ms;
-}
-.cc-list button svg {
-  flex: none;
-  opacity: 0.75;
-}
-.cc-list button:hover {
-  background: var(--surf2);
-  color: var(--ink);
-}
-.cc-list button.on {
-  background: color-mix(in srgb, var(--brand) 13%, var(--surf));
-  color: var(--brand);
-}
-.cc-list button.on svg {
-  opacity: 1;
-}
-.cc-list button:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
 body.carepro .dm::before,
 body.carepro .dm::after {
   display: none !important;
@@ -98,17 +45,8 @@ body.carepro .dm {
   box-shadow: none !important;
   border-radius: 20px !important;
 }
-body.carepro .dm-b {
-  display: none !important;
-}
 body.carepro .dc {
   box-shadow: none !important;
-}
-body.carepro .cc-main {
-  min-width: 0;
-}
-body.carepro .cc-body .dh-m {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
 }
 @media (max-width: 640px) {
   body.carepro .cc-who {
@@ -128,25 +66,6 @@ body.carepro .cc-body .dh-m {
   body.carepro .cc-hero .cc-av {
     width: 48px !important;
     height: 48px !important;
-  }
-}
-@media (max-width: 900px) {
-  body.carepro .cc-body {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  body.carepro .cc-body > .cc-nav {
-    position: static;
-    min-width: 0;
-  }
-  .cc-list {
-    flex-direction: row;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .cc-list button {
-    width: auto;
-    white-space: nowrap;
-    padding: 9px 14px;
   }
 }
 body.cloud #aicard {
@@ -172,64 +91,6 @@ body.cloud #aicard {
 .lgl.out {
   opacity: 0;
   pointer-events: none;
-}
-.lgl-in {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 24px;
-}
-.lgl-logo {
-  width: min(260px, calc(64vw / var(--z, 1)));
-  height: auto;
-  margin-bottom: 6px;
-}
-.lgl-pip {
-  animation: lglHop 1600ms cubic-bezier(0.3, 0.7, 0.4, 1) infinite alternate;
-}
-@keyframes lglHop {
-  from {
-    transform: translateY(0) rotate(-3deg);
-  }
-  to {
-    transform: translateY(-12px) rotate(3deg);
-  }
-}
-.lgl-m {
-  margin: 12px 0 2px;
-  font: 700 1.35rem var(--f-d);
-  color: var(--ink);
-}
-.lgl-s {
-  margin: 0;
-  color: var(--muted);
-}
-.lgl-bar {
-  width: 200px;
-  height: 8px;
-  margin-top: 18px;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-}
-.lgl-bar i {
-  display: block;
-  height: 100%;
-  width: 0;
-  border-radius: 8px;
-  background: var(--brand);
-  animation: lglBar 2560ms cubic-bezier(0.3, 0.6, 0.3, 1) forwards;
-}
-@keyframes lglBar {
-  to {
-    width: 100%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lgl-pip {
-    animation: none;
-  }
 }
 .pv-back {
   display: inline-flex;

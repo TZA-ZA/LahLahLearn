@@ -29,7 +29,9 @@ function Plan() {
   return (
     <div className="wrap pl">
       <Head title={t('What each lesson teaches')} back={signed ? 'learn' : 'welcome'}>
-        {t('{n} lessons in three classes. A lesson takes about ten minutes, and it stops and waits whenever your child needs a break.', { n: all.length })}
+        {t('{n} lessons in three classes. A lesson takes about ten minutes, and it stops and waits whenever your child needs a break.', {
+          n: all.length,
+        })}
       </Head>
       <section>
         <h2>{t('Every lesson has the same five parts')}</h2>
@@ -44,7 +46,12 @@ function Plan() {
         </ol>
       </section>
       <section className="pl-list">
-        <Tabs label={t('Class')} value={cls.id} onChange={id => setLv(CLASSES.findIndex(x => x.id === id))} options={CLASSES.map(x => ({ id: x.id, label: lineOf(x.name) }))} />
+        <Tabs
+          label={t('Class')}
+          value={cls.id}
+          onChange={id => setLv(CLASSES.findIndex(x => x.id === id))}
+          options={CLASSES.map(x => ({ id: x.id, label: lineOf(x.name) }))}
+        />
         <label className="fx-field pl-area">
           {t('Learning area')}
           <select value={area} onChange={e => setArea(e.target.value as Area | 'all')}>
