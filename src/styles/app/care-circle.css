@@ -96,7 +96,7 @@ body.carepro #bgfx {
   border-radius: 999px;
   background: var(--coral);
   color: #fff;
-  font: 700 0.79rem/19px var(--f-b);
+  font: 700 0.84rem/19px var(--f-b);
   font-style: normal;
   text-align: center;
   box-shadow: 0 0 0 2px var(--bg);
@@ -523,7 +523,7 @@ html[data-theme='dark'] .nf-c {
 }
 .nf-r time {
   color: var(--muted);
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

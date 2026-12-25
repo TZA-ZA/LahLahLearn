@@ -1,0 +1,300 @@
+@font-face {
+  font-family: Lexend;
+  src: url('/assets/fonts/lexend-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lexend;
+  src: url('/assets/fonts/lexend-latin-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --bg: #f6f4ee;
+  --box: #fffefb;
+  --ink: #17231c;
+  --dim: #57645d;
+  --line: #e0dbcf;
+  --brand: #1d6b4a;
+  --bar: #2f8a62;
+  --bad: #a0410f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111714;
+    --box: #18201b;
+    --ink: #eef3ef;
+    --dim: #a5b2ab;
+    --line: #2b362f;
+    --brand: #7cd3a5;
+    --bar: #5fc092;
+    --bad: #f0a878;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 1rem/1.5 Lexend,
+    system-ui,
+    sans-serif;
+}
+#team {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+}
+header nav {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+main {
+  display: grid;
+  gap: 24px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--box);
+}
+button {
+  padding: 8px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+button.pri {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--box);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button[aria-current],
+.t-seg [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+input {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+a {
+  color: var(--brand);
+}
+h1,
+h2 {
+  font-weight: 600;
+  margin: 0;
+}
+h1 {
+  font-size: 1.6rem;
+}
+h2 {
+  font-size: 1.15rem;
+}
+.t-dim {
+  color: var(--dim);
+  font-size: 0.9rem;
+  margin: 0;
+}
+.t-err {
+  color: var(--bad);
+  margin: 0;
+}
+.t-login {
+  width: min(400px, 100%);
+  margin: 8vh auto 0;
+  display: grid;
+  gap: 12px;
+}
+.t-login p {
+  margin: 0;
+}
+.t-box {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--box);
+}
+.t-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.t-row input {
+  width: min(280px, 100%);
+}
+.t-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.t-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.t-list li > div:first-child {
+  display: grid;
+  flex: 1 1 320px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.t-list span:not(.t-text) {
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+.t-text {
+  white-space: pre-line;
+}
+.t-do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.t-kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--line);
+}
+.t-kpi div {
+  padding: 16px 20px;
+  background: var(--box);
+}
+.t-kpi dt {
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+.t-kpi dd {
+  margin: 0;
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.t-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.t-now {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.t-chart {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 200px;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.t-chart button {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  padding: 0 1px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.t-chart i {
+  display: block;
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--bar);
+}
+.t-chart .on {
+  background: color-mix(in srgb, var(--bar) 14%, transparent);
+}
+.t-top {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+.t-days {
+  display: flex;
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+.t-wide {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+th {
+  color: var(--dim);
+  font-weight: 400;
+  text-align: left;
+}
+th,
+td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.n {
+  text-align: right;
+}
+.t-set {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.t-set label {
+  display: grid;
+}
+.t-set > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.t-set input {
+  flex: 1 1 260px;
+  width: auto;
+  min-width: 0;
+}

@@ -68,7 +68,7 @@ img {
 }
 .sf-err {
   min-height: 1em;
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   color: var(--muted);
 }
 .swp-c {
@@ -155,7 +155,7 @@ img {
   }
 }
 .dn2-tag {
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -365,7 +365,7 @@ img {
 .brk-ticks {
   display: flex;
   justify-content: space-between;
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   color: var(--muted);
 }
 .brk-use {
@@ -803,7 +803,7 @@ img {
   font-size: 0.92rem;
 }
 .nm-f small {
-  font-size: 0.79rem;
+  font-size: 0.84rem;
 }
 .nm-f.off {
   opacity: 0.45;

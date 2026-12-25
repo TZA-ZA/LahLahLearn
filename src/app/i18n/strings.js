@@ -239,9 +239,9 @@ export const LP = [
     '学习时间每天早上从零开始。达到上限时，$1会看到一个温馨的“明天见”画面。',
   ],
   [
-    /^Suggestion from the Care Circle: Only (\d+) learning day\(s\) this week\. A short check-in could help\.$/,
-    'Cadangan daripada Bulatan Penjagaan: Hanya $1 hari belajar minggu ini. Semakan ringkas mungkin membantu.',
-    '关爱圈建议：本周只有$1天学习。简短地关心一下可能会有帮助。',
+    /^Suggestion from the Care Circle: Not many learning days this week\. A short check-in could help\.$/,
+    'Cadangan daripada Bulatan Penjagaan: Tidak banyak hari belajar minggu ini. Temu janji ringkas mungkin membantu.',
+    '关爱圈建议：这周学习的天数不多。简短地关心一下可能会有帮助。',
   ],
   [
     /^The daily goal was met on (\d+) of the last 7 days\.$/,

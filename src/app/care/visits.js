@@ -41,7 +41,7 @@ export function visitsHTML(user) {
     new Date(t).toLocaleString(dateLang(), { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const sug =
     weekDays() < 3
-      ? 'Only ' + weekDays() + ' learning day(s) this week. A short check-in could help.'
+      ? 'Not many learning days this week. A short check-in could help.'
       : upsetWeek() >= 3
         ? 'There were ' + upsetWeek() + ' upset moments this week. A check-up may help.'
         : 'Things look steady. A regular weekly check-up is still a good idea.';

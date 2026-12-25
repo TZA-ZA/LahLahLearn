@@ -434,7 +434,7 @@ html[data-style='lagoon'][data-theme='dark'] #bgfx::before {
   display: none;
 }
 .stylepop .sph {
-  font: 700 0.79rem var(--f-b);
+  font: 700 0.84rem var(--f-b);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -468,7 +468,7 @@ html[data-style='lagoon'][data-theme='dark'] #bgfx::before {
 .sopt small {
   color: var(--muted);
   font-weight: 600;
-  font-size: 0.79rem;
+  font-size: 0.84rem;
 }
 .swa {
   display: flex;

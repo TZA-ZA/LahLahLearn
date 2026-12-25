@@ -148,7 +148,7 @@
 }
 .ct-m small {
   color: var(--muted);
-  font-size: 0.79rem;
+  font-size: 0.84rem;
 }
 .ct-b {
   max-width: min(78%, 560px);

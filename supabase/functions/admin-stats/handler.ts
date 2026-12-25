@@ -1,5 +1,5 @@
 // GET -> numbers for the private admin page. Allowed for profiles.is_admin or emails in ADMIN_EMAILS.
-import { HttpError, json, optionalEnv, serveJson } from '../_shared/http.ts';
+import { HttpError, json, optionalEnv, serveJson, TZ } from '../_shared/http.ts';
 import { adminClient, requireUser, within } from '../_shared/clients.ts';
 import { dayStr } from '../_shared/report.ts';
 
@@ -35,7 +35,7 @@ export const handler = serveJson(async req => {
     admin.from('children').select('id, family_id, created_at').limit(5000),
     admin.from('family_members').select('family_id, role').limit(10000),
     admin.from('invites').select('accepted_at, expires_at').limit(5000),
-    admin.from('daily_activity').select('child_id, family_id, day, seconds').gte('day', dayStr(since)).limit(50000),
+    admin.from('daily_activity').select('child_id, family_id, day, seconds').gte('day', dayStr(since, TZ())).limit(50000),
     admin.from('profiles').select('id, email, created_at').limit(10000),
     admin
       .from('email_log')
@@ -45,10 +45,10 @@ export const handler = serveJson(async req => {
   ]);
   for (const r of [fams, kids, members, invites, act, profiles, mails]) if (r.error) throw r.error;
 
-  const days = Array.from({ length: 30 }, (_, i) => dayStr(new Date(since.getTime() + i * 864e5)));
+  const days = Array.from({ length: 30 }, (_, i) => dayStr(new Date(since.getTime() + i * 864e5), TZ()));
   const signups: Record<string, number> = Object.fromEntries(days.map(d => [d, 0]));
   for (const f of fams.data!) {
-    const d = dayStr(new Date(f.created_at));
+    const d = dayStr(new Date(f.created_at), TZ());
     if (d in signups) signups[d]++;
   }
   const activeKids: Record<string, Set<string>> = Object.fromEntries(days.map(d => [d, new Set<string>()]));
@@ -72,7 +72,7 @@ export const handler = serveJson(async req => {
   const emailOf = Object.fromEntries(profiles.data!.map(p => [p.id, p.email]));
   const kidsPer: Record<string, number> = {};
   for (const k of kids.data!) kidsPer[k.family_id] = (kidsPer[k.family_id] ?? 0) + 1;
-  const today = dayStr(new Date());
+  const today = dayStr(new Date(), TZ());
 
   return json({
     generated_at: new Date().toISOString(),

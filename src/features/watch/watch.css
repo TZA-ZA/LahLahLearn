@@ -152,7 +152,7 @@ html[data-theme='dark'] .wa-say[data-tone='warn'] h3 {
 .wa-minute > p {
   grid-template-columns: 8.4rem minmax(0, 1fr) auto;
   color: var(--muted);
-  font-size: 0.79rem;
+  font-size: 0.84rem;
 }
 .wa-minute svg {
   width: 100%;

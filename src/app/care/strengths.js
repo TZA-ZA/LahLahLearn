@@ -1,11 +1,12 @@
 import { ev } from './reports.js';
 import { cloudCare, cloudInvoke } from '../cloud/care.js';
-import { $, avg, dstr, esc } from '../core/dom.js';
+import { $, dstr, esc } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { flush, save } from '../core/progress.js';
-import { G, LVNAME, P, SKN, UID, lvlOf } from '../core/state.js';
-import { tr } from '../i18n/translate.js';
+import { G, P, SKN, UID } from '../core/state.js';
+import { LANG, tr } from '../i18n/translate.js';
 import { focusPct, restOffers } from '../../features/watch/bridge';
+import { reportText, summarise } from '../../../supabase/functions/_shared/report';
 
 function skillRank() {
   const o = Object.keys(SKN)
@@ -26,15 +27,12 @@ const SKT = {
   talk: ['learn-grow-talk', 'Let us talk chats'],
 };
 
-const weekMins = () => {
-  let t = 0;
-  for (let i = 0; i < 7; i++) t += G.mins[dstr(new Date(Date.now() - i * 864e5))] || 0;
-  return Math.round(t / 60);
-};
-
 export const weekDays = () => {
   let t = 0;
-  for (let i = 0; i < 7; i++) if (G.days.includes(dstr(new Date(Date.now() - i * 864e5)))) t++;
+  for (let i = 0; i < 7; i++) {
+    const d = dstr(new Date(Date.now() - i * 864e5));
+    if (G.days.includes(d) || G.mins[d]) t++;
+  }
   return t;
 };
 
@@ -57,15 +55,14 @@ export function strengthsHTML(role) {
    <section class="gr-sec"><div class="gr-sh"><span class="gr-n">~</span><div><h3>${role === 'therapist' ? 'Behaviour signals' : 'How are feelings and focus?'}</h3><p class="muted small">From the camera and microphone helpers, if they are on.</p></div></div>${beh}${role === 'therapist' && P.traits ? `<p class="muted small">Parent answers at sign-up: ${[...(P.traits.react || []), ...(P.traits.energy || []), ...(P.traits.social || []), ...(P.traits.routine || [])].map(x => esc(x)).join(', ') || 'none'}.</p>` : ''}</section>`;
 }
 
+/* the same text as the email (supabase/functions/_shared/report.ts), in the language of the app */
 function reportWeek() {
-  const r = skillRank(),
-    st = r.slice(0, 3).map(x => SKN[x[0]] + ' (' + x[1] + '%)'),
-    wk = r
-      .slice(-3)
-      .reverse()
-      .map(x => SKN[x[0]] + ' (' + x[1] + '%)'),
-    up = (G.appts || []).filter(a => a.when > Date.now()).sort((a, b) => a.when - b.when)[0];
-  return `LahLahLearn weekly report for ${P.name}\nWeek ending ${new Date().toLocaleDateString('en-GB')}\n\nThis week\n- Learning time: ${weekMins()} minutes over ${weekDays()} day(s)\n- Lessons completed so far: ${G.lessons}\n- Level: ${LVNAME[lvlOf(avg([G.mastery.read, G.mastery.num])) - 1]}\n\nStrengths\n- ${st.join('\n- ') || 'Still collecting activity'}\n\nNeeds support\n- ${wk.join('\n- ') || 'Still collecting activity'}\n\nFeelings and focus\n- Calm breaks used: ${G.calm}\n- Upset moments noticed this week: ${upsetWeek()}\n- Focus today: ${focusPct()}\n\nInterests: ${(P.interests || []).join(', ') || 'not set'}\n${up ? `\nNext check-up: ${new Date(up.when).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} with ${up.who}\n` : ''}${G.notes ? `\nNotes: ${G.notes}\n` : ''}\nSent from LahLahLearn`;
+  const now = new Date(),
+    tz = Intl.DateTimeFormat().resolvedOptions().timeZone,
+    c = summarise(P, G, now, tz),
+    up = (G.appts || []).filter(a => a.when > +now).sort((a, b) => a.when - b.when)[0];
+  c.notes = G.notes || '';
+  return reportText([c], LANG, now, tz, up && { when: new Date(up.when), who: up.who });
 }
 
 const weekKey = () => {
@@ -116,18 +113,18 @@ export function bindReport() {
         'mailto:' +
         encodeURIComponent(rp.email).replace(/%2C/g, ',').replace(/%40/g, '@') +
         '?subject=' +
-        encodeURIComponent('LahLahLearn weekly report for ' + P.name) +
+        encodeURIComponent(`${tr('Weekly report')}: ${P.name}`) +
         '&body=' +
         encodeURIComponent(t);
-      $('#wrm').textContent = 'Your email app should open now.';
+      $('#wrm').textContent = tr('Your email app should open now.');
     };
   $('#wrc').onclick = () => {
     try {
       navigator.clipboard.writeText(t).then(
-        () => ($('#wrm').textContent = 'Copied.'),
+        () => ($('#wrm').textContent = tr('Copied.')),
         () => {
           $('#wrt').select();
-          $('#wrm').textContent = 'Selected. Copy it.';
+          $('#wrm').textContent = tr('Selected. Copy it.');
         },
       );
     } catch (e) {

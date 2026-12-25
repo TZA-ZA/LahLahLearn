@@ -67,15 +67,13 @@ export async function sendMail(admin: SupabaseClient | null, m: Mail): Promise<{
   }
   if (admin) {
     for (const addr of to) {
-      await admin
-        .from('email_log')
-        .insert({
-          family_id: m.familyId ?? null,
-          kind: m.kind,
-          to_email: addr,
-          status: result.sent ? 'sent' : 'failed',
-          detail: result.error ?? result.id ?? null,
-        });
+      await admin.from('email_log').insert({
+        family_id: m.familyId ?? null,
+        kind: m.kind,
+        to_email: addr,
+        status: result.sent ? 'sent' : 'failed',
+        detail: result.error ?? result.id ?? null,
+      });
     }
   }
   return result;

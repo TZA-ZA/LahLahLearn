@@ -147,6 +147,9 @@ export function env(name: string, fallback?: string): string {
   return v;
 }
 
+/** the time zone of most families; the day of a report and "today" are counted in it */
+export const TZ = (): string => env('APP_TIMEZONE', 'Asia/Kuala_Lumpur');
+
 export const optionalEnv = (name: string): string | undefined => lookup(name);
 
 export const isEmail = (s: unknown): s is string => typeof s === 'string' && s.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);

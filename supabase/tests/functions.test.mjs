@@ -44,13 +44,11 @@ const A = await login('amina@example.com');
 const { data: fam } = await A.sb.rpc('ensure_family', { p_name: "Amina's family", p_display_name: 'Amina' });
 check('family created', typeof fam === 'string');
 await A.sb.from('children').insert({ id: 'kAisha1', family_id: fam, profile: { name: 'Aisha', interests: ['trains'] } });
-await A.sb
-  .from('progress')
-  .upsert({
-    child_id: 'kAisha1',
-    family_id: fam,
-    data: { mins: { [today]: 600 }, days: [today], lessons: 4, mastery: { read: 60, num: 40 }, st: { read: [6, 5], num: [7, 3] }, calm: 2 },
-  });
+await A.sb.from('progress').upsert({
+  child_id: 'kAisha1',
+  family_id: fam,
+  data: { mins: { [today]: 600 }, days: [today], lessons: 4, mastery: { read: 60, num: 40 }, st: { read: [6, 5], num: [7, 3] }, calm: 2 },
+});
 const { error: repErr } = await A.sb.from('families').update({ report_email: 'amina@example.com', report_auto: true }).eq('id', fam);
 check('parent updates report settings', !repErr, repErr);
 
@@ -287,7 +285,16 @@ c = await calls();
 const rep = c.find(x => x.url.includes('resend'));
 const repBody = rep && JSON.parse(rep.body);
 check('report sent on demand', r.status === 200 && repBody?.subject?.includes('Aisha'), r);
-check("report has this week's minutes", repBody?.text?.includes('10 minutes over 1 day'), repBody?.text);
+check("report has this week's minutes", repBody?.text?.includes('10 minutes on 1 day'), repBody?.text);
+await A.sb.from('families').update({ report_lang: 'ms' }).eq('id', fam);
+await resetCalls();
+await invoke(A.sb, 'weekly-report', { family_id: fam });
+c = await calls();
+check(
+  'the report comes in the language of the family',
+  JSON.parse(c.find(x => x.url.includes('resend')).body).text.includes('10 minit dalam 1 hari'),
+);
+check('only the three languages', !!(await A.sb.from('families').update({ report_lang: 'xx' }).eq('id', fam)).error);
 r = await invoke(T.sb, 'weekly-report', { family_id: fam });
 check('teacher cannot send the parent report', r.status === 403);
 const wd = new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'short' });

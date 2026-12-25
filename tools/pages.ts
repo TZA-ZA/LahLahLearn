@@ -38,7 +38,7 @@ const FOOT = [
 ];
 
 function html(p: Page, base = '../'): string {
-  const b = p.anywhere ? '/' : base,
+  const b = p.anywhere ? (process.env.SITE_ROOT ?? '/') : base,
     url = `${SITE}/${p.anywhere ? '' : p.slug + '/'}`,
     links = (l: string[][]) => l.map(([to, name]) => `<a href="${b}${to}">${name}</a>`).join('\n');
   return `<!doctype html>

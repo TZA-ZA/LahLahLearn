@@ -1,8 +1,7 @@
 // POST { appointment_id, action: "booked" | "canceled" } — emails the therapist and the family about a check-up.
-import { esc, HttpError, json, plainName, readJson, serveJson } from '../_shared/http.ts';
+import { esc, HttpError, json, plainName, readJson, serveJson, TZ } from '../_shared/http.ts';
 import { adminClient, requireUser, roleIn, within } from '../_shared/clients.ts';
 import { layout, sendMail, siteUrl } from '../_shared/email.ts';
-import { TZ } from '../_shared/report.ts';
 
 const icsDate = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
 

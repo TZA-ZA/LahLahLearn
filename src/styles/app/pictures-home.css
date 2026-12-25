@@ -142,7 +142,7 @@ body.pics #topnav .tl {
   border: 0;
   background: #1f6f4a;
   color: #fff;
-  font: 700 0.79rem var(--f-b);
+  font: 700 0.84rem var(--f-b);
   box-shadow: var(--shadow);
   cursor: pointer;
   opacity: 0.9;
@@ -373,7 +373,7 @@ body.jr-full #ptBadge {
 .au2-f > span small {
   display: block;
   font-weight: 500;
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -473,7 +473,7 @@ body.jr-full #ptBadge {
   align-items: center;
   gap: 6px;
   text-align: center;
-  font: 600 0.79rem/1.2 var(--f-b);
+  font: 600 0.84rem/1.2 var(--f-b);
   color: var(--muted);
 }
 .au2-steps i {

@@ -916,6 +916,37 @@ begin
   perform public.log_security('therapist_check', jsonb_build_object('user', p_user, 'ok', p_ok));
 end $$;
 
+-- What waits for our team: messages, posts that somebody reported, and what the limits stopped in the last week.
+alter table public.feedback add column if not exists done boolean not null default false;
+create or replace function public.team_desk() returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Only our team can see this.'; end if;
+  return jsonb_build_object(
+    'feedback', coalesce((select jsonb_agg(to_jsonb(x)) from (select id, kind, name, email, message, page, created_at from public.feedback where not done order by created_at desc limit 60) x), '[]'::jsonb),
+    'posts', coalesce((select jsonb_agg(to_jsonb(x)) from (select id, board, author_name, body, rating, reports, hidden, created_at from public.community_posts where reports > 0 or hidden order by hidden desc, created_at desc limit 60) x), '[]'::jsonb),
+    'stopped', coalesce((select jsonb_agg(to_jsonb(x)) from (select kind, coalesce(detail->>'bucket', '') as what, count(*) as n, max(created_at) as last from public.security_events where created_at > now() - interval '7 days' group by 1, 2 order by 3 desc limit 40) x), '[]'::jsonb));
+end $$;
+create or replace function public.feedback_done(p_id bigint) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Only our team can do this.'; end if;
+  update public.feedback set done = true where id = p_id;
+end $$;
+-- The team looked at a reported post: it stays (and can be reported again later), or it goes.
+create or replace function public.post_check(p_id uuid, p_keep boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Only our team can do this.'; end if;
+  if p_keep then
+    update public.community_posts set reports = 0, hidden = false where id = p_id;
+    delete from public.community_reports where post_id = p_id;
+  else
+    delete from public.community_posts where id = p_id;
+  end if;
+  perform public.log_security('post_check', jsonb_build_object('post', p_id, 'keep', p_keep));
+end $$;
+
 -- What the app loads at login, now with the schools a person works in, so a teacher or therapist does not need a child profile.
 create or replace function public.my_context() returns jsonb
 language sql stable security definer set search_path = public as $$
@@ -993,6 +1024,10 @@ update public.community_posts set body = coalesce(public.kids_picture(sticker), 
 -- When payments begin: set these defaults back to 'free' and 'none'.
 alter table public.families alter column plan set default 'family', alter column plan_status set default 'active';
 
+-- the weekly email in the language of the family (the app saves the language that is chosen there)
+alter table public.families add column report_lang text not null default 'en' check (report_lang in ('en', 'ms', 'zh'));
+grant update (report_lang) on public.families to authenticated;
+
 -- ================================================================ who may call what
 
 revoke all on all functions in schema public from public, anon;
@@ -1008,7 +1043,8 @@ grant execute on function
   public.class_save(uuid, uuid, text, uuid, boolean), public.attendance_save(uuid, date, jsonb), public.class_code(uuid, boolean), public.class_join(text, text, boolean), public.class_progress(uuid),
   public.in_thread(uuid), public.care_open(uuid, uuid), public.care_read(uuid), public.care_inbox(),
   public.is_admin(), public.therapist_save(jsonb), public.therapists_find(), public.therapist_ask(uuid, uuid, text), public.care_request_answer(uuid, boolean), public.care_requests_open(),
-  public.therapists_waiting(), public.therapist_check(uuid, boolean), public.my_context()
+  public.therapists_waiting(), public.therapist_check(uuid, boolean), public.my_context(),
+  public.team_desk(), public.feedback_done(bigint), public.post_check(uuid, boolean)
 to authenticated;
 -- visitors can see the world challenge and its board, and the treasure and launch list as before
 grant execute on function public.challenge_now(), public.challenge_board(uuid) to anon;

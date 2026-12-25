@@ -38,7 +38,7 @@
 }
 .pc-brand small {
   color: var(--muted);
-  font-size: 0.79rem;
+  font-size: 0.84rem;
 }
 .pc-nav {
   display: flex;
@@ -83,7 +83,7 @@
   border-radius: 99px;
   background: var(--coral);
   color: #fff;
-  font: 700 0.79rem/18px var(--f-b);
+  font: 700 0.84rem/18px var(--f-b);
   text-align: center;
 }
 .pc-kid {
@@ -101,7 +101,7 @@
 }
 .pc-kid small {
   color: var(--muted);
-  font-size: 0.79rem;
+  font-size: 0.84rem;
 }
 .pc-lockb {
   display: flex;
@@ -214,7 +214,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   color: var(--muted);
   flex-wrap: wrap;
 }
@@ -248,7 +248,7 @@
 }
 .pc-tk {
   display: grid;
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -348,7 +348,7 @@
   border-radius: 999px;
   background: var(--surf2);
   color: var(--muted);
-  font: 700 0.79rem var(--f-b);
+  font: 700 0.84rem var(--f-b);
 }
 .pc-tag.up {
   background: color-mix(in srgb, var(--brand) 14%, var(--surf));
@@ -390,7 +390,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   color: var(--muted);
   padding: 4px 0 2px;
   font-variant-numeric: tabular-nums;
@@ -450,7 +450,7 @@
   background: var(--surf);
   border: 1px solid var(--line);
   box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.4);
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -520,7 +520,7 @@
   font: 600 1.45rem var(--f-d);
 }
 .pc-mets small {
-  font-size: 0.79rem;
+  font-size: 0.84rem;
 }
 .pc-dw {
   position: relative;
@@ -631,7 +631,7 @@
 }
 .pc-sk small {
   color: var(--muted);
-  font-size: 0.79rem;
+  font-size: 0.84rem;
 }
 .pc-sk > span:last-child {
   min-width: 0;

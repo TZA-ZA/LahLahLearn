@@ -95,7 +95,7 @@ body.carepro .cc-hero [class*='chip'] {
   border: 1.5px solid var(--brand);
   display: grid;
   place-items: center;
-  font: 700 0.79rem var(--f-d);
+  font: 700 0.84rem var(--f-d);
   letter-spacing: 0.06em;
   color: var(--on-brand);
   transition:

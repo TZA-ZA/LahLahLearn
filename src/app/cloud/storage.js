@@ -2,6 +2,7 @@ import { CLOUD, cloudAway, cloudLive, cloudStrip, cloudStripG } from './client.j
 import { lsDel, lsGet, lsSet } from '../core/dom.js';
 import { G, P, UID, setMode, set_DB, set_UID } from '../core/state.js';
 import { kidKey } from '../family/children.js';
+import { LANG } from '../i18n/translate.js';
 import { addTo, forget, received, send, wait, waitingKids, isWaiting } from '../../features/offline/keep';
 
 /* ---- a child's profile ('p') and learning ('g') are kept on this device and in the account; see features/offline/keep.ts */
@@ -209,7 +210,7 @@ async function cloudWrite(path, op, v) {
           String(rp.email || '')
             .split(/[,;\s]+/)
             .find(x => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)) || null,
-        sig = JSON.stringify([em, !!rp.auto, rp.day == null ? 6 : rp.day]);
+        sig = JSON.stringify([em, !!rp.auto, rp.day == null ? 6 : rp.day, LANG]);
       if (sig !== CLOUD.repSig) {
         cthrow(
           await sb
@@ -217,6 +218,8 @@ async function cloudWrite(path, op, v) {
             .update({ report_email: em, report_auto: !!rp.auto && !!em, report_day: rp.day == null ? 6 : +rp.day })
             .eq('id', UID),
         );
+        // the report is written in the language of the app; an older database does not know this yet
+        await sb.from('families').update({ report_lang: LANG }).eq('id', UID);
         CLOUD.repSig = sig;
       }
     }

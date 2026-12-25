@@ -13,8 +13,6 @@ export const SKN = {
 
 export const lvlOf = m => clamp(1 + Math.floor(m / 26), 1, 4);
 
-export const LVNAME = ['Easy', 'Medium', 'Harder', 'Challenge'];
-
 export let P = null;
 
 export let G = null;

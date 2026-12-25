@@ -2,12 +2,14 @@
 //  - Scheduled: POST with header x-cron-secret = CRON_SECRET. Sends to every family whose report day is today.
 //  - On demand: POST { family_id } with a parent's session. Sends now.
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.117.3';
-import { env, HttpError, json, readJson, sameSecret, serveJson } from '../_shared/http.ts';
+import { env, HttpError, json, readJson, sameSecret, serveJson, TZ } from '../_shared/http.ts';
 import { adminClient, requireParent, requireUser, within } from '../_shared/clients.ts';
 import { layout, sendMail, siteUrl } from '../_shared/email.ts';
-import { dayStr, reportEmail, summarise, TZ, weekday, weekStart } from '../_shared/report.ts';
+import { dayStr, langOf, openCare, reportEmail, summarise, weekday, weekStart } from '../_shared/report.ts';
 
-export async function sendFamilyReport(admin: SupabaseClient, fid: string, to: string, now = new Date()) {
+export async function sendFamilyReport(admin: SupabaseClient, fid: string, to: string, lang: unknown, now = new Date()) {
+  const l = langOf(lang),
+    tz = TZ();
   const [{ data: kids }, { data: prog }, { data: notes }, { data: appts }] = await Promise.all([
     admin.from('children').select('id, profile').eq('family_id', fid).order('created_at'),
     admin.from('progress').select('child_id, data').eq('family_id', fid),
@@ -23,17 +25,16 @@ export async function sendFamilyReport(admin: SupabaseClient, fid: string, to: s
   ]);
   if (!kids?.length) return { sent: false, error: 'No children yet' };
   const reports = kids.map(k => {
-    const s = summarise(k.profile ?? {}, prog?.find(p => p.child_id === k.id)?.data ?? {}, now);
+    const s = summarise(k.profile ?? {}, prog?.find(p => p.child_id === k.id)?.data ?? {}, now, tz);
     s.notes = notes?.find(n => n.child_id === k.id)?.body ?? '';
     return s;
   });
-  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ(), dateStyle: 'medium', timeStyle: 'short' });
-  const upcoming = (appts ?? []).map(a => ({ when: fmt.format(new Date(a.starts_at)), who: a.therapist_name }));
-  const r = reportEmail(reports, new Intl.DateTimeFormat('en-GB', { timeZone: TZ(), dateStyle: 'long' }).format(now), upcoming);
+  const a = appts?.[0],
+    r = reportEmail(reports, l, now, tz, a && { when: new Date(a.starts_at), who: a.therapist_name });
   return await sendMail(admin, {
     to,
     subject: r.subject,
-    html: layout(r.subject, r.html, { label: 'Open the Care Circle', url: `${siteUrl()}#care` }),
+    html: layout(r.subject, r.html, { label: openCare(l), url: `${siteUrl()}#care` }),
     text: r.text,
     kind: 'weekly_report',
     familyId: fid,
@@ -41,12 +42,12 @@ export async function sendFamilyReport(admin: SupabaseClient, fid: string, to: s
 }
 
 export async function sendDueReports(admin: SupabaseClient, now = new Date()) {
-  const wd = weekday(now),
-    ws = weekStart(now),
-    today = dayStr(now);
+  const wd = weekday(now, TZ()),
+    ws = weekStart(now, TZ()),
+    today = dayStr(now, TZ());
   const { data: fams, error } = await admin
     .from('families')
-    .select('id, report_email, report_last_sent')
+    .select('id, report_email, report_last_sent, report_lang')
     .eq('report_auto', true)
     .eq('report_day', wd)
     .not('report_email', 'is', null);
@@ -55,7 +56,7 @@ export async function sendDueReports(admin: SupabaseClient, now = new Date()) {
   let sent = 0,
     failed = 0;
   for (const f of due) {
-    const r = await sendFamilyReport(admin, f.id, f.report_email!, now);
+    const r = await sendFamilyReport(admin, f.id, f.report_email!, f.report_lang, now);
     if (r.sent) {
       sent++;
       await admin.from('families').update({ report_last_sent: today }).eq('id', f.id);
@@ -76,10 +77,10 @@ export const handler = serveJson(async req => {
   const b = await readJson<{ family_id?: string }>(req);
   const fid = await requireParent(db, b.family_id);
   await within(admin, 'report_now', 6, 86400, user.id);
-  const { data: fam } = await admin.from('families').select('report_email').eq('id', fid).single();
+  const { data: fam } = await admin.from('families').select('report_email, report_lang').eq('id', fid).single();
   const to = fam?.report_email || user.email;
   if (!to) throw new HttpError(400, 'Add an email address for reports first.');
-  const r = await sendFamilyReport(admin, fid, to);
+  const r = await sendFamilyReport(admin, fid, to, fam?.report_lang);
   if (!r.sent)
     throw new HttpError(502, r.error === 'No children yet' ? 'Add a child first.' : 'The email could not be sent. Please try again later.');
   return json({ ok: true, to });
