@@ -5,7 +5,7 @@ import { effStreak } from '../../app/core/progress.js';
 import * as state from '../../app/core/state.js';
 import { STREAK_SEC } from '../../app/family/stars.js';
 import { tr } from '../../app/i18n/translate.js';
-import { curNext } from '../../app/learn/course-state.js';
+import { curNext, curToday } from '../../app/learn/course-state.js';
 import { hpGoTo } from '../../app/learn/topic-icons.js';
 import { RW, rwHas, RWI, set_ISLDECO } from '../../app/rewards/treasures.js';
 import { award, child, chime, firstName, go, kidMode, progress, save, sayIfOn, today, todayStr } from '../kit/app';
@@ -82,7 +82,9 @@ const dayNumber = (): number => Math.floor(new Date(todayStr() + 'T12:00').getTi
 function Home() {
   const g = progress(),
     done = (today() as { lessons: number }).lessons > 0,
-    next = curNext() as Unit | null,
+    // the picture under "First" gets its tick only when that very lesson was finished today
+    ready = done ? (curToday() as Unit | null) : null,
+    next = ready ?? (curNext() as Unit | null),
     stars = g?.pts ?? 0,
     days = effStreak(state.G) as number;
   const name = next ? (tr(next.n) as string) : t('Class test');
@@ -119,13 +121,13 @@ function Home() {
         </button>
       </section>
       <div id="hwStrip" />
-      <div className={'hm-two' + (done ? ' done' : '')}>
+      <div className={'hm-two' + (ready ? ' done' : '')}>
         <section className="hm-first">
           <h2>{t('First')}</h2>
           <button
             className="hm-lesson"
-            onClick={() => go(hpGoTo())}
-            aria-label={done ? `${t('Done for today')}. ${name}` : t('Start my lesson: {name}', { name })}
+            onClick={() => go(ready ? 'learn' : hpGoTo())}
+            aria-label={ready ? `${t('Done for today')}. ${name}` : t('Start my lesson: {name}', { name })}
           >
             <img
               src={`assets/rooms/${(next && PIC[next.id.slice(2)]) ?? 'lessons'}.webp`}
@@ -136,7 +138,7 @@ function Home() {
             />
             <b>{name}</b>
             <i>
-              <Icon name={done ? 'check' : 'play'} size={30} />
+              <Icon name={ready ? 'check' : 'play'} size={30} />
             </i>
           </button>
         </section>

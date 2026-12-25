@@ -1,3 +1,4 @@
+import { todayStr } from '../core/dom.js';
 import { G, P } from '../core/state.js';
 import { CURR } from './curriculum.js';
 
@@ -29,4 +30,15 @@ export function curUnitDone(u) {
 export function curNext() {
   const lv = curLv();
   return lv.units.find(u => !curUnitDone(u)) || null;
+}
+
+/** the lesson that was finished today, or null. With several it is the one furthest along the path */
+export function curToday() {
+  const mark = curGet().mark || {},
+    day = todayStr();
+  return (
+    CURR.flatMap(c => c.units)
+      .filter(u => mark[u.id] && mark[u.id][2] === day)
+      .pop() || null
+  );
 }
