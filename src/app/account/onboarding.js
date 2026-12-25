@@ -66,7 +66,6 @@ export function saveChild(a) {
     buddy: same.buddy || 'pip',
     kid: same.kid || kidNewId(),
   });
-  if (prev && prev.trial) P.trial = prev.trial;
   const nudge = { '3-4': -10, '5-6': 0, '7-8': 8 }[P.age],
     from = {
       read: clamp(START.read[a.read] + nudge, 5, 95),

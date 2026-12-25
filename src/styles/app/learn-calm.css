@@ -122,11 +122,6 @@ h3,
 }
 
 /* island HUD: back/mute/buddy left, shortcuts middle, stars right */
-@keyframes pkb {
-  50% {
-    transform: translateY(-8px);
-  }
-}
 .kid-av {
   display: grid;
   place-items: center;

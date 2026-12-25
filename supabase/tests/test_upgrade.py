@@ -42,6 +42,15 @@ db.execute("insert into public.children(id, family_id, display_name, profile) va
 db.execute("insert into public.progress(child_id, family_id, data) values ('kaisha', %s, %s)", (family, json.dumps({"pts": 41, "lessons": 9, "mins": {"2026-11-20": 600}})))
 db.execute("insert into public.community_posts(board, author_id, author_name, sticker, body) values ('kids', %s, 'Aisha', 'star', 'my number is in my bag')", (user,))
 db.execute("insert into public.community_posts(board, author_id, author_name, body, rating) values ('parents', %s, 'Amina', 'She asks for the calm corner by herself.', 5)", (user,))
+# two more families: one whose free week ran out, one that chose the Free plan
+week = {}
+for mail, name in (("over@example.com", "Family Over"), ("chose@example.com", "Family Chose")):
+    u = one("insert into auth.users(email) values (%s) returning id", mail)
+    db.execute("select set_config('request.jwt.claims', %s, false)", (json.dumps({"sub": str(u), "email": mail}),))
+    week[name] = one("select public.ensure_family(%s, 'Parent')", name)
+    db.execute("select public.start_trial(%s)", (week[name],))
+db.execute("select public.demo_set_plan(%s, 'free')", (week["Family Chose"],))
+db.execute("update public.families set trial_ends_at = now() - interval '3 days' where id = %s", (week["Family Over"],))
 had = {t: one(f"select count(*) from public.{t}") for t in ("children", "progress", "families", "family_members", "community_posts")}
 
 for f in files:
@@ -57,6 +66,9 @@ check("the rest of the profile stays", p["interests"] == ["sea"] and p["prefs"][
 ben = one("select profile from public.children where id = 'kben'")
 check("a short profile stays as it is", ben == {"name": "Ben Lim", "read": "pre", "comm": "words", "prefs": {}})
 check("the progress stays", one("select data->>'pts' from public.progress where child_id = 'kaisha'") == "41")
+plan = lambda name: one("select public.effective_plan(f) from public.families f where id = %s", week[name])
+check("nobody is locked out because the free week ran out", plan("Family Over") == "family")
+check("who chose Free keeps Free", plan("Family Chose") == "free")
 check("typed posts of children become pictures", one("select body from public.community_posts where board = 'kids'") == "I finished a lesson!")
 check("posts of parents stay", one("select body from public.community_posts where board = 'parents'").startswith("She asks"))
 db.execute("select set_config('request.jwt.claims', %s, false)", (json.dumps({"sub": str(user), "email": "amina@example.com", "role": "authenticated"}),))

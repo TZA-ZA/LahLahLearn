@@ -1,5 +1,4 @@
 /* What the "?" at the top tells a child about a page: one to three short sentences, each with a picture sign. */
-import type { Line } from '../kit/voice';
 
 type T3 = readonly [string, string, string];
 export interface Help {
@@ -176,4 +175,3 @@ export function helpFor(route: string, arg: string): string {
   if (route === 'world') return arg ? '' : 'world';
   return PAGE[route] ?? '';
 }
-export const spokenHelp = (key: string): Line[] => HELP[key]?.lines.map(x => x[1]) ?? [];

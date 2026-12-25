@@ -24,8 +24,6 @@ export const shuffle = a => {
   return a;
 };
 
-export const avg = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
-
 export const dstr = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
 export const todayStr = () => dstr(new Date());

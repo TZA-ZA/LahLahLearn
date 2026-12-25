@@ -160,13 +160,10 @@ export async function kidSwitch(id, stay) {
   try {
     studyStop();
   } catch (e) {}
-  const plan = P.plan,
-    trial = P.trial;
+  const plan = P.plan;
   set_P(tidyProfile(snap.p));
   P.kid = id;
   P.plan = plan || 'free';
-  if (trial) P.trial = trial;
-  else delete P.trial;
   set_G(normG(snap.g || {}));
   KIDS.active = id;
   if (meta.style) setStyle(meta.style);

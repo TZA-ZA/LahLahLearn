@@ -1,6 +1,5 @@
 import { OB } from '../account/onboarding.js';
 import { KIDS, feat } from '../billing/prices.js';
-import { trialSync } from '../billing/trial.js';
 import { overlayClose } from './overlay.js';
 import { CU, careUser, set_CU } from '../care/portal.js';
 import { CLOUD, cloudHelps, cloudWorkHome } from '../cloud/client.js';
@@ -332,7 +331,6 @@ export function render(base, arg) {
   window.scrollTo(0, 0);
   lbStart();
   guideSync();
-  trialSync();
 }
 
 function islBackSync() {

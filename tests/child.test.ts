@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { set_P } from '../src/app/core/state.js';
 import { ageNow } from '../src/app/family/children.js';
+import { START_PLAN } from '../src/app/billing/prices.js';
 import { classFor, qCount, readsAloud, tidyProfile } from '../src/app/family/ways.js';
 
 describe('a new child', () => {
@@ -54,6 +55,19 @@ describe('a profile from an earlier version', () => {
     expect(p.prefs.voice).toBe(true);
     for (const k of ['diffs', 'traits', 'sens', 'gender', 'tone', 'time']) expect(p).not.toHaveProperty(k);
     expect(JSON.stringify(p)).not.toMatch(/autism|adhd|meltdown/);
+  });
+  it('gives a family back what the end of the old free week took away', () => {
+    const over = tidyProfile({ ...structuredClone(old), plan: 'free', trialEnded: 1 } as never) as Record<string, unknown>;
+    expect(over.plan).toBe(START_PLAN);
+    expect(over).not.toHaveProperty('trialEnded');
+    const running = tidyProfile({ ...structuredClone(old), plan: 'family', trial: { start: 1, end: 2 } } as never) as Record<
+      string,
+      unknown
+    >;
+    expect(running.plan).toBe(START_PLAN);
+    expect(running).not.toHaveProperty('trial');
+    // who chose the Free plan keeps it
+    expect((tidyProfile({ ...structuredClone(old), plan: 'free' } as never) as Record<string, unknown>).plan).toBe('free');
   });
   it('is not changed twice', () => {
     const p = tidyProfile(structuredClone(old));

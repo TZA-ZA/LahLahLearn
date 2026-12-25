@@ -213,10 +213,6 @@ export const CUR_SN = {
 
 export let CUR = 'MYR';
 
-export let schN = 15;
-
-export let schAI = true;
-
 export const FAM = {};
 
 const FAMW = {};

@@ -75,7 +75,7 @@ const weekKey = () => {
 export function reportHTML() {
   const rp = G.rep || (G.rep = {}),
     due = !cloudCare() && rp.auto && rp.last !== weekKey() && (new Date().getDay() + 6) % 7 >= (rp.day || 6);
-  return `${due ? `<div class="trialb"><span class="chip sun">Ready</span><b>Your weekly report is ready to send.</b></div>` : ''}<section class="gr-sec"><div class="gr-sh"><span class="gr-n">1</span><div><h2 class="h3">Weekly report</h2><p class="muted small">A clear summary from this week's results.</p></div></div>
+  return `${due ? `<div class="rep-due"><span class="chip sun">Ready</span><b>Your weekly report is ready to send.</b></div>` : ''}<section class="gr-sec"><div class="gr-sh"><span class="gr-n">1</span><div><h2 class="h3">Weekly report</h2><p class="muted small">A clear summary from this week's results.</p></div></div>
    <textarea class="in" id="wrt" aria-label="Weekly report" readonly style="min-height:240px;font-family:inherit;resize:none;overflow:hidden"></textarea>
    <label class="stack" style="gap:4px"><b class="small">Send to (email)</b><input class="in" id="wre" type="email" placeholder="parent@example.com, therapist@clinic.com" value="${esc(rp.email || '')}"></label>
    <div class="row" style="gap:10px"><button class="btn pri" id="wrs">${ic('arrow', 16)} Send by email</button><button class="btn" id="wrc">Copy</button><button class="btn" id="wrd">Download</button><span class="muted small" id="wrm" aria-live="polite"></span></div>

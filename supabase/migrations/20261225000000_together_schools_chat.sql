@@ -1071,6 +1071,9 @@ $$;
 -- A new family starts with everything switched on (START_PLAN in src/app/billing/prices.js says the same).
 -- When payments begin: set these defaults back to 'free' and 'none'.
 alter table public.families alter column plan set default 'family', alter column plan_status set default 'active';
+-- The free week is gone: families whose week is running or ran out get the same as new families. Who chose Free keeps Free.
+update public.families set plan = 'family', plan_status = 'active', trial_ends_at = null, updated_at = now()
+where plan = 'free' and plan_status = 'none' and trial_ends_at is not null;
 
 -- Earlier versions asked parents about behaviour and kept what the app concluded from it, such as "autism" or "adhd".
 -- Only what helps the child stays (the app does the same in src/app/family/ways.js).

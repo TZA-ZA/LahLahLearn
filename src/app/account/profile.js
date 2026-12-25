@@ -1,6 +1,6 @@
 import { CONFIRM, set_CONFIRM } from './redraw.js';
 import { KIDS } from '../billing/prices.js';
-import { confirmLogout } from '../billing/trial.js';
+import { confirmLogout } from './log-out.js';
 import { cloudInvoke } from '../cloud/care.js';
 import { CLOUD } from '../cloud/client.js';
 import { kindError } from '../cloud/errors.js';

@@ -32,8 +32,7 @@ function pageAuth(arg) {
   const rb =
     '<svg class="au2-rb" viewBox="0 0 600 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="22" opacity=".7"><path d="M40 340a260 260 0 0 1 520 0" stroke="#ff9f8f"/><path d="M66 340a234 234 0 0 1 468 0" stroke="#ffd36b"/><path d="M92 340a208 208 0 0 1 416 0" stroke="#9fe3b2"/><path d="M118 340a182 182 0 0 1 364 0" stroke="#9ccdf2"/><path d="M144 340a156 156 0 0 1 312 0" stroke="#c9b6f2"/></g></svg>';
   $('#page').innerHTML = `<div class="au2">${reg ? sndBtn() : ''}
-   <section class="au2-l" aria-hidden="false"><div class="au2-top"><span class="au2-badge">${ic('heart', 15)} Built for calm learning</span>
-     <h2 class="au2-h"><span>Learn calmly.</span><span>Grow every day.</span></h2></div>
+   <section class="au2-l" aria-hidden="false"><div class="au2-top"><h2 class="au2-h">Lessons that wait for your child</h2></div>
      ${rb}<div class="au2-hill"></div><img class="au2-logo" src="assets/img/logo.webp" alt="LahLahLearn" draggable="false"><div class="au2-fox"><img src="assets/img/fox-hello.webp" alt="" draggable="false" ></div></section>
    <section class="au2-r"><div class="au2-card">
     ${mkSeg(

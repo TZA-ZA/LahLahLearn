@@ -1,4 +1,5 @@
 /* How the app fits itself to a child. Parents pick what helps from a list, and nothing here names a condition. */
+import { START_PLAN } from '../billing/prices.js';
 import { P } from '../core/state.js';
 
 /** [id, name, what the app does then]. The first five are kept in the child's profile, the others are ordinary settings. */
@@ -53,6 +54,10 @@ export function tidyProfile(p) {
   if ((p.vx || 0) < 2) prefs.voice = prefs.voice || readsAloud(p);
   if (p.names?.hero && !p.names.says && ['girl', 'boy'].includes(p.gender)) p.names.says = p.gender === 'girl' ? 'she' : 'he';
   for (const k of ['diffs', 'traits', 'sens', 'gender', 'time', 'tone', 'abc', 'words', 'sentence', 'world']) delete p[k];
+  // the free week is gone: everything is free while we are building, so nobody is locked out by its end
+  if (p.trial || p.trialEnded) p.plan = START_PLAN;
+  delete p.trial;
+  delete p.trialEnded;
   p.vx = 3;
   return p;
 }

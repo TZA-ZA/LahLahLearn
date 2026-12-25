@@ -146,32 +146,13 @@ html:not(.game) body.kid #page {
   gap: 16px;
   align-items: flex-start;
 }
-.au2-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(8px);
-  font: 600 calc(0.82rem * var(--tx, 1)) var(--f-b);
-  color: #17382a;
-  box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.4);
-}
-.au2-badge svg {
-  color: var(--brand);
-}
 .au2-h {
+  max-width: 9.5em;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  font: 700 clamp(2rem, calc(4.2vw / var(--z, 1)), 3.6rem)/1 var(--f-d);
-  letter-spacing: -0.035em;
+  font: 700 clamp(2rem, calc(3.8vw / var(--z, 1)), 3.3rem)/1.04 var(--f-d);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
   color: #13281c;
-}
-.au2-h span:last-child {
-  color: #26784e;
 }
 .au2-rb {
   position: absolute;
@@ -422,7 +403,6 @@ body.noanim .au2-fox img {
     padding: 0 !important;
   }
   /* the logo stands in the bar above */
-  .au2-badge,
   .au2-h,
   .au2-logo {
     display: none;

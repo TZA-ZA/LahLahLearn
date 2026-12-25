@@ -148,12 +148,8 @@ export const cloudWorkHome = () => {
 export function cloudApplyPlan() {
   const f = CLOUD.fam;
   if (!f || !P || CLOUD.readonly) return;
-  const live = ['active', 'trialing', 'past_due'].includes(f.plan_status) && f.has_subscription;
   P.plan = f.plan === 'free' ? 'free' : f.plan === 'learn' ? 'learn' : 'family';
   if (P.plan === 'learn') P.addons = Object.assign({}, f.features || {});
-  const end = f.trial_ends_at ? Date.parse(f.trial_ends_at) : 0;
-  P.trial = !live && end > Date.now() ? { start: Date.parse(f.trial_started_at) || Date.now(), end, keep: false } : null;
-  if (live) delete P.trialEnded;
 }
 
 export const cloudStrip = p => {

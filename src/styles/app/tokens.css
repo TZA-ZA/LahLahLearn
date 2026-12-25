@@ -1044,26 +1044,6 @@ html body .foot {
   flex-direction: column;
   padding-top: 84px;
 }
-@keyframes slidein {
-  from {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes slideback {
-  from {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
