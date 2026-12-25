@@ -4,7 +4,7 @@ import { cloudUseFamily } from '../cloud/storage.js';
 import { wait } from '../../features/offline/keep';
 import { $, lsDel, lsGet, lsSet, toast, todayStr, yesterStr } from './dom.js';
 import { DB, G, P, UID, mode, setMode, setSession, set_G, set_P } from './state.js';
-import { ageSync, kidDel, kidKey, kidsLoad, kidsSync } from '../family/children.js';
+import { ageSync, kidDel, kidKey, kidsLoad, kidsSync, readsAloud } from '../family/children.js';
 import { lbPush } from '../family/stars.js';
 
 export const newG = m => ({
@@ -123,9 +123,10 @@ export async function loadAll() {
   if (P) {
     ageSync(P);
     P.prefs = P.prefs || {};
-    if (!P.vx) {
-      P.prefs.voice = false;
-      P.vx = 1;
+    // earlier versions kept reading aloud off for everybody; the lessons are now made to be heard
+    if ((P.vx || 0) < 2) {
+      P.prefs.voice = P.prefs.voice || readsAloud(P);
+      P.vx = 2;
     }
   }
   try {

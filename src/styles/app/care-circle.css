@@ -234,7 +234,6 @@ body.carepro #bgfx {
     display: none;
   }
 }
-/* activity timeline */
 /* team */
 .pc-pa {
   width: 36px;
@@ -290,7 +289,6 @@ body.carepro #bgfx {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* skills ring */
 /* notifications */
 .nf-pop {
   position: absolute;

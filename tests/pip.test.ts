@@ -1,4 +1,6 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { PETS, animalById } from '../src/features/pip/animals';
 import { digits, numbers } from '../src/features/pip/numbers';
 import { langOf, meant, plain } from '../src/features/pip/text';
 
@@ -71,5 +73,14 @@ describe('Pip reads words', () => {
     expect(meant('elefant', ['elephant', 'eleven', 'planet'])).toBe('elephant');
     expect(meant('dinasor', ['dinosaur', 'doctor'])).toBe('dinosaur');
     expect(meant('cat', ['car'])).toBe(null);
+  });
+});
+
+describe('the animals to tap', () => {
+  it('are all known to Pip and have a picture', () => {
+    for (const a of PETS) {
+      expect(animalById(a), a).toBeTruthy();
+      expect(existsSync(`public/assets/things/${a}.webp`), a).toBe(true);
+    }
   });
 });

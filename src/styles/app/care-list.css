@@ -3,9 +3,6 @@ body.carepro #scenefx,
 body.carepro #bgfx {
   display: none !important;
 }
-body.carepro .dc {
-  box-shadow: none !important;
-}
 body.cloud #aicard {
   display: none !important;
 }

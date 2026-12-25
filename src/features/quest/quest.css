@@ -278,7 +278,8 @@
 }
 .lq-pick.lamps img {
   display: block;
-  width: clamp(104px, 21vh, 170px);
+  /* four side by side also on an upright tablet */
+  width: min(clamp(104px, 21vh, 170px), (100vw / var(--z, 1) - 150px) / 4);
   height: auto;
 }
 .lq-foot .mh-go {

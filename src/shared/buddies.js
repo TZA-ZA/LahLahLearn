@@ -1,5 +1,34 @@
 const x3Mat = (T, c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.38, metalness: 0.06 }, o));
 
+/* Short soft fur: a small picture of fine, uneven strokes that the light catches, as on the plush Pip in the films. */
+let fur = null;
+function felt(T) {
+  if (fur) return fur;
+  const n = 256,
+    c = document.createElement('canvas');
+  c.width = c.height = n;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  g.fillStyle = '#808080';
+  g.fillRect(0, 0, n, n);
+  g.lineWidth = 1.6;
+  for (let i = 0; i < 9000; i++) {
+    const x = Math.random() * n,
+      y = Math.random() * n,
+      l = Math.floor(70 + Math.random() * 120);
+    g.strokeStyle = `rgba(${l},${l},${l},.55)`;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + (Math.random() - 0.5) * 5, y + 3 + Math.random() * 5);
+    g.stroke();
+  }
+  fur = new T.CanvasTexture(c);
+  fur.wrapS = fur.wrapT = T.RepeatWrapping;
+  fur.repeat.set(4, 2.5);
+  fur.anisotropy = 4;
+  return fur;
+}
+
 /* Pip, Cloud and Fox in 3D. The app, the 3D World and the 3D Journey all use these, so a buddy looks the same everywhere.
    Each one also says where clothes go: `torso` for outfits, `head` for hats and glasses, `extras` for the scarf an outfit covers. */
 export function pipMesh(T) {
@@ -7,15 +36,16 @@ export function pipMesh(T) {
   const walk = [];
   const g = new T.Group(),
     m = (c, r = 0.5) => x3Mat(T, c, { roughness: r, metalness: 0 }),
+    soft = c => x3Mat(T, c, { roughness: 0.95, metalness: 0, bumpMap: felt(T), bumpScale: 0.011 }),
     basic = c => new T.MeshBasicMaterial({ color: c });
   const GREEN = '#6fcf97',
     DEEP = '#4fb07a',
     LIGHT = '#c9f3d8';
-  const body = new T.Mesh(new T.SphereGeometry(0.62, 36, 26), m(GREEN, 0.45));
+  const body = new T.Mesh(new T.SphereGeometry(0.62, 36, 26), soft(GREEN));
   body.scale.set(1, 1.04, 0.95);
   body.position.y = 0.8;
   g.add(body);
-  const belly = new T.Mesh(new T.SphereGeometry(0.27, 24, 16), m('#ffe08a', 0.55));
+  const belly = new T.Mesh(new T.SphereGeometry(0.27, 24, 16), soft('#ffe08a'));
   belly.scale.set(1.1, 0.9, 0.5);
   belly.position.set(0, 0.42, 0.45);
   g.add(belly);
@@ -23,11 +53,11 @@ export function pipMesh(T) {
     const e = new T.Group();
     e.position.set(s * 0.25, 1.3, -0.02);
     e.rotation.z = -s * 0.16;
-    const outer = new T.Mesh(new T.SphereGeometry(0.2, 20, 14), m(GREEN, 0.45));
+    const outer = new T.Mesh(new T.SphereGeometry(0.2, 20, 14), soft(GREEN));
     outer.scale.set(0.62, 1.75, 0.5);
     outer.position.y = 0.32;
     e.add(outer);
-    const inner = new T.Mesh(new T.SphereGeometry(0.2, 16, 12), m(LIGHT, 0.6));
+    const inner = new T.Mesh(new T.SphereGeometry(0.2, 16, 12), soft(LIGHT));
     inner.scale.set(0.32, 1.35, 0.2);
     inner.position.set(0, 0.3, 0.07);
     e.add(inner);
@@ -52,12 +82,12 @@ export function pipMesh(T) {
     cheek.scale.set(1, 0.62, 0.3);
     cheek.position.set(s * 0.34, 0.85, 0.5);
     g.add(cheek);
-    const arm = new T.Mesh(new T.SphereGeometry(0.13, 16, 12), m(GREEN, 0.45));
+    const arm = new T.Mesh(new T.SphereGeometry(0.13, 16, 12), soft(GREEN));
     arm.scale.set(0.75, 1.2, 0.75);
     arm.position.set(s * 0.6, 0.72, 0.08);
     arm.rotation.z = s * 0.55;
     g.add(arm);
-    const f = new T.Mesh(new T.SphereGeometry(0.17, 14, 10), m(DEEP));
+    const f = new T.Mesh(new T.SphereGeometry(0.17, 14, 10), soft(DEEP));
     f.scale.set(1, 0.6, 1.3);
     f.position.set(s * 0.26, 0.1, 0.12);
     g.add(f);
@@ -68,7 +98,7 @@ export function pipMesh(T) {
   smile.rotation.x = -0.25;
   smile.position.set(0, 0.86, 0.615);
   g.add(smile);
-  const tuft = new T.Mesh(new T.SphereGeometry(0.07, 12, 10), m(DEEP));
+  const tuft = new T.Mesh(new T.SphereGeometry(0.07, 12, 10), soft(DEEP));
   tuft.scale.set(1, 0.7, 0.8);
   tuft.position.set(0, 1.41, 0.08);
   g.add(tuft);

@@ -30,7 +30,7 @@ const FRAME: Record<Kind, { y: number; far: number }> = {
 };
 
 function lights(T: THREE, scene: Three.Scene) {
-  scene.add(new T.HemisphereLight('#ffffff', '#c9d6b8', 0.74));
+  scene.add(new T.HemisphereLight('#ffffff', '#dbe6cc', 0.86));
   const sun = new T.DirectionalLight('#fff3dc', 0.52);
   sun.position.set(2.5, 5, 6);
   scene.add(sun);
@@ -64,7 +64,7 @@ export class Stage {
     this.turn = new T.Group();
     this.scene.add(this.turn);
     const spot = new T.Mesh(
-      new T.CircleGeometry(1.35, 48),
+      new T.CircleGeometry(0.98, 48),
       new T.MeshBasicMaterial({ color: '#1c3a2b', transparent: true, opacity: 0.12 }),
     );
     spot.rotation.x = -Math.PI / 2;

@@ -14,6 +14,9 @@ function ageBand(n) {
   return n <= 4 ? '3-4' : n <= 6 ? '5-6' : '7-8';
 }
 
+/** Pip reads to every child who cannot read a sentence alone, except where sudden sounds are hard. Parents can change it. */
+export const readsAloud = a => (a.sentence || (a.read === 'sent' ? 'yes' : 'no')) !== 'yes' && !(a.sens || []).includes('sound');
+
 export function ageNow(p) {
   if (!p || !p.ageN) return null;
   const y = new Date().getFullYear();

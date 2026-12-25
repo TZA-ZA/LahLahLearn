@@ -50,6 +50,11 @@ function GuidesPage({ arg }: { arg: string }) {
       requestAnimationFrame(() => detail.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
   useEffect(() => store.set('ll.guide', where), [where]);
+  // a link to one guide lands on that guide, also where the list stands above it
+  useEffect(() => {
+    if (arg && arg === open && matchMedia('(max-width: 900px)').matches) detail.current?.scrollIntoView({ block: 'start' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const list = found?.s ?? SITUATIONS;
   const needs = found?.n ?? NEEDS;
   return (

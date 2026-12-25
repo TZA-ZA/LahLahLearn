@@ -38,6 +38,7 @@ addWords({
   'Talk with Pip': ['Berbual dengan Pip', '和Pip聊天'],
   'Hi {name}! What shall we do?': ['Hai {name}! Apa kita nak buat?', '嗨，{name}！我们做什么？'],
   'Hi! What shall we do?': ['Hai! Apa kita nak buat?', '嗨！我们做什么？'],
+  'I am a computer program. I can be wrong.': ['Saya program komputer. Saya boleh silap.', '我是电脑程序，也会出错。'],
   'Ask why': ['Tanya kenapa', '问为什么'],
   Story: ['Cerita', '故事'],
   Quiz: ['Kuiz', '问答'],

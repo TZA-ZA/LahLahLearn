@@ -19,6 +19,7 @@ export function init() {
   let raf = 0;
   const upd = () => {
     raf = 0;
+    document.documentElement.classList.toggle('down', scrollY > 24);
     const h = document.documentElement.scrollHeight - innerHeight;
     b.classList.toggle('on', scrollY > Math.min(600, innerHeight * 0.8) && h > 200);
     const k = h > 0 ? Math.min(1, scrollY / h) : 0;

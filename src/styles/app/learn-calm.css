@@ -1,14 +1,15 @@
 /* ---- v20 ---- */
 .top .logo.navpill {
-  background: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
-  border: 0 !important;
+  background: none;
+  box-shadow: none;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
 }
-.top .logo.navpill::before,
-.top .logo.navpill::after {
-  display: none !important;
+/* the logo is for the top of a page: further down it would lie on the text */
+html.down .top .logo.navpill {
+  opacity: 0;
+  visibility: hidden;
 }
 /* calm Learn */
 
@@ -148,7 +149,6 @@ h3,
     grid-column: auto;
   }
 }
-/* dark clouds: one flat opacity, no overlap */
 
 /* island HUD: back/mute/buddy left, shortcuts middle, stars right */
 

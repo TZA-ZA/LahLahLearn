@@ -33,7 +33,6 @@ img {
 [hidden]:not([hidden='until-found' i]) {
   display: none !important;
 }
-/* pictures mode: a short word under each big picture so it is clear where it goes */
 
 /* top bar: logo on the left, the main menu in the middle, tools on the right */
 @media (min-width: 641px) {

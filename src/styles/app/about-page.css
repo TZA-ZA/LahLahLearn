@@ -385,8 +385,6 @@
     flex-wrap: wrap;
   }
 }
-
-/* create and move */
 /* greeting */
 .greet {
   position: fixed;

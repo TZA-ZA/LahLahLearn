@@ -208,6 +208,8 @@ export function animalsIn(text: string, l: L): Animal[] {
   }
   return hits.sort((x, y) => x.at - y.at).map(h => h.a);
 }
+/** the ones with a picture to tap */
+export const PETS = 'cat elephant whale bee octopus turtle monkey butterfly frog lion rabbit crab duck cow fish'.split(' ');
 export const animalById = (id: string): Animal | undefined => ANIMALS.find(a => a.id === id);
 export const nameOf = (a: Animal, l: L): string => a.names[l][0]!;
 /** cats, mice, sheep */

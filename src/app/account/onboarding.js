@@ -8,7 +8,7 @@ import { go, setCareNext } from '../core/router.js';
 import { R, cur, teardowns } from '../core/routes.js';
 import { G, P, setSession, set_G, set_P } from '../core/state.js';
 import { applyA11y, applySat, calmMotion, satVal, setStyle, styleKey } from '../core/theme.js';
-import { ageNow, ageOf, kidNewId, kidPut, kidsAfterOb, kidsSync } from '../family/children.js';
+import { ageNow, ageOf, kidNewId, kidPut, kidsAfterOb, kidsSync, readsAloud } from '../family/children.js';
 import { curName, curPlace, curRead } from '../learn/course-state.js';
 import { sfxPop, sfxStar } from '../sound/effects.js';
 import { sndBind, sndBtn } from '../sound/music.js';
@@ -264,7 +264,7 @@ export const PREFS = [
   ['big', 'Larger text', 'Bigger letters everywhere.'],
   ['calm', 'Calm motion', 'No animation or moving effects.'],
   ['contrast', 'Stronger contrast', 'Darker text and clearer outlines.'],
-  ['voice', 'Read questions aloud', 'Uses your device voice. Every question also shows on screen.'],
+  ['voice', 'Read questions aloud', 'Every question also shows on the screen.'],
   ['greet', 'Spoken and written greeting', 'A welcome message such as Good night when the app opens. Off by default.'],
   ['first', 'Show First-Then schedule', 'A visual plan for the day on the home page.'],
   ['lb', 'Hall of Fame', 'Show a nickname, stars and streak to other children. Off by default.'],
@@ -348,7 +348,7 @@ function defaultPrefs(a) {
     calm: s.length > 0 || f.big,
     soft: s.includes('light') || s.includes('busy'),
     contrast: false,
-    voice: false,
+    voice: readsAloud(a),
     first: f.rout || s.includes('change') || f.diffs.includes('autism'),
     lb: false,
   };
@@ -578,7 +578,7 @@ function obFinish() {
   }
   set_P({
     v: 1,
-    vx: 1,
+    vx: 2,
     name: a.name.trim(),
     firstName: (a.firstName || '').trim(),
     middleName: (a.middleName || '').trim(),

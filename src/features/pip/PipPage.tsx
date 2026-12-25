@@ -10,7 +10,7 @@ import { Dialog, Full, Icon } from '../kit/ui';
 import { pipTell, stopSay, tell } from '../kit/voice';
 import { feel } from '../calm/bridge';
 import { startCalm } from '../rooms/Rooms';
-import { animalById, many, nameOf } from './animals';
+import { ANIMALS, PETS, many, nameOf } from './animals';
 import { asked } from './brain';
 import { type Ear, hasEars, listen } from './ears';
 import { openLibrary } from './library';
@@ -75,23 +75,6 @@ const FEEL: [string, string][] = [
   ['worried', 'I am worried'],
   ['tired', 'I am tired'],
 ];
-const PETS = [
-  'cat',
-  'elephant',
-  'whale',
-  'bee',
-  'octopus',
-  'turtle',
-  'monkey',
-  'butterfly',
-  'frog',
-  'lion',
-  'rabbit',
-  'crab',
-  'duck',
-  'cow',
-  'fish',
-];
 
 /** what the child can tap below Pip's words */
 interface Pick {
@@ -142,6 +125,8 @@ function PipPage() {
     begin();
   }, []);
   const greeting = firstName() ? t('Hi {name}! What shall we do?', { name: firstName() }) : t('Hi! What shall we do?');
+  // said at the start of every talk: this is a program and nobody is typing
+  const what = t('I am a computer program. I can be wrong.');
 
   const quiet = useCallback(() => {
     stopRef.current();
@@ -220,17 +205,16 @@ function PipPage() {
     }
     if (id === 'animals') {
       pipSays(t('Which animal shall we talk about?'), { kind: 'talk' });
-      const six = [...PETS].sort(() => Math.random() - 0.5).slice(0, 6);
+      const six = ANIMALS.filter(x => PETS.includes(x.id))
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 6);
       return setOwn(
-        six.map(a => {
-          const x = animalById(a === 'fish' ? 'fish' : a) ?? animalById('cat')!;
-          return {
-            key: a,
-            text: nameOf(x, l),
-            img: `assets/things/${a}.webp`,
-            say: [`Tell me about ${many(x, 0)}`, `Ceritakan tentang ${nameOf(x, 1)}`, `说说${nameOf(x, 2)}`][l]!,
-          };
-        }),
+        six.map(x => ({
+          key: x.id,
+          text: nameOf(x, l),
+          img: `assets/things/${x.id}.webp`,
+          say: [`Tell me about ${many(x, 0)}`, `Ceritakan tentang ${nameOf(x, 1)}`, `说说${nameOf(x, 2)}`][l]!,
+        })),
       );
     }
     // four questions out of the books
@@ -344,12 +328,13 @@ function PipPage() {
             ) : (
               <>
                 <Words text={pip?.t ?? greeting} />
+                {!pip && <small className="pi-kept">{what}</small>}
                 {pip?.kept && last === pip && <small className="pi-kept">{t('I will remember: {x}', { x: pip.kept })}</small>}
                 <button
                   className="pi-hear"
                   onClick={() =>
                     readOut(
-                      pip?.t ?? greeting,
+                      pip?.t ?? `${greeting} ${what}`,
                       list.map(x => x.text),
                       true,
                     )

@@ -59,7 +59,7 @@ body {
 }
 @media (max-width: 359px) {
   .rtools #stylebtn {
-    display: none; /* also in Settings */
+    display: none;
   }
 }
 
