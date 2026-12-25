@@ -1329,7 +1329,7 @@ html body .foot {
   border-bottom: 1px solid var(--line);
 }
 .kpis dt {
-  color: var(--ink2);
+  color: var(--muted);
 }
 .kpis dd {
   margin: 0;

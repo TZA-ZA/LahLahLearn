@@ -357,7 +357,7 @@
 /* the small bar on other pages */
 .tg-bar {
   position: fixed;
-  top: 78px;
+  bottom: calc(104px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   z-index: 120;
   display: flex;
@@ -365,19 +365,23 @@
   gap: 4px;
   padding: 5px 6px 5px 12px;
   border-radius: 999px;
-  background: #fff;
-  color: #17352a;
+  background: linear-gradient(var(--surf), var(--surf)), var(--bg);
+  color: var(--ink);
   box-shadow: 0 8px 26px -10px rgba(10, 40, 25, 0.5);
   transform: translateX(-50%);
 }
-/* the Journey keeps its own messages at the top, so there the bar sits on the left */
-.tg-bar.side {
-  top: 250px;
-  left: 12px;
+/* in a game it stands under the way back, on a phone held upright beside it */
+html.game .tg-bar {
+  bottom: auto;
+  top: calc(max(14px, env(safe-area-inset-top, 0px)) + 70px);
+  left: max(14px, env(safe-area-inset-left, 0px));
   transform: none;
 }
-.tg-bar.side .tg-reacts {
-  left: 0;
+/* the Journey keeps its own messages at the top, so there the bar sits on the left */
+.tg-bar.side {
+  bottom: auto;
+  top: 250px;
+  left: 12px;
   transform: none;
 }
 .tg-bar small {
@@ -401,18 +405,50 @@
   color: inherit;
 }
 .tg-ib:hover {
-  background: #e8f3ec;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
 }
 .tg-bar .tg-reacts {
   position: absolute;
-  top: calc(100% + 8px);
+  bottom: calc(100% + 8px);
   left: 50%;
   flex-wrap: nowrap;
   padding: 6px 10px;
   border-radius: 99px;
-  background: #fff;
+  background: linear-gradient(var(--surf), var(--surf)), var(--bg);
   box-shadow: 0 12px 30px -12px rgba(10, 40, 25, 0.5);
   transform: translateX(-50%);
+}
+html.game .tg-bar .tg-reacts,
+.tg-bar.side .tg-reacts {
+  bottom: auto;
+  top: calc(100% + 8px);
+  left: 0;
+  transform: none;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  html.game .tg-bar {
+    top: max(14px, env(safe-area-inset-top, 0px));
+    left: 74px;
+    gap: 0;
+    padding: 4px 4px 4px 8px;
+  }
+  /* there is room for one face; the others can be seen in the world */
+  html.game .tg-face:nth-child(n + 2) {
+    display: none;
+  }
+  html.game .tg-bar .tg-reacts {
+    left: -60px;
+  }
+}
+@media (max-width: 350px) {
+  html.game .tg-bar .tg-ib {
+    width: 36px;
+  }
+  html.game .tg-bar .tg-face svg,
+  html.game .tg-bar .tg-face img {
+    width: 30px;
+    height: 30px;
+  }
 }
 
 @media (max-width: 860px) {

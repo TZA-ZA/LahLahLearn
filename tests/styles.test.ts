@@ -52,3 +52,21 @@ it('every page that fills the screen has colours for the dark', () => {
   expect(pages.size).toBeGreaterThan(6);
   expect([...pages].filter(c => !night.has(c) && !css.includes(`html[data-theme='dark'] .${c} {`))).toEqual([]);
 });
+
+it('every colour or size with a name is set somewhere', () => {
+  // the 3D Journey is a page of its own and does not see the names of the app
+  const code = files(src, /\.(tsx?|js)$/),
+    names = (list: string[], re: RegExp) => new Set(list.flatMap(f => [...readFileSync(f, 'utf8').matchAll(re)].map(m => m[1]!)));
+  const check = (css: string[], js: string[]) => {
+    const set = names([...css, ...js], /(--[\w-]+)['"`]?(?: as string)?\]?\s*[:,]/g);
+    return [...names(css, /var\(\s*(--[\w-]+)\s*\)/g)].filter(n => !set.has(n));
+  };
+  const journey = (f: string) => f.includes('journey');
+  expect(check(files(join(src, 'styles/journey'), /\.css$/), code.filter(journey))).toEqual([]);
+  expect(
+    check(
+      [...files(join(src, 'styles/app'), /\.css$/), ...files(join(src, 'features'), /\.css$/)],
+      code.filter(f => !journey(f)),
+    ),
+  ).toEqual([]);
+});

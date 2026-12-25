@@ -51,7 +51,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: 10px;
-  color: var(--ink2);
+  color: var(--muted);
 }
 .co-calm .fx-ic {
   color: #6d57c7;
@@ -185,7 +185,7 @@
   font-variant-numeric: tabular-nums;
 }
 .cn-now span {
-  color: var(--ink2);
+  color: var(--muted);
 }
 .cn-plot {
   position: relative;
@@ -255,7 +255,7 @@
   font-weight: 600;
 }
 .cn-skills span {
-  color: var(--ink2);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 .cn-skills i {

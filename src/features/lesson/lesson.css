@@ -1519,7 +1519,7 @@
 }
 .pl-parts p {
   margin-top: 4px;
-  color: var(--ink2);
+  color: var(--muted);
   line-height: 1.5;
 }
 .pl-area {
@@ -1550,7 +1550,7 @@
   line-height: 1.5;
 }
 .pl-units .pl-home {
-  color: var(--ink2);
+  color: var(--muted);
 }
 .pl-home .fx-ic {
   vertical-align: -3px;

@@ -308,7 +308,7 @@ export function render(base, arg) {
     base = 'care';
     arg = '';
     pg.dataset.r = 'care';
-  }
+  } else if (base !== 'care') careNext = ''; // whoever walks away from the PIN has changed their mind
   try {
     document.title = PAGE_TITLE[base] || 'LahLahLearn';
   } catch (e) {}

@@ -60,7 +60,7 @@
 }
 .ny-q > p {
   margin: 0;
-  color: var(--ink2);
+  color: var(--muted);
 }
 .ny fieldset {
   min-width: 0;
@@ -132,7 +132,7 @@
 }
 .ny-q > .ny-why {
   margin: 18px 0 0;
-  color: var(--ink2);
+  color: var(--muted);
   line-height: 1.5;
 }
 .ny-class {
@@ -149,7 +149,7 @@
 }
 .ny-class p {
   margin: 0;
-  color: var(--ink2);
+  color: var(--muted);
 }
 .ny-ways {
   display: grid;
@@ -167,7 +167,7 @@
   border: 0;
 }
 .ny-way small {
-  color: var(--ink2);
+  color: var(--muted);
   font-size: 0.92rem;
 }
 .ny-way > span::before,

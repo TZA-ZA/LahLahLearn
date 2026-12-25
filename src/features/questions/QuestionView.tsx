@@ -76,7 +76,7 @@ export function QuestionView({ q, onFirst, onSolved, onNext, nextLabel, after, c
   const kind = q.options[0]!.n !== undefined ? 'n' : q.options[0]!.text ? (q.options.some(o => o.pic) ? 'mix' : 'text') : 'pic';
 
   return (
-    <section className={'qv qv-' + q.kind + (solved ? ' solved' : '')} aria-label={ask}>
+    <section className={'qv' + (solved ? ' solved' : '')} aria-label={ask}>
       <div className="qv-ask">
         <h2>{ask}</h2>
         <button className="qv-hear" aria-label={t('Hear the question')} onClick={() => hear(ask)}>
