@@ -68,12 +68,18 @@ begin
   end if;
 end $$;
 
--- Old counters and old log lines are cleared every night.
+-- What is no longer needed is cleared every night. The privacy policy (src/features/legal/privacy.ts) promises these times.
 create or replace function public.tidy_limits() returns void
-language sql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public as $$
+begin
   delete from public.rate_hits where slot < now() - interval '2 days';
   delete from public.security_events where created_at < now() - interval '180 days';
-$$;
+  delete from public.email_log where created_at < now() - interval '90 days';
+  delete from public.delete_codes where expires_at < now() - interval '1 day';
+  delete from public.feedback where created_at < now() - interval '2 years';
+  delete from public.friend_codes where expires_at < now();
+  delete from public.play_rooms where closed_at < now() - interval '1 day' or created_at < now() - interval '2 days';
+end $$;
 
 -- letters and numbers that cannot be mixed up (no 0, O, 1, I, L)
 create or replace function public.new_code(p_len integer) returns text
@@ -945,6 +951,47 @@ do $$ begin
     perform cron.schedule('lll-tidy-limits', '17 19 * * *', 'select public.tidy_limits()');
   end if;
 end $$;
+
+-- ================================================================ children share pictures, never words
+
+-- Kids' corner can be read by everybody, so the sentence and the name are written here and not by the app.
+create or replace function public.kids_picture(p_sticker text) returns text
+language sql immutable set search_path = public as $$
+  select case p_sticker
+    when 'star' then 'I finished a lesson!' when 'book' then 'I love story time!' when 'spark' then 'I learned something new'
+    when 'heart' then 'I feel happy today' when 'draw' then 'I drew a picture!' when 'brave' then 'I was brave today'
+    when 'trophy' then 'I passed my class test!' when 'globe' then 'I played in 3D World' end
+$$;
+create or replace function public.community_check() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.board = 'kids' then
+    new.body := public.kids_picture(new.sticker);
+    if new.body is null then raise exception 'Please pick a picture.'; end if;
+    new.avatar := case when new.avatar in ('pip', 'cloud', 'fox') then new.avatar else 'pip' end;
+    new.author_name := 'A friend with ' || initcap(new.avatar);
+    new.rating := null;
+  elsif new.body ~* '(\d[\d\s-]{6,}\d|@|https?://|www\.|whatsapp|instagram|tiktok|telegram|snapchat)' then
+    raise exception 'Please do not share phone numbers, emails or links.';
+  end if;
+  if (select count(*) from public.community_posts where author_id = new.author_id and created_at > now() - interval '1 day') >= 10 then
+    raise exception 'That is a lot of posts today. Please try again tomorrow.';
+  end if;
+  return new;
+end $$;
+-- visitors read the posts but not who (which account) wrote them, and hidden posts and reports stay with the team
+revoke select on public.community_posts from anon, authenticated;
+grant select (id, board, author_name, avatar, sticker, body, rating, created_at) on public.community_posts to anon;
+grant select (id, board, author_id, author_name, avatar, sticker, body, rating, created_at) on public.community_posts to authenticated;
+-- words that children typed before are taken off the page
+update public.community_posts set body = coalesce(public.kids_picture(sticker), 'I learned something new'), sticker = case when public.kids_picture(sticker) is null then 'spark' else sticker end,
+  author_name = 'A friend with Pip', rating = null where board = 'kids';
+
+-- ================================================================ while everything is free
+
+-- A new family starts with everything switched on (START_PLAN in src/app/billing/prices.js says the same).
+-- When payments begin: set these defaults back to 'free' and 'none'.
+alter table public.families alter column plan set default 'family', alter column plan_status set default 'active';
 
 -- ================================================================ who may call what
 

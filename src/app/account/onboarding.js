@@ -1,4 +1,4 @@
-import { KIDS } from '../billing/prices.js';
+import { KIDS, START_PLAN } from '../billing/prices.js';
 import { portalGet } from '../care/portal.js';
 import { BUDDIES, BUD_NEED, budOpen, buddySVG, sp } from '../core/buddy.js';
 import { $, $$, clamp, esc, lsGet, lsSet, toast } from '../core/dom.js';
@@ -611,7 +611,7 @@ function obFinish() {
     interests: a.interests || [],
     tone: a.tone || 'gentle',
     prefs: Object.assign(a.prefs || defaultPrefs(a), { lview: a.lview || 'simple' }),
-    plan: (prev && prev.plan) || 'free',
+    plan: (prev && prev.plan) || START_PLAN,
     buddy: a.buddy || (adding ? 'pip' : lsGet('lala_buddy')) || (prev && prev.buddy) || undefined,
     kid: !prev || adding || !prev.kid ? kidNewId() : prev.kid,
   });

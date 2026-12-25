@@ -95,7 +95,9 @@ check("parent cannot give themselves a paid plan", fails("update public.families
 q("update public.families set report_email='amina+r@example.com', report_auto=true where id=%s returning id", (fa,))
 check("parent can edit report settings", q("select report_auto from public.families where id=%s", (fa,))[0][0] is True)
 
-# --- trial
+# --- trial (new families start on Family while everything is free, so this one is put back first)
+owner() if "owner" in globals() else conn.execute("reset role")
+conn.execute("update public.families set plan = 'free', plan_status = 'none' where id = %s", (fa,)); as_user("pa")
 r = q("select public.start_trial(%s)", (fa,))[0][0]
 check("trial starts", r["ok"] is True)
 check("trial only once", q("select public.start_trial(%s)", (fa,))[0][0]["reason"] == "trial_used")

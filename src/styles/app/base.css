@@ -328,31 +328,6 @@ img {
   text-decoration: none;
   background: linear-gradient(45deg, #f9ce34, #ee2a7b 45%, #6228d7);
 }
-.px-demo {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  max-width: 1080px;
-  margin: 0 auto 18px;
-  padding: 14px 18px;
-  border-radius: 22px;
-  background: linear-gradient(120deg, #eafbef, #fff8e1);
-  border: 1px solid #cfe9d6;
-}
-.px-demo > div {
-  flex: 1;
-  min-width: 220px;
-  display: flex;
-  flex-direction: column;
-}
-.px-demo span {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.px-demo-i {
-  font-size: 28px;
-}
 .brk-sl {
   display: flex;
   flex-direction: column;

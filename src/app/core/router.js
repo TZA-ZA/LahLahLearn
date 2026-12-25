@@ -4,7 +4,7 @@ import { trialSync } from '../billing/trial.js';
 import { overlayClose } from './overlay.js';
 import { CU, careUser, set_CU } from '../care/portal.js';
 import { CLOUD, cloudHelps, cloudWorkHome } from '../cloud/client.js';
-import { $, devRestore, lsDel, toast, todayStr } from './dom.js';
+import { $, devRestore, toast, todayStr } from './dom.js';
 import { ic } from './icons.js';
 import { setSync } from './progress.js';
 import { R, cur, setTeardowns, set_cur, teardowns } from './routes.js';
@@ -17,7 +17,6 @@ import { pixWatch } from '../learn/pixels.js';
 import { arcSVG } from '../learn/topic-icons.js';
 import { guideSync, mpEnhance } from '../motion/primitives.js';
 import { curArg, fromIsl, setCurArg, setFromIsl } from '../pip/config.js';
-import { PLAN_N } from '../pip/credits.js';
 import { helperChip, stopHelpers } from '../../features/watch/bridge';
 import { musSync } from '../sound/music.js';
 import { studyUI } from '../pip/focus.js';
@@ -35,6 +34,7 @@ const PUBLIC = [
   'terms',
   'refunds',
   'cookies',
+  'contact',
   'school',
   'guides',
   'places',
@@ -54,6 +54,7 @@ const HELPERS = [
   'terms',
   'refunds',
   'cookies',
+  'contact',
   'school',
   'guides',
   'chat',
@@ -70,7 +71,7 @@ const DOCK = [
   ['room-play', 'Play', 'game'],
   ['room-make', 'Make', 'palette'],
   ['room-calm', 'Calm', 'heart'],
-  ['care', 'Care Circle', 'chart'],
+  ['care', 'Care', 'chart'],
 ];
 
 /* which place in the bottom bar a page belongs to */
@@ -206,7 +207,8 @@ export function chrome() {
     )
     .join('');
   document.body.classList.toggle('inworld', cur === 'explore');
-  document.body.classList.toggle('scene', !['explore', 'onboard', 'pick', 'who', 'learn', 'talk', 'signs', 'play', 'world'].includes(cur));
+  /* hills and a rainbow belong to the child's own pages, never behind something to read */
+  document.body.classList.toggle('scene', /^(dashboard$|room)/.test(cur));
   $('#meb').innerHTML = session && P ? (kid ? ic('lock', 18) : ic('gear', 18)) : ic('user', 18);
   studyUI();
   $('#meb').className = 'ibtn' + (cur === 'profile' ? ' on' : '');
@@ -234,27 +236,6 @@ export function chrome() {
         $('#meb').after(pl);
       }
     } else if (pl) pl.remove();
-  }
-  {
-    let pb = $('#ptBadge');
-    const pt = null;
-    if (pt && session && PLAN_N[pt]) {
-      if (!pb) {
-        pb = document.createElement('button');
-        pb.id = 'ptBadge';
-        pb.className = 'pt-badge';
-        pb.onclick = () => {
-          lsDel('ll.planTest');
-          chrome();
-          if (cur === 'pricing') R.pricing();
-          else route();
-          toast('Back to your real plan.');
-        };
-        document.body.appendChild(pb);
-      }
-      pb.textContent = 'Preview: ' + PLAN_N[pt] + ' plan · tap to stop';
-      pb.title = 'Stop previewing';
-    } else if (pb) pb.remove();
   }
   $('#foot').style.display = (FULL.includes(cur) && cur !== 'welcome') || (cur === 'explore' && parseHash().arg) ? 'none' : '';
   setSync();
@@ -296,7 +277,8 @@ export const PAGE_TITLE = {
   privacy: 'Privacy Policy - LahLahLearn',
   terms: 'Terms of Service - LahLahLearn',
   refunds: 'Refund Policy - LahLahLearn',
-  cookies: 'Cookie Policy - LahLahLearn',
+  cookies: 'Cookies and storage - LahLahLearn',
+  contact: 'Contact - LahLahLearn',
   dashboard: 'My page - LahLahLearn',
   learn: 'Learn - LahLahLearn',
   explore: 'Play - LahLahLearn',

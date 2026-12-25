@@ -1,0 +1,218 @@
+/* The plain pages: about, team, contact, legal texts and "not found". */
+@font-face {
+  font-family: Fredoka;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(assets/fonts/fredoka.woff2) format('woff2');
+}
+@font-face {
+  font-family: Lexend;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/lexend-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: Lexend;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/fonts/lexend-latin-600-normal.woff2) format('woff2');
+}
+:root {
+  color-scheme: light dark;
+  --ground: #f7f7ef;
+  --ink: #1f3328;
+  --soft: #4d6457;
+  --green: #256b48;
+  --line: #d9e2d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #14231c;
+    --ink: #eef5ef;
+    --soft: #b9ccc0;
+    --green: #8fd9ae;
+    --line: #2d4438;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    400 17px/1.65 Lexend,
+    system-ui,
+    sans-serif;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid #f2b632;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  padding: 10px 16px;
+  background: var(--ground);
+}
+body > header {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+.logo img {
+  display: block;
+  width: 118px;
+  height: auto;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+.go {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 24px;
+  border-radius: 99px;
+  background: #256b48;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+body > header .go {
+  margin-inline-start: auto;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+h1,
+h2,
+h3 {
+  font-family: Fredoka, Lexend, sans-serif;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0.4em 0 0.4em;
+  font-size: clamp(2.1rem, 6vw, 3rem);
+}
+h2 {
+  margin: 0 0 0.5em;
+  font-size: 1.5rem;
+}
+h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.lead {
+  font-size: 1.15rem;
+}
+.when {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+section {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.wide {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+p,
+li,
+dd {
+  overflow-wrap: anywhere;
+}
+ul,
+ol {
+  padding-inline-start: 1.3em;
+}
+li {
+  margin: 0.4em 0;
+}
+dt {
+  margin-top: 1em;
+  font-weight: 600;
+}
+dd {
+  margin: 0.15em 0 0;
+}
+.team {
+  padding: 0;
+  list-style: none;
+}
+.team li {
+  margin: 0 0 24px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 18px;
+}
+.team img {
+  width: 110px;
+  height: 110px;
+  border-radius: 22px;
+  object-fit: cover;
+}
+.team p {
+  margin: 0.4em 0;
+}
+.team a {
+  margin-inline-end: 14px;
+}
+footer {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+@media (max-width: 480px) {
+  .team li {
+    grid-template-columns: 76px 1fr;
+    gap: 14px;
+  }
+  .team img {
+    width: 76px;
+    height: 76px;
+    border-radius: 16px;
+  }
+}

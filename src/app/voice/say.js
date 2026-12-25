@@ -1,13 +1,13 @@
 import { calmOpen } from '../calm/state.js';
-import { lsGet, toast } from '../core/dom.js';
+import { toast } from '../core/dom.js';
 import { tr } from '../i18n/translate.js';
 import { setPipTalk } from '../pip/config.js';
 import { sndMuted } from '../sound/music.js';
+import { openVoice, recordingOf, sound } from '../../features/kit/recorded';
 import { voxGet } from './config.js';
 import { sayDevice, speakable, tongueOf, voiceFor } from './device.js';
-import { voxSpeak } from './engines.js';
-import { pipSay, sayEnded, sayMood, sayPace, sayVol } from './moods.js';
-import { haltOut, sayId, setSayAudio, stopSay, ttsAu, vpkGet } from './playback.js';
+import { pipSay, sayEnded, sayVol } from './moods.js';
+import { haltOut, sayId, setSayAudio, stopSay, ttsAu } from './playback.js';
 
 export let sayCalm = 0;
 
@@ -66,58 +66,65 @@ export function hear(text) {
 
 export let sayStarted = 0;
 
-/* tongue: 'en' for an English word inside another language */
-export function say(text, tongue) {
-  const forced = Date.now() < sayForceUntil;
-  if (!text || (!forced && typeof sndMuted === 'function' && sndMuted())) return false;
-  if (typeof calmOpen !== 'undefined' && calmOpen && !sayCalm && !forced)
-    return false; /* a calm break silences everything except its own breathing cues */
-  /* until a grown-up picks a voice in Settings, Pip uses the recorded natural voice for every line it has, and the best device voice for the rest */
-  let chosen = false;
-  try {
-    chosen = !!(JSON.parse(lsGet('ll.voice') || '{}') || {}).engine;
-  } catch (e) {}
-  if (!chosen) {
-    const pk = vpkGet('af_heart', text);
-    if (pk) {
-      haltOut();
-      const id = sayId,
-        au = ttsAu();
-      au.src = pk;
-      setSayAudio(au);
-      au.volume = sayVol();
-      au.playbackRate = au.defaultPlaybackRate = 1;
-      {
-        const sp = (sayMood ? sayMood.speed : 1) * sayPace();
-        if (sp !== 1) {
-          au.playbackRate = au.defaultPlaybackRate = sp;
-          au.preservesPitch = true;
-        }
-      }
+/* is this one of Pip's recorded lines? null: no. undefined: the list of recordings is still on its way */
+export const pipHas = (text, tongue) => (voxGet().engine === 'pip' && (tongue || tongueOf(text)) === 'en' ? recordingOf(text) : null);
+
+let turn = 0;
+
+/* plays the recording. If it does not come, the voice of the device says the whole text instead */
+function sayRecorded(text, ids, instead) {
+  haltOut();
+  const id = sayId,
+    me = ++turn,
+    au = ttsAu();
+  setSayAudio(au);
+  let over = false;
+  const fall = () => {
+    if (over || me !== turn || id !== sayId) return;
+    over = true;
+    instead();
+  };
+  const late = setTimeout(fall, 2600);
+  (ids ? Promise.resolve(ids) : openVoice().then(() => recordingOf(text)))
+    .then(x => (x ? sound(x) : null))
+    .catch(() => null)
+    .then(blob => {
+      clearTimeout(late);
+      if (over || me !== turn || id !== sayId) return;
+      if (!blob) return fall();
+      const url = URL.createObjectURL(blob);
       au.onplay = () => {
         setPipTalk(1);
         sayStarted = Date.now();
       };
-      let fell = false;
-      const fall = () => {
-        if (fell || id !== sayId) return;
-        fell = true;
-        sayDevice(text, null, tongue);
-      };
       au.onended = () => {
-        if (!fell) sayEnded();
+        URL.revokeObjectURL(url);
+        if (over || me !== turn) return;
+        over = true;
+        sayEnded();
       };
       au.onerror = fall;
+      au.src = url;
+      au.volume = sayVol();
       au.play().catch(fall);
-      return true;
-    }
-    return sayDevice(text, null, tongue);
-  }
-  const eng = voxGet().engine;
-  /* the free natural voice only speaks English */
-  if (eng === 'device' || (eng === 'kokoro' && (tongue || tongueOf(text)) !== 'en')) return sayDevice(text, null, tongue);
-  voxSpeak(text, false);
+    });
   return true;
+}
+
+/* may anything be said right now? Not when sounds are off, and a calm break silences everything except its own breathing cues */
+export const mayTalk = () => Date.now() < sayForceUntil || (!sndMuted() && (!calmOpen || !!sayCalm));
+
+/* tongue: 'en' for an English word inside another language. instead: how the device reads it when there is no recording */
+export function say(text, tongue, instead) {
+  if (!text || !mayTalk()) return false;
+  const device = instead || (() => sayDevice(text, null, tongue)),
+    ids = pipHas(text, tongue);
+  if (ids !== null) return sayRecorded(text, ids, device);
+  /* while building: which lines still need a recording (tools/voice) */
+  if (import.meta.env.DEV && voxGet().engine === 'pip' && (tongue || tongueOf(text)) === 'en')
+    (window.__unrecorded ??= new Set()).add(text);
+  turn++;
+  return device();
 }
 
 export function setSayCalm(value) {

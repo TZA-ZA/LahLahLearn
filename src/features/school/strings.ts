@@ -154,8 +154,8 @@ addWords({
   /* class settings */
   'Class code for parents': ['Kod kelas untuk ibu bapa', '给家长的班级代码'],
   'Parents open School in their Care Circle and type this code. They choose whether you can see their child’s progress.': [
-    'Ibu bapa buka Sekolah dalam Care Circle dan taip kod ini. Mereka memilih sama ada anda boleh melihat kemajuan anak mereka.',
-    '家长在 Care Circle 里打开“学校”并输入这个代码。是否让您看到孩子的进度由家长决定。',
+    'Ibu bapa buka Sekolah dalam Bulatan Penjagaan dan taip kod ini. Mereka memilih sama ada anda boleh melihat kemajuan anak mereka.',
+    '家长在关爱圈里打开“学校”并输入这个代码。是否让您看到孩子的进度由家长决定。',
   ],
   'Class name': ['Nama kelas', '班级名称'],
   'Nobody yet': ['Belum ada', '还没有人'],

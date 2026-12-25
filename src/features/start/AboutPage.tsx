@@ -5,18 +5,10 @@ import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Icon } from '../kit/ui';
 import { lineOf } from '../kit/voice';
-import { NEXT, TEAM } from './content';
+import { NEXT, STEPS, TEAM, WHY } from './content';
 import { Begin, Languages, Questions } from './StartPage';
 import './start.css';
 import './strings';
-
-const STEPS: [pic: string, name: string, text: string][] = [
-  ['rooms/calm', 'Warm up', 'One question from an earlier lesson.'],
-  ['rooms/look', 'Look', 'Two to four pictures or short films, read aloud.'],
-  ['rooms/practice', 'Together', 'The child counts, sorts and builds. Help comes after one wrong try.'],
-  ['rooms/lessons', 'Your turn', 'Five questions. One that went wrong comes back at the end.'],
-  ['scenes/tidy', 'At home', 'One small thing to do away from the screen.'],
-];
 
 function About({ team }: { team: boolean }) {
   useEffect(() => {
@@ -28,11 +20,7 @@ function About({ team }: { team: boolean }) {
         {!signedIn() && <Languages />}
         <header className="sa-why">
           <h1>{t('Why we made LahLahLearn')}</h1>
-          <p>
-            {t(
-              'A sudden sound can end a lesson. Some children say what they want with pictures, some with their hands, and some need a short lesson and a long break. We are three students in Malaysia, two of us have taught children, and we are building an app that starts from there.',
-            )}
-          </p>
+          <p>{t(WHY)}</p>
           <img
             src="assets/start/friends.webp"
             alt={t('Six friends in a meadow. One builds a tower, one reads, one signs, one wears headphones because it is loud.')}

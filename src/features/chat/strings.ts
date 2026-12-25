@@ -37,8 +37,8 @@ addWords({
     '有家庭找您时，请求会出现在这里。家庭也可以用邮件邀请您。',
   ],
   'Families can invite you to their Care Circle by email. Then you can write to each other here.': [
-    'Keluarga boleh menjemput anda ke Care Circle melalui e-mel. Selepas itu anda boleh saling menulis di sini.',
-    '家庭可以用邮件邀请您加入他们的 Care Circle，之后就能在这里互相写消息。',
+    'Keluarga boleh menjemput anda ke Bulatan Penjagaan melalui e-mel. Selepas itu anda boleh saling menulis di sini.',
+    '家庭可以用邮件邀请您加入他们的关爱圈，之后就能在这里互相写消息。',
   ],
   'People our team has checked, who answer families here.': [
     'Orang yang telah disemak oleh pasukan kami dan menjawab keluarga di sini.',
@@ -90,8 +90,8 @@ addWords({
   'Report a problem': ['Lapor masalah', '报告问题'],
   'Tell us if someone asks for money, passwords or private photos, or writes something that worries you. You can remove a person from your Care Circle at any time, under Care team.':
     [
-      'Beritahu kami jika seseorang meminta wang, kata laluan atau gambar peribadi, atau menulis sesuatu yang membimbangkan anda. Anda boleh mengeluarkan seseorang daripada Care Circle pada bila-bila masa, di bawah Pasukan penjagaan.',
-      '如果有人索要金钱、密码或私人照片，或写了让您担心的内容，请告诉我们。您可以随时在“照护团队”里把某人移出 Care Circle。',
+      'Beritahu kami jika seseorang meminta wang, kata laluan atau gambar peribadi, atau menulis sesuatu yang membimbangkan anda. Anda boleh mengeluarkan seseorang daripada Bulatan Penjagaan pada bila-bila masa, di bawah Pasukan penjagaan.',
+      '如果有人索要金钱、密码或私人照片，或写了让您担心的内容，请告诉我们。您可以随时在“照护团队”里把某人移出关爱圈。',
     ],
   'What happened?': ['Apa yang berlaku?', '发生了什么事？'],
   'Send to the LahLahLearn team': ['Hantar kepada pasukan LahLahLearn', '发送给 LahLahLearn 团队'],
@@ -140,8 +140,8 @@ addWords({
   ],
   'If {name} says yes, they join your Care Circle: they can read {child}’s progress and your shared notes, and you can write to each other. Talk about fees before you start. You can remove them at any time.':
     [
-      'Jika {name} bersetuju, mereka menyertai Care Circle anda: mereka boleh membaca kemajuan {child} dan nota kongsi anda, dan anda boleh saling menulis. Bincang bayaran sebelum bermula. Anda boleh mengeluarkan mereka pada bila-bila masa.',
-      '如果{name}同意，就会加入您的 Care Circle：可以看到{child}的进度和共享笔记，你们可以互相写消息。开始前请先谈好费用。您可以随时移除对方。',
+      'Jika {name} bersetuju, mereka menyertai Bulatan Penjagaan anda: mereka boleh membaca kemajuan {child} dan nota kongsi anda, dan anda boleh saling menulis. Bincang bayaran sebelum bermula. Anda boleh mengeluarkan mereka pada bila-bila masa.',
+      '如果{name}同意，就会加入您的关爱圈：可以看到{child}的进度和共享笔记，你们可以互相写消息。开始前请先谈好费用。您可以随时移除对方。',
     ],
   'This person is not taking new families now.': ['Orang ini tidak menerima keluarga baharu sekarang.', '这位治疗师目前不接收新的家庭。'],
   'This request is not open any more.': ['Permintaan ini sudah ditutup.', '这个请求已经结束了。'],

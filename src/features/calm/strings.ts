@@ -1,7 +1,7 @@
 import { addWords } from '../kit/i18n';
 
 addWords({
-  'Calm corner': ['Sudut tenang', '安静角落'],
+  'Calm corner': ['Sudut tenang', '安静角'],
   'Let us breathe together.': ['Mari kita bernafas bersama.', '我们一起呼吸吧。'],
   'You look sleepy. Let us rest.': ['Kamu nampak mengantuk. Mari berehat.', '你好像困了。我们休息吧。'],
   'Let us slow down together.': ['Mari kita perlahan-lahan bersama.', '我们一起慢下来。'],
@@ -47,7 +47,7 @@ addWords({
   'The calm corner opens when {name} jumps between pages or browser tabs, bangs on the screen or shakes the tablet, and when a helper sees an upset face or hands over the ears.':
     [
       'Sudut tenang dibuka apabila {name} melompat antara halaman atau tab pelayar, mengetuk skrin dengan kuat atau menggoncang tablet, dan apabila pembantu melihat wajah yang sedih atau tangan menutup telinga.',
-      '当{name}不停切换页面或浏览器标签、用力拍屏幕或摇晃平板，或者辅助功能看到难过的脸或双手捂住耳朵时，安静角落就会打开。',
+      '当{name}不停切换页面或浏览器标签、用力拍屏幕或摇晃平板，或者辅助功能看到难过的脸或双手捂住耳朵时，安静角就会打开。',
     ],
   'How soon': ['Berapa awal', '多早开始'],
   'Earlier means more breaks, and more that were not needed.': [
@@ -62,7 +62,7 @@ addWords({
     'Satu soalan ringkas ditanya dahulu, dan {name} boleh menolak.',
     '会先问一个小问题，{name}可以说不。',
   ],
-  'See the calm corner': ['Lihat sudut tenang', '看看安静角落'],
+  'See the calm corner': ['Lihat sudut tenang', '看看安静角'],
   'Try it once together, so that {name} knows it.': ['Cuba sekali bersama supaya {name} mengenalinya.', '一起试一次，让{name}先认识它。'],
   'Open it': ['Buka', '打开'],
   'Last calm breaks': ['Rehat tenang terakhir', '最近的安静休息'],

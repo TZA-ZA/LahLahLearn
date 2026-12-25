@@ -177,10 +177,14 @@ export const PLAN_BASIC = [
   ['draw', 'Drawing and tracing', 'pen', 'Draw pictures and trace letters.'],
 ];
 
+/* What a new family starts with. Everything is free while we are building, so everything is switched on.
+   When payments begin, set this to 'free' (and the default of families.plan in the database). */
+export const START_PLAN = 'family';
+
 export const planNow = () => (P && P.plan) || 'free';
 
 export const feat = k => {
-  if (k === 'calm') return true; /* a child who needs a rest gets one */
+  if (k === 'calm' || k === 'signs') return true; /* a child who needs a rest, or a way to say something, gets it on every plan */
   const p = planNow();
   if (p === 'free') return false;
   if (p === 'learn' && ESS_X.some(x => x[0] === k)) return !!(P && P.addons && P.addons[k]);
@@ -235,7 +239,9 @@ export const curSym = () => CUR_P[CUR][2];
 
 export const curNum = v => {
   const z = ['JPY', 'KRW', 'VND', 'IDR'].includes(CUR);
-  return (z ? Math.round(v) : Math.round(v * 100) / 100).toLocaleString('en', { maximumFractionDigits: z ? 0 : 2 });
+  const n = z ? Math.round(v) : Math.round(v * 100) / 100,
+    d = Number.isInteger(n) ? 0 : 2;
+  return n.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
 };
 
 export const rmTxt = v => curSym() + curNum(v);

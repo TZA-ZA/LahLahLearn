@@ -6,9 +6,9 @@ import { $, lsDel, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { flush, save } from '../core/progress.js';
 import { go, kidMode } from '../core/router.js';
-import { R, cur } from '../core/routes.js';
+import { cur } from '../core/routes.js';
 import { G, P, session, setSession } from '../core/state.js';
-import { applyA11y, reveal } from '../core/theme.js';
+import { applyA11y } from '../core/theme.js';
 import { tr } from '../i18n/translate.js';
 import { studyStop } from '../pip/focus.js';
 
@@ -93,10 +93,6 @@ export function trialSync() {
     save(true);
     toast(tr('Family kept (demo, no payment taken).'));
     trialSync();
-    if (cur === 'pricing') {
-      R.pricing();
-      reveal($('#page'));
-      trialSync();
-    }
+    if (cur === 'pricing') go('pricing');
   };
 }

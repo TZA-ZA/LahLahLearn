@@ -15,14 +15,6 @@ body {
   display: flex;
   width: fit-content;
 }
-.pv-toc,
-.pv-toc li a {
-  max-width: 100%;
-}
-.pv-toc li a {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
 
 @media (max-width: 720px) {
   .who-c {

@@ -1,18 +1,4 @@
 /* ===== Pip AI: bar, thinking loader, voice, memory, credits ===== */
-.ai-gl {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 12px;
-}
-.ai-gl i {
-  width: 3px;
-  border-radius: 1px;
-  background: color-mix(in srgb, var(--muted) 40%, transparent);
-}
-.ai-gl i.on {
-  background: var(--brand);
-}
 .mm {
   border: 1px solid var(--line);
   border-radius: 18px;

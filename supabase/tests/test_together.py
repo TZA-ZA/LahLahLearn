@@ -265,6 +265,34 @@ check("changing the registration means a new check", one("select public.therapis
 as_user("pc"); check("and hides the listing again", one("select public.therapists_find()") == [])
 as_user("head"); check("school staff see their school when they log in", [(x["role"], x["approved"]) for x in one("select public.my_context()")["schools"]] == [("staff", True)])
 
+# --------------------------------------------------------------- community, start plan, tidying up
+as_user("pa")
+conn.execute("insert into public.community_posts(board, author_name, avatar, sticker, body, rating) values ('kids', 'Aisha Lim, Taman Jaya', 'fox', 'star', 'call me 012 345 6789', 5)")
+row = q("select author_name, body, rating, avatar from public.community_posts where board = 'kids'")[0]
+check(f"a child's words and name never reach the board {row}", row == ("A friend with Fox", "I finished a lesson!", None, "fox"))
+check("a child cannot invent a picture", fails("insert into public.community_posts(board, author_name, sticker, body) values ('kids', 'x', 'hello', 'x')", like="pick a picture"))
+check("nobody can post as another person", fails("insert into public.community_posts(board, author_id, author_name, sticker, body) values ('kids', %s, 'x', 'star', 'x')", (users["pb"],)))
+check("parents cannot post phone numbers", fails("insert into public.community_posts(board, author_name, body, rating) values ('parents', 'Mia', 'write to me 012-345 6789', 5)", like="phone"))
+conn.execute("insert into public.community_posts(board, author_name, body, rating) values ('parents', 'Mia', 'She asks for the calm corner by herself.', 5)")
+as_user(None)
+check("visitors can read the boards", one("select count(body) from public.community_posts") == 2)
+check("but not which account wrote a post", fails("select author_id from public.community_posts") and fails("select reports from public.community_posts"))
+check("visitors cannot post", fails("insert into public.community_posts(board, author_name, sticker, body) values ('kids', 'x', 'star', 'x')"))
+as_user("pb"); pid = one("select id from public.community_posts where board = 'parents'")
+conn.execute("delete from public.community_posts where id = %s", (pid,))
+check("nobody can delete the post of another person", one("select count(id) from public.community_posts where board = 'parents'") == 1)
+check("nor change it", conn.execute("update public.community_posts set body = 'x' where id = %s", (pid,)).rowcount == 0)
+conn.execute("select public.community_report(%s)", (pid,)); conn.execute("select public.community_report(%s)", (pid,))
+check("one person alone cannot hide a post", one("select count(id) from public.community_posts where board = 'parents'") == 1)
+as_user("pc"); conn.execute("select public.community_report(%s)", (pid,))
+check("two people can", one("select count(id) from public.community_posts where board = 'parents'") == 0)
+check("a new family starts with everything", q("select plan, plan_status from public.families where id = %s", (fam["pc"],))[0] == ("family", "active"))
+owner()
+conn.execute("insert into public.email_log(kind, to_email, status, created_at) values ('test', 'a@example.com', 'sent', now() - interval '91 days'), ('test', 'b@example.com', 'sent', now() - interval '89 days')")
+conn.execute("insert into public.feedback(kind, message, created_at) values ('idea', 'old', now() - interval '3 years'), ('idea', 'new', now())")
+conn.execute("select public.tidy_limits()")
+check("old emails and letters are cleared as the privacy policy says", q("select to_email from public.email_log where kind = 'test'") == [("b@example.com",)] and one("select count(*) from public.feedback") == 1)
+
 # --------------------------------------------------------------- closed doors
 for t in ["rate_hits", "security_events", "friend_codes", "friendships", "play_rooms", "play_room_members", "competitions"]:
     as_user("pa"); check(f"{t} cannot be read directly", fails(f"select * from public.{t}"))

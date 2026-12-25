@@ -72,6 +72,12 @@ export function addRoutes(): void {
   pages.welcome = lazyPage(() => import('./start/StartPage'));
   pages.home = about;
   pages.team = () => about('team');
+  pages.community = lazyPage(() => import('./community/CommunityPage'));
+  const plans = lazyPage(() => import('./plans/PlansPage'));
+  pages.pricing = plans;
+  pages.locked = arg => plans('!' + arg);
+  const legal = lazyPage(() => import('./legal/LegalPage'));
+  for (const id of ['privacy', 'terms', 'refunds', 'cookies', 'contact']) pages[id] = () => legal(id);
 
   // homework from a class, on the child's own page
   addEventListener('dash:ready', () => {

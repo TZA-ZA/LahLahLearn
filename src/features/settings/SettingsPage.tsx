@@ -13,9 +13,8 @@ import { planName } from '../../app/pip/credits.js';
 import { sfxPop, uiSndOn } from '../../app/sound/effects.js';
 import { musOn, musSync } from '../../app/sound/music.js';
 import { voxGet, voxSave } from '../../app/voice/config.js';
-import { kokoroGet, voxSpeak, voxStatusTxt } from '../../app/voice/engines.js';
 import { WTIME, wtMode } from '../../app/world3d/palette.js';
-import { child, firstName, go, language, lsSetPlain, progress, save } from '../kit/app';
+import { child, firstName, go, hear, language, lsSetPlain, progress, save } from '../kit/app';
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Head, Icon, Tabs, Toggle } from '../kit/ui';
@@ -200,11 +199,9 @@ function Looks() {
 }
 
 interface Vox {
-  engine: 'device' | 'kokoro';
+  engine: 'device' | 'pip';
   device: { voice: string };
-  kokoro: { voice: string };
 }
-type Speaker = 'af_heart' | 'am_puck' | 'device';
 const listen = (f: () => void): (() => void) => {
   if (!('speechSynthesis' in window)) return () => undefined;
   speechSynthesis.addEventListener('voiceschanged', f);
@@ -212,27 +209,12 @@ const listen = (f: () => void): (() => void) => {
 };
 function Sounds() {
   const again = useAgain();
-  const [note, setNote] = useState('');
   const v = voxGet() as Vox;
-  const now: Speaker = v.engine === 'device' ? 'device' : v.kokoro.voice === 'am_puck' ? 'am_puck' : 'af_heart';
   const count = useSyncExternalStore(listen, () => ('speechSynthesis' in window ? speechSynthesis.getVoices().length : 0));
   const list = count ? speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang)) : [];
-  const pick = (k: Speaker) => {
-    const o = voxGet() as Vox;
-    o.engine = k === 'device' ? 'device' : 'kokoro';
-    if (k !== 'device') o.kokoro.voice = k;
-    voxSave(o);
-    if (k !== 'device') void (kokoroGet() as Promise<unknown>).catch(() => undefined).finally(again);
+  const change = (o: Partial<Vox>) => {
+    voxSave({ ...v, ...o });
     again();
-  };
-  const test = async () => {
-    setNote(t('One moment'));
-    try {
-      await voxSpeak('Hello! I am your learning buddy. Let us play and learn together.', true);
-      setNote('');
-    } catch {
-      setNote(t('That voice could not be loaded. Please check the internet connection.'));
-    }
   };
   return (
     <>
@@ -240,26 +222,17 @@ function Sounds() {
       <Row name={t('Voice')} hint={t('For English. Malay and Chinese use the voices on this device.')}>
         <Tabs
           label={t('Voice')}
-          value={now}
-          onChange={pick}
+          value={v.engine}
+          onChange={engine => change({ engine })}
           options={[
-            { id: 'af_heart', label: t('Girl') },
-            { id: 'am_puck', label: t('Boy') },
+            { id: 'pip', label: 'Pip' },
             { id: 'device', label: t('This device') },
           ]}
         />
-        {now === 'device' && list.length > 1 && (
+        {v.engine === 'device' && list.length > 1 && (
           <label className="fx-field">
             <span className="fx-sr">{t('Voice on this device')}</span>
-            <select
-              value={v.device.voice}
-              onChange={e => {
-                const o = voxGet() as Vox;
-                o.device.voice = e.target.value;
-                voxSave(o);
-                again();
-              }}
-            >
+            <select value={v.device.voice} onChange={e => change({ device: { voice: e.target.value } })}>
               <option value="">{t('The best one on this device')}</option>
               {list.map(x => (
                 <option key={x.voiceURI} value={x.voiceURI}>
@@ -270,10 +243,9 @@ function Sounds() {
           </label>
         )}
         <div className="fx-row">
-          <button className="btn" onClick={() => void test()}>
+          <button className="btn" onClick={() => hear('Hello! I am your learning buddy. Let us play and learn together.')}>
             <Icon name="vol" size={18} /> {t('Hear it')}
           </button>
-          <small role="status">{note || (now === 'device' ? '' : t(voxStatusTxt() as string))}</small>
         </div>
       </Row>
       <Toggle

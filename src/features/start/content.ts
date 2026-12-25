@@ -119,8 +119,8 @@ export const ADULTS: { id: Where; name: T3; shot: string; title: T3; text: T3; m
     title: ['See what helped today', 'Lihat apa yang membantu hari ini', '看看今天什么有帮助'],
     text: [
       'The Care Circle shows what your child practised, which lesson needs help and one thing to try at home.',
-      'Care Circle menunjukkan apa yang anak anda latih, pelajaran yang perlukan bantuan dan satu perkara untuk dicuba di rumah.',
-      'Care Circle会告诉您孩子练习了什么、哪一课需要帮助，还有一件在家可以试的事。',
+      'Bulatan Penjagaan menunjukkan apa yang anak anda latih, pelajaran yang perlukan bantuan dan satu perkara untuk dicuba di rumah.',
+      '关爱圈会告诉您孩子练习了什么、哪一课需要帮助，还有一件在家可以试的事。',
     ],
     more: [
       'You decide how long a day lasts, which sounds play and when a break comes.',
@@ -224,8 +224,8 @@ export const FAQ: { q: T3; a: T3 }[] = [
     q: ['Are there tests?', 'Adakah ujian?', '有考试吗？'],
     a: [
       'At the end of a class there are ten questions without a clock. A child can do them again as often as needed. You see the result in the Care Circle.',
-      'Pada akhir setiap kelas ada sepuluh soalan tanpa had masa. Anak boleh mengulanginya seberapa kerap yang perlu. Anda melihat keputusannya dalam Care Circle.',
-      '每个班级结束时有十道题，不限时间，可以重做很多次。您可以在Care Circle里看到结果。',
+      'Pada akhir setiap kelas ada sepuluh soalan tanpa had masa. Anak boleh mengulanginya seberapa kerap yang perlu. Anda melihat keputusannya dalam Bulatan Penjagaan.',
+      '每个班级结束时有十道题，不限时间，可以重做很多次。您可以在关爱圈里看到结果。',
     ],
   },
   {
@@ -303,6 +303,18 @@ export const TEAM: Person[] = [
     ig: '3helsea',
     li: 'chelsea-choo-981099366',
   },
+];
+
+/** Why the app exists; its translations are in strings.ts. */
+export const WHY =
+  'A sudden sound can end a lesson. Some children say what they want with pictures, some with their hands, and some need a short lesson and a long break. We are three students in Malaysia, two of us have taught children, and we are building an app that starts from there.';
+/** The five parts of a lesson: picture, name, what happens; translated in strings.ts. */
+export const STEPS: [pic: string, name: string, text: string][] = [
+  ['rooms/calm', 'Warm up', 'One question from an earlier lesson.'],
+  ['rooms/look', 'Look', 'Two to four pictures or short films, read aloud.'],
+  ['rooms/practice', 'Together', 'The child counts, sorts and builds. Help comes after one wrong try.'],
+  ['rooms/lessons', 'Your turn', 'Five questions. One that went wrong comes back at the end.'],
+  ['scenes/tidy', 'At home', 'One small thing to do away from the screen.'],
 ];
 
 /** What is still missing, said openly. */

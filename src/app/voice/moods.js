@@ -1,15 +1,16 @@
 import { cur } from '../core/routes.js';
 import { curArg, pipTalk, setPipTalk } from '../pip/config.js';
-import { speakable } from './device.js';
-import { say } from './say.js';
+import { sayDevice, speakable } from './device.js';
+import { sentences } from '../../features/kit/sentences';
+import { mayTalk, pipHas, say } from './say.js';
 
-/* Pip speaks with feeling: each sentence gets a mood (cheer, gentle, calm, question) that sets its pace and lift */
+/* the voice of the device speaks with feeling: each sentence gets a mood (cheer, gentle, calm, question) that sets its pace and lift */
 export const MOODS = {
-  cheer: { speed: 1.06, rate: 1.02, pitch: 1.22 },
-  gentle: { speed: 0.9, rate: 0.86, pitch: 1.05 },
-  calm: { speed: 0.84, rate: 0.82, pitch: 1.0 },
-  ask: { speed: 0.97, rate: 0.94, pitch: 1.18 },
-  plain: { speed: 0.96, rate: 0.94, pitch: 1.12 },
+  cheer: { rate: 1.02, pitch: 1.22 },
+  gentle: { rate: 0.86, pitch: 1.05 },
+  calm: { rate: 0.82, pitch: 1.0 },
+  ask: { rate: 0.94, pitch: 1.18 },
+  plain: { rate: 0.94, pitch: 1.12 },
 };
 
 function moodOf(t) {
@@ -54,7 +55,7 @@ function sayChain(parts, done) {
     const t = parts[sayQ.i++];
     sayMood = MOODS[moodOf(t)];
     sayNext = () => setTimeout(step, moodOf(t) === 'calm' ? 420 : 220);
-    if (!say(t)) {
+    if (!mayTalk() || !sayDevice(t)) {
       sayNext = null;
       sayQ = null;
       sayMood = null;
@@ -82,8 +83,18 @@ export function pipSay(text, done) {
     return;
   }
   setPipTalk(1);
-  const parts = t.match(/[^.!?。！？]+[.!?。！？]+["'”]?|[^.!?。！？]+$/g) || [t];
-  sayChain(parts.map(x => x.trim()).filter(Boolean), done);
+  /* the device voice reads sentence by sentence, so that a long text is never cut off */
+  const chain = () => {
+    sayNext = null;
+    sayChain(sentences(t), done);
+    return true;
+  };
+  if (pipHas(t) === null) return void chain();
+  sayNext = done || null;
+  if (say(t, null, chain)) return;
+  sayNext = null;
+  setPipTalk(0);
+  if (done) done();
 }
 
 export function setSayMood(value) {

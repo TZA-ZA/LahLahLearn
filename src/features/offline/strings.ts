@@ -23,12 +23,12 @@ addWords({
   'In the car, on a plane or anywhere without internet, your child can go on learning. Stars and progress are saved on this device and sent to your account later.':
     [
       'Dalam kereta, dalam kapal terbang atau di mana-mana tanpa internet, anak anda boleh terus belajar. Bintang dan kemajuan disimpan pada peranti ini dan dihantar ke akaun anda kemudian.',
-      '在车上、飞机上或任何没有网络的地方，孩子都可以继续学习。星星和进度会先保存在这台设备上，之后再传到您的账户。',
+      '在车上、飞机上或任何没有网络的地方，孩子都可以继续学习。星星和进度会先保存在这台设备上，之后再传到您的账号。',
     ],
   'Some learning is waiting for the internet.': ['Sebahagian pembelajaran sedang menunggu internet.', '有些学习记录正在等待网络。'],
   'Some learning is being sent to your account.': [
     'Sebahagian pembelajaran sedang dihantar ke akaun anda.',
-    '有些学习记录正在传到您的账户。',
+    '有些学习记录正在传到您的账号。',
   ],
   'Send now': ['Hantar sekarang', '现在发送'],
   'In the suitcase: {list}': ['Dalam beg: {list}', '箱子里有：{list}'],
@@ -44,7 +44,7 @@ addWords({
   ],
   'Being packed by itself while you use the app': ['Sedang dikemas sendiri semasa anda menggunakan aplikasi', '使用应用时会自动打包'],
   'Pip’s recorded voice': ['Suara rakaman Pip', 'Pip 的录音'],
-  'Questions, stories and letter sounds read aloud': ['Soalan, cerita dan bunyi huruf dibaca kuat', '朗读题目、故事和字母发音'],
+  'Questions, stories and letter sounds in English': ['Soalan, cerita dan bunyi huruf dalam bahasa Inggeris', '英语的题目、故事和字母发音'],
   'Hand signs in English': ['Bahasa isyarat Inggeris', '英语手语'],
   'Hand signs in Malay': ['Bahasa isyarat Melayu', '马来语手语'],
   'Hand signs in Chinese': ['Bahasa isyarat Cina', '中文手语'],
@@ -84,7 +84,7 @@ addWords({
   ],
   'Friends, messages, school news and the world challenge': [
     'Kawan, mesej, berita sekolah dan cabaran dunia',
-    '朋友、消息、学校通知和世界挑战赛',
+    '朋友、消息、学校通知和世界挑战',
   ],
   'Clips from other channels, and the map of places': ['Klip daripada saluran lain, dan peta tempat', '其他频道的短片，以及地点地图'],
   'Logging in on a new device': ['Log masuk pada peranti baharu', '在新设备上登录'],

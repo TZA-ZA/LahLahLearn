@@ -4,9 +4,7 @@ import { ic } from '../core/icons.js';
 import { closeModal, modal } from '../core/modal.js';
 import { save } from '../core/progress.js';
 import { chrome, go } from '../core/router.js';
-import { R, cur } from '../core/routes.js';
 import { P, UID } from '../core/state.js';
-import { reveal } from '../core/theme.js';
 import { tr } from '../i18n/translate.js';
 import { PLAN_N } from '../pip/credits.js';
 import { sfxPop } from '../sound/effects.js';
@@ -18,7 +16,7 @@ const IG_SVG =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
 
 /* save an email so we can write when LahLahLearn launches (kept in our database, used for nothing else) */
-async function launchSignup(email, src) {
+export async function launchSignup(email, src) {
   email = String(email || '')
     .trim()
     .toLowerCase();
@@ -98,10 +96,6 @@ export async function planSwitch(id, o = {}) {
   delete P.trialEnded;
   save(true);
   chrome();
-  if (cur === 'pricing') {
-    R.pricing();
-    reveal($('#page'));
-  }
   toast(
     id === 'free' ? tr('You are on Free.') : tr('You are on') + ' ' + tr(PLAN_N[id]) + '. ' + tr('Free while we grow, no payment needed.'),
   );

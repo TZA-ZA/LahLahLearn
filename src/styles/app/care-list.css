@@ -92,38 +92,3 @@ body.cloud #aicard {
   opacity: 0;
   pointer-events: none;
 }
-.pv-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: -14px 0 26px -8px;
-  padding: 8px 14px 8px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
-  font: 600 0.9rem var(--f-b);
-  cursor: pointer;
-  transition: background 240ms;
-}
-.pv-back:hover {
-  background: #f5f3ee;
-}
-.pv-back:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-html[data-theme='dark'] .pcr-in,
-html[data-theme='dark'] .pcr-p,
-html[data-theme='dark'] .pcr-cost li {
-  background: var(--surf);
-}
-html[data-theme='dark'] .pcr-pr,
-html[data-theme='dark'] .pcr-n,
-html[data-theme='dark'] .pcr-cost li {
-  color: var(--ink);
-}
-html[data-theme='dark'] .pcr-b {
-  background: var(--surf2);
-  color: var(--ink);
-}

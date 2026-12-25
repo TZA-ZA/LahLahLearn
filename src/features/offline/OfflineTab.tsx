@@ -1,7 +1,6 @@
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import { cloudAway } from '../../app/cloud/client.js';
 import { cloudSend, cloudWaiting } from '../../app/cloud/storage.js';
-import { voxGet } from '../../app/voice/config.js';
 import type { Pack } from '../../sw/files';
 import { cloud } from '../kit/cloud';
 import { language, toast } from '../kit/app';
@@ -27,13 +26,12 @@ const SIGNS: Thing[] = [
   { id: 'signs-ta', name: 'Hand signs in Tamil', hint: 'All sign clips, letters and numbers', icon: 'hand', colour: '#f2a08a' },
 ];
 const things = (): Thing[] => {
-  const boy = (voxGet() as unknown as { kokoro: { voice: string } }).kokoro.voice.startsWith('am_');
   const signs = [...SIGNS].sort((a, b) => Number(b.id.endsWith(language())) - Number(a.id.endsWith(language())));
   return [
     {
-      id: boy ? 'boy' : 'girl',
+      id: 'voice',
       name: 'Pip’s recorded voice',
-      hint: 'Questions, stories and letter sounds read aloud',
+      hint: 'Questions, stories and letter sounds in English',
       icon: 'vol',
       colour: '#a9d8a0',
     },

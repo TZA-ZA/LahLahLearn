@@ -5,7 +5,7 @@ import { leftTxt } from '../../app/core/progress.js';
 import { lbRows, setLbRefresh } from '../../app/family/stars.js';
 import { tr } from '../../app/i18n/translate.js';
 import { lbRemember } from '../../app/world/journey-bridge.js';
-import { child, goGrownUp } from '../kit/app';
+import { child, go, goGrownUp } from '../kit/app';
 import { locale, t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Head, Icon, Tabs } from '../kit/ui';
@@ -44,7 +44,15 @@ function FamePage() {
   });
   return (
     <div className="wrap fm">
-      <Head title={t('Hall of Fame')} back="room-play" />
+      <Head
+        title={t('Hall of Fame')}
+        back="room-play"
+        right={
+          <button className="btn" onClick={() => go('community-kids')}>
+            <Icon name="heart" size={20} /> {t('Show and tell')}
+          </button>
+        }
+      />
       <Tabs
         label={t('Which stars')}
         value={kind}

@@ -6,8 +6,6 @@ import { init as cloudClient } from './cloud/client.js';
 import { init as coreProgress } from './core/progress.js';
 import { init as cloudStorage } from './cloud/storage.js';
 import { init as cloudCare } from './cloud/care.js';
-import { init as legalPages } from './legal/pages.js';
-import { init as legalCookies } from './legal/cookies.js';
 import { init as cloudInvites } from './cloud/invites.js';
 import { init as coreRouter } from './core/router.js';
 import { init as coreStyleMenu } from './core/style-menu.js';
@@ -16,10 +14,8 @@ import { init as minutes } from './family/minutes.js';
 import { init as calmBreaks } from './calm/breaks.js';
 import { init as accountSignIn } from './account/sign-in.js';
 import { init as accountOnboarding } from './account/onboarding.js';
-import { init as communityCommunity } from './community/community.js';
 import { init as worldMyWorld } from './world/my-world.js';
 import { init as worldJourneyBridge } from './world/journey-bridge.js';
-import { init as billingLocked } from './billing/locked.js';
 import { init as learnLearnPage } from './learn/learn-page.js';
 import { init as learnStarRush } from './learn/star-rush.js';
 import { init as createStrokes } from './create/strokes.js';
@@ -31,7 +27,6 @@ import { init as careReports } from './care/reports.js';
 import { init as careAlerts } from './care/alerts.js';
 import { init as careBell } from './care/bell.js';
 import { init as careOverview } from './care/overview.js';
-import { init as billingPlans } from './billing/plans.js';
 import { init as accountProfile } from './account/profile.js';
 import { init as motionPage } from './motion/page.js';
 import { init as start } from './start.js';
@@ -47,8 +42,6 @@ for (const run of [
   cloudStorage,
   coreProgress,
   cloudCare,
-  legalPages,
-  legalCookies,
   cloudInvites,
   coreRouter,
   coreStyleMenu,
@@ -57,10 +50,8 @@ for (const run of [
   calmBreaks,
   accountSignIn,
   accountOnboarding,
-  communityCommunity,
   worldMyWorld,
   worldJourneyBridge,
-  billingLocked,
   learnLearnPage,
   learnStarRush,
   createStrokes,
@@ -72,7 +63,6 @@ for (const run of [
   careAlerts,
   careBell,
   careOverview,
-  billingPlans,
   accountProfile,
   motionPage,
   addRoutes,

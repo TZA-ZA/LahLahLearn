@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { build, defineConfig, type Plugin } from 'vite';
 import { type FileList, packOf } from './src/sw/files';
+import { pages } from './tools/pages';
 
 /** Google's vision library needs a few files at a plain address. They are served from our own site, never from a CDN. */
 function visionFiles(): Plugin {
@@ -20,6 +21,28 @@ function visionFiles(): Plugin {
     },
     closeBundle() {
       cpSync(from, resolve(import.meta.dirname, 'dist/vision'), { recursive: true });
+    },
+  };
+}
+
+/** About, team, contact, the legal texts and the lists for search engines, made from the texts of the app. */
+function plainPages(): Plugin {
+  return {
+    name: 'plain-pages',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const at = (req.url ?? '').split('?')[0]?.slice(1) ?? '',
+          text = pages()[/\/$/.test(at) ? at + 'index.html' : at];
+        if (text === undefined) return next();
+        res.setHeader(
+          'Content-Type',
+          at.endsWith('.xml') ? 'application/xml' : /\.txt$/.test(at) ? 'text/plain; charset=utf-8' : 'text/html; charset=utf-8',
+        );
+        res.end(text);
+      });
+    },
+    generateBundle() {
+      for (const [fileName, source] of Object.entries(pages())) this.emitFile({ type: 'asset', fileName, source });
     },
   };
 }
@@ -65,7 +88,7 @@ function offline(): Plugin {
 export default defineConfig({
   // relative links, so the same build works on lahlahlearn.com, Netlify previews and GitHub Pages
   base: './',
-  plugins: [react(), visionFiles(), offline()],
+  plugins: [react(), visionFiles(), plainPages(), offline()],
   build: {
     target: 'es2022',
     assetsDir: 'app',

@@ -1,6 +1,7 @@
 import { addWords } from '../kit/i18n';
 
 addWords({
+  'Show and tell': ['Kongsi dan cerita', '分享时间'],
   'Hall of Fame': ['Dewan Kemasyhuran', '荣誉榜'],
   'All stars': ['Semua bintang', '所有星星'],
   'From games': ['Daripada permainan', '游戏得到的'],

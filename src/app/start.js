@@ -1,5 +1,6 @@
 import { calmOpen } from './calm/state.js';
 import { openCalm } from '../features/calm/bridge';
+import { openVoice } from '../features/kit/recorded';
 import { CLOUD, cloudApplyPlan, cloudStarted } from './cloud/client.js';
 import { cloudAfterLogin } from './cloud/sign-in.js';
 import { pip } from './core/buddy.js';
@@ -13,8 +14,6 @@ import { G, P, session, setSession } from './core/state.js';
 import { applyA11y, themeSync } from './core/theme.js';
 import { tr, trStart } from './i18n/translate.js';
 import { mpScramble } from './motion/primitives.js';
-import { voxGet } from './voice/config.js';
-import { kokoroGet } from './voice/engines.js';
 import { stopSay } from './voice/playback.js';
 import { lbPrizeCheck } from './world/journey-bridge.js';
 
@@ -36,9 +35,8 @@ export function init() {
         }
       }
     }
-    try {
-      if (voxGet().engine === 'kokoro') setTimeout(() => kokoroGet().catch(() => {}), 1800);
-    } catch (e) {}
+    /* the list of Pip's recorded lines, once the first page is there */
+    setTimeout(openVoice, 1200);
     applyA11y();
     themeSync();
     trStart();

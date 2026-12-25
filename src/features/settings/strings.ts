@@ -15,7 +15,7 @@ addWords({
   Children: ['Anak-anak', '孩子'],
   'Pip’s answers': ['Jawapan Pip', 'Pip的回答'],
   'Use without internet': ['Guna tanpa internet', '离线使用'],
-  'Plan and account': ['Pelan dan akaun', '方案和账户'],
+  'Plan and account': ['Pelan dan akaun', '方案和账号'],
   /* what is set now */
   'Reads aloud': ['Membaca kuat', '会朗读'],
   'Does not read aloud': ['Tidak membaca kuat', '不朗读'],

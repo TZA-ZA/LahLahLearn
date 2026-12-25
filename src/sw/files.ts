@@ -1,7 +1,7 @@
 /* Which files belong together on a device. Used when the site is built, and by the page where a parent chooses what to keep. */
 
 /** core: needed to open the app. learn: lessons, stories and both 3D worlds. The rest is chosen by a parent. */
-export type Pack = 'core' | 'learn' | 'girl' | 'boy' | 'music' | 'camera' | 'signs-en' | 'signs-ms' | 'signs-zh' | 'signs-ta';
+export type Pack = 'core' | 'learn' | 'voice' | 'music' | 'camera' | 'signs-en' | 'signs-ms' | 'signs-zh' | 'signs-ta';
 
 export interface FileList {
   /** the build */
@@ -17,8 +17,7 @@ export function packOf(path: string): Pack | null {
   const sign = /^signs\/(en|ms|zh|ta)\//.exec(path);
   if (sign) return `signs-${sign[1] as 'en'}`;
   if (/^signs\//.test(path)) return 'learn';
-  if (/^audio\/voice\/af_/.test(path)) return 'girl';
-  if (/^audio\/voice\/am_/.test(path)) return 'boy';
+  if (/^audio\/voice\//.test(path)) return 'voice';
   if (/^audio\/island/.test(path)) return 'learn';
   if (/^audio\//.test(path)) return 'music';
   if (/^vision\//.test(path)) return /nosimd/.test(path) ? null : 'camera';

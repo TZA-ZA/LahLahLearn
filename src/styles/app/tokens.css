@@ -895,8 +895,7 @@ html body .foot {
   height: auto;
   display: block;
 }
-.ft-b p,
-.ft-c p {
+.ft-b p {
   margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
@@ -1012,8 +1011,7 @@ html body .foot {
     grid-template-columns: 1fr 1fr;
     padding: 28px 24px 18px;
   }
-  .ft-b,
-  .ft-c {
+  .ft-b {
     grid-column: 1/-1;
   }
 }
@@ -1026,8 +1024,7 @@ html body .foot {
   .ft-col {
     align-items: center;
   }
-  .ft-b p,
-  .ft-c p {
+  .ft-b p {
     margin-inline: auto;
   }
   .ft-x {
