@@ -603,9 +603,6 @@
   margin: 0;
 }
 /* care circle portal */
-.cg-lock {
-  font-size: 3.4rem;
-}
 .cg-who {
   display: flex;
   flex-wrap: wrap;
@@ -649,51 +646,6 @@
 }
 .cg-a small {
   opacity: 0.7;
-}
-.cg-dots {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  margin: 8px 0;
-}
-.cg-dots i {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid var(--brand);
-  display: block;
-}
-.cg-dots i.on {
-  background: var(--brand);
-}
-.cg-pad {
-  display: grid;
-  grid-template-columns: repeat(3, 76px);
-  gap: 10px;
-  justify-content: center;
-  margin: 10px auto;
-}
-.cg-k {
-  height: 60px;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: var(--surf);
-  font: 700 1.5rem var(--f-d);
-  color: var(--ink);
-  cursor: pointer;
-}
-.cg-k:active {
-  background: var(--brand2);
-}
-.cg-code {
-  font:
-    800 2rem/1 ui-monospace,
-    monospace;
-  letter-spacing: 0.2em;
-  padding: 16px;
-  margin: 12px 0;
-  background: var(--surf2);
-  border-radius: 16px;
 }
 .sw-r {
   display: grid;

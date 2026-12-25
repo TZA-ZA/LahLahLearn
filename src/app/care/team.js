@@ -1,6 +1,7 @@
 import { emailGate } from '../account/sign-in.js';
 import { careDraw } from './overview.js';
-import { ROLES, careLock, pinHash, portalGet, portalSet, recCode, rnd } from './portal.js';
+import { lock, recovery, salt as newSalt } from '../../features/care/pin';
+import { ROLES, careLock, portalGet, portalSet, rnd } from './portal.js';
 import { careAcc, cloudCare } from '../cloud/care.js';
 import { bindTeamCloud } from '../cloud/invites.js';
 import { $, $$, esc } from '../core/dom.js';
@@ -72,11 +73,11 @@ export function bindTeam(user) {
       m.textContent = 'The PIN needs 4 numbers.';
       return;
     }
-    const salt = rnd(8),
-      h = await pinHash(pin, salt),
-      code = recCode(),
-      rs = rnd(8),
-      rh = await pinHash(code, rs),
+    const salt = newSalt(),
+      h = await lock(pin, salt),
+      code = recovery(),
+      rs = newSalt(),
+      rh = await lock(code, rs),
       p = portalGet();
     p.acc.push({ id: rnd(6), name: n, role, email: $('#tme').value.trim(), salt, h, rs, rh, slots: [] });
     portalSet(p);
