@@ -1,15 +1,19 @@
 /* The two helpers a grown-up can switch on: the camera reads the face, the microphone hears how fast the child breathes.
    Everything is worked out on this device. Pictures and sound are never kept and never sent. */
 import type { FaceLandmarker } from '@mediapipe/tasks-vision';
-import { calmOpen } from '../../app/billing/trial.js';
-import { autoCalm } from '../../app/calm/session.js';
+import { calmOpen } from '../../app/calm/state.js';
 import { cur } from '../../app/core/routes.js';
-import { icon, kidMode, progress, save, signedIn, todayStr } from '../kit/app';
+import { BGM } from '../../app/sound/music.js';
+import { sayAudio } from '../../app/voice/playback.js';
+import { icon, progress, save, signedIn, todayStr } from '../kit/app';
 import { t } from '../kit/i18n';
 import { type CameraProblem, closeCamera, faceModel, openCamera } from '../kit/vision';
 import { type BreathReading, BreathReader } from './breath';
 import { type FaceReading, FaceReader, type Point, box, pickFace } from './face';
-import { nudge, quiet, ready } from './bridge';
+import { offer, sense } from '../calm/bridge';
+import { Loud } from '../calm/signs';
+import { ready } from './bridge';
+import { setHeard } from './heard';
 import { Sight } from './sight';
 
 /** Pages where learning time counts. */
@@ -67,7 +71,6 @@ function saveSoon(): void {
   save();
 }
 type Days = Record<string, number[]>;
-type Count = Record<string, number>;
 const book = <T extends object>(name: string): T => {
   const g = progress()!;
   return ((g[name] as T | undefined) ?? ((g[name] as unknown) = {})) as T;
@@ -83,7 +86,6 @@ let stream: MediaStream | null = null,
   run = 0,
   last: { x: number; y: number; w: number; h: number } | null = null,
   lastAt = 0,
-  sleepyAt = 0,
   recent: { t: number; dt: number; yes: boolean }[] = [];
 const ticks: number[] = [];
 
@@ -218,33 +220,28 @@ function remember(r: FaceReading, at: number): void {
     while (recent.length && at - recent[0]!.t > 20_000) recent.shift();
     const all = recent.reduce((n, x) => n + x.dt, 0),
       looked = recent.reduce((n, x) => n + (x.yes ? x.dt : 0), 0);
-    if (r.upset && !r.tired) nudge('upset');
-    else if (!r.tired && all > 15 && looked / all < 0.35) nudge('focus');
+    if (!r.tired && all > 15 && looked / all < 0.35) offer('focus');
     saveSoon();
   }
-  // sleepy: the calm corner opens by itself, no question first
-  if (
-    r.tired &&
-    r.here &&
-    signedIn() &&
-    kidMode() &&
-    !calmOpen &&
-    !document.hidden &&
-    !['care', 'profile'].includes(cur) &&
-    Date.now() > Math.max(sleepyAt, quiet.until)
-  ) {
-    sleepyAt = Date.now() + 10 * 60_000;
-    const n = book<Count>('tiredN');
-    n[todayStr()] = (n[todayStr()] ?? 0) + 1;
-    autoCalm('tired');
-    save();
+  if (r.here) {
+    // a clearly upset face says enough by itself; a cross or sad one adds to other signs
+    sense('face', r.upset ? 1 : Math.max(r.scores.upset * 0.7, r.scores.frustrated * 0.5, r.scores.sad * 0.45));
+    if (r.tired) offer('tired');
   }
 }
 
 /* ---------- microphone ---------- */
+/** Is the app itself making a sound right now? */
+const talking = (): boolean =>
+  [...document.querySelectorAll<HTMLMediaElement>('audio,video')].some(m => !m.paused && !m.muted) ||
+  (BGM as HTMLAudioElement | null)?.paused === false ||
+  !!((sayAudio as HTMLAudioElement | null) && !(sayAudio as unknown as HTMLAudioElement).paused) ||
+  window.speechSynthesis?.speaking;
+
 let sound: MediaStream | null = null,
   audio: AudioContext | null = null,
   breath = new BreathReader(),
+  loud = new Loud(),
   beat = 0,
   micRun = 0;
 
@@ -277,13 +274,20 @@ export async function startMic(): Promise<void> {
     high.frequency.value = 2500;
     ctx.createMediaStreamSource(s).connect(low).connect(high);
     breath = new BreathReader();
+    loud = new Loud();
+    let noise = 0;
+    // the app's own music and voice are not the child
+    const hear = (t: number, v: number): void => {
+      breath.push(t, v);
+      noise = loud.push(t, v, talking());
+    };
     let own = false;
     try {
       await ctx.audioWorklet.addModule(new URL('worklets/loudness.js', document.baseURI).href);
       const node = new AudioWorkletNode(ctx, 'll-loudness'),
         mute = ctx.createGain();
       mute.gain.value = 0;
-      node.port.onmessage = (e: MessageEvent<[number, number]>) => breath.push(e.data[0], e.data[1]);
+      node.port.onmessage = (e: MessageEvent<[number, number]>) => hear(e.data[0], e.data[1]);
       high.connect(node).connect(mute).connect(ctx.destination);
       own = true;
     } catch {
@@ -301,20 +305,25 @@ export async function startMic(): Promise<void> {
       () => {
         if (!own) {
           meter.getFloatTimeDomainData(buf);
-          breath.push(performance.now(), Math.sqrt(buf.reduce((n, x) => n + x * x, 0) / buf.length));
+          hear(performance.now(), Math.sqrt(buf.reduce((n, x) => n + x * x, 0) / buf.length));
         }
         mic.curve = breath.curve();
+        sense('loud', noise);
         if (performance.now() - checked > 5000) {
           checked = performance.now();
           const fast = breath.check();
           mic.reading = breath.reading;
+          setHeard(mic.reading.rate);
           if (mic.reading.rate && signedIn() && progress()) {
             const b = (book<Days>('breath')[todayStr()] ??= [0, 0, 0]);
             b[1]!++;
             b[2]! += mic.reading.rate;
             saveSoon();
           }
-          if (fast) nudge('breath');
+          if (fast) {
+            (book<Days>('breath')[todayStr()] ??= [0, 0, 0])[0]!++;
+            sense('breath', 1);
+          }
           helperChip();
         }
         tell();
@@ -342,6 +351,7 @@ export function stopMic(): void {
   sound?.getTracks().forEach(x => x.stop());
   void audio?.close().catch(() => {});
   sound = audio = null;
+  setHeard(null);
   Object.assign(mic, { state: 'off', reading: null, curve: [] });
   tell(true);
 }

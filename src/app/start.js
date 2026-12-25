@@ -1,5 +1,5 @@
-import { calmOpen } from './billing/trial.js';
-import { openCalm } from './calm/session.js';
+import { calmOpen } from './calm/state.js';
+import { openCalm } from '../features/calm/bridge';
 import { CLOUD, cloudApplyPlan, cloudStarted } from './cloud/client.js';
 import { cloudAfterLogin } from './cloud/sign-in.js';
 import { pip } from './core/buddy.js';

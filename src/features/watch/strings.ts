@@ -2,14 +2,6 @@ import { addWords } from '../kit/i18n';
 
 addWords({
   /* the offer to rest */
-  'Let us pause together.': ['Mari kita berhenti sekejap bersama.', '我们一起停一下吧。'],
-  'Pip is happy to wait. No hurry.': ['Pip gembira menunggu. Tidak perlu tergesa-gesa.', 'Pip 很乐意等你，不用急。'],
-  'Feeling upset? Let us breathe together.': ['Rasa sedih atau marah? Mari kita bernafas bersama.', '不开心吗？我们一起呼吸吧。'],
-  'Breathe in slowly. Breathe out softly.': ['Tarik nafas perlahan-lahan. Hembus dengan lembut.', '慢慢吸气，轻轻呼气。'],
-  'You look sleepy. Let us rest.': ['Kamu nampak mengantuk. Mari kita rehat.', '你看起来困了，我们休息一下吧。'],
-  'Let us rest a moment.': ['Mari kita rehat sebentar.', '我们休息一会儿吧。'],
-  'Calm break': ['Rehat tenang', '平静休息'],
-  'Not now': ['Bukan sekarang', '现在不要'],
 
   /* top bar */
   'The camera and the microphone helper are on': ['Pembantu kamera dan mikrofon sedang dihidupkan', '摄像头助手和麦克风助手已开启'],

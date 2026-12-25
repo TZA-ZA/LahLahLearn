@@ -171,7 +171,7 @@ export function essAmt(n, on) {
 /* Is a feature part of this family's plan? Free has only the daily lessons. Essentials switches the extras on or off. */
 export const PLAN_BASIC = [
   ['buddy', 'Pip, your buddy', 'spark', 'Talk and play with Pip.'],
-  ['calm', 'Calm breaks', 'heart', 'Breathing breaks with Fox.'],
+  ['calm', 'Calm breaks', 'heart', 'A quiet corner to breathe and rest. Free for everybody.'],
   ['signs', 'Picture cards and hand signs', 'hand', 'Say things with pictures and signs.'],
   ['games', 'Memory games', 'game', 'Flip the cards and find the pairs.'],
   ['draw', 'Drawing and tracing', 'pen', 'Draw pictures and trace letters.'],
@@ -180,6 +180,7 @@ export const PLAN_BASIC = [
 export const planNow = () => (P && P.plan) || 'free';
 
 export const feat = k => {
+  if (k === 'calm') return true; /* a child who needs a rest gets one */
   const p = planNow();
   if (p === 'free') return false;
   if (p === 'learn' && ESS_X.some(x => x[0] === k)) return !!(P && P.addons && P.addons[k]);

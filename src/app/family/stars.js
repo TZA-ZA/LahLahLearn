@@ -1,6 +1,4 @@
-import { TF } from '../account/onboarding.js';
-import { setWrongRun, wrongRun } from '../calm/fox.js';
-import { autoCalm } from '../calm/session.js';
+import { feel, goesWell } from '../../features/calm/bridge';
 import { budCheck } from '../core/buddy.js';
 import { clamp, todayStr, yesterStr } from '../core/dom.js';
 import { effStreak, monthPts, monthStr, save } from '../core/progress.js';
@@ -162,11 +160,8 @@ export function recordAnswer(skill, ok, quiet) {
   G.mastery[skill] = clamp(ok ? m + (100 - m) * 0.12 : m - m * 0.04, 5, 99);
   if (ok) {
     award(10);
-    setWrongRun(0);
-  } else if (setWrongRun(wrongRun + 1) >= (TF().big ? 3 : 4)) {
-    setWrongRun(0);
-    setTimeout(() => autoCalm('wrong'), 1400);
-  }
+    goesWell();
+  } else feel('wrong', 0.34);
   touchDay();
   save();
   if (quiet) return;

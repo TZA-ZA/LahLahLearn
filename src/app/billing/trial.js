@@ -12,10 +12,6 @@ import { applyA11y, reveal } from '../core/theme.js';
 import { tr } from '../i18n/translate.js';
 import { studyStop } from '../pip/focus.js';
 
-export const calmT = 0;
-
-export let calmOpen = false;
-
 export function confirmLogout() {
   const ov = $('#overlay'),
     shut = () => {
@@ -105,6 +101,3 @@ export function trialSync() {
   };
 }
 
-export function setCalmOpen(value) {
-  return (calmOpen = value);
-}

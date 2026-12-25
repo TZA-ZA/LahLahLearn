@@ -1,9 +1,10 @@
+import { calmOpen } from '../calm/state.js';
 import { stride } from '../../shared/buddies.js';
 import { dress } from '../../shared/outfits';
 import { t as tx } from '../../features/kit/i18n';
 import { friendsIn } from '../../features/together/scene';
 import { wearing } from '../../features/wardrobe/wear';
-import { openCalm } from '../calm/session.js';
+import { openCalm } from '../../features/calm/bridge';
 import { buddy } from '../core/buddy.js';
 import { $, $$, esc, toast, todayStr } from '../core/dom.js';
 import { ic } from '../core/icons.js';
@@ -1097,7 +1098,7 @@ export function islandBuild(T, M) {
   const loop = () => {
     if (S.dead) return;
     raf = requestAnimationFrame(loop);
-    if (document.hidden) return;
+    if (document.hidden || calmOpen) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     t += dt;
     const calm = calmMotion();

@@ -1,6 +1,5 @@
 /* What the rest of the app needs from the helpers, without loading the camera code before somebody switches it on. */
 import { progress, todayStr } from '../kit/app';
-import type { Why } from './nudge';
 
 type Helpers = typeof import('./helpers');
 let loaded: Helpers | null = null;
@@ -13,16 +12,8 @@ export const ready = (h: Helpers): void => {
 export const lookingAway = (): boolean => loaded?.lookingAway() ?? false;
 export const stopHelpers = (): void => loaded?.stopHelpers();
 export const helperChip = (): void => loaded?.helperChip();
-/** After a calm break everything starts fresh, and nothing asks again for ten minutes. */
-export const quiet = { until: 0 };
-export function rested(): void {
-  quiet.until = Date.now() + 10 * 60_000;
-  loaded?.rested();
-}
-export function nudge(why: Why): void {
-  if (Date.now() < quiet.until) return;
-  void import('./nudge').then(m => m.nudge(why)).catch(() => undefined);
-}
+/** After a calm break the helpers start fresh. */
+export const rested = (): void => loaded?.rested();
 
 type Days = Record<string, number[]>;
 const today = (name: string): number[] | undefined => (progress()?.[name] as Days | undefined)?.[todayStr()];

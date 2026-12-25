@@ -1,3 +1,4 @@
+import { calmOpen } from '../calm/state.js';
 import { qCount } from '../account/onboarding.js';
 import { pip } from '../core/buddy.js';
 import { $, $$, esc } from '../core/dom.js';
@@ -196,7 +197,7 @@ export function x3Stage(box, T, { cam = [0, 3.4, 7.4], look = [0, 0.7, 0], maxRo
   const loop = () => {
     if (S.dead) return;
     S.raf = requestAnimationFrame(loop);
-    if (document.hidden) return;
+    if (document.hidden || calmOpen) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     S.t += dt;
     const k = calmMotion() ? 1 : 1 - Math.pow(0.0005, dt);

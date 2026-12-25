@@ -12,7 +12,8 @@ import { init as legalCookies } from './legal/cookies.js';
 import { init as cloudInvites } from './cloud/invites.js';
 import { init as coreRouter } from './core/router.js';
 import { init as coreStyleMenu } from './core/style-menu.js';
-import { init as calmSession } from './calm/session.js';
+import { init as calmWatch } from '../features/calm/watcher';
+import { init as minutes } from './family/minutes.js';
 import { init as calmBreaks } from './calm/breaks.js';
 import { init as homeLanding } from './home/landing.js';
 import { init as homeAbout } from './home/about.js';
@@ -66,7 +67,8 @@ for (const run of [
   cloudInvites,
   coreRouter,
   coreStyleMenu,
-  calmSession,
+  calmWatch,
+  minutes,
   calmBreaks,
   homeLanding,
   homeAbout,

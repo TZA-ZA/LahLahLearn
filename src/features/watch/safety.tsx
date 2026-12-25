@@ -11,6 +11,8 @@ import { mountIn } from '../kit/mount';
 import { type CameraProblem, closeCamera, openCamera, poseModel } from '../kit/vision';
 import { AskOkay, HelpNow } from './Ask';
 import { type Spot, pickBody, spotOf } from './bodies';
+import { Overload } from '../calm/body';
+import { sense } from '../calm/bridge';
 import { type BodyReading, BodyWatch, type Care, type Danger } from './body';
 import { Sight } from './sight';
 import { wanted } from './start';
@@ -40,6 +42,7 @@ export class Eye {
   light = 128;
   private seenAt = 0;
   private sight = new Sight();
+  private overload = new Overload();
   private took: number[] = [];
   private closed = false;
   private constructor(
@@ -75,6 +78,8 @@ export class Eye {
       bumped: s.bumped,
       stir: s.stir,
     });
+    // hands over the ears, rocking, hitting the own head: a calm break may help
+    sense('body', this.overload.step(now, dots, video.videoWidth / video.videoHeight).amount);
     this.pace(performance.now() - now);
     return { reading, dots, people: r.landmarks.length };
   }

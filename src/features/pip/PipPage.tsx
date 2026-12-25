@@ -8,8 +8,8 @@ import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Dialog, Full, Icon } from '../kit/ui';
 import { pipTell, stopSay, tell } from '../kit/voice';
+import { feel } from '../calm/bridge';
 import { startCalm } from '../rooms/Rooms';
-import { nudge } from '../watch/bridge';
 import { animalById, many, nameOf } from './animals';
 import { asked } from './brain';
 import { type Ear, hasEars, listen } from './ears';
@@ -278,16 +278,12 @@ function PipPage() {
   };
   useEffect(() => () => earRef.current?.stop(true), []);
 
-  /* many deletes or a long stop in the middle of a sentence are signs of a tired child */
+  /* writing and deleting again and again can be frustrating. It counts a little */
   const keys = useRef<{ at: number; del: boolean }[]>([]);
   const typed = (del: boolean) => {
-    const at = performance.now(),
-      k = keys.current,
-      gap = k.length ? at - k[k.length - 1]!.at : 0;
-    k.push({ at, del });
-    keys.current = k.filter(x => at - x.at < 30_000);
-    if (keys.current.length >= 8 && keys.current.filter(x => x.del).length / keys.current.length > 0.45) nudge('focus');
-    if (gap > 14_000 && gap < 180_000 && k.length > 3) nudge('tired');
+    const at = performance.now();
+    keys.current = [...keys.current.filter(x => at - x.at < 30_000), { at, del }];
+    if (keys.current.length >= 8 && keys.current.filter(x => x.del).length / keys.current.length > 0.45) feel('keys', 0.1);
   };
 
   const level = kidNow().level,

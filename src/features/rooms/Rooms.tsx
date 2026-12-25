@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { openCalm } from '../../app/calm/session.js';
+import { openCalm } from '../calm/bridge';
 import { buddy, buddySVG } from '../../app/core/buddy.js';
 import { effStreak } from '../../app/core/progress.js';
 import * as state from '../../app/core/state.js';

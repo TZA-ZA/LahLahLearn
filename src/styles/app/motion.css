@@ -33,55 +33,9 @@
 .plan .bt {
   border-radius: inherit;
 }
-.calm {
-  background: radial-gradient(circle at 50% 30%, #f1faf4, #cde9d9 55%, #9ccbb2);
-  color: #17382a;
-}
-.calm-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.4rem;
-  padding: clamp(24px, calc(4vw / var(--z, 1)), 44px) clamp(22px, calc(5vw / var(--z, 1)), 56px);
-  border-radius: 40px;
-  background: rgba(255, 255, 255, 0.52);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  backdrop-filter: blur(16px) saturate(1.2);
-  box-shadow:
-    0 24px 60px -24px rgba(23, 70, 48, 0.5),
-    0 1px 0 rgba(255, 255, 255, 0.8) inset;
-  max-width: min(calc(94vw / var(--z, 1)), 560px);
-  transform: scale(0.97);
-  transition:
-    transform 6400ms cubic-bezier(0.45, 0, 0.35, 1),
-    box-shadow 6400ms;
-}
-.calm-card[data-b='in'] {
-  transform: scale(1.035);
-  box-shadow:
-    0 30px 80px -20px rgba(63, 168, 119, 0.55),
-    0 1px 0 rgba(255, 255, 255, 0.8) inset;
-}
-.calm-card[data-b='out'] {
-  transform: scale(0.97);
-  transition-duration: 9600ms;
-}
-body.noanim .calm-card {
-  transform: none !important;
-  transition: none;
-}
 body.noanim .bt {
   animation: none;
   opacity: 0.6;
-}
-.calm .btn {
-  color: #17382a;
-  border-color: #5f9c78;
-  background: rgba(255, 255, 255, 0.6);
-}
-.calm .btn:hover {
-  background: #fff;
 }
 .modal {
   background: rgba(255, 255, 255, 0.8);
@@ -190,9 +144,7 @@ html[data-theme='dark'] .modal {
   -webkit-mask-image: linear-gradient(to top, #000 0, transparent 30%);
   mask-image: linear-gradient(to top, #000 0, transparent 30%);
 }
-.pblur[hidden],
-body.calming .pblur,
-body.calming #scrollp {
+.pblur[hidden] {
   display: none !important;
 }
 .lp-mq.mpsl {

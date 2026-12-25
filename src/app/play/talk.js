@@ -1,4 +1,4 @@
-import { escKey, overlayClose } from '../calm/fox.js';
+import { escKey, overlayClose } from '../core/overlay.js';
 import { sp } from '../core/buddy.js';
 import { $, $$, clamp, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';

@@ -13,6 +13,16 @@ export const LD = { ...journeyFar, ...dictionary, ...more };
 
 /* Sentences with a number or a name inside: a pattern and its two translations */
 export const LP = [
+  [
+    /^(.+) had a calm break\. It started by itself \((.+)\)\.$/,
+    '$1 berehat dengan tenang. Ia bermula sendiri (@2).',
+    '$1进行了一次安静休息。它是自动开始的（@2）。',
+  ],
+  [
+    /^(.+) had a calm break\. It started by itself\.$/,
+    '$1 berehat dengan tenang. Ia bermula sendiri.',
+    '$1进行了一次安静休息。它是自动开始的。',
+  ],
   /* the second chapter of the 3D Journey */
   [/^(\d+) plus (\d+)\.$/, '$1 campur $2.', '$1加$2。'],
   [/^(\d+) take away (\d+)\.$/, '$1 tolak $2.', '$1减$2。'],

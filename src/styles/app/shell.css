@@ -129,6 +129,12 @@ body.jr-full header.top {
 body.kid .rtools > :not(#guidebtn, #meb, #helperchip) {
   display: none;
 }
+/* on a phone the header keeps to help, settings and the lock. Style and colours are in Settings */
+@media (max-width: 700px) {
+  .rtools > :is(#studyopen, #clockchip, #stylebtn, #themebtn) {
+    display: none;
+  }
+}
 .rtools .guidebtn {
   font: 700 1.3rem/1 var(--f-d);
 }
@@ -168,9 +174,6 @@ body.kid .rtools > :not(#guidebtn, #meb, #helperchip) {
   border-radius: 50%;
   background: #6d57c7;
   color: #fff;
-}
-body.calming :is(.calmfab, .guidebtn, .guidepop) {
-  display: none !important;
 }
 body.carepro :is(.calmfab, .guidebtn) {
   display: none;

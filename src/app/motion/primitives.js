@@ -1,6 +1,6 @@
 import { TF } from '../account/onboarding.js';
-import { calmOpen } from '../billing/trial.js';
-import { openCalm } from '../calm/session.js';
+import { calmOpen } from '../calm/state.js';
+import { openCalm } from '../../features/calm/bridge';
 import { $, $$, lsGet } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { guideClose, guideKey, guideOpen } from '../core/page-guide.js';

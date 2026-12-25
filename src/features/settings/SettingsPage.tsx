@@ -20,6 +20,8 @@ import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Head, Icon, Tabs, Toggle } from '../kit/ui';
 import { PipSettings } from '../pip/PipSettings';
+import { CalmSettings } from '../calm/CalmSettings';
+import { settings as calmSettings } from '../calm/watcher';
 import './settings.css';
 import './strings';
 
@@ -441,6 +443,13 @@ const GROUPS: { name: string; rows: Section[] }[] = [
         name: 'Safety watch',
         now: () => ((child() as unknown as { safety?: { on?: boolean } }).safety?.on ? t('On') : t('Off')),
         body: () => <Panel draw={safetyPanel} />,
+      },
+      {
+        id: 'calm',
+        icon: 'moon',
+        name: 'Calm breaks',
+        now: () => (calmSettings().auto !== false ? t('Starts by itself') : t('Only when {name} opens it', { name: firstName() })),
+        body: () => <CalmSettings />,
       },
       { id: 'helpers', icon: 'smile', name: 'Calm helpers', now: () => t('Notices when a break would help'), body: () => <Helpers /> },
       { id: 'alerts', icon: 'bell', name: 'Alerts', now: () => (pushOn() ? t('On') : t('Off')), body: () => <Panel draw={alertsPanel} /> },

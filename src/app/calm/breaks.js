@@ -1,5 +1,5 @@
 import { settingsRedraw } from '../account/settings.js';
-import { calmOpen } from '../billing/trial.js';
+import { calmOpen } from '../calm/state.js';
 import { nfyAdd } from '../care/alerts.js';
 import { pip } from '../core/buddy.js';
 import { $, esc, toast } from '../core/dom.js';

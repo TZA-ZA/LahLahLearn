@@ -184,6 +184,10 @@ export function init() {
   window.addEventListener('pagehide', () => {
     if (JR_ON) jrKeep();
   });
+  // during a calm break the Journey waits too
+  addEventListener('ll:calm', e =>
+    $('#jrF')?.contentWindow?.postMessage({ source: 'lahlah-app', type: 'hold', on: e.detail.on }, location.origin),
+  );
   window.addEventListener('message', e => {
     const d = e.data;
     if (!d || d.source !== 'lahlah-journey' || (e.origin !== location.origin && location.protocol !== 'file:')) return;

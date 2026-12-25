@@ -1,4 +1,4 @@
-import { calmOpen } from '../billing/trial.js';
+import { calmOpen } from '../calm/state.js';
 import { lsGet, toast } from '../core/dom.js';
 import { tr } from '../i18n/translate.js';
 import { setPipTalk } from '../pip/config.js';

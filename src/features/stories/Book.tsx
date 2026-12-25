@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { calmOpen } from '../../app/billing/trial.js';
+import { calmOpen } from '../../app/calm/state.js';
 import { sfxPop } from '../../app/sound/effects.js';
 import { go, hear, REDUCED, store } from '../kit/app';
 import { t } from '../kit/i18n';

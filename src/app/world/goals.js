@@ -1,5 +1,5 @@
 import { qCount } from '../account/onboarding.js';
-import { openCalm } from '../calm/session.js';
+import { openCalm } from '../../features/calm/bridge';
 import { pip, sp } from '../core/buddy.js';
 import { $, avg, esc, pick, shuffle } from '../core/dom.js';
 import { ic } from '../core/icons.js';

@@ -4,6 +4,7 @@ import { init as coreHelpers } from './core/helpers.js';
 import { init as worldStopsPlan } from './world/stops-plan.js';
 import { init as shopStickers } from './shop/stickers.js';
 import { init as coreSave } from './core/save.js';
+import { init as coreHold } from './core/hold.js';
 import { init as threeCore } from './three/core.js';
 import { init as animalsLand } from './animals/land.js';
 import { init as sceneDayNight } from './scene/day-night.js';
@@ -21,6 +22,7 @@ for (const run of [
   worldStopsPlan,
   shopStickers,
   coreSave,
+  coreHold,
   threeCore,
   animalsLand,
   sceneDayNight,

@@ -4,6 +4,7 @@ import { updSea } from '../animals/open-sea.js';
 import { CH } from '../challenges/pieces.js';
 import { updChallenge } from '../challenges/play.js';
 import { $ } from '../core/helpers.js';
+import { held } from '../core/hold.js';
 import { updPrints } from '../effects/footprints.js';
 import { updConfetti, updParticles } from '../effects/particles.js';
 import { toScreen, updateCamera } from '../player/camera.js';
@@ -40,7 +41,7 @@ export let clock = null;
 
 export function loop() {
   requestAnimationFrame(loop);
-  if (document.hidden) return;
+  if (document.hidden || held) return;
   const dt = Math.min(clock.getDelta(), 0.05);
   TIME += dt;
   UT.value = TIME;

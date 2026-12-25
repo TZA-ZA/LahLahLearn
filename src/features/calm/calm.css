@@ -1,0 +1,588 @@
+/* The calm corner. Dark and warm, one moving thing, big soft buttons. */
+.ca {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  container-type: size;
+  overflow: hidden;
+  background: #232c5c;
+  color: #fff;
+  outline: 0;
+  animation: ca-in 700ms ease-out;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+@keyframes ca-in {
+  from {
+    opacity: 0;
+  }
+}
+.ca-place img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 76.7%;
+}
+/* where the rug is, whatever part of the picture is cut off */
+.ca-spot {
+  --h: max(100cqh, 62.5cqw);
+  --s: calc(var(--h) * 0.565);
+  position: absolute;
+  left: calc(50% - var(--s) / 2);
+  top: calc(76.7% + var(--h) * 0.018 - var(--s) * 0.885);
+  width: var(--s);
+  height: var(--s);
+  pointer-events: none;
+}
+.ca-friend {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ca-shade {
+  position: absolute;
+  left: 27%;
+  right: 27%;
+  top: 84.5%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(18 22 56 / 55%), transparent);
+}
+/* the light grows with the breath */
+.ca-glow {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 128%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 232 170 / 46%), rgb(255 224 160 / 20%) 48%, rgb(255 224 160 / 9%) 69%, transparent 71%);
+  transform: translate(-50%, -50%) scale(calc(0.62 + 0.38 * var(--b, 0)));
+  opacity: calc(0.55 + 0.45 * var(--b, 0));
+}
+.ca-lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.ca-round {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+  cursor: pointer;
+}
+.ca-snd {
+  left: max(12px, env(safe-area-inset-left));
+}
+.ca-x {
+  right: max(12px, env(safe-area-inset-right));
+}
+.ca-top {
+  position: absolute;
+  inset: max(16px, env(safe-area-inset-top)) 16px auto;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(4px, 1.6cqh, 16px);
+  text-align: center;
+  pointer-events: none;
+}
+.ca .ca-cue {
+  margin: 0;
+  max-width: min(100%, 24em);
+  font: 700 clamp(1.7rem, min(7cqw, 5cqh), 2.9rem) / 1.15 var(--display, Fredoka, sans-serif);
+  color: #fffbe9;
+  text-shadow: 0 2px 14px rgb(20 26 66 / 80%);
+  text-wrap: balance;
+  animation: ca-word 900ms ease-out;
+}
+@keyframes ca-word {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.ca-lamps {
+  width: min(100%, 460px);
+  overflow: visible;
+}
+.ca-lamps path {
+  fill: none;
+  stroke: #11163a;
+  stroke-width: 2.4;
+}
+.ca-lamps rect {
+  fill: #11163a;
+}
+.ca-lamps ellipse {
+  fill: #4d5791;
+  stroke: #7f89c4;
+  stroke-width: 1.4;
+  transition: fill 900ms;
+}
+.ca-lamps .halo {
+  fill: #ffe08a;
+  opacity: 0;
+  transition: opacity 900ms;
+}
+.ca-lamps .now ellipse {
+  fill: color-mix(in srgb, #ffe08a calc(75% * var(--b, 0)), #4d5791);
+  transition: none;
+}
+.ca-lamps .on ellipse {
+  fill: #ffe08a;
+  stroke: #fff3c4;
+}
+.ca-lamps .on .halo {
+  opacity: 0.3;
+}
+
+.ca-foot {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 10px 16px max(16px, env(safe-area-inset-bottom));
+  animation: ca-in 900ms ease-out;
+}
+.ca button b {
+  font-family: var(--display, Fredoka, sans-serif);
+}
+.ca-ok,
+.ca-soft {
+  min-height: 56px;
+  padding: 10px 30px;
+  border: 0;
+  border-radius: 99px;
+  background: #ffe08a;
+  color: #2a2350;
+  font: 700 1.22rem / 1.2 var(--display, Fredoka, sans-serif);
+  cursor: pointer;
+}
+.ca-soft {
+  background: rgb(255 255 255 / 16%);
+  color: #fff;
+}
+.ca-more {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 3cqw, 26px);
+}
+.ca-more button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 104px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.ca-more i {
+  display: block;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 15%);
+}
+.ca-more img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.2;
+}
+.ca-more .full img {
+  scale: 1.1;
+}
+.ca-more b {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.ca :is(.ca-ok, .ca-soft, .ca-round, .ca-cards button, .ca-how button, .ca-more button, .ca-big):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* how do you feel, and what do you need */
+.ca-how {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 4cqw, 40px);
+  padding: 30px 12px max(20px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgb(24 30 74 / 80%) 40%);
+  animation: ca-in 600ms ease-out;
+}
+.ca-how button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: min(28cqw, 19cqh);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.ca-how img {
+  width: 100%;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 16%);
+}
+.ca-how b {
+  font-size: 1.15rem;
+}
+.ca-tell {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  text-align: center;
+}
+.ca .ca-tell h2 {
+  margin: 0;
+  color: #fffbe9;
+  font: 700 clamp(1.4rem, 5.6cqw, 2.1rem) / 1.2 var(--display, Fredoka, sans-serif);
+}
+.ca-tell {
+  inset: 0;
+  overflow: auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  background: rgb(28 35 82 / 93%);
+  animation: ca-in 400ms ease-out;
+}
+.ca-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: min(100%, 420px);
+}
+.ca-cards button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  padding: 10px 10px 14px;
+  border: 0;
+  border-radius: 22px;
+  background: #fffdf4;
+  color: #2a2350;
+  cursor: pointer;
+}
+.ca-cards img {
+  width: 100%;
+  height: clamp(74px, 15cqh, 132px);
+  border-radius: 14px;
+  object-fit: contain;
+}
+.ca-cards b {
+  font-size: 1.06rem;
+  line-height: 1.2;
+}
+.ca-big {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(100%, 560px);
+  padding: 22px;
+  border: 0;
+  border-radius: 30px;
+  background: #fffdf4;
+  color: #2a2350;
+  cursor: pointer;
+}
+.ca-big img {
+  width: 100%;
+  max-height: 40cqh;
+  object-fit: contain;
+}
+.ca-big b {
+  font-size: clamp(1.9rem, 8cqw, 3.2rem);
+  line-height: 1.1;
+}
+.ca-big span {
+  font-size: 1.05rem;
+}
+.ca-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* the offer: a small card, never over the whole page */
+.ca-offer {
+  position: fixed;
+  left: 50%;
+  bottom: max(104px, calc(env(safe-area-inset-bottom) + 104px));
+  z-index: 7000;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 4px 14px;
+  width: min(440px, calc(100vw / var(--z, 1) - 24px));
+  padding: 14px 18px 16px 12px;
+  border-radius: 28px;
+  background: #2b3569;
+  color: #fff;
+  translate: -50% 0;
+  box-shadow: 0 10px 30px rgb(24 30 74 / 30%);
+  animation: ca-rise 500ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes ca-rise {
+  from {
+    opacity: 0;
+    translate: -50% 24px;
+  }
+}
+.ca-offer img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+.ca-offer b {
+  font: 700 1.2rem / 1.2 var(--display, Fredoka, sans-serif);
+}
+.ca-offer > div {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ca-offer button {
+  min-height: 52px;
+  padding: 8px 12px;
+  font-size: 1.05rem;
+}
+
+@container (min-width: 620px) and (min-height: 481px) {
+  .ca-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    width: min(100%, 820px);
+  }
+  .ca-cards b {
+    font-size: 1.3rem;
+  }
+}
+/* laptops: everything in one row under the rug */
+@container (min-width: 900px) and (min-height: 481px) {
+  .ca-how b {
+    font-size: 1.4rem;
+  }
+  .ca-cards img {
+    height: 24cqh;
+  }
+  .ca-foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+  }
+  .ca-more button {
+    width: 122px;
+  }
+  .ca-more b {
+    font-size: 1.08rem;
+  }
+  .ca-more i {
+    width: 74px;
+    height: 74px;
+  }
+  .ca-more b {
+    font-size: 1.2rem;
+  }
+  .ca-ok {
+    min-height: 66px;
+    padding: 12px 38px;
+    font-size: 1.5rem;
+  }
+  .ca .ca-cue {
+    font-size: 2.9rem;
+  }
+  .ca-lamps {
+    width: min(58cqw, 760px);
+    margin-bottom: -1.5cqh;
+  }
+}
+.ca-last {
+  margin: 22px 0 8px;
+}
+.ca-notes {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ca-notes li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ca-notes span:last-child {
+  display: grid;
+}
+/* phones held upright */
+@container (max-aspect-ratio: 4/5) {
+  .ca-place img {
+    object-position: 50% 67.3%;
+  }
+  .ca-spot {
+    --h: max(100cqh, 177.8cqw);
+    --s: min(calc(var(--h) * 0.42), 88cqw, 46cqh);
+    top: calc(67.3% + var(--h) * 0.014 - var(--s) * 0.885);
+  }
+}
+/* short phones */
+@container (max-aspect-ratio: 4/5) and (max-height: 620px) {
+  .ca-tell {
+    gap: 10px;
+    padding-block: 10px;
+  }
+  .ca-cards {
+    gap: 8px;
+  }
+  .ca-cards button {
+    padding: 6px 6px 8px;
+  }
+  .ca-cards img {
+    height: 68px;
+  }
+  .ca-cards b {
+    font-size: 0.98rem;
+  }
+  .ca-spot {
+    --s: 43cqh;
+  }
+  .ca-foot {
+    gap: 6px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .ca-ok {
+    min-height: 48px;
+    padding: 6px 26px;
+  }
+  .ca-more i {
+    width: 48px;
+    height: 48px;
+  }
+  .ca .ca-cue {
+    font-size: 1.5rem;
+  }
+}
+/* phones held sideways: words left, buttons right */
+@container (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .ca-top {
+    inset: 0 auto 0 0;
+    align-content: center;
+    width: 36cqw;
+    padding: 0 5cqw 0 max(16px, env(safe-area-inset-left));
+    background: linear-gradient(90deg, rgb(27 34 80 / 92%) 55%, transparent);
+  }
+  .ca .ca-cue {
+    font-size: clamp(1.35rem, 7.5cqh, 2rem);
+  }
+  .ca-foot {
+    inset: 0 0 0 auto;
+    align-content: center;
+    width: 36cqw;
+    padding: 56px max(12px, env(safe-area-inset-right)) 12px 5cqw;
+    background: linear-gradient(270deg, rgb(27 34 80 / 92%) 55%, transparent);
+  }
+  .ca-more {
+    gap: 0;
+  }
+  .ca-more button {
+    width: 33%;
+  }
+  .ca-more i {
+    width: 50px;
+    height: 50px;
+  }
+  .ca-more b {
+    font-size: 0.86rem;
+  }
+  .ca-ok {
+    padding: 8px 18px;
+    font-size: 1.08rem;
+  }
+  .ca-how {
+    inset: 0 0 0 auto;
+    align-items: center;
+    width: 38cqw;
+    padding: 40px max(10px, env(safe-area-inset-right)) 0 4cqw;
+    gap: 6px;
+    background: linear-gradient(270deg, rgb(27 34 80 / 92%) 60%, transparent);
+  }
+  .ca-how button {
+    width: 33%;
+  }
+  .ca-how b {
+    font-size: 0.95rem;
+  }
+  .ca-tell {
+    gap: 10px;
+  }
+  .ca-cards {
+    grid-template-columns: repeat(6, 1fr);
+    width: 100%;
+  }
+  .ca-cards img {
+    height: 78px;
+  }
+  .ca-cards b {
+    font-size: 0.92rem;
+  }
+  .ca-big {
+    grid-template-columns: auto 1fr;
+    padding: 12px 20px;
+  }
+  .ca-big img {
+    grid-row: span 2;
+    width: 34cqw;
+    max-height: 54cqh;
+  }
+}
+/* small phones */
+@container (max-width: 340px) {
+  .ca-more button {
+    width: 92px;
+  }
+  .ca-more b {
+    font-size: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ca,
+  .ca *,
+  .ca-offer {
+    animation: none !important;
+  }
+}

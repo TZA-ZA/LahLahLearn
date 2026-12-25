@@ -1,4 +1,4 @@
-import { calmOpen } from '../billing/trial.js';
+import { calmOpen } from '../calm/state.js';
 import { pip } from './buddy.js';
 import { $, esc } from './dom.js';
 import { ic } from './icons.js';

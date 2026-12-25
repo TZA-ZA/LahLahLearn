@@ -588,10 +588,6 @@ main {
   background: linear-gradient(90deg, var(--brand2), var(--sun));
   transition: width 1760ms var(--ease);
 }
-.big-n {
-  font: 500 clamp(2rem, calc(4vw / var(--z, 1)), 3rem)/1 var(--f-d);
-  letter-spacing: -0.03em;
-}
 .badge {
   display: inline-grid;
   place-items: center;
@@ -1778,12 +1774,6 @@ html body .foot {
 .buddy {
   animation: fl 6400ms ease-in-out infinite;
 }
-.podium {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr 1fr;
-  gap: 14px;
-  align-items: end;
-}
 .pod {
   display: flex;
   flex-direction: column;
@@ -1806,24 +1796,6 @@ html body .foot {
 }
 .pod.p3 {
   min-height: 136px;
-}
-.lrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: var(--surf);
-}
-.lrow.me {
-  border-color: var(--brand2);
-  background: var(--mint);
-}
-.lrow .rk {
-  width: 30px;
-  font: 600 1.1rem var(--f-d);
-  color: var(--muted);
 }
 .skill {
   display: grid;
@@ -2091,25 +2063,6 @@ h2 {
 :root {
   --r: 26px;
 }
-.medal {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  font: 600 1.2rem var(--f-d);
-  color: #3a2a00;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
-}
-.medal.m1 {
-  background: #f2c14e;
-}
-.medal.m2 {
-  background: #cfd8da;
-}
-.medal.m3 {
-  background: #d99a6c;
-}
 .step .e {
   display: grid;
   place-items: center;
@@ -2197,26 +2150,6 @@ h2 {
   border-radius: 24px;
   background: var(--mint);
   flex: none;
-}
-.nudge {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-  z-index: 70;
-  width: min(560px, calc(100% - 24px));
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  padding: 14px 18px;
-  border-radius: 22px;
-  background: var(--surf);
-  border: 1px solid var(--line);
-  box-shadow:
-    var(--shadow),
-    0 0 0 3px color-mix(in srgb, var(--sun) 60%, transparent);
 }
 button.clockchip {
   cursor: pointer;
@@ -2438,38 +2371,10 @@ button.clockchip {
   border: 0;
   font-family: inherit;
 }
-.calm {
-  position: fixed;
-  inset: 0;
-  z-index: 99;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.6rem;
-  text-align: center;
-  color: #eaf5ec;
-  background: radial-gradient(circle at 50% 40%, #2f5f46, #12261a 70%);
-  padding: 1.5rem;
-}
-.calm .big {
-  font: 500 clamp(1.5rem, calc(5vw / var(--z, 1)), 2.2rem) var(--f-d);
-}
-.calm .btn {
-  background: transparent;
-  color: #eaf5ec;
-  border-color: #a9d3b8;
-}
-.calm .btn:hover {
-  background: rgba(169, 211, 184, 0.18);
-}
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: 1fr;
     padding-top: 92px;
-  }
-  .podium {
-    gap: 8px;
   }
 }
 @media (max-width: 640px) {
