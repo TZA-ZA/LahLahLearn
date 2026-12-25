@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { award, child, go, goGrownUp, kidMode, progress, save, say as speak, signedIn, store, today, todayStr, touchDay } from '../kit/app';
 import { t } from '../kit/i18n';
+import { holdPage } from '../kit/layers';
 import { mountPage } from '../kit/mount';
 import { Pic } from '../kit/Pic';
 import { Back, Dialog, Icon, Tabs, Toggle } from '../kit/ui';
@@ -74,10 +75,10 @@ function Feed({ clips, onEnd, onClose }: { clips: Clip[]; onEnd: (() => void) | 
     );
     for (const c of el.children) see.observe(c);
     el.focus({ preventScroll: true });
-    document.documentElement.classList.add('fx-lock');
+    const free = holdPage();
     return () => {
       see.disconnect();
-      document.documentElement.classList.remove('fx-lock');
+      free();
       try {
         speechSynthesis.cancel();
       } catch {

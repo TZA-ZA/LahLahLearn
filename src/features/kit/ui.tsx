@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { go, icon } from './app';
 import { t } from './i18n';
+import { coverPage, holdPage } from './layers';
 
 export function Icon({ name, size = 20, className }: { name: string; size?: number; className?: string }) {
   return (
@@ -30,36 +31,11 @@ export function useQuiet(on: boolean): void {
   }, [on]);
 }
 
-/* Whole-screen pages and windows can lie on top of each other, so they are counted: the last one to go frees the page. */
-let layers = 0;
-function useLayer(): void {
-  useEffect(() => {
-    layers++;
-    document.documentElement.classList.add('fx-lock');
-    return () => {
-      if (!--layers) document.documentElement.classList.remove('fx-lock');
-    };
-  }, []);
-}
-
-let full = 0;
-/** What lies under a whole-screen page is out of reach for the keyboard and for screen readers. */
-const under = (off: boolean) =>
-  document.querySelectorAll<HTMLElement>('header.top, #main, #dock').forEach(x => {
-    x.inert = off;
-  });
-
 /** One thing at a time: a whole screen without the header, the bottom bar and the footer. */
 export function Full({ children, className, label }: { children: ReactNode; className: string; label?: string }) {
   useQuiet(true);
-  useLayer();
-  useEffect(() => {
-    full++;
-    under(true);
-    return () => {
-      if (!--full) under(false);
-    };
-  }, []);
+  useEffect(holdPage, []);
+  useEffect(coverPage, []);
   return createPortal(
     <main className={'fx fx-full ' + className} aria-label={label} data-notr="">
       {children}
@@ -168,7 +144,7 @@ export function Dialog(props: { label: string; onClose: () => void; children: Re
   useEffect(() => {
     close.current = onClose;
   });
-  useLayer();
+  useEffect(holdPage, []);
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
     const el = box.current!;

@@ -2,6 +2,7 @@
 import { calmOpen, hush, setCalmOpen, unhush } from '../../app/calm/state.js';
 import { nfyAdd } from '../../app/care/alerts.js';
 import { firstName, progress, save, today } from '../kit/app';
+import { holdPage } from '../kit/layers';
 import { mountIn } from '../kit/mount';
 import { rested as helpersRest } from '../watch/bridge';
 import type { Opening, Reason } from './bridge';
@@ -38,7 +39,8 @@ export function open({ auto = false, why = [] }: Opening): void {
   const g = progress();
   if (calmOpen || !g) return;
   setCalmOpen(true);
-  document.documentElement.classList.add('fx-lock');
+  const free = holdPage(),
+    before = document.activeElement as HTMLElement | null;
   // nothing behind the corner can be reached by the keyboard or a screen reader
   const behind = [...document.body.children].filter((x): x is HTMLElement => x instanceof HTMLElement && !x.inert);
   behind.forEach(x => (x.inert = true));
@@ -46,8 +48,7 @@ export function open({ auto = false, why = [] }: Opening): void {
   g.calm = ((g.calm as number | undefined) ?? 0) + 1;
   if (auto) (today() as { breaks: number }).breaks++;
   save();
-  const before = document.activeElement as HTMLElement | null,
-    name = firstName();
+  const name = firstName();
   if (auto && name) nfyAdd('upset', `${name} had a calm break. It started by itself${why[0] ? ' (' + SEEN[why[0]] + ')' : ''}.`);
 
   let over = false;
@@ -61,7 +62,7 @@ export function open({ auto = false, why = [] }: Opening): void {
         over = true;
         close();
         setCalmOpen(false);
-        document.documentElement.classList.remove('fx-lock');
+        free();
         behind.forEach(x => (x.inert = false));
         const list = (g.calmLog as CalmNote[] | undefined) ?? [];
         g.calmLog = [{ t: Date.now(), auto, why, end, breaths }, ...list].slice(0, 30) as never;

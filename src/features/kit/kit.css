@@ -57,6 +57,7 @@
 .fx-back .fx-ic {
   transform: rotate(180deg);
 }
+html.fx-quiet .totop,
 html.fx-quiet #dock,
 html.fx-quiet #foot {
   display: none;

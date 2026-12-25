@@ -29,7 +29,10 @@ html {
   opacity: 0;
   translate: 0 16px;
   pointer-events: none;
+  /* unseen also means out of reach for the keyboard */
+  visibility: hidden;
   transition:
+    visibility 800ms,
     opacity 800ms var(--ease),
     translate 800ms var(--ease),
     scale 480ms var(--ease);
@@ -48,6 +51,7 @@ html {
   opacity: 1;
   translate: 0 0;
   pointer-events: auto;
+  visibility: visible;
 }
 .totop:hover {
   scale: 1.06;
