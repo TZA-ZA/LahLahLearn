@@ -6,3 +6,4 @@ supabase/.temp/
 dist/
 *.tsbuildinfo
 coverage/
+__pycache__/
