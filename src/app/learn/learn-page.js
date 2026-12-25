@@ -3,7 +3,6 @@ import { R } from '../core/routes.js';
 import { P } from '../core/state.js';
 import { mkStart } from '../create/acts.js';
 import { growStart } from '../grow/grow.js';
-import { questStart } from '../quest/lantern-quest.js';
 import { discoverStart } from './discover.js';
 
 /* 'simple' = big pictures with short names, 'full' = pictures with a line of words. Chosen in Settings. */
@@ -19,7 +18,7 @@ function pageLearn(arg) {
   if (arg.startsWith('exam') || arg.startsWith('cu-')) return R.lesson(arg);
   if (['practice', 'num', 'read', 'pat', 'feel'].includes(arg)) return R.practice(arg);
   if (arg.startsWith('story-')) return go('learn-make-' + arg); /* links from before the stories moved */
-  if (arg === 'quest') return questStart();
+  if (arg === 'quest') return R.quest('');
   if (arg.startsWith('discover-')) return discoverStart(arg.slice(9));
   if (arg.startsWith('grow-')) return growStart(arg.slice(5));
   if (arg.startsWith('make-')) return mkStart(arg.slice(5));

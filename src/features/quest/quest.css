@@ -1,0 +1,442 @@
+/* A forest at night. It gets a little brighter with every lantern. */
+.lq {
+  position: relative;
+  isolation: isolate;
+  width: calc(100vw / var(--z, 1));
+  height: calc(100vh / var(--z, 1));
+  height: calc(100dvh / var(--z, 1));
+  margin-left: calc(50% - 50vw / var(--z, 1));
+  overflow: hidden;
+  background: #2a3472;
+  color: var(--ink);
+  font-family: var(--f-d);
+  --face: linear-gradient(var(--surf), var(--surf)), linear-gradient(var(--bg), var(--bg));
+}
+.lq-bg img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+  filter: brightness(calc(0.66 + var(--lit) * 0.09));
+  transition: filter 1.2s;
+}
+.lq-back {
+  z-index: 3;
+}
+.lq-in {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: max(14px, env(safe-area-inset-top)) 16px max(22px, calc(env(safe-area-inset-bottom) + 12px));
+}
+.lq-ask {
+  max-width: min(640px, calc(100% - 150px));
+  background: var(--face);
+  border-radius: 28px;
+  box-shadow: 0 3px 0 rgb(10 15 45 / 34%);
+}
+.lq-ask .mh-say {
+  grid-column: 1 / 3;
+  padding-left: 8px;
+}
+.lq-ask h1 {
+  margin: 0;
+  font: 700 1.5rem/1.2 var(--f-d);
+  text-wrap: balance;
+}
+
+/* five lanterns on a line */
+.lq-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: min(620px, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lq-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 -40px auto;
+  height: 22px;
+  border-bottom: 3px solid #8d7bb5;
+  border-radius: 0 0 50% 50%;
+}
+.lq-row li {
+  position: relative;
+  width: clamp(54px, 11vh, 104px);
+  aspect-ratio: 1;
+  margin-top: 8px;
+}
+.lq-row li:nth-child(2n) {
+  margin-top: 16px;
+}
+.lq-row li:nth-child(3) {
+  margin-top: 19px;
+}
+.lq-row img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lq-row img + img {
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.lq-row .on img + img {
+  opacity: 1;
+}
+.lq-row li::before {
+  content: '';
+  position: absolute;
+  inset: -34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 170 / 55%), transparent);
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.lq-row .on::before {
+  opacity: 1;
+}
+
+.lq-mid {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 100%;
+  min-height: 0;
+}
+.lq-flies {
+  position: relative;
+  width: min(560px, 92%);
+  height: min(320px, 92%);
+}
+.lq-flies img {
+  position: absolute;
+  width: clamp(62px, 13vh, 96px);
+  translate: -50% -50%;
+  animation: lq-fly 5s ease-in-out infinite;
+}
+@keyframes lq-fly {
+  50% {
+    transform: translate(5px, -9px) rotate(5deg);
+  }
+}
+.lq-word {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 16px 30px 18px;
+  border-radius: 34px;
+  background: var(--face);
+}
+.lq-word img {
+  width: clamp(90px, 22vh, 190px);
+  height: auto;
+}
+.lq-word figcaption {
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+.lq-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 12px;
+}
+.lq-path span {
+  display: grid;
+  place-items: center;
+  width: clamp(58px, 9vw, 92px);
+  aspect-ratio: 1.12;
+  border-radius: 50%;
+  background: #d9cdf0;
+  box-shadow: 0 6px 0 #a99bd0;
+}
+.lq-path img {
+  width: 70%;
+  height: auto;
+}
+.lq-path .what {
+  background: #fff6d6;
+  color: #7a4a2e;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+.lq-bud {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  height: min(100%, 400px);
+  translate: -50% 0;
+}
+.lq-breath {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #fff;
+}
+.lq-breath img {
+  width: clamp(130px, 32vh, 260px);
+  height: auto;
+  scale: 0.62;
+  transition: scale 4s ease-in-out;
+}
+.lq-breath[data-way='in'] img {
+  scale: 1;
+}
+.lq-breath b {
+  min-height: 1.3em;
+  font-size: 1.8rem;
+}
+.lq-breath .mh-dots i {
+  background: rgb(255 255 255 / 30%);
+}
+.lq-breath .mh-dots .on {
+  background: #ffd95a;
+}
+.lq-breath .mh-dots .now {
+  background: transparent;
+  box-shadow: inset 0 0 0 3.5px #ffd95a;
+}
+
+.lq-foot {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.lq-note {
+  max-width: 40ch;
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 22px;
+  background: var(--face);
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+.lq-pick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.lq-pick button {
+  min-width: 96px;
+  min-height: 76px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--face);
+  color: var(--ink);
+  font: 700 1.9rem/1 var(--f-d);
+  box-shadow: 0 5px 0 rgb(10 15 45 / 40%);
+  cursor: pointer;
+}
+.lq-pick button:active {
+  translate: 0 4px;
+  box-shadow: none;
+}
+.lq-pick button:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+  cursor: default;
+}
+.lq-pick .yes {
+  outline: 5px solid #ffd95a;
+}
+.lq-pick.pics button {
+  padding: 8px 18px;
+}
+.lq-pick.pics img {
+  display: block;
+  width: 74px;
+  height: 74px;
+}
+/* the lanterns themselves are the buttons */
+.lq-pick.lamps {
+  gap: 8px 18px;
+}
+.lq-pick.lamps button {
+  min-width: 0;
+  padding: 6px;
+  border-radius: 34px;
+  background: rgb(20 26 74 / 45%);
+}
+.lq-pick.lamps img {
+  display: block;
+  width: clamp(104px, 21vh, 170px);
+  height: auto;
+}
+.lq-foot .mh-go {
+  min-height: 62px;
+  margin: 0;
+  padding: 0 34px;
+  font-size: 1.35rem;
+}
+.lq-end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  .lq-in {
+    padding-inline: 12px;
+  }
+  .lq-ask {
+    width: 100%;
+    max-width: none;
+    margin-top: 64px;
+  }
+  .lq-ask h1 {
+    font-size: 1.3rem;
+  }
+  .lq-row li {
+    width: 58px;
+  }
+  .lq-pick button {
+    min-width: 88px;
+  }
+  .lq-pick.lamps img {
+    width: 118px;
+  }
+}
+/* low screens: everything one size smaller */
+@media (max-height: 620px) and (max-width: 700px) {
+  .lq-in {
+    gap: 6px;
+    padding-bottom: 12px;
+  }
+  .lq-path {
+    gap: 8px;
+  }
+  .lq-path span {
+    width: 48px;
+  }
+  .lq-path .what {
+    font-size: 1.5rem;
+  }
+  .lq-word {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px;
+  }
+  .lq-breath img {
+    width: 120px;
+  }
+}
+@media (max-width: 350px) {
+  .lq-row li {
+    width: 48px;
+  }
+  .lq-pick {
+    gap: 8px;
+  }
+  .lq-pick button {
+    min-width: 80px;
+  }
+  .lq-pick.lamps img {
+    width: 92px;
+  }
+  .lq-pick.pics button {
+    padding: 8px 14px;
+  }
+  .lq-pick.pics img {
+    width: 52px;
+    height: 52px;
+  }
+}
+/* a phone held sideways: the lanterns beside the task */
+@media (max-height: 480px) {
+  .lq-in {
+    grid-template: auto minmax(0, 1fr) auto / auto minmax(0, 1fr);
+    gap: 6px 16px;
+    padding-block: 10px;
+  }
+  .lq-ask {
+    grid-column: 1 / -1;
+    padding-block: 6px;
+  }
+  .lq-ask h1 {
+    font-size: 1.15rem;
+  }
+  .lq-row {
+    grid-area: 2 / 1 / 4 / 2;
+    flex-direction: column;
+    align-self: center;
+    width: auto;
+    height: 100%;
+  }
+  .lq-row::before {
+    display: none;
+  }
+  .lq-row li,
+  .lq-row li:nth-child(n) {
+    width: 46px;
+    margin: 0;
+  }
+  .lq-mid,
+  .lq-foot {
+    grid-column: 2;
+  }
+  .lq-word {
+    grid-auto-flow: column;
+    align-items: center;
+    padding: 6px 24px;
+  }
+  .lq-pick button {
+    min-height: 58px;
+    font-size: 1.5rem;
+  }
+  .lq-pick.lamps img {
+    width: 106px;
+  }
+  .lq-pick.pics img {
+    width: 48px;
+    height: 48px;
+  }
+  .lq-note {
+    padding: 8px 16px;
+    font-size: 1rem;
+  }
+  .lq-foot {
+    gap: 6px;
+  }
+  .lq-foot .mh-go {
+    min-height: 48px;
+  }
+  .lq-breath {
+    grid-template-columns: auto auto;
+    align-items: center;
+  }
+  .lq-breath img {
+    grid-row: 1 / 3;
+    width: 120px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lq-flies img {
+    animation: none;
+  }
+  .lq-bg img,
+  .lq-row img + img,
+  .lq-row li::before {
+    transition: none;
+  }
+}

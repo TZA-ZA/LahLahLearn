@@ -13,6 +13,10 @@ html.game[data-sat='mid']:not([data-contrast='1']) {
 html.game .x3stage {
   min-height: 0;
 }
+/* news from the app stays clear of the question at the top and the buttons at the bottom */
+html.game #toast {
+  top: 38%;
+}
 .mh {
   position: absolute;
   inset: 0;

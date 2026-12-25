@@ -32,6 +32,8 @@ export function addRoutes(): void {
   pages.wardrobe = lazyPage(() => import('./wardrobe/WardrobePage'));
   titles.wardrobe = 'Dress up - LahLahLearn';
   pages.play = lazyPage(() => import('./pairs/PairsPage'));
+  // "learn-quest" comes through the learn page
+  pages.quest = lazyPage(() => import('./quest/QuestPage'));
   pages.challenge = lazyPage(() => import('./challenge/ChallengePage'));
   titles.challenge = 'World challenge - LahLahLearn';
   pages.friends = lazyPage(() => import('./together/TogetherPage'));
