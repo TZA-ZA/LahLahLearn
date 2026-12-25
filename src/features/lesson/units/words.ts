@@ -1,4 +1,5 @@
 /* The things in assets/things, with their names, the colour they are known by and what kind of thing they are. */
+import { one } from '../make';
 import type { Opt, T3 } from '../types';
 
 type Kind = 'fruit' | 'food' | 'sweet' | 'animal' | 'sea' | 'wear' | 'home' | 'go' | 'nature' | 'school';
@@ -101,3 +102,31 @@ export const nameOf = (id: string): T3 => thing(id).name;
 /** a picture that says its name when it is tapped */
 export const P = (id: string, more: Opt = {}): Opt => ({ pic: id, say: byId.get(id)?.name, ...more });
 export const kinds = (...k: Kind[]): Thing[] => THINGS.filter(x => k.includes(x.kind));
+
+/* ---- things to count: about half of the time something the child loves (from "All about me") ---- */
+const COUNT = ['apple', 'banana', 'orange', 'star', 'duck', 'fish', 'cookie', 'ball', 'flower', 'butterfly', 'mango', 'egg'];
+export const LOVED: Record<string, string[]> = {
+  animals: ['dog', 'cat', 'rabbit', 'elephant'],
+  dinosaurs: ['dino'],
+  space: ['rocket', 'star', 'moon'],
+  vehicles: ['car', 'bus'],
+  sea: ['fish', 'whale', 'crab', 'octopus', 'turtle'],
+  music: ['note'],
+  trains: ['train'],
+  robots: ['robot'],
+  art: ['pencil', 'palette'],
+  building: ['blocks'],
+  football: ['football'],
+  cooking: ['cake', 'cookie', 'egg'],
+  nature: ['flower', 'tree', 'butterfly'],
+  heroes: ['hero'],
+  dancing: ['dancer'],
+  games: ['gamepad'],
+};
+let loves = (): string[] => [];
+/** The lessons ask for the child's interests here, so these lists stay free of the rest of the app. */
+export const setLoves = (f: () => string[]): void => void (loves = f);
+export function countable(): string {
+  const mine = loves().flatMap(x => LOVED[x] ?? []);
+  return one(mine.length && Math.random() < 0.5 ? mine : COUNT);
+}

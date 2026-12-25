@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { nfyAdd } from '../../app/care/alerts.js';
-import { growDone, growMark } from '../../app/grow/grow.js';
+import { growDone, growMark } from '../../app/grow/marks.js';
 import { child, chime, go, recordAnswer, save, sayIfOn, store, touchDay } from '../kit/app';
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';

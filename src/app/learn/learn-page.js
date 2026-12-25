@@ -2,7 +2,6 @@ import { go } from '../core/router.js';
 import { R } from '../core/routes.js';
 import { P } from '../core/state.js';
 import { mkStart } from '../create/acts.js';
-import { growStart } from '../grow/grow.js';
 import { discoverStart } from './discover.js';
 
 /* 'simple' = big pictures with short names, 'full' = pictures with a line of words. Chosen in Settings. */
@@ -20,7 +19,7 @@ function pageLearn(arg) {
   if (arg.startsWith('story-')) return go('learn-make-' + arg); /* links from before the stories moved */
   if (arg === 'quest') return R.quest('');
   if (arg.startsWith('discover-')) return discoverStart(arg.slice(9));
-  if (arg.startsWith('grow-')) return growStart(arg.slice(5));
+  if (arg.startsWith('grow-')) return R.grow(arg.slice(5));
   if (arg.startsWith('make-')) return mkStart(arg.slice(5));
   return R.class('');
 }

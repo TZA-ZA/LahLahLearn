@@ -8,6 +8,9 @@ import type { Area, T3, Unit } from './types';
 import { BLOOM } from './units/bloom';
 import { SEED } from './units/seed';
 import { SPROUT } from './units/sprout';
+import { setLoves } from './units/words';
+
+setLoves(() => (child()?.interests as string[] | undefined) ?? []);
 
 export interface Class {
   id: 'seed' | 'sprout' | 'bloom';

@@ -1261,6 +1261,16 @@
   .le-bin {
     min-height: 116px;
   }
+  .le-end {
+    grid-template-columns: auto minmax(0, auto);
+    justify-content: center;
+    gap: 8px 34px;
+  }
+  .le-badge {
+    grid-row: 1 / span 6;
+    align-self: center;
+    width: min(calc(56 * var(--vh)), 210px);
+  }
 }
 
 /* my class: stones on a path */

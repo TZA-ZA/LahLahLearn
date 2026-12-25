@@ -1,7 +1,7 @@
 /* Seed class: colours, counting, letters, first words, daily life, feelings and safety. */
 import { between, fill, mix, near, numbers, one, pick, quiz, some } from '../make';
 import type { Make, Opt, T3, Task, Unit } from '../types';
-import { type Hue, HUES, kinds, nameOf, P, type Thing, thing, THINGS } from './words';
+import { countable, type Hue, HUES, kinds, nameOf, P, type Thing, thing, THINGS } from './words';
 
 /* ---- colours and shapes ---- */
 const hueList: Hue[] = ['red', 'yellow', 'green', 'blue', 'orange', 'pink', 'purple'];
@@ -71,16 +71,15 @@ const findShape: Make = () => {
 };
 
 /* ---- counting, adding and taking away ---- */
-const COUNT = ['apple', 'banana', 'orange', 'star', 'duck', 'fish', 'cookie', 'ball', 'flower', 'butterfly', 'mango', 'egg'];
 export const howMany: T3 = ['How many are there? Tap each one.', 'Ada berapa? Tekan setiap satu.', '有几个？一个一个点。'];
 const count =
   (lo: number, hi: number): Make =>
-  () => ({ k: 'count', q: howMany, pic: one(COUNT), n: between(lo, hi) });
+  () => ({ k: 'count', q: howMany, pic: countable(), n: between(lo, hi) });
 const give =
   (lo: number, hi: number): Make =>
   () => {
     const n = between(lo, hi),
-      pic = one(COUNT);
+      pic = countable();
     return {
       k: 'give',
       q: fill(['Give Pip {n}.', 'Beri Pip {n}.', '给Pip{n}个。'], { n: String(n) }),
@@ -91,7 +90,7 @@ const give =
   };
 const seeNumber: Make = () => {
   const n = between(2, 10);
-  return pick(['How many can you see?', 'Berapa yang kamu nampak?', '你看到几个？'], numbers(n, 1, 10), { show: { pic: one(COUNT), n } });
+  return pick(['How many can you see?', 'Berapa yang kamu nampak?', '你看到几个？'], numbers(n, 1, 10), { show: { pic: countable(), n } });
 };
 const add =
   (max: number): Make =>
@@ -101,7 +100,7 @@ const add =
     return {
       k: 'add',
       q: ['Put them together. How many now?', 'Gabungkan. Sekarang ada berapa?', '放在一起，现在有几个？'],
-      pic: one(COUNT),
+      pic: countable(),
       a,
       b: s - a,
     };
@@ -114,7 +113,7 @@ const take =
     return {
       k: 'take',
       q: fill(['Take {n} away. How many are left?', 'Ambil {n}. Tinggal berapa?', '拿走{n}个，还剩几个？'], { n: String(out) }),
-      pic: one(COUNT),
+      pic: countable(),
       n,
       out,
     };
@@ -133,7 +132,7 @@ const minus: Make = () => {
   const n = between(3, 10),
     b = between(1, n - 1);
   return pick([`${n} − ${b} = ?`, `${n} − ${b} = ?`, `${n} − ${b} = ?`], numbers(n - b, 0, 10), {
-    show: { pic: one(COUNT), n, out: b },
+    show: { pic: countable(), n, out: b },
     hint: ['Count the ones that are not crossed out.', 'Kira yang tidak dipangkah.', '数一数没有划掉的。'],
   });
 };

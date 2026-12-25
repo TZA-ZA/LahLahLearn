@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { growDone, growMark } from '../../app/grow/grow.js';
+import { growDone, growMark } from '../../app/grow/marks.js';
 import { chime, go, save, sayIfOn, store, touchDay } from '../kit/app';
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
