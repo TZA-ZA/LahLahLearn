@@ -1,0 +1,324 @@
+/* The small 3D games. The round buttons and the card come from kit/screen.css. */
+.p3 {
+  position: relative;
+  width: calc(100vw / var(--z, 1));
+  height: calc(100vh / var(--z, 1));
+  height: calc(100dvh / var(--z, 1));
+  margin-left: calc(50% - 50vw / var(--z, 1));
+  overflow: hidden;
+  background: color-mix(in srgb, #7fc0e8 50%, var(--surf));
+}
+.p3-box,
+.p3-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.p3-canvas {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.p3-ask {
+  min-height: 84px;
+  padding: 12px 16px;
+}
+.p3-ask .mh-say {
+  display: grid;
+  gap: 5px;
+}
+.p3 h1 {
+  margin: 0;
+  font: 700 1.5rem/1.18 var(--f-d);
+}
+.p3 .mh-say p {
+  margin: 0;
+  color: var(--muted);
+}
+.p3-pic {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  background: color-mix(in srgb, #ffd95a 42%, var(--surf));
+  color: #22312a;
+}
+.p3-pic img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.p3-pic b {
+  font: 700 2.1rem/1 var(--f-d);
+}
+html[data-theme='dark'] .p3-pic {
+  color: var(--ink);
+}
+.p3 .mh-dots .did {
+  background: color-mix(in srgb, var(--ink) 38%, var(--surf));
+}
+.p3 .mh-dots.big i {
+  width: 24px;
+  height: 24px;
+}
+.p3-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* chosen with the keyboard: only seen while one of them has the focus */
+.p3-keys button {
+  position: absolute;
+  left: 50%;
+  top: -80px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--surf);
+  font: 700 1.05rem var(--f-d);
+  translate: -50% 0;
+}
+.p3-keys button:focus-visible {
+  top: auto;
+  bottom: 150px;
+}
+
+.p3-foot {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+.p3-foot button {
+  pointer-events: auto;
+}
+.p3-note {
+  margin: 0;
+  max-width: 40ch;
+  padding: 12px 20px;
+  border-radius: 22px;
+  background: var(--face);
+  font: 600 1.12rem/1.35 var(--f-d);
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 3px 0 rgb(30 60 50 / 16%);
+  animation: mh-in 220ms ease-out;
+}
+.p3-note.told {
+  font-size: 1.22rem;
+}
+.p3-answers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.p3-answers button {
+  min-width: 92px;
+  min-height: 72px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--face);
+  color: var(--ink);
+  font: 700 1.6rem/1.1 var(--f-d);
+  box-shadow: 0 5px 0 rgb(30 60 50 / 20%);
+  cursor: pointer;
+}
+.p3-answers button:active {
+  translate: 0 4px;
+  box-shadow: none;
+}
+.p3-answers button:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: default;
+}
+.p3-next {
+  min-height: 62px;
+  margin: 0;
+  padding: 0 34px;
+  font-size: 1.35rem;
+}
+
+.p3-end {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 80px 16px 24px;
+  overflow: auto;
+}
+.p3-end section {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(460px, 100%);
+  padding: 26px 24px;
+  border-radius: 34px;
+  background: var(--face);
+  text-align: center;
+  box-shadow: 0 4px 0 rgb(30 60 50 / 16%);
+}
+.p3-end h1 {
+  font-size: 1.8rem;
+}
+.p3-end p {
+  margin: 0;
+  color: var(--muted);
+}
+.p3-end p:empty {
+  display: none;
+}
+.p3-end div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* the list of games */
+.p3-list {
+  display: grid;
+  gap: 34px;
+  padding-bottom: 40px;
+}
+.p3-list h2 {
+  margin: 0 0 14px;
+  font: 700 1.35rem var(--f-d);
+}
+.p3-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.p3-tile {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 28px;
+  background: var(--surf);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 3px 0 rgb(30 60 50 / 12%);
+  cursor: pointer;
+}
+.p3-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.p3-tile b {
+  padding: 14px 10px 16px;
+  font: 700 1.2rem/1.2 var(--f-d);
+}
+.p3-tile:active {
+  translate: 0 2px;
+  box-shadow: none;
+}
+
+@media (max-width: 700px) {
+  .p3 h1 {
+    font-size: 1.3rem;
+  }
+  .p3 .mh-say p {
+    font-size: 0.98rem;
+  }
+  .p3-pic {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+  }
+  .p3-pic img {
+    width: 54px;
+    height: 54px;
+  }
+  .p3-tiles {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .p3-tile {
+    border-radius: 22px;
+  }
+  .p3-tile b {
+    padding: 11px 8px 13px;
+    font-size: 1.05rem;
+  }
+}
+/* a phone held sideways: the question on the left, the buttons on the right, the table in between */
+@media (max-height: 480px) {
+  .p3-ask {
+    min-height: 0;
+    padding: 7px 12px;
+  }
+  .p3-ask .mh-say {
+    gap: 2px;
+  }
+  .p3 h1 {
+    font-size: 1.12rem;
+  }
+  .p3-ask p {
+    display: none;
+  }
+  .p3-pic {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+  .p3-pic img {
+    width: 42px;
+    height: 42px;
+  }
+  .p3-pic b {
+    font-size: 1.5rem;
+  }
+  .p3-foot {
+    bottom: 12px;
+    gap: 8px;
+  }
+  .p3-answers button {
+    min-height: 54px;
+    min-width: 76px;
+    font-size: 1.3rem;
+  }
+  .p3-note {
+    padding: 8px 16px;
+    font-size: 1rem;
+  }
+  .p3-next {
+    min-height: 50px;
+  }
+  .p3-end {
+    padding: 8px 80px;
+  }
+  .p3-end section {
+    gap: 8px;
+    padding: 12px 18px;
+  }
+  .p3-end img {
+    width: 84px;
+    height: 84px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p3-note {
+    animation: none;
+  }
+}

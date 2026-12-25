@@ -8,6 +8,7 @@ import { Pic } from '../kit/Pic';
 import { Icon } from '../kit/ui';
 import { BookSheet } from './BookSheet';
 import { type Find, portraits } from './finds';
+import '../kit/screen.css';
 import './hud.css';
 import { MapSheet, picOf } from './MapSheet';
 import { MenuSheet } from './MenuSheet';

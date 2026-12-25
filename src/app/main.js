@@ -32,8 +32,6 @@ import { init as growScenes } from './grow/scenes.js';
 import { init as growGrow } from './grow/grow.js';
 import { init as createStrokes } from './create/strokes.js';
 import { init as playTalk } from './play/talk.js';
-import { init as playMemory } from './play/memory.js';
-import { init as world3dGames } from './world3d/games.js';
 import { init as soundMusic } from './sound/music.js';
 import { init as soundEffects } from './sound/effects.js';
 import { init as world3dExplore } from './world3d/explore.js';
@@ -87,8 +85,6 @@ for (const run of [
   growGrow,
   createStrokes,
   playTalk,
-  playMemory,
-  world3dGames,
   soundMusic,
   soundEffects,
   world3dExplore,

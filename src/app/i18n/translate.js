@@ -54,7 +54,9 @@ function trWalk(root) {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: n => {
         const p = n.parentNode;
-        return p && (/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName) || (p.closest && (p.closest('[data-notr],[data-tr]') || p).matches('[data-notr]')))
+        return p &&
+          (/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName) ||
+            (p.closest && (p.closest('[data-notr],[data-tr]') || p).matches('[data-notr]')))
           ? NodeFilter.FILTER_REJECT
           : NodeFilter.FILTER_ACCEPT;
       },

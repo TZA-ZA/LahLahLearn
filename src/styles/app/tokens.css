@@ -2097,21 +2097,6 @@ h2 {
 .say {
   border-radius: 22px 22px 22px 6px;
 }
-.x3hint {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  z-index: 2;
-  padding: 5px 12px;
-  border-radius: 99px;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--muted);
-  pointer-events: none;
-  transition: opacity 960ms;
-}
 .x3load {
   position: absolute;
   inset: 0;
@@ -2119,37 +2104,6 @@ h2 {
   place-items: center;
   color: var(--muted);
   font-weight: 700;
-}
-.x3cnt {
-  display: inline-grid;
-  place-items: center;
-  min-width: 56px;
-  height: 56px;
-  padding: 0 12px;
-  border-radius: 18px;
-  background: var(--sun);
-  color: var(--on-sun);
-  font: 600 2rem/1 var(--f-d);
-}
-.x3pic {
-  display: inline-grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
-  background: var(--surf2);
-  border: 1px solid var(--line);
-  font-size: 2.6rem;
-  line-height: 1;
-}
-.x3ico {
-  display: grid;
-  place-items: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 24px;
-  background: var(--mint);
-  flex: none;
 }
 button.clockchip {
   cursor: pointer;
@@ -2186,56 +2140,6 @@ button.clockchip {
   color: var(--muted);
   font-weight: 700;
 }
-.x3hud {
-  position: absolute;
-  z-index: 5;
-  pointer-events: none;
-}
-.x3hud .glass,
-.x3hud button,
-.x3hud .btn {
-  pointer-events: auto;
-}
-.x3tl {
-  left: 14px;
-  top: 84px;
-}
-.x3back {
-  border-radius: 999px;
-  padding: 8px 16px;
-  min-height: 44px;
-}
-.x3tc {
-  left: 50%;
-  top: 84px;
-  transform: translateX(-50%);
-  width: min(calc(100% - 300px), 560px);
-}
-.x3prompt {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px 16px;
-}
-.x3tr {
-  right: 14px;
-  top: 84px;
-}
-.x3bc {
-  left: 50%;
-  bottom: calc(112px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  width: min(94%, 640px);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.x3ans {
-  padding: 12px;
-}
-.x3fbx {
-  padding: 12px 16px;
-}
 .x3turn {
   position: absolute;
   z-index: 5;
@@ -2249,52 +2153,7 @@ button.clockchip {
   padding: 0;
   color: var(--ink);
 }
-.x3tl2 {
-  left: 12px;
-}
-.x3tr2 {
-  right: 12px;
-}
-.x3ibtn {
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
-  padding: 0;
-  border-radius: 50%;
-}
-.x3cnt {
-  display: inline-grid;
-  place-items: center;
-  min-width: 48px;
-  height: 48px;
-  padding: 0 10px;
-  border-radius: 16px;
-  background: var(--sun);
-  color: var(--on-sun);
-  font: 600 1.7rem/1 var(--f-d);
-}
-.x3pic {
-  display: inline-grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: var(--surf2);
-  border: 1px solid var(--line);
-  font-size: 2rem;
-  line-height: 1;
-}
 @media (max-width: 760px) {
-  .x3tc {
-    top: 140px;
-    width: calc(100% - 28px);
-  }
-  .x3tl {
-    top: 84px;
-  }
-  .x3tr {
-    top: 84px;
-  }
   .x3turn {
     top: 56%;
   }
@@ -2763,16 +2622,6 @@ html[data-theme='dark'] body.inworld .rtools .calmbtn {
   }
   .rtools .clockchip {
     padding: 0 6px 0 2px;
-  }
-}
-html[data-theme='dark'] body.inworld .x3hud .glass {
-  background: rgba(40, 34, 84, 0.72);
-  border-color: rgba(190, 170, 255, 0.28);
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme='light']) body.inworld .x3hud .glass {
-    background: rgba(40, 34, 84, 0.72);
-    border-color: rgba(190, 170, 255, 0.28);
   }
 }
 .navpill {

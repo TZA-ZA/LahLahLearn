@@ -1,5 +1,4 @@
-import { x3Shade } from './scenery.js';
-import { x3Mat } from './stage.js';
+import { x3Mat, x3Shade } from './scenery.js';
 
 /* ---- Treasures in My World: hats for the buddy, a butterfly friend, decorations the child places ---- */
 const RW_HAT_Y = { pip: [1.4, 0, 1], cloud: [1.73, 0.02, 0.97], fox: [1.87, 0.02, 1.1] };

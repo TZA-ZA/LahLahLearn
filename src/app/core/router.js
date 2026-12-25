@@ -89,7 +89,7 @@ function placeOf(base, arg) {
 const busy = (base, arg) =>
   (base === 'learn' && !!arg && !/^(plan|make-(dance|move|act|story)(-(book|life|feel))?|grow-(emo|talk|life|int))$/.test(arg)) ||
   base === 'play' ||
-  (base === 'explore' && !!arg && arg !== 'island') ||
+  (base === 'explore' && !!arg && arg !== 'island' && !arg.startsWith('sec-')) ||
   (base === 'world' && !!arg && arg !== 'sdg');
 
 const parseHash = () => {
@@ -175,7 +175,7 @@ export function chrome() {
     )
     .join('');
   document.documentElement.classList.toggle('busy', !!session && busy(cur, curArg));
-  document.documentElement.classList.toggle('game', cur === 'explore' && curArg === 'island');
+  document.documentElement.classList.toggle('game', cur === 'play' || (cur === 'explore' && !!curArg && !curArg.startsWith('sec-')));
   /* on a wide screen a grown-up has the menu at the top, so the children's bar does not cover these pages */
   document.documentElement.classList.toggle('grown', !kid && (cur === 'care' || curArg === 'plan' || GROWN.includes(cur)));
   const many = KIDS && KIDS.list.length > 1;

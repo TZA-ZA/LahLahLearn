@@ -12,7 +12,6 @@ import { set_ISLPOS } from './characters.js';
 import { islandBuild } from './island.js';
 import { loadThree } from './loader.js';
 import { X3tok, setX3tok, wtMode, x3T } from './palette.js';
-import { x3Fail } from './stage.js';
 
 /* ===== My World is a daily trail, not free roaming =====
    Each trail day has 3 stops. The buddy walks to a stop by itself, the child plays that stop's game, then the next stop opens.
@@ -90,6 +89,14 @@ export function jnStopDone(route) {
   }
   save();
   return true;
+}
+
+/* no 3D on this device: say so and offer something else */
+function x3Fail() {
+  document.documentElement.classList.remove('game');
+  $('#page').classList.remove('full');
+  $('#page').innerHTML =
+    `<div class="wrap" style="max-width:560px"><div class="card stack" style="gap:12px;align-items:flex-start"><h3>3D is not available here</h3><p class="muted">Try another device. You can still practise.</p><div class="row"><button class="btn pri" data-go="learn-practice">Practice</button><button class="btn" data-go="room-play">Back</button></div></div></div>`;
 }
 
 export function islandStart() {

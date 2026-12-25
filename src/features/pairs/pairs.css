@@ -1,0 +1,206 @@
+/* Memory cards on a quiet cloth. */
+.pa {
+  position: relative;
+  width: calc(100vw / var(--z, 1));
+  height: calc(100vh / var(--z, 1));
+  height: calc(100dvh / var(--z, 1));
+  margin-left: calc(50% - 50vw / var(--z, 1));
+  padding: 112px 16px 24px;
+  overflow: hidden;
+  background: #a9d8b0;
+}
+html[data-theme='dark'] .pa {
+  background: #2b2a5e;
+}
+.pa h1 {
+  margin: 0;
+  font: 700 1.35rem/1.2 var(--f-d);
+}
+.pa-ask .mh-say {
+  display: grid;
+  gap: 7px;
+}
+.pa .mh-r:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* the picture on the buttons for fewer and more cards */
+.pa-n {
+  display: grid;
+  grid-template-columns: 11px 11px;
+  gap: 4px;
+}
+.pa-n i {
+  height: 13px;
+  border-radius: 4px;
+  background: var(--brand);
+}
+.pa-n.few {
+  grid-template-columns: 11px;
+}
+
+.pa-room {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.pa-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--c), var(--w));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pa-card {
+  position: relative;
+  display: block;
+  width: var(--w);
+  height: var(--w);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+}
+.pa-back,
+.pa-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 18%;
+  backface-visibility: hidden;
+  transition: transform 340ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.pa-back {
+  background: #2f8f63
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2355b487'%3E%3Cellipse cx='38' cy='29' rx='8.500' ry='19' transform='rotate(-9 38 29)'/%3E%3Cellipse cx='62' cy='29' rx='8.500' ry='19' transform='rotate(9 62 29)'/%3E%3Ccircle cx='50' cy='61' r='25'/%3E%3C/g%3E%3Cg fill='%232f8f63'%3E%3Ccircle cx='41' cy='60' r='3.600'/%3E%3Ccircle cx='59' cy='60' r='3.600'/%3E%3C/g%3E%3Cpath d='M44 68q6 6 12 0' fill='none' stroke='%232f8f63' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 72% no-repeat;
+  box-shadow: 0 5px 0 #226c4a;
+}
+.pa-front {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  padding: 7% 5% 8%;
+  background: #ffffff;
+  color: #22312a;
+  box-shadow: 0 5px 0 rgb(30 60 50 / 18%);
+  transform: rotateY(180deg);
+}
+.pa-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.pa-front b {
+  font: 700 clamp(0.86rem, calc(var(--w) * 0.115), 1.35rem) / 1.1 var(--f-d);
+  text-align: center;
+}
+.pa-card.up .pa-back {
+  transform: rotateY(-180deg);
+}
+.pa-card.up .pa-front {
+  transform: none;
+}
+.pa-card.got .pa-front {
+  background: #fff3c4;
+  animation: pa-hop 420ms ease-out;
+}
+.pa-card.nudge .pa-back {
+  animation: pa-nudge 700ms ease-in-out 2;
+}
+@keyframes pa-hop {
+  40% {
+    translate: 0 -10px;
+  }
+}
+@keyframes pa-nudge {
+  30% {
+    rotate: -5deg;
+  }
+  70% {
+    rotate: 5deg;
+  }
+}
+.pa-end {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  padding: 80px 16px 24px;
+  background: rgb(20 50 40 / 34%);
+  overflow: auto;
+  animation: pa-in 300ms 700ms both;
+}
+@keyframes pa-in {
+  from {
+    opacity: 0;
+  }
+}
+.pa-end section {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: min(440px, 100%);
+  padding: 26px 24px;
+  border-radius: 34px;
+  background: linear-gradient(var(--surf), var(--surf)), var(--bg);
+  text-align: center;
+}
+.pa-end h1 {
+  font-size: 1.8rem;
+}
+.pa-end div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  .pa {
+    padding-top: 160px;
+  }
+  .pa h1 {
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 350px) {
+  .pa {
+    padding-top: 176px;
+  }
+}
+@media (max-height: 480px) {
+  .pa {
+    padding: 78px 16px 10px;
+  }
+  .pa h1 {
+    font-size: 1.05rem;
+  }
+  .pa-end {
+    padding: 10px 80px;
+  }
+  .pa-end section {
+    gap: 8px;
+    padding: 12px;
+  }
+  .pa-end img {
+    width: 90px;
+    height: 90px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pa-back,
+  .pa-front {
+    transition: none;
+  }
+  .pa-card.got .pa-front,
+  .pa-card.nudge .pa-back,
+  .pa-end {
+    animation: none;
+  }
+  .pa-card.nudge .pa-back {
+    outline: 4px solid #ffd95a;
+  }
+}

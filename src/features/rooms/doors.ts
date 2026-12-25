@@ -156,7 +156,7 @@ export const ROOMS: Record<RoomId, { name: T3; line: T3; back?: RoomId; doors: D
         'games3d',
         'explore',
         ['3D games', 'Permainan 3D', '3D游戏'],
-        ['Touch and turn shapes.', 'Sentuh dan pusingkan bentuk.', '摸一摸、转一转形状。'],
+        ['Count, match and find things.', 'Kira, padankan dan cari benda.', '数一数、配一配、找一找。'],
         { needs: 'world', after: true },
       ),
       d(

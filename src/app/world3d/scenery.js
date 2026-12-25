@@ -1,35 +1,8 @@
 import { plant } from '../../features/meadow/trees';
 import { calmMotion } from '../core/theme.js';
-import { tr } from '../i18n/translate.js';
 import { x3GlowTex, x3GroundTex } from './textures.js';
 
-export function x3Sprite(T, txt, { w = 128, h = 128, size = 84, bg = '#f2c14e', fg = '#3a2a00' } = {}) {
-  txt = tr(String(txt));
-  const c = document.createElement('canvas');
-  c.width = w;
-  c.height = h;
-  const x = c.getContext('2d');
-  x.fillStyle = bg;
-  x.beginPath();
-  if (w > h && x.roundRect) x.roundRect(6, 6, w - 12, h - 12, (h - 12) / 2);
-  else x.arc(w / 2, h / 2, Math.min(w, h) / 2 - 6, 0, 7);
-  x.fill();
-  x.lineWidth = 5;
-  x.strokeStyle = 'rgba(255,255,255,.85)';
-  x.stroke();
-  x.fillStyle = fg;
-  x.font = `600 ${size}px Fredoka, Nunito, sans-serif`;
-  if (w > h)
-    while (size > 12 && x.measureText(txt).width > w - h * 0.7) {
-      size -= 2;
-      x.font = `600 ${size}px Fredoka, Nunito, sans-serif`;
-    }
-  x.textAlign = 'center';
-  x.textBaseline = 'middle';
-  x.fillText(txt, w / 2, h / 2 + 4);
-  const sp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false, fog: false }));
-  return sp;
-}
+export const x3Mat = (T, c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.38, metalness: 0.06 }, o));
 
 export function x3Blob(T) {
   const c = document.createElement('canvas');
