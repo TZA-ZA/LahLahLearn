@@ -24,7 +24,12 @@ body.carepro #bgfx {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  flex-wrap: wrap;
+}
+.pc-id {
+  min-width: 0;
+}
+.pc-acts {
+  flex: none;
 }
 .pc-id {
   display: flex;

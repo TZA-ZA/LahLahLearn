@@ -57,6 +57,7 @@ body {
     justify-content: center;
     max-height: calc(44px + 2 * 4px);
     overflow: hidden;
+    row-gap: 20px !important;
   }
   .rtools .calmbtn span:last-child {
     display: none;

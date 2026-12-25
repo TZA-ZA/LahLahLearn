@@ -481,6 +481,13 @@
   gap: clamp(6px, 2vw, 14px);
   max-width: 640px;
 }
+/* four stand two by two; three and one looks like a mistake */
+@media (min-height: 561px), (orientation: portrait) {
+  .le-field.four {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+  }
+}
 .le-item {
   position: relative;
   width: clamp(62px, min(21vw, calc(11.5 * var(--vh))), 108px);

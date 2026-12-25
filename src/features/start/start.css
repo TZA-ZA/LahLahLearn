@@ -46,6 +46,9 @@
 /* the top: sky, a question, six friends */
 .sa-hero {
   display: grid;
+  /* from edge to edge: every page has a small margin of its own */
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
   --pic: clamp(190px, 31vw, 560px);
   background: linear-gradient(#e6f6fe, #a0d9ef calc(100% - var(--pic)));
 }

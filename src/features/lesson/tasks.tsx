@@ -133,7 +133,7 @@ function Count({ task, ...p }: Part<'count'>) {
   const all = on.length === task.n;
   return (
     <>
-      <div className={'le-field' + (task.n > 10 ? ' lots' : task.n < 5 ? ' few' : '')}>
+      <div className={'le-field' + (task.n > 10 ? ' lots' : task.n === 4 ? ' few four' : task.n < 5 ? ' few' : '')}>
         {Array.from({ length: task.n }, (_, i) => {
           const at = on.indexOf(i);
           return (

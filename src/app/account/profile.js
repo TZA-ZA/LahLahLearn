@@ -208,4 +208,3 @@ function confirmDelete(done) {
   document.addEventListener('keydown', esc, true);
   step1();
 }
-
