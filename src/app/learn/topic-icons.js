@@ -10,14 +10,12 @@ import { G, P } from '../core/state.js';
 import { isDark } from '../core/theme.js';
 import { award, starTxt } from '../family/stars.js';
 import { storybook } from '../home/story-art.js';
-import { set_KLCAT } from './ask.js';
 import { curGet, curNext } from './course-state.js';
 import { LVP_HAND } from './learn-page.js';
 import { si } from './scene-icons.js';
 import { JR_STAR, RWI } from '../rewards/treasures.js';
 import { SIGNS } from '../signs/data.js';
 import { sfxStar } from '../sound/effects.js';
-import { BOOKS, bkScene } from '../stories/books.js';
 import { say } from '../voice/say.js';
 import { WTOP } from '../world/goals-data.js';
 import { ISL, set_ISLPOS } from '../world3d/characters.js';
@@ -158,9 +156,9 @@ export function dashPic(o) {
       : null,
     [
       'story',
-      'Story time',
+      'Stories',
       '--kb',
-      `<span class="hp-scene">${bkScene(BOOKS[0].pages[0][0], BOOKS[0])}</span><span class="hp-ear">${ic('vol', 22)}</span>`,
+      '<span class="hp-scene hp-photo"><img src="films/books/kite-1.webp" alt="" loading="lazy"></span>',
       'story',
     ],
     !feat('calm')
@@ -201,11 +199,7 @@ export function dashPic(o) {
         sfxStar(1 + Math.floor(Math.random() * 4));
         const a = b.dataset.hp;
         if (a.startsWith('go:')) return go(a.slice(3));
-        if (a === 'story') {
-          set_KLCAT('story');
-          go('learn');
-          return;
-        }
+        if (a === 'story') return go('learn-make-story');
         if (a === 'calm') {
           G.breaks++;
           today().breaks++;

@@ -1,0 +1,279 @@
+/* the page takes the colours of the film, so the friend stands in the room and not in a box */
+.mv,
+.mv-card {
+  --top: #c0c6f0;
+  --low: #e1e4f0;
+  --room: #c0c6f0, #c2caef 15%, #c8cff0 30%, #ced5f0 45%, #d6dbf0 60%, #dce0f1 70%, #dfe2f0 82%, #e1e4f0;
+}
+.mv.tiger,
+.mv-card.tiger {
+  --top: #aaded2;
+  --low: #daede9;
+  --room: #aaded2, #aedfd4 15%, #b6e3d8 30%, #bfe5dd 45%, #cae8e2 60%, #d3ebe6 70%, #d7ece8 82%, #daede9;
+}
+.mv.panda,
+.mv-card.panda {
+  --top: #efc4b8;
+  --low: #f2e3da;
+  --room: #efc4b8, #efc6b8 15%, #f0ccbf 30%, #f0d2c8 45%, #f2dacf 60%, #f0ded5 70%, #f1e1d8 82%, #f2e3da;
+}
+.mv.bear,
+.mv-card.bear {
+  --top: #a6d4ee;
+  --low: #d5e8f1;
+  --room: #a6d4ee, #aad6ee 15%, #b2daef 30%, #bddff1 45%, #c7e3f0 60%, #cfe7f1 70%, #d3e8f1 82%, #d5e8f1;
+}
+.mv {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr);
+  justify-items: center;
+  align-content: space-between;
+  gap: clamp(6px, calc(1.4 * var(--vh)), 16px);
+  padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(var(--top) 40%, var(--low) 60%);
+  color: #20312a;
+  overflow: hidden;
+}
+.mv-top {
+  width: min(760px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mv-keys .main {
+  width: 76px;
+  height: 76px;
+  background: #1c8f54;
+  color: #fff;
+}
+.mv-steps {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mv-steps li {
+  flex: 1;
+  height: 10px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.65);
+  overflow: hidden;
+}
+.mv-steps li::before {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #1c8f54;
+  transform-origin: left;
+  transform: scaleX(var(--w));
+}
+.mv-film {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  align-self: center;
+}
+/* the wall and floor of the film go on to both sides */
+.mv-film::before {
+  content: '';
+  position: absolute;
+  inset: 0 -100vw;
+  background: linear-gradient(var(--room));
+  box-shadow:
+    0 -50vh 0 50vh var(--top),
+    0 50vh 0 50vh var(--low);
+  clip-path: inset(-100vh 0);
+}
+.mv > :not(.mv-film) {
+  position: relative;
+  z-index: 1;
+}
+.mv-film video,
+.mv-film img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* no hard edge where the film ends */
+  mask: linear-gradient(90deg, #0000, #000 9% 91%, #0000);
+}
+.mv-turn {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.85);
+  font: 600 1.05rem/1.2 var(--f-d);
+  white-space: nowrap;
+}
+.mv-turn.mine {
+  background: #ffd84f;
+}
+.mv-count {
+  position: absolute;
+  right: 4%;
+  bottom: 6%;
+  min-width: 74px;
+  height: 74px;
+  padding: 0 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  background: #fff;
+  font: 700 2.5rem/1 var(--f-d);
+  font-variant-numeric: tabular-nums;
+  animation: mv-pop 0.3s ease-out;
+}
+@keyframes mv-pop {
+  from {
+    transform: scale(0.82);
+  }
+}
+.mv-big {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 116px;
+  height: 116px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  color: #1c8f54;
+}
+.mv-words {
+  width: min(680px, 100%);
+  min-height: 4.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.mv-words p {
+  font: 600 clamp(1.2rem, 5.2vw, 1.65rem) / 1.25 var(--f-d);
+  text-align: center;
+  text-wrap: balance;
+}
+.mv-hear {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.75);
+  color: inherit;
+}
+.mv-keys {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+/* before and after */
+.mv.ready {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.mv.end {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.mv-about {
+  width: min(460px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.mv-about p {
+  font-size: 1.05rem;
+  text-wrap: balance;
+}
+.mv-start {
+  min-width: 230px;
+  min-height: 62px;
+  font-size: 1.3rem;
+}
+.mv-set {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.mv-set .fx-toggle {
+  width: auto;
+}
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .mv.ready {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1.2fr) minmax(0, 1fr);
+    justify-items: center;
+  }
+  .mv.ready .mv-top {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .mv.ready .mv-about {
+    align-self: center;
+    justify-self: start;
+  }
+  .mv.end {
+    grid-template: minmax(0, 1fr) / minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+/* the lists */
+.mv-list {
+  display: grid;
+  gap: 18px;
+}
+.mv-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 44%), 1fr));
+  gap: 14px;
+}
+.mv-card {
+  position: relative;
+  display: grid;
+  padding: 0 0 12px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--low);
+  color: #20312a;
+  overflow: hidden;
+  text-align: center;
+}
+.mv-card img,
+.mv-card video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  display: block;
+}
+.mv-card img,
+.mv-card video {
+  mask: linear-gradient(#000 88%, #0000);
+}
+.mv-card b {
+  padding: 0 8px;
+  font: 600 1.08rem/1.2 var(--f-d);
+}
+.mv-card:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mv-count {
+    animation: none;
+  }
+}

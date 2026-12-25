@@ -169,7 +169,8 @@ export class BodyWatch {
     }
 
     // the picture is wider than it is high, so x has to be stretched before angles mean anything
-    const seen = (d: Dot | undefined): d is Dot => !!d && (d.visibility ?? 1) > 0.5 && d.x > -0.03 && d.x < 1.03 && d.y > -0.03 && d.y < 1.03;
+    const seen = (d: Dot | undefined): d is Dot =>
+      !!d && (d.visibility ?? 1) > 0.5 && d.x > -0.03 && d.x < 1.03 && d.y > -0.03 && d.y < 1.03;
     const at = (i: number): P | null => {
       const d = f.dots?.[i];
       return seen(d) ? { x: d.x * f.aspect, y: d.y } : null;
@@ -184,7 +185,8 @@ export class BodyWatch {
       ears = mid(pts[L_EAR!]!, pts[R_EAR!]!),
       face = pts.slice(0, 11).filter((p): p is P => !!p),
       head = ears ?? pts[NOSE!] ?? (face.length >= 3 ? { x: middle(face.map(p => p.x)), y: middle(face.map(p => p.y)) } : null);
-    const view: View = shoulders && hips ? (head && ankles ? 'whole' : 'body') : shoulders && head ? 'upper' : head && face.length >= 5 ? 'head' : 'none';
+    const view: View =
+      shoulders && hips ? (head && ankles ? 'whole' : 'body') : shoulders && head ? 'upper' : head && face.length >= 5 ? 'head' : 'none';
 
     if (view === 'none') return this.lost(t, K, say, quiet, points, f.stir ?? 0);
     this.everSeen = true;
@@ -248,7 +250,10 @@ export class BodyWatch {
       tilt = Math.round(back ?? 0);
     const lowHead = !!(head && hips && hips.y - head.y < 0.35 * S),
       seated = !!(hips && knees && (knees.y - hips.y) / S < 0.45) || !!(hips && ankles && (ankles.y - hips.y) / S < 0.85);
-    this.last = { bent: tilt >= 28 || lowHead || (!hips && this.slumped(head, shoulders, S)), x: (head ?? shoulders ?? hips)!.x / f.aspect };
+    this.last = {
+      bent: tilt >= 28 || lowHead || (!hips && this.slumped(head, shoulders, S)),
+      x: (head ?? shoulders ?? hips)!.x / f.aspect,
+    };
     const pose: Pose = this.lying ? 'down' : lowHead || tilt > 45 ? 'bend' : seated ? 'sit' : 'up';
 
     /* ---------- a quick drop ---------- */
@@ -261,7 +266,6 @@ export class BodyWatch {
 
     /* ---------- moving or still ---------- */
     const motion = this.motion(t, S);
-    (this as any).lastMotion = motion;
     // the reader trembles now and then, also on somebody who does not move. Moving is moving for about a second
     const dt = Math.min(1.2, this.gap),
       limit = this.slow ? 0.14 : 0.1;
@@ -285,10 +289,7 @@ export class BodyWatch {
     const down = this.downAt ? (t - this.downAt) / 1000 : 0;
 
     const score =
-      (this.drop ? 0.2 + 0.3 * this.drop.sure : 0) +
-      0.3 * ramp(0, K.hold, down) +
-      (lowHead && low ? 0.08 : 0) +
-      0.12 * ramp(1, 4, still);
+      (this.drop ? 0.2 + 0.3 * this.drop.sure : 0) + 0.3 * ramp(0, K.hold, down) + (lowHead && low ? 0.08 : 0) + 0.12 * ramp(1, 4, still);
     const info: Partial<BodyReading> = { pose, view, points, tilt, still, score: clamp(score) };
     if (quiet) return say(null, 'resting', info);
 
@@ -298,7 +299,8 @@ export class BodyWatch {
       if (down >= K.hold * (busy ? 2.6 : 1)) return say('fall', 'a quick drop, then lying down', info);
     }
     if (low && down > 6 && still > K.still * this.patience) return say('still', 'lying without moving', info);
-    if (!low && still > K.slump * this.patience && this.slumped(head, shoulders, S)) return say('slump', 'slumped over without moving', info);
+    if (!low && still > K.slump * this.patience && this.slumped(head, shoulders, S))
+      return say('slump', 'slumped over without moving', info);
     return say(null, '', info);
   }
 
@@ -346,7 +348,13 @@ export class BodyWatch {
     if (list.length < 3) return false;
     const end = list[list.length - 1]!,
       top = list.reduce((a, p) => (p.head! < a.head! ? p : a)),
-      side = (p: Past): number => middle(p.pts.slice(0, 13).filter((q): q is P => !!q).map(q => q.x)) / this.size,
+      side = (p: Past): number =>
+        middle(
+          p.pts
+            .slice(0, 13)
+            .filter((q): q is P => !!q)
+            .map(q => q.x),
+        ) / this.size,
       dt = (end.t - top.t) / 1000,
       down = end.head! - top.head!,
       tipped = (end.tilt ?? 0) - (top.tilt ?? 0);

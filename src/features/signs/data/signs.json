@@ -1,1 +1,3003 @@
-{"ms":{"hello":{"w":"Hai","s":[["Flat hand at your forehead","Move it out, like a salute"],["Tapak tangan di dahi","Gerakkan ke luar, seperti tabik"],["手掌放在额头旁","向外移开，像敬礼"]],"d":2.4,"z":[0.051,0.069,0.354,0.482],"c":0.74},"yes":{"w":"Ya","s":[["Thumb and little finger out","Nod your hand two times"],["Keluarkan ibu jari dan kelingking","Anggukkan tangan dua kali"],["伸出拇指和小指","手像点头一样动两下"]],"d":2.6,"z":[0.037,0.365,0.377,0.703],"c":0.87},"no":{"w":"Tidak","s":[["Hold up your pointer finger","Wag it side to side"],["Tegakkan jari telunjuk","Goyang ke kiri dan ke kanan"],["竖起食指","左右摇一摇"]],"d":2.6,"z":[0.085,0.334,0.399,0.664],"c":0.82},"please":{"w":"Tolong","s":[["Flat hand on your chest","Rub it in a circle"],["Tapak tangan di dada","Gosok dalam bulatan"],["手掌放在胸前","画圈揉一揉"]],"d":2.9,"z":[0.331,0.628,0.766,0.882],"c":0.66},"thanks":{"w":"Terima kasih","s":[["Fingertips on your chin","Move your hand forward and down"],["Hujung jari di dagu","Gerakkan tangan ke depan dan ke bawah"],["指尖碰下巴","手向前向下移"]],"d":2.5,"z":[0.315,0.525,0.559,0.884],"c":0.8},"sorry":{"w":"Maaf","s":[["Make a fist on your chest","Rub it in a small circle"],["Genggam tangan di dada","Gosok bulatan kecil"],["握拳放在胸前","小小地画圈"]],"d":2.9,"z":[0.293,0.633,0.554,0.889],"c":0.66},"help":{"w":"Bantu","s":[["Thumb up on your other flat hand","Lift both hands together"],["Ibu jari ke atas di atas tapak tangan","Angkat kedua-dua tangan"],["竖起拇指放在另一只手掌上","两手一起抬高"]],"d":2.7,"z":[0.257,0.428,0.594,0.894],"c":0.87},"more":{"w":"Lebih","s":[["One flat hand on the back of the other","Lift the top hand up"],["Satu tapak tangan di atas belakang tangan lain","Angkat tangan yang di atas"],["一只手掌叠在另一只手背上","上面的手抬高"]],"d":2.7,"z":[0.326,0.428,0.827,0.854],"c":0.92},"done":{"w":"Habis","s":[["One hand across the back of the other","Slide it along and let it drop off"],["Satu tangan merentasi belakang tangan lain","Luncurkan sehingga jatuh di hujung"],["一只手横放在另一只手背上","向外滑，然后落下"]],"d":2.7,"z":[0.227,0.432,0.73,0.879],"c":0.82},"stop":{"w":"Berhenti","s":[["Hold one hand out flat","Chop down on it with your other hand"],["Hulurkan satu tapak tangan","Tetak di atasnya dengan tangan lain"],["一只手掌平放","另一只手往上面一切"]],"d":2.4,"z":[0.295,0.389,0.672,0.861],"c":0.74},"wait":{"w":"Tunggu","s":[["Both hands open, palms up","Wiggle your fingers"],["Buka kedua-dua tangan, tapak ke atas","Gerak-gerakkan jari"],["双手张开，手心朝上","手指动一动"]],"d":3.0,"z":[0.038,0.441,0.853,0.894],"c":1.37},"good":{"w":"Baik","s":[["Fingertips on your chin","Bring your hand down onto your other palm"],["Hujung jari di dagu","Turunkan tangan ke atas tapak tangan lain"],["指尖碰下巴","手落到另一只手掌上"]],"d":2.5,"z":[0.303,0.526,0.786,0.889],"c":0.77},"play":{"w":"Main","s":[["Thumb and little finger out on both hands","Shake them"],["Keluarkan ibu jari dan kelingking kedua-dua tangan","Goncangkan"],["双手伸出拇指和小指","摇一摇"]],"d":2.8,"z":[0.098,0.571,0.902,0.845],"c":1.28},"friend":{"w":"Kawan","s":[["Hook your pointer fingers together","Swap which one is on top"],["Cangkukkan jari telunjuk","Tukar jari yang di atas"],["两根食指勾在一起","换另一根在上面"]],"d":3.0,"z":[0.121,0.601,0.867,0.867],"c":1.12},"family":{"w":"Keluarga","s":[["Both hands together, palms out","Draw a circle until they meet again"],["Rapatkan kedua-dua tangan, tapak ke luar","Lukis bulatan sehingga bertemu semula"],["双手靠拢，手心朝外","画一个圈，直到再碰到一起"]],"d":3.0,"z":[0.245,0.477,0.755,0.836],"c":0.82},"eat":{"w":"Makan","s":[["Bunch your fingertips","Tap them to your mouth"],["Cantumkan hujung jari","Sentuh ke mulut"],["把指尖捏在一起","碰碰嘴巴"]],"d":2.7,"z":[0.343,0.485,0.537,0.797],"c":0.77},"drink":{"w":"Minum","s":[["Make a fist with your thumb out","Tip your thumb to your mouth"],["Genggam dengan ibu jari keluar","Halakan ibu jari ke mulut"],["握拳伸出拇指","拇指朝嘴巴倾斜"]],"d":2.6,"z":[0.126,0.382,0.48,0.614],"c":0.82},"water":{"w":"Air","s":[["Three fingers up, like a W","Tap them on your chin"],["Tegakkan tiga jari, seperti W","Sentuh ke dagu"],["竖起三根手指，像 W","碰碰下巴"]],"d":2.5,"z":[0.278,0.503,0.467,0.889],"c":0.72},"sleep":{"w":"Tidur","s":[["Put your palm on your cheek","Tilt your head and close your eyes"],["Letak tapak tangan di pipi","Sengetkan kepala dan pejam mata"],["手掌贴着脸颊","歪头，闭上眼睛"]],"d":3.0,"z":[0.174,0.314,0.244,0.641],"c":1.37},"toilet":{"w":"Tandas","s":[["Pinch your thumb and pointer finger","Move your hand down two times"],["Cubit ibu jari dan telunjuk","Gerakkan tangan ke bawah dua kali"],["拇指和食指捏在一起","手往下动两下"]],"d":2.5,"z":[0.121,0.377,0.292,0.709],"c":0.82},"school":{"w":"Sekolah","s":[["Both palms up, side by side","Move them apart and together"],["Kedua-dua tapak ke atas, bersebelahan","Jauhkan dan rapatkan semula"],["双手手心朝上，并排放","分开，再合拢"]],"d":2.7,"z":[0.159,0.628,0.841,0.84],"c":0.77},"home":{"w":"Rumah","s":[["Touch your fingertips to make a roof","Draw the walls down"],["Temukan hujung jari menjadi bumbung","Lukis dinding ke bawah"],["指尖相碰，做一个屋顶","往下画出墙壁"]],"d":2.9,"z":[0.064,0.506,0.936,1],"c":0.87},"love":{"w":"Sayang","s":[["Make two fists and cross your arms","Hug them to your chest"],["Genggam dua tangan dan silangkan lengan","Peluk ke dada"],["双手握拳，手臂交叉","抱在胸前"]],"d":2.8,"z":[0.338,0.649,0.659,0.845],"c":1.28},"me":{"w":"Saya","s":[["Point your finger at yourself","Touch your chest"],["Halakan jari ke diri sendiri","Sentuh dada"],["手指指向自己","碰碰胸口"]],"d":2.2,"z":[0.145,0.765,0.505,0.901],"c":0.7},"you":{"w":"Awak","s":[["Point your finger","Aim it at the other person"],["Luruskan jari telunjuk","Tunjuk kepada orang itu"],["伸出食指","指向对方"]],"d":2.2,"z":[0.232,0.678,0.456,0.805],"c":0.77},"name":{"w":"Nama","s":[["Two fingers out on each hand","Tap one pair on top of the other"],["Luruskan dua jari setiap tangan","Ketuk satu pasang di atas yang lain"],["双手各伸出两根手指","一对轻拍在另一对上面"]],"d":2.5,"z":[0.097,0.573,0.672,0.873],"c":0.77},"learn":{"w":"Belajar","s":[["Pick something up from your open hand","Bring it to your forehead"],["Ambil sesuatu dari tapak tangan","Bawa ke dahi"],["从手掌上拿起东西","放到额头"]],"d":2.8,"z":[0.318,0.176,0.68,0.885],"c":0.87},"happy":{"w":"Gembira","s":[["Both hands on your chest","Brush them up and out, two times"],["Kedua-dua tangan di dada","Sapu ke atas dan ke luar dua kali"],["双手放在胸前","向上向外扫两次"]],"d":2.9,"z":[0.066,0.396,0.934,0.894],"c":0.82},"sad":{"w":"Sedih","s":[["Thumb and pointer finger beside your mouth","Slide them down"],["Ibu jari dan telunjuk di tepi mulut","Luncurkan ke bawah"],["拇指和食指放在嘴边","往下滑"]],"d":2.8,"z":[0.401,0.411,0.624,0.823],"c":0.92},"angry":{"w":"Marah","s":[["Curl your fingers in front of your chest","Pull them up and apart"],["Bengkokkan jari di depan dada","Tarik ke atas dan ke luar"],["手指弯曲放在胸前","向上向外拉"]],"d":2.6,"z":[0.125,0.522,0.875,0.903],"c":0.82},"scared":{"w":"Takut","s":[["Open both hands wide","Jump them in front of your chest"],["Buka kedua-dua tangan luas-luas","Rapatkan cepat di depan dada"],["张开双手","很快收到胸前"]],"d":2.7,"z":[0.099,0.504,0.901,0.83],"c":0.82},"tired":{"w":"Letih","s":[["Open hand on your chest","Breathe out and let it sink"],["Tangan terbuka di dada","Hembus nafas dan biarkan turun"],["张开手放在胸前","呼气，手往下沉"]],"d":2.9,"z":[0.394,0.574,0.715,0.879],"c":0.87},"calm":{"w":"Tenang","s":[["Touch your forehead","Bring both open hands slowly down"],["Sentuh dahi","Turunkan kedua-dua tangan perlahan-lahan"],["碰一下额头","双手张开，慢慢放下"]],"d":3.3,"z":[0.136,0.239,0.986,1],"c":0.82},"proud":{"w":"Bangga","s":[["Fist with your thumb pointing down","Slide it up your chest"],["Genggam dengan ibu jari ke bawah","Luncurkan naik di dada"],["握拳，拇指朝下","沿着胸口往上滑"]],"d":2.7,"z":[0.406,0.609,0.587,0.928],"c":0.77},"worried":{"w":"Risau","s":[["Make a fist","Knock it gently on your forehead"],["Genggam tangan","Ketuk perlahan di dahi"],["握拳","轻敲额头"]],"d":2.7,"z":[0.163,0.041,0.417,0.244],"c":0.77},"L-a":{"w":"A","s":[["Make a fist","Thumb up at the side"],["Genggam tangan","Ibu jari di sisi"],["握拳","拇指靠在旁边"]],"d":2.6,"z":[0.164,0.549,0.43,0.841]},"L-b":{"w":"B","s":[["Four fingers up, close together","Thumb across your palm"],["Empat jari tegak dan rapat","Ibu jari melintang di tapak"],["四指并拢竖起","拇指横放在手心"]],"d":2.6,"z":[0.143,0.26,0.36,0.841]},"L-c":{"w":"C","s":[["Curve all your fingers","Make the shape of a C"],["Lengkungkan semua jari","Buat bentuk C"],["弯曲所有手指","做成 C 的形状"]],"d":2.6,"z":[0.234,0.398,0.526,0.841]},"L-d":{"w":"D","s":[["Pointer finger up","The others touch your thumb"],["Jari telunjuk tegak","Jari lain sentuh ibu jari"],["食指竖起","其他手指碰拇指"]],"d":2.6,"z":[0.179,0.306,0.448,0.841]},"L-e":{"w":"E","s":[["Bend all your fingers down","Tuck your thumb under them"],["Bengkokkan semua jari","Selit ibu jari di bawah"],["所有手指向下弯","拇指收在下面"]],"d":2.6,"z":[0.157,0.434,0.366,0.841]},"L-f":{"w":"F","s":[["Thumb touches your pointer finger","Other three fingers up"],["Ibu jari sentuh telunjuk","Tiga jari lain tegak"],["拇指碰食指","其他三指竖起"]],"d":2.6,"z":[0.091,0.26,0.395,0.841]},"L-g":{"w":"G","s":[["Thumb and pointer finger out to the side","Keep a small gap between them"],["Ibu jari dan telunjuk ke tepi","Biar ada ruang kecil"],["拇指和食指伸向旁边","中间留一点空隙"]],"d":2.6,"z":[0.045,0.512,0.578,0.691]},"L-h":{"w":"H","s":[["Pointer and middle finger together","Point them to the side"],["Rapatkan telunjuk dan jari hantu","Halakan ke tepi"],["食指和中指并拢","指向旁边"]],"d":2.6,"z":[0.045,0.497,0.623,0.704]},"L-t":{"w":"T","s":[["Touch your thumb and pointer finger","Keep the other fingers closed"],["Temukan ibu jari dan telunjuk","Tutup jari lain"],["拇指碰食指","其他手指收起来"]],"d":2.6,"z":[0.168,0.465,0.423,0.841]},"L-i":{"w":"I","s":[["Make a fist","Little finger up"],["Genggam tangan","Jari kelingking tegak"],["握拳","小指竖起"]],"d":2.6,"z":[0.129,0.383,0.403,0.841]},"L-j":{"w":"J","s":[["Little finger up","Draw a J in the air"],["Jari kelingking tegak","Lukis J di udara"],["小指竖起","在空中画 J"]],"d":2.8,"z":[0.102,0.305,0.486,0.908],"c":1.07},"L-k":{"w":"K","s":[["Two fingers up, like a V","Thumb touches the middle finger"],["Dua jari tegak seperti V","Ibu jari sentuh jari hantu"],["两指竖起像 V","拇指碰中指"]],"d":2.6,"z":[0.217,0.308,0.493,0.841]},"L-l":{"w":"L","s":[["Pointer finger up","Thumb out to the side"],["Telunjuk tegak","Ibu jari ke tepi"],["食指竖起","拇指向旁边伸"]],"d":2.6,"z":[0.164,0.306,0.592,0.841]},"L-m":{"w":"M","s":[["Fold three fingers","Tuck your thumb under them"],["Lipat tiga jari","Selit ibu jari di bawah"],["三根手指弯下","盖住拇指"]],"d":2.6,"z":[0.164,0.528,0.377,0.841]},"L-n":{"w":"N","s":[["Fold two fingers","Tuck your thumb under them"],["Lipat dua jari","Selit ibu jari di bawah"],["两根手指弯下","盖住拇指"]],"d":2.6,"z":[0.164,0.528,0.377,0.841]},"L-o":{"w":"O","s":[["Curve all your fingers","Touch your thumb to make an O"],["Lengkungkan semua jari","Sentuh ibu jari menjadi O"],["弯曲所有手指","碰到拇指，做成 O"]],"d":2.6,"z":[0.234,0.461,0.491,0.841]},"L-p":{"w":"P","s":[["Make a K","Point it down"],["Buat K","Halakan ke bawah"],["做出 K","指向下面"]],"d":2.6,"z":[0.147,0.348,0.416,0.862]},"L-q":{"w":"Q","s":[["Make a G","Point it down"],["Buat G","Halakan ke bawah"],["做出 G","指向下面"]],"d":2.6,"z":[0.191,0.333,0.382,0.861]},"L-r":{"w":"R","s":[["Pointer and middle finger up","Cross them"],["Telunjuk dan jari hantu tegak","Silangkan"],["食指和中指竖起","交叉"]],"d":2.6,"z":[0.164,0.27,0.387,0.841]},"L-s":{"w":"S","s":[["Make a fist","Thumb across the front"],["Genggam tangan","Ibu jari melintang di depan"],["握拳","拇指横在前面"]],"d":2.6,"z":[0.164,0.561,0.4,0.841]},"L-u":{"w":"U","s":[["Two fingers up","Keep them together"],["Dua jari tegak","Rapatkan"],["两指竖起","并在一起"]],"d":2.6,"z":[0.164,0.26,0.387,0.841]},"L-v":{"w":"V","s":[["Two fingers up","Spread them apart"],["Dua jari tegak","Renggangkan"],["两指竖起","分开"]],"d":2.6,"z":[0.164,0.265,0.413,0.841]},"L-w":{"w":"W","s":[["Three fingers up","Spread them apart"],["Tiga jari tegak","Renggangkan"],["三指竖起","分开"]],"d":2.6,"z":[0.155,0.26,0.422,0.841]},"L-x":{"w":"X","s":[["Make a fist","Bend your pointer finger like a hook"],["Genggam tangan","Bengkokkan telunjuk seperti cangkuk"],["握拳","食指弯成钩子"]],"d":2.6,"z":[0.213,0.452,0.444,0.841]},"L-y":{"w":"Y","s":[["Make a fist","Thumb and little finger out"],["Genggam tangan","Keluarkan ibu jari dan kelingking"],["握拳","伸出拇指和小指"]],"d":2.6,"z":[0.072,0.4,0.577,0.841]},"L-z":{"w":"Z","s":[["Pointer finger out","Draw a Z in the air"],["Luruskan telunjuk","Lukis Z di udara"],["伸出食指","在空中画 Z"]],"d":3.2,"z":[0,0.336,0.476,1],"c":0.6},"N-1":{"w":"1","s":[["Make a fist","Pointer finger up"],["Genggam tangan","Telunjuk tegak"],["握拳","食指竖起"]],"d":2.6,"z":[0.164,0.306,0.392,0.841]},"N-2":{"w":"2","s":[["Pointer and middle finger up","Spread them apart"],["Telunjuk dan jari hantu tegak","Renggangkan"],["食指和中指竖起","分开"]],"d":2.6,"z":[0.164,0.265,0.413,0.841]},"N-3":{"w":"3","s":[["Pointer and middle finger up","Thumb out too"],["Telunjuk dan jari hantu tegak","Ibu jari keluar juga"],["食指和中指竖起","拇指也伸出来"]],"d":2.6,"z":[0.164,0.263,0.567,0.841]},"N-4":{"w":"4","s":[["Four fingers up","Thumb across your palm"],["Empat jari tegak","Ibu jari di tapak tangan"],["四指竖起","拇指放在手心"]],"d":2.6,"z":[0.098,0.26,0.408,0.841]},"N-5":{"w":"5","s":[["Open your hand","Spread all five fingers"],["Buka tangan","Renggangkan lima jari"],["张开手","五指分开"]],"d":2.6,"z":[0.084,0.261,0.567,0.841]},"N-6":{"w":"6","s":[["Thumb touches your little finger","Other three fingers up"],["Ibu jari sentuh kelingking","Tiga jari lain tegak"],["拇指碰小指","其他三指竖起"]],"d":2.6,"z":[0.155,0.26,0.422,0.841]},"N-7":{"w":"7","s":[["Thumb touches your ring finger","Other three fingers up"],["Ibu jari sentuh jari manis","Tiga jari lain tegak"],["拇指碰无名指","其他三指竖起"]],"d":2.6,"z":[0.088,0.261,0.408,0.841]},"N-8":{"w":"8","s":[["Thumb touches your middle finger","Other three fingers up"],["Ibu jari sentuh jari hantu","Tiga jari lain tegak"],["拇指碰中指","其他三指竖起"]],"d":2.6,"z":[0.084,0.296,0.408,0.841]},"N-9":{"w":"9","s":[["Thumb touches your pointer finger","Other three fingers up"],["Ibu jari sentuh telunjuk","Tiga jari lain tegak"],["拇指碰食指","其他三指竖起"]],"d":2.6,"z":[0.091,0.26,0.395,0.841]},"N-10":{"w":"10","s":[["Thumb up","Shake it a little"],["Ibu jari ke atas","Goyang sedikit"],["竖起拇指","轻轻摇一摇"]],"d":2.6,"z":[0.06,0.363,0.374,0.775],"c":1.19}},"en":{"hello":{"w":"Hello","s":[["Flat hand at your forehead","Move it out, like a salute"],["Tapak tangan di dahi","Gerakkan ke luar, seperti tabik"],["手掌放在额头旁","向外移开，像敬礼"]],"d":2.4,"z":[0.051,0.069,0.354,0.482],"c":0.74},"yes":{"w":"Yes","s":[["Make a fist","Nod it like a head"],["Genggam tangan","Anggukkan seperti kepala"],["握拳","像点头一样动"]],"d":2.6,"z":[0.113,0.471,0.268,0.727],"c":0.82},"no":{"w":"No","s":[["Two fingers and your thumb, open","Snap them shut"],["Dua jari dan ibu jari, terbuka","Katupkan cepat"],["两根手指和拇指张开","快速合上"]],"d":2.5,"z":[0.206,0.518,0.48,0.684],"c":0.77},"please":{"w":"Please","s":[["Flat hand on your chest","Rub it in a circle"],["Tapak tangan di dada","Gosok dalam bulatan"],["手掌放在胸前","画圈揉一揉"]],"d":2.9,"z":[0.331,0.628,0.766,0.882],"c":0.66},"thanks":{"w":"Thank you","s":[["Fingertips on your chin","Move your hand forward and down"],["Hujung jari di dagu","Gerakkan tangan ke depan dan ke bawah"],["指尖碰下巴","手向前向下移"]],"d":2.5,"z":[0.315,0.525,0.559,0.884],"c":0.8},"sorry":{"w":"Sorry","s":[["Make a fist on your chest","Rub it in a small circle"],["Genggam tangan di dada","Gosok bulatan kecil"],["握拳放在胸前","小小地画圈"]],"d":2.9,"z":[0.293,0.633,0.554,0.889],"c":0.66},"help":{"w":"Help","s":[["Thumb up on your other flat hand","Lift both hands together"],["Ibu jari ke atas di atas tapak tangan","Angkat kedua-dua tangan"],["竖起拇指放在另一只手掌上","两手一起抬高"]],"d":2.7,"z":[0.257,0.428,0.594,0.894],"c":0.87},"more":{"w":"More","s":[["Pinch the fingers of both hands","Tap them together two times"],["Cantumkan jari kedua-dua tangan","Ketuk bersama dua kali"],["双手指尖各自捏拢","互相轻碰两下"]],"d":2.6,"z":[0.272,0.673,0.728,0.941],"c":0.72},"done":{"w":"All done","s":[["Hold both open hands up","Turn them outward"],["Angkat kedua-dua tangan terbuka","Pusingkan ke luar"],["举起张开的双手","向外翻转"]],"d":2.4,"z":[0.035,0.402,0.965,0.756],"c":0.82},"stop":{"w":"Stop","s":[["Hold one hand out flat","Chop down on it with your other hand"],["Hulurkan satu tapak tangan","Tetak di atasnya dengan tangan lain"],["一只手掌平放","另一只手往上面一切"]],"d":2.4,"z":[0.295,0.389,0.672,0.861],"c":0.74},"wait":{"w":"Wait","s":[["Both hands open, palms up","Wiggle your fingers"],["Buka kedua-dua tangan, tapak ke atas","Gerak-gerakkan jari"],["双手张开，手心朝上","手指动一动"]],"d":3.0,"z":[0.038,0.441,0.853,0.894],"c":1.37},"good":{"w":"Good","s":[["Fingertips on your chin","Bring your hand down onto your other palm"],["Hujung jari di dagu","Turunkan tangan ke atas tapak tangan lain"],["指尖碰下巴","手落到另一只手掌上"]],"d":2.5,"z":[0.303,0.526,0.786,0.889],"c":0.77},"play":{"w":"Play","s":[["Thumb and little finger out on both hands","Shake them"],["Keluarkan ibu jari dan kelingking kedua-dua tangan","Goncangkan"],["双手伸出拇指和小指","摇一摇"]],"d":2.8,"z":[0.098,0.571,0.902,0.845],"c":1.28},"friend":{"w":"Friend","s":[["Hook your pointer fingers together","Swap which one is on top"],["Cangkukkan jari telunjuk","Tukar jari yang di atas"],["两根食指勾在一起","换另一根在上面"]],"d":3.0,"z":[0.121,0.601,0.867,0.867],"c":1.12},"family":{"w":"Family","s":[["Touch thumb and pointer finger on both hands","Draw a circle until they meet again"],["Temukan ibu jari dan telunjuk kedua-dua tangan","Lukis bulatan sehingga bertemu semula"],["双手拇指碰食指","画一个圈，直到再碰到一起"]],"d":3.0,"z":[0.184,0.498,0.816,0.864],"c":0.82},"eat":{"w":"Eat","s":[["Bunch your fingertips","Tap them to your mouth"],["Cantumkan hujung jari","Sentuh ke mulut"],["把指尖捏在一起","碰碰嘴巴"]],"d":2.7,"z":[0.343,0.485,0.537,0.797],"c":0.77},"drink":{"w":"Drink","s":[["Hold a pretend cup","Tip it to your mouth"],["Pegang cawan olok-olok","Condongkan ke mulut"],["假装拿着杯子","往嘴边倾斜"]],"d":2.6,"z":[0.247,0.401,0.469,0.787],"c":0.87},"water":{"w":"Water","s":[["Three fingers up, like a W","Tap them on your chin"],["Tegakkan tiga jari, seperti W","Sentuh ke dagu"],["竖起三根手指，像 W","碰碰下巴"]],"d":2.5,"z":[0.278,0.503,0.467,0.889],"c":0.72},"sleep":{"w":"Sleep","s":[["Open hand in front of your face","Bring it down and close it, eyes shut"],["Tangan terbuka di depan muka","Turunkan dan tutup, pejam mata"],["张开手放在脸前","往下移并合上，闭眼"]],"d":3.0,"z":[0.296,0.091,0.585,0.775],"c":0.82},"toilet":{"w":"Toilet","s":[["Thumb between two fingers, like a T","Shake your hand"],["Ibu jari di antara dua jari, seperti T","Goyangkan tangan"],["拇指夹在两指之间，像 T","摇一摇手"]],"d":2.5,"z":[0.134,0.487,0.299,0.663],"c":1.15},"school":{"w":"School","s":[["Hold one palm up","Clap down on it two times"],["Satu tapak tangan ke atas","Tepuk ke bawah dua kali"],["一只手手心朝上","往下拍两下"]],"d":2.5,"z":[0.327,0.612,0.781,0.838],"c":0.74},"home":{"w":"Home","s":[["Bunched fingertips at your mouth","Move them to your cheek"],["Hujung jari bercantum di mulut","Gerakkan ke pipi"],["捏拢的指尖放在嘴边","移到脸颊"]],"d":2.6,"z":[0.159,0.417,0.472,0.73],"c":0.87},"love":{"w":"Love","s":[["Make two fists and cross your arms","Hug them to your chest"],["Genggam dua tangan dan silangkan lengan","Peluk ke dada"],["双手握拳，手臂交叉","抱在胸前"]],"d":2.8,"z":[0.338,0.649,0.659,0.845],"c":1.28},"me":{"w":"Me","s":[["Point your finger at yourself","Touch your chest"],["Halakan jari ke diri sendiri","Sentuh dada"],["手指指向自己","碰碰胸口"]],"d":2.2,"z":[0.145,0.765,0.505,0.901],"c":0.7},"you":{"w":"You","s":[["Point your finger","Aim it at the other person"],["Luruskan jari telunjuk","Tunjuk kepada orang itu"],["伸出食指","指向对方"]],"d":2.2,"z":[0.232,0.678,0.456,0.805],"c":0.77},"name":{"w":"Name","s":[["Two fingers out on each hand","Tap one pair on top of the other"],["Luruskan dua jari setiap tangan","Ketuk satu pasang di atas yang lain"],["双手各伸出两根手指","一对轻拍在另一对上面"]],"d":2.5,"z":[0.097,0.573,0.672,0.873],"c":0.77},"learn":{"w":"Learn","s":[["Pick something up from your open hand","Bring it to your forehead"],["Ambil sesuatu dari tapak tangan","Bawa ke dahi"],["从手掌上拿起东西","放到额头"]],"d":2.8,"z":[0.318,0.176,0.68,0.885],"c":0.87},"happy":{"w":"Happy","s":[["Flat hand on your chest","Brush it up two times"],["Tapak tangan di dada","Sapu ke atas dua kali"],["手掌放在胸前","向上扫两次"]],"d":2.9,"z":[0.382,0.555,0.726,0.915],"c":0.87},"sad":{"w":"Sad","s":[["Open hands in front of your face","Slide them slowly down"],["Tangan terbuka di depan muka","Turunkan perlahan-lahan"],["双手张开放在脸前","慢慢往下滑"]],"d":3.0,"z":[0.171,0.099,0.829,0.691],"c":0.92},"angry":{"w":"Angry","s":[["Curl your fingers in front of your chest","Pull them up and apart"],["Bengkokkan jari di depan dada","Tarik ke atas dan ke luar"],["手指弯曲放在胸前","向上向外拉"]],"d":2.6,"z":[0.197,0.47,0.803,0.936],"c":0.82},"scared":{"w":"Scared","s":[["Fists at your sides","Open both hands in front of your chest"],["Genggam di sisi badan","Buka kedua-dua tangan di depan dada"],["两边握拳","双手在胸前张开"]],"d":2.7,"z":[0.107,0.589,0.893,0.857],"c":0.82},"tired":{"w":"Tired","s":[["Fingertips on your chest","Let your hands drop"],["Hujung jari di dada","Biar tangan jatuh"],["指尖放在胸前","双手往下垂"]],"d":2.9,"z":[0.185,0.63,0.815,0.88],"c":0.92},"calm":{"w":"Calm","s":[["Cross your hands at your mouth","Bring them down and apart"],["Silangkan tangan di mulut","Turunkan dan jauhkan"],["双手在嘴前交叉","往下分开"]],"d":3.2,"z":[0.226,0.438,0.774,0.835],"c":0.87},"proud":{"w":"Proud","s":[["Fist with your thumb pointing down","Slide it up your chest"],["Genggam dengan ibu jari ke bawah","Luncurkan naik di dada"],["握拳，拇指朝下","沿着胸口往上滑"]],"d":2.7,"z":[0.406,0.609,0.587,0.928],"c":0.77},"worried":{"w":"Worried","s":[["Flat hands in front of your face","Circle them, one after the other"],["Tapak tangan di depan muka","Pusingkan silih berganti"],["手掌放在脸前","一前一后轮流画圈"]],"d":3.0,"z":[0.217,0.125,0.783,0.646],"c":0.71},"L-a":{"w":"A","s":[["Make a fist","Thumb up at the side"],["Genggam tangan","Ibu jari di sisi"],["握拳","拇指靠在旁边"]],"d":2.6,"z":[0.164,0.549,0.43,0.841]},"L-b":{"w":"B","s":[["Four fingers up, close together","Thumb across your palm"],["Empat jari tegak dan rapat","Ibu jari melintang di tapak"],["四指并拢竖起","拇指横放在手心"]],"d":2.6,"z":[0.143,0.26,0.36,0.841]},"L-c":{"w":"C","s":[["Curve all your fingers","Make the shape of a C"],["Lengkungkan semua jari","Buat bentuk C"],["弯曲所有手指","做成 C 的形状"]],"d":2.6,"z":[0.234,0.398,0.526,0.841]},"L-d":{"w":"D","s":[["Pointer finger up","The others touch your thumb"],["Jari telunjuk tegak","Jari lain sentuh ibu jari"],["食指竖起","其他手指碰拇指"]],"d":2.6,"z":[0.179,0.306,0.448,0.841]},"L-e":{"w":"E","s":[["Bend all your fingers down","Tuck your thumb under them"],["Bengkokkan semua jari","Selit ibu jari di bawah"],["所有手指向下弯","拇指收在下面"]],"d":2.6,"z":[0.157,0.434,0.366,0.841]},"L-f":{"w":"F","s":[["Thumb touches your pointer finger","Other three fingers up"],["Ibu jari sentuh telunjuk","Tiga jari lain tegak"],["拇指碰食指","其他三指竖起"]],"d":2.6,"z":[0.091,0.26,0.395,0.841]},"L-g":{"w":"G","s":[["Pointer finger out to the side","Thumb beside it, small gap"],["Telunjuk ke tepi","Ibu jari di sebelahnya, ruang kecil"],["食指伸向旁边","拇指在旁，留一点空隙"]],"d":2.6,"z":[0.045,0.414,0.571,0.744]},"L-h":{"w":"H","s":[["Two fingers together","Point them to the side"],["Rapatkan dua jari","Halakan ke tepi"],["两指并拢","指向旁边"]],"d":2.6,"z":[0.045,0.53,0.621,0.744]},"L-t":{"w":"T","s":[["Make a fist","Poke your thumb up between two fingers"],["Genggam tangan","Keluarkan ibu jari di antara dua jari"],["握拳","拇指从两指之间露出来"]],"d":2.6,"z":[0.164,0.556,0.37,0.841]},"L-i":{"w":"I","s":[["Make a fist","Little finger up"],["Genggam tangan","Jari kelingking tegak"],["握拳","小指竖起"]],"d":2.6,"z":[0.129,0.383,0.403,0.841]},"L-j":{"w":"J","s":[["Little finger up","Draw a J in the air"],["Jari kelingking tegak","Lukis J di udara"],["小指竖起","在空中画 J"]],"d":2.8,"z":[0.102,0.305,0.486,0.908],"c":1.07},"L-k":{"w":"K","s":[["Two fingers up, like a V","Thumb touches the middle finger"],["Dua jari tegak seperti V","Ibu jari sentuh jari hantu"],["两指竖起像 V","拇指碰中指"]],"d":2.6,"z":[0.217,0.308,0.493,0.841]},"L-l":{"w":"L","s":[["Pointer finger up","Thumb out to the side"],["Telunjuk tegak","Ibu jari ke tepi"],["食指竖起","拇指向旁边伸"]],"d":2.6,"z":[0.164,0.306,0.592,0.841]},"L-m":{"w":"M","s":[["Fold three fingers","Tuck your thumb under them"],["Lipat tiga jari","Selit ibu jari di bawah"],["三根手指弯下","盖住拇指"]],"d":2.6,"z":[0.164,0.528,0.377,0.841]},"L-n":{"w":"N","s":[["Fold two fingers","Tuck your thumb under them"],["Lipat dua jari","Selit ibu jari di bawah"],["两根手指弯下","盖住拇指"]],"d":2.6,"z":[0.164,0.528,0.377,0.841]},"L-o":{"w":"O","s":[["Curve all your fingers","Touch your thumb to make an O"],["Lengkungkan semua jari","Sentuh ibu jari menjadi O"],["弯曲所有手指","碰到拇指，做成 O"]],"d":2.6,"z":[0.234,0.461,0.491,0.841]},"L-p":{"w":"P","s":[["Make a K","Point it down"],["Buat K","Halakan ke bawah"],["做出 K","指向下面"]],"d":2.6,"z":[0.147,0.348,0.416,0.862]},"L-q":{"w":"Q","s":[["Make a G","Point it down"],["Buat G","Halakan ke bawah"],["做出 G","指向下面"]],"d":2.6,"z":[0.191,0.333,0.382,0.861]},"L-r":{"w":"R","s":[["Pointer and middle finger up","Cross them"],["Telunjuk dan jari hantu tegak","Silangkan"],["食指和中指竖起","交叉"]],"d":2.6,"z":[0.164,0.27,0.387,0.841]},"L-s":{"w":"S","s":[["Make a fist","Thumb across the front"],["Genggam tangan","Ibu jari melintang di depan"],["握拳","拇指横在前面"]],"d":2.6,"z":[0.164,0.561,0.4,0.841]},"L-u":{"w":"U","s":[["Two fingers up","Keep them together"],["Dua jari tegak","Rapatkan"],["两指竖起","并在一起"]],"d":2.6,"z":[0.164,0.26,0.387,0.841]},"L-v":{"w":"V","s":[["Two fingers up","Spread them apart"],["Dua jari tegak","Renggangkan"],["两指竖起","分开"]],"d":2.6,"z":[0.164,0.265,0.413,0.841]},"L-w":{"w":"W","s":[["Three fingers up","Spread them apart"],["Tiga jari tegak","Renggangkan"],["三指竖起","分开"]],"d":2.6,"z":[0.155,0.26,0.422,0.841]},"L-x":{"w":"X","s":[["Make a fist","Bend your pointer finger like a hook"],["Genggam tangan","Bengkokkan telunjuk seperti cangkuk"],["握拳","食指弯成钩子"]],"d":2.6,"z":[0.213,0.452,0.444,0.841]},"L-y":{"w":"Y","s":[["Make a fist","Thumb and little finger out"],["Genggam tangan","Keluarkan ibu jari dan kelingking"],["握拳","伸出拇指和小指"]],"d":2.6,"z":[0.072,0.4,0.577,0.841]},"L-z":{"w":"Z","s":[["Pointer finger out","Draw a Z in the air"],["Luruskan telunjuk","Lukis Z di udara"],["伸出食指","在空中画 Z"]],"d":3.2,"z":[0,0.336,0.476,1],"c":0.6},"N-1":{"w":"1","s":[["Make a fist","Pointer finger up"],["Genggam tangan","Telunjuk tegak"],["握拳","食指竖起"]],"d":2.6,"z":[0.164,0.306,0.392,0.841]},"N-2":{"w":"2","s":[["Pointer and middle finger up","Spread them apart"],["Telunjuk dan jari hantu tegak","Renggangkan"],["食指和中指竖起","分开"]],"d":2.6,"z":[0.164,0.265,0.413,0.841]},"N-3":{"w":"3","s":[["Pointer and middle finger up","Thumb out too"],["Telunjuk dan jari hantu tegak","Ibu jari keluar juga"],["食指和中指竖起","拇指也伸出来"]],"d":2.6,"z":[0.164,0.263,0.567,0.841]},"N-4":{"w":"4","s":[["Four fingers up","Thumb across your palm"],["Empat jari tegak","Ibu jari di tapak tangan"],["四指竖起","拇指放在手心"]],"d":2.6,"z":[0.098,0.26,0.408,0.841]},"N-5":{"w":"5","s":[["Open your hand","Spread all five fingers"],["Buka tangan","Renggangkan lima jari"],["张开手","五指分开"]],"d":2.6,"z":[0.084,0.261,0.567,0.841]},"N-6":{"w":"6","s":[["Thumb touches your little finger","Other three fingers up"],["Ibu jari sentuh kelingking","Tiga jari lain tegak"],["拇指碰小指","其他三指竖起"]],"d":2.6,"z":[0.155,0.26,0.422,0.841]},"N-7":{"w":"7","s":[["Thumb touches your ring finger","Other three fingers up"],["Ibu jari sentuh jari manis","Tiga jari lain tegak"],["拇指碰无名指","其他三指竖起"]],"d":2.6,"z":[0.088,0.261,0.408,0.841]},"N-8":{"w":"8","s":[["Thumb touches your middle finger","Other three fingers up"],["Ibu jari sentuh jari hantu","Tiga jari lain tegak"],["拇指碰中指","其他三指竖起"]],"d":2.6,"z":[0.084,0.296,0.408,0.841]},"N-9":{"w":"9","s":[["Thumb touches your pointer finger","Other three fingers up"],["Ibu jari sentuh telunjuk","Tiga jari lain tegak"],["拇指碰食指","其他三指竖起"]],"d":2.6,"z":[0.091,0.26,0.395,0.841]},"N-10":{"w":"10","s":[["Thumb up","Shake it a little"],["Ibu jari ke atas","Goyang sedikit"],["竖起拇指","轻轻摇一摇"]],"d":2.6,"z":[0.06,0.363,0.374,0.775],"c":1.19}},"zh":{"hello":{"w":"你好","s":[["Point to the person","Then thumb up"],["Tunjuk kepada orang itu","Kemudian ibu jari ke atas"],["指向对方","再竖起拇指"]],"d":3.0,"z":[0.292,0.554,0.561,0.845],"c":0.72},"yes":{"w":"是","s":[["Cross your pointer and middle finger","Nod your hand"],["Silangkan telunjuk dan jari hantu","Anggukkan tangan"],["食指和中指交叉","手点一点"]],"d":2.4,"z":[0.192,0.328,0.401,0.706],"c":0.82},"no":{"w":"不","s":[["Open hand, palm out","Shake it side to side"],["Tangan terbuka, tapak ke luar","Goyang ke kiri dan ke kanan"],["张开手，手心向外","左右摆动"]],"d":2.5,"z":[0,0.333,0.413,0.686],"c":0.8},"please":{"w":"请","s":[["Both palms up","Move them to one side"],["Kedua-dua tapak ke atas","Gerakkan ke satu sisi"],["双手手心向上","一起移向一侧"]],"d":2.6,"z":[0.197,0.829,0.899,0.863],"c":0.87},"thanks":{"w":"谢谢","s":[["Thumb up","Bend your thumb two times"],["Ibu jari ke atas","Bengkokkan ibu jari dua kali"],["竖起拇指","拇指弯动两下"]],"d":2.6,"z":[0.315,0.566,0.506,0.821],"c":0.87},"sorry":{"w":"对不起","s":[["Flat hand at your forehead","Then little finger taps your chest"],["Tapak tangan di dahi","Kemudian kelingking sentuh dada"],["手掌放在额旁，像敬礼","再用小指点点胸口"]],"d":3.2,"z":[0.135,0.194,0.483,0.794],"c":0.97},"help":{"w":"帮助","s":[["Both palms facing out","Pat forward two times"],["Kedua-dua tapak ke luar","Tolak ke depan dua kali"],["双手手心向外","向前拍两下"]],"d":2.6,"z":[0.301,0.527,0.699,0.842],"c":0.77},"more":{"w":"更多","s":[["Start near your chest","Lift your open hand and wiggle the fingers"],["Mula dekat dada","Angkat tangan terbuka dan gerakkan jari"],["从胸前开始","张开手抬起，手指抖动"]],"d":3.2,"z":[0.09,0.321,0.667,0.685],"c":0.87},"done":{"w":"完成","s":[["Curve both hands, close together","Swing them down and open"],["Lengkungkan kedua-dua tangan rapat","Hayun ke bawah dan buka"],["双手弯曲靠近","向下甩开，张开手"]],"d":2.7,"z":[0.125,0.516,0.875,0.968],"c":0.77},"stop":{"w":"停止","s":[["One hand flat on top","Push the other up under it, like a T"],["Satu tangan rata di atas","Tolak yang lain dari bawah, seperti T"],["一只手平放在上面","另一只手从下面顶住，像 T"]],"d":2.4,"z":[0.267,0.546,0.626,1],"c":0.77},"wait":{"w":"等待","s":[["Back of your hand under your chin","Keep still"],["Belakang tangan di bawah dagu","Diam sebentar"],["手背放在下巴下面","保持不动"]],"d":2.9,"z":[0.405,0.606,0.762,0.63],"c":1.32},"good":{"w":"好","s":[["Make a fist","Thumb up"],["Genggam tangan","Ibu jari ke atas"],["握拳","竖起拇指"]],"d":2.3,"z":[0.295,0.531,0.506,0.839],"c":0.82},"play":{"w":"玩","s":[["Thumb and little finger out on both hands","Swing them in circles"],["Keluarkan ibu jari dan kelingking kedua-dua tangan","Pusingkan"],["双手伸出拇指和小指","交替转动"]],"d":3.0,"z":[0.103,0.662,0.897,0.879],"c":0.72},"friend":{"w":"朋友","s":[["Thumbs up on both hands","Tap them together two times"],["Ibu jari kedua-dua tangan ke atas","Ketuk bersama dua kali"],["双手竖起拇指","互碰两下"]],"d":2.7,"z":[0.24,0.541,0.76,0.798],"c":0.77},"family":{"w":"家庭","s":[["Fingertips together, like a roof","Then pointer and little finger up"],["Hujung jari bertemu seperti bumbung","Kemudian telunjuk dan kelingking tegak"],["双手指尖相抵，像屋顶","再竖起食指和小指"]],"d":3.2,"z":[0.104,0.35,0.819,1],"c":1.17},"eat":{"w":"吃","s":[["Two fingers out, like chopsticks","Scoop them to your mouth"],["Dua jari seperti penyepit","Cedok ke mulut"],["伸出两指，像筷子","往嘴边拨动"]],"d":2.7,"z":[0.122,0.483,0.489,0.769],"c":0.77},"drink":{"w":"喝","s":[["Hold a pretend cup","Tip it to your mouth"],["Pegang cawan olok-olok","Condongkan ke mulut"],["假装拿着杯子","往嘴边倾斜"]],"d":2.6,"z":[0.247,0.401,0.469,0.787],"c":0.87},"water":{"w":"水","s":[["Flat hand, palm down","Move it along like a wave"],["Tapak tangan ke bawah","Gerakkan seperti ombak"],["手掌向下平放","像波浪一样移动"]],"d":3.0,"z":[0.125,0.691,0.855,0.864],"c":0.76},"sleep":{"w":"睡觉","s":[["Put your palm on your cheek","Tilt your head and close your eyes"],["Letak tapak tangan di pipi","Sengetkan kepala dan pejam mata"],["手掌贴着脸颊","歪头，闭上眼睛"]],"d":3.0,"z":[0.174,0.314,0.244,0.641],"c":1.37},"toilet":{"w":"厕所","s":[["Three fingers up, thumb and pointer curved","Shake your hand a little"],["Tiga jari tegak, ibu jari dan telunjuk melengkung","Goyang sedikit"],["三指竖起，拇指和食指弯曲","轻轻晃动"]],"d":2.5,"z":[0.07,0.322,0.321,0.675],"c":1.15},"school":{"w":"学校","s":[["Hold your hands like an open book","Then make a roof"],["Pegang tangan seperti buku terbuka","Kemudian buat bumbung"],["双手像打开的书","再搭成屋顶"]],"d":3.2,"z":[0.263,0.473,0.737,0.855],"c":1.22},"home":{"w":"家","s":[["Slope both hands","Touch the fingertips, like a roof"],["Condongkan kedua-dua tangan","Temukan hujung jari seperti bumbung"],["双手倾斜","指尖相抵，像屋顶"]],"d":2.4,"z":[0.263,0.506,0.737,0.791],"c":0.87},"love":{"w":"爱","s":[["Thumb up on one hand","Stroke it gently with the other"],["Ibu jari satu tangan ke atas","Usap lembut dengan tangan lain"],["一只手竖起拇指","另一只手轻轻抚摸它"]],"d":3.0,"z":[0.212,0.54,0.799,0.885],"c":0.87},"me":{"w":"我","s":[["Point your finger at yourself","Touch your chest"],["Halakan jari ke diri sendiri","Sentuh dada"],["手指指向自己","碰碰胸口"]],"d":2.2,"z":[0.145,0.765,0.505,0.901],"c":0.7},"you":{"w":"你","s":[["Point your finger","Aim it at the other person"],["Luruskan jari telunjuk","Tunjuk kepada orang itu"],["伸出食指","指向对方"]],"d":2.2,"z":[0.232,0.678,0.456,0.805],"c":0.77},"name":{"w":"姓名","s":[["Open one hand to the side","Run a finger down the fingertips"],["Buka satu tangan ke tepi","Luncurkan satu jari di hujung jari"],["一只手横着张开","另一只手的食指沿指尖往下划"]],"d":2.7,"z":[0.061,0.631,0.729,0.961],"c":0.87},"learn":{"w":"学习","s":[["Hold your hands like a book","Bring bunched fingers to your forehead"],["Pegang tangan seperti buku","Bawa jari bercantum ke dahi"],["双手像打开的书","指尖捏拢，移到额头"]],"d":3.3,"z":[0.301,0.178,0.795,1],"c":1.32},"happy":{"w":"高兴","s":[["Both palms up","Move them up and down in turn"],["Kedua-dua tapak ke atas","Gerakkan naik turun silih berganti"],["双手手心向上","上下交替移动"]],"d":2.9,"z":[0.232,0.73,0.768,0.873],"c":0.77},"sad":{"w":"难过","s":[["Fist on your chest","Turn it slowly"],["Genggam di dada","Pusing perlahan-lahan"],["握拳贴在胸口","慢慢转动"]],"d":3.0,"z":[0.315,0.638,0.556,0.883],"c":0.76},"angry":{"w":"生气","s":[["Hand at your chest","Raise it and open your fingers"],["Tangan di dada","Angkat dan buka jari"],["手放在胸前","往上移，张开手指"]],"d":2.6,"z":[0.154,0.446,0.596,0.871],"c":0.87},"scared":{"w":"害怕","s":[["Open hand on your chest","Pat two times"],["Tangan terbuka di dada","Tepuk dua kali"],["张开手放在胸口","拍两下"]],"d":2.6,"z":[0.379,0.641,0.712,0.823],"c":0.73},"tired":{"w":"累","s":[["Make a fist","Tap your other arm"],["Genggam tangan","Ketuk lengan yang lain"],["握拳","敲敲另一只手臂"]],"d":2.9,"z":[0.53,0.647,0.781,0.827],"c":0.87},"calm":{"w":"放心","s":[["Make a heart with both hands","Lower it slowly"],["Buat bentuk hati dengan dua tangan","Turunkan perlahan-lahan"],["双手比一颗心","慢慢放下"]],"d":3.2,"z":[0.305,0.507,0.695,0.996],"c":0.97},"proud":{"w":"骄傲","s":[["Thumbs up on both hands","Move them up and down in turn"],["Ibu jari kedua-dua tangan ke atas","Gerakkan naik turun silih berganti"],["双手竖起拇指","上下交替移动"]],"d":2.9,"z":[0.245,0.478,0.755,0.832],"c":0.82},"worried":{"w":"担心","s":[["Make a heart with both hands","Lift it up"],["Buat bentuk hati dengan dua tangan","Angkat"],["双手比一颗心","往上提"]],"d":2.9,"z":[0.305,0.53,0.695,0.996],"c":0.92},"L-a":{"w":"A","s":[["Make a fist","Thumb up"],["Genggam tangan","Ibu jari ke atas"],["握拳","拇指伸直向上"]],"d":2.6,"z":[0.155,0.37,0.43,0.785]},"L-b":{"w":"B","s":[["Four fingers up, close together","Thumb across your palm"],["Empat jari tegak dan rapat","Ibu jari melintang di tapak"],["四指并拢竖起","拇指横放在手心"]],"d":2.6,"z":[0.15,0.26,0.38,0.841]},"L-c":{"w":"C","s":[["Curve all your fingers","Make the shape of a C"],["Lengkungkan semua jari","Buat bentuk C"],["弯曲所有手指","做成 C 的形状"]],"d":2.6,"z":[0.234,0.398,0.526,0.841]},"L-d":{"w":"D","s":[["Make a fist","Thumb over your fingers"],["Genggam tangan","Ibu jari di atas jari"],["握拳","拇指搭在手指上"]],"d":2.6,"z":[0.162,0.542,0.418,0.841]},"L-e":{"w":"E","s":[["Thumb on your pointer finger","Other three point to the side"],["Ibu jari di atas telunjuk","Tiga jari lain ke tepi"],["拇指搭在食指上","其他三指横伸"]],"d":2.6,"z":[0.045,0.528,0.619,0.78]},"L-f":{"w":"F","s":[["Pointer and middle finger to the side","A little apart"],["Telunjuk dan jari hantu ke tepi","Renggang sedikit"],["食指和中指横伸","稍微分开"]],"d":2.6,"z":[0.045,0.465,0.621,0.73]},"L-g":{"w":"G","s":[["Make a fist","Pointer finger to the side"],["Genggam tangan","Telunjuk ke tepi"],["握拳","食指横伸"]],"d":2.6,"z":[0.045,0.513,0.573,0.73]},"L-h":{"w":"H","s":[["Pointer and middle finger up","Keep them together"],["Telunjuk dan jari hantu tegak","Rapatkan"],["食指和中指竖起","并拢"]],"d":2.6,"z":[0.167,0.26,0.402,0.841]},"L-i":{"w":"I","s":[["Make a fist","Pointer finger up"],["Genggam tangan","Telunjuk tegak"],["握拳","食指竖起"]],"d":2.6,"z":[0.167,0.306,0.406,0.841]},"L-j":{"w":"J","s":[["Pointer finger up","Bend it like a hook"],["Telunjuk tegak","Bengkokkan seperti cangkuk"],["食指竖起","弯成钩子"]],"d":2.6,"z":[0.192,0.452,0.438,0.841],"c":1.19},"L-k":{"w":"K","s":[["Pointer finger up, middle finger forward","Thumb touches the middle finger"],["Telunjuk tegak, jari hantu ke depan","Ibu jari sentuh jari hantu"],["食指竖起，中指伸向前","拇指搭在中指上"]],"d":2.6,"z":[0.228,0.308,0.499,0.841]},"L-l":{"w":"L","s":[["Pointer finger up","Thumb out to the side"],["Telunjuk tegak","Ibu jari ke tepi"],["食指竖起","拇指向旁边伸"]],"d":2.6,"z":[0.064,0.309,0.492,0.841]},"L-m":{"w":"M","s":[["Fold three fingers","Tuck your thumb under them"],["Lipat tiga jari","Selit ibu jari di bawah"],["三根手指弯下","盖住拇指"]],"d":2.6,"z":[0.189,0.523,0.505,0.841]},"L-n":{"w":"N","s":[["Fold two fingers","Tuck your thumb under them"],["Lipat dua jari","Selit ibu jari di bawah"],["两根手指弯下","盖住拇指"]],"d":2.6,"z":[0.189,0.523,0.505,0.841]},"L-o":{"w":"O","s":[["Curve all your fingers","Touch your thumb to make an O"],["Lengkungkan semua jari","Sentuh ibu jari menjadi O"],["弯曲所有手指","碰到拇指，做成 O"]],"d":2.6,"z":[0.234,0.461,0.491,0.841]},"L-p":{"w":"P","s":[["Thumb and pointer finger make a ring","Other three point down"],["Ibu jari dan telunjuk jadi gelang","Tiga jari lain ke bawah"],["拇指和食指成圈","其他三指向下"]],"d":2.6,"z":[0.117,0.286,0.286,0.858]},"L-q":{"w":"Q","s":[["Pointer and middle finger together","Pinch them onto your thumb"],["Rapatkan telunjuk dan jari hantu","Cubit pada ibu jari"],["食指和中指并拢","和拇指捏在一起"]],"d":2.6,"z":[0.205,0.455,0.499,0.841]},"L-r":{"w":"R","s":[["Thumb up","Pointer finger to the side"],["Ibu jari ke atas","Telunjuk ke tepi"],["拇指向上","食指横伸"]],"d":2.6,"z":[0.014,0.351,0.542,0.761]},"L-s":{"w":"S","s":[["Bend four fingers over","Thumb out to the side"],["Bengkokkan empat jari","Ibu jari ke tepi"],["四指并拢弯下","拇指向旁边伸"]],"d":2.6,"z":[0.198,0.546,0.537,0.841]},"L-t":{"w":"T","s":[["Thumb holds the middle and ring finger","Pointer and little finger up"],["Ibu jari pegang jari hantu dan jari manis","Telunjuk dan kelingking tegak"],["拇指搭住中指和无名指","食指和小指竖起"]],"d":2.6,"z":[0.116,0.309,0.394,0.841]},"L-u":{"w":"U","s":[["Four fingers up, together","Thumb close beside them"],["Empat jari tegak dan rapat","Ibu jari rapat di sisi"],["四指并拢竖起","拇指贴在旁边"]],"d":2.6,"z":[0.15,0.26,0.508,0.841]},"L-v":{"w":"V","s":[["Two fingers up","Spread them apart"],["Dua jari tegak","Renggangkan"],["两指竖起","分开"]],"d":2.6,"z":[0.167,0.265,0.409,0.841]},"L-w":{"w":"W","s":[["Three fingers up","Spread them apart"],["Tiga jari tegak","Renggangkan"],["三指竖起","分开"]],"d":2.6,"z":[0.161,0.26,0.419,0.841]},"L-x":{"w":"X","s":[["Pointer and middle finger up","Cross them"],["Telunjuk dan jari hantu tegak","Silangkan"],["食指和中指竖起","交叉"]],"d":2.6,"z":[0.167,0.27,0.402,0.841]},"L-y":{"w":"Y","s":[["Make a fist","Thumb and little finger out"],["Genggam tangan","Keluarkan ibu jari dan kelingking"],["握拳","伸出拇指和小指"]],"d":2.6,"z":[0.081,0.4,0.566,0.841]},"L-z":{"w":"Z","s":[["Pointer and little finger out","Point them to the side"],["Keluarkan telunjuk dan kelingking","Halakan ke tepi"],["伸出食指和小指","横着指向旁边"]],"d":2.6,"z":[0.045,0.502,0.572,0.762],"c":1.19},"N-1":{"w":"1","s":[["Make a fist","Pointer finger up"],["Genggam tangan","Telunjuk tegak"],["握拳","食指竖起"]],"d":2.6,"z":[0.164,0.306,0.392,0.841]},"N-2":{"w":"2","s":[["Pointer and middle finger up","Spread them apart"],["Telunjuk dan jari hantu tegak","Renggangkan"],["食指和中指竖起","分开"]],"d":2.6,"z":[0.164,0.265,0.413,0.841]},"N-3":{"w":"3","s":[["Thumb touches your pointer finger","Other three fingers up"],["Ibu jari sentuh telunjuk","Tiga jari lain tegak"],["拇指碰食指","其他三指竖起"]],"d":2.6,"z":[0.091,0.26,0.395,0.841]},"N-4":{"w":"4","s":[["Four fingers up","Thumb across your palm"],["Empat jari tegak","Ibu jari di tapak tangan"],["四指竖起","拇指放在手心"]],"d":2.6,"z":[0.098,0.26,0.408,0.841]},"N-5":{"w":"5","s":[["Open your hand","Spread all five fingers"],["Buka tangan","Renggangkan lima jari"],["张开手","五指分开"]],"d":2.6,"z":[0.084,0.261,0.567,0.841]},"N-6":{"w":"6","s":[["Make a fist","Thumb and little finger out"],["Genggam tangan","Keluarkan ibu jari dan kelingking"],["握拳","伸出拇指和小指"]],"d":2.6,"z":[0.072,0.4,0.577,0.841]},"N-7":{"w":"7","s":[["Thumb, pointer and middle finger","Pinch the tips together"],["Ibu jari, telunjuk dan jari hantu","Cantumkan hujungnya"],["拇指、食指和中指","指尖捏在一起"]],"d":2.6,"z":[0.198,0.456,0.495,0.841]},"N-8":{"w":"8","s":[["Make a fist","Thumb and pointer finger out"],["Genggam tangan","Keluarkan ibu jari dan telunjuk"],["握拳","伸出拇指和食指"]],"d":2.6,"z":[0.08,0.301,0.518,0.841]},"N-9":{"w":"9","s":[["Make a fist","Bend your pointer finger like a hook"],["Genggam tangan","Bengkokkan telunjuk seperti cangkuk"],["握拳","食指弯成钩子"]],"d":2.6,"z":[0.205,0.452,0.444,0.841]},"N-10":{"w":"10","s":[["Pointer and middle finger up","Cross them"],["Telunjuk dan jari hantu tegak","Silangkan"],["食指和中指竖起","交叉"]],"d":2.6,"z":[0.164,0.27,0.387,0.841],"c":1.19}},"ta":{"hello":{"w":"வணக்கம்","s":[["Open hand beside your face","Wave it"],["Tangan terbuka di tepi muka","Lambaikan"],["张开手放在脸旁","挥一挥"]],"d":2.6,"z":[0,0.244,0.378,0.595],"c":0.79},"yes":{"w":"ஆம்","s":[["Make a fist","Nod it like a head"],["Genggam tangan","Anggukkan seperti kepala"],["握拳","像点头一样动"]],"d":2.6,"z":[0.113,0.471,0.268,0.727],"c":0.82},"no":{"w":"இல்லை","s":[["Flat hand up, palm out","Wave it side to side"],["Tapak tangan ke luar","Goyang ke kiri dan ke kanan"],["竖起手掌，手心向外","左右摆动"]],"d":2.5,"z":[0.045,0.366,0.393,0.722],"c":0.8},"please":{"w":"தயவுசெய்து","s":[["Put your palms together","Bow your head a little"],["Rapatkan kedua-dua tapak tangan","Tunduk sedikit"],["双手合十","轻轻低头"]],"d":2.6,"z":[0.437,0.485,0.563,0.885],"c":0.87},"thanks":{"w":"நன்றி","s":[["Fingertips on your chin","Move your hand forward and down"],["Hujung jari di dagu","Gerakkan tangan ke depan dan ke bawah"],["指尖碰下巴","手向前向下移"]],"d":2.5,"z":[0.315,0.525,0.559,0.884],"c":0.8},"sorry":{"w":"மன்னிக்கவும்","s":[["Hold both your ears","Tilt your head"],["Pegang kedua-dua telinga","Sengetkan kepala"],["双手捏住耳朵","歪一歪头"]],"d":2.9,"z":[0.044,0.233,0.956,0.459],"c":0.97},"help":{"w":"உதவி","s":[["Thumb up on your other flat hand","Lift both hands together"],["Ibu jari ke atas di atas tapak tangan","Angkat kedua-dua tangan"],["竖起拇指放在另一只手掌上","两手一起抬高"]],"d":2.7,"z":[0.257,0.428,0.594,0.894],"c":0.87},"more":{"w":"இன்னும்","s":[["Flat hand, palm down","Climb up in small steps"],["Tapak tangan ke bawah","Naikkan sedikit demi sedikit"],["手掌向下平放","一步一步往上升"]],"d":2.8,"z":[0.172,0.475,0.508,0.835],"c":0.82},"done":{"w":"முடிந்தது","s":[["Cross your hands, palms out","Swing them apart"],["Silangkan tangan, tapak ke luar","Hayun ke luar"],["双手交叉，手心向外","向两边打开"]],"d":2.5,"z":[0.11,0.565,0.89,0.859],"c":0.87},"stop":{"w":"நிறுத்து","s":[["Flat hand up","Push it forward"],["Tapak tangan tegak","Tolak ke depan"],["竖起手掌","向前推"]],"d":2.3,"z":[0.202,0.36,0.389,0.732],"c":0.72},"wait":{"w":"காத்திரு","s":[["Hand up beside your face, palm to the side","Move it gently, then hold still"],["Tangan tegak di tepi muka, tapak ke sisi","Gerak perlahan, kemudian diam"],["手竖在脸旁，手心朝侧面","轻轻动一下，然后停住"]],"d":2.8,"z":[0.14,0.347,0.258,0.675],"c":0.87},"good":{"w":"நல்லது","s":[["Thumb up","Move it forward"],["Ibu jari ke atas","Gerakkan ke depan"],["竖起拇指","向前送出"]],"d":2.3,"z":[0.274,0.473,0.483,0.779],"c":0.82},"play":{"w":"விளையாடு","s":[["Thumb and little finger out on both hands","Twist your wrists"],["Keluarkan ibu jari dan kelingking kedua-dua tangan","Pusingkan pergelangan"],["双手伸出拇指和小指","转动手腕"]],"d":2.8,"z":[0.127,0.6,0.873,0.813],"c":1.28},"friend":{"w":"நண்பர்","s":[["Clasp your hands together","Shake them"],["Genggam kedua-dua tangan","Goncangkan"],["双手握在一起","摇一摇"]],"d":2.7,"z":[0.201,0.554,0.454,0.8],"c":0.97},"family":{"w":"குடும்பம்","s":[["Two fingers out on each hand, tips touching","Draw a circle until they meet again"],["Dua jari setiap tangan, hujung bertemu","Lukis bulatan sehingga bertemu semula"],["双手各伸两指，指尖相碰","画一个圈，直到再碰到一起"]],"d":3.1,"z":[0.108,0.506,0.892,0.9],"c":0.87},"eat":{"w":"சாப்பிடு","s":[["Bunch your fingertips","Tap them to your mouth"],["Cantumkan hujung jari","Sentuh ke mulut"],["把指尖捏在一起","碰碰嘴巴"]],"d":2.7,"z":[0.343,0.485,0.537,0.797],"c":0.77},"drink":{"w":"குடி","s":[["Make a fist with your thumb out","Tip your thumb to your mouth"],["Genggam dengan ibu jari keluar","Halakan ibu jari ke mulut"],["握拳伸出拇指","拇指朝嘴巴倾斜"]],"d":2.6,"z":[0.126,0.382,0.48,0.614],"c":0.82},"water":{"w":"தண்ணீர்","s":[["Make a fist with your thumb out","Tap your thumb to your mouth two times"],["Genggam dengan ibu jari keluar","Sentuh ibu jari ke mulut dua kali"],["握拳伸出拇指","拇指碰嘴巴两下"]],"d":2.6,"z":[0.126,0.382,0.48,0.614],"c":0.77},"sleep":{"w":"தூங்கு","s":[["Palms together beside your cheek","Tilt your head and close your eyes"],["Rapatkan tapak tangan di tepi pipi","Sengetkan kepala dan pejam mata"],["双手合拢放在脸颊旁","歪头，闭上眼睛"]],"d":3.0,"z":[0.623,0.306,0.879,0.631],"c":1.37},"toilet":{"w":"கழிப்பறை","s":[["Little finger up","Then touch your pointer fingertips together"],["Kelingking tegak","Kemudian temukan hujung telunjuk"],["竖起小指","再让两根食指指尖相碰"]],"d":3.0,"z":[0.145,0.397,0.826,1],"c":0.97},"school":{"w":"பள்ளி","s":[["Hold your hands like a book","Open and close them"],["Pegang tangan seperti buku","Buka dan tutup"],["双手像一本书","打开，合上"]],"d":2.7,"z":[0.26,0.564,0.74,0.918],"c":0.82},"home":{"w":"வீடு","s":[["Touch your fingertips to make a roof","Draw the walls down"],["Temukan hujung jari menjadi bumbung","Lukis dinding ke bawah"],["指尖相碰，做一个屋顶","往下画出墙壁"]],"d":2.9,"z":[0.064,0.506,0.936,1],"c":0.87},"love":{"w":"அன்பு","s":[["Make two fists and cross your arms","Hug them to your chest"],["Genggam dua tangan dan silangkan lengan","Peluk ke dada"],["双手握拳，手臂交叉","抱在胸前"]],"d":2.8,"z":[0.338,0.649,0.659,0.845],"c":1.28},"me":{"w":"நான்","s":[["Point your finger at yourself","Touch your chest"],["Halakan jari ke diri sendiri","Sentuh dada"],["手指指向自己","碰碰胸口"]],"d":2.2,"z":[0.145,0.765,0.505,0.901],"c":0.7},"you":{"w":"நீ","s":[["Point your finger","Aim it at the other person"],["Luruskan jari telunjuk","Tunjuk kepada orang itu"],["伸出食指","指向对方"]],"d":2.2,"z":[0.232,0.678,0.456,0.805],"c":0.77},"name":{"w":"பெயர்","s":[["Two fingers out on each hand","Tap one pair on top of the other"],["Luruskan dua jari setiap tangan","Ketuk satu pasang di atas yang lain"],["双手各伸出两根手指","一对轻拍在另一对上面"]],"d":2.5,"z":[0.097,0.573,0.672,0.873],"c":0.77},"learn":{"w":"கற்றுக்கொள்","s":[["Open hands in front of your face","Grab to your forehead, one hand then the other"],["Tangan terbuka di depan muka","Genggam ke dahi, silih berganti"],["双手张开放在脸前","轮流抓向额头"]],"d":3.0,"z":[0.169,0.197,0.831,0.661],"c":0.9},"happy":{"w":"மகிழ்ச்சி","s":[["Bunch your fingers at your tummy","Lift your hand and open it"],["Cantumkan jari di perut","Angkat tangan dan buka"],["指尖捏拢放在肚子前","往上抬并张开"]],"d":2.7,"z":[0.252,0.499,0.576,0.979],"c":0.87},"sad":{"w":"சோகம்","s":[["Open hand in front of your face","Lower it and close your fingers"],["Tangan terbuka di depan muka","Turunkan dan tutup jari"],["张开手放在脸前","往下移，合拢手指"]],"d":2.9,"z":[0.261,0.455,0.563,0.936],"c":0.92},"angry":{"w":"கோபம்","s":[["Curl your hand beside your head","Burst it open"],["Bengkokkan tangan di tepi kepala","Buka dengan cepat"],["手弯曲放在头旁","猛地张开"]],"d":2.5,"z":[0,0.034,0.32,0.386],"c":0.87},"scared":{"w":"பயம்","s":[["Open hand on your chest","Pat it quickly"],["Tangan terbuka di dada","Tepuk cepat"],["张开手放在胸口","快速轻拍"]],"d":2.6,"z":[0.379,0.626,0.69,0.823],"c":0.73},"tired":{"w":"சோர்வு","s":[["Open hand in front of your face","Let it drop, palm up"],["Tangan terbuka di depan muka","Biar jatuh, tapak ke atas"],["张开手放在脸前","垂下，手心向上"]],"d":2.8,"z":[0.146,0.424,0.552,0.956],"c":0.92},"calm":{"w":"அமைதி","s":[["Flat hand on your chest","Stroke slowly down"],["Tapak tangan di dada","Usap perlahan ke bawah"],["手掌放在胸前","慢慢往下抚"]],"d":3.2,"z":[0.385,0.547,0.72,0.91],"c":0.92},"proud":{"w":"பெருமை","s":[["Two fingers at your nose","Sweep them up to your forehead"],["Dua jari di hidung","Sapu naik ke dahi"],["两指放在鼻子前","往上划到额头"]],"d":2.6,"z":[0.161,0.206,0.483,0.602],"c":0.87},"worried":{"w":"கவலை","s":[["Hook your finger beside your head","Twist it"],["Bengkokkan jari di tepi kepala","Pusingkan"],["食指弯曲放在头旁","转一转"]],"d":2.7,"z":[0.119,0.187,0.28,0.405],"c":1.24},"L-a":{"w":"A","s":[["Thumb out on both hands","Touch the thumb tips together"],["Keluarkan ibu jari kedua-dua tangan","Temukan hujung ibu jari"],["双手伸出拇指","拇指指尖相碰"]],"d":2.6,"z":[0.22,0.523,0.78,0.847]},"L-b":{"w":"B","s":[["Make a ring with each hand","Join them side by side"],["Buat gelang dengan setiap tangan","Rapatkan bersebelahan"],["双手各做一个圈","并排靠在一起"]],"d":2.6,"z":[0.274,0.452,0.726,0.773]},"L-c":{"w":"C","s":[["Curve your thumb and pointer finger","Make the shape of a C"],["Lengkungkan ibu jari dan telunjuk","Buat bentuk C"],["拇指和食指弯曲","做成 C 的形状"]],"d":2.6,"z":[0.234,0.416,0.545,0.841]},"L-l":{"w":"L","s":[["Pointer finger up","Thumb out to the side"],["Telunjuk tegak","Ibu jari ke tepi"],["食指竖起","拇指向旁边伸"]],"d":2.6,"z":[0.164,0.306,0.592,0.841]},"L-o":{"w":"O","s":[["Curve all your fingers","Touch your thumb to make an O"],["Lengkungkan semua jari","Sentuh ibu jari menjadi O"],["弯曲所有手指","碰到拇指，做成 O"]],"d":2.6,"z":[0.234,0.461,0.491,0.841]},"L-u":{"w":"U","s":[["Thumb and pointer finger up","Leave a gap, like a U"],["Ibu jari dan telunjuk tegak","Biar ruang seperti U"],["拇指和食指竖起","中间空开，像 U"]],"d":2.6,"z":[0.159,0.305,0.484,0.841]},"L-v":{"w":"V","s":[["Two fingers up","Spread them apart"],["Dua jari tegak","Renggangkan"],["两指竖起","分开"]],"d":2.6,"z":[0.164,0.265,0.413,0.841]},"L-d":{"w":"D","s":[["Hold one pointer finger up","Curve your other hand against it"],["Tegakkan satu telunjuk","Lengkungkan tangan lain padanya"],["一根食指竖起","另一只手弯曲靠上去"]],"d":2.6,"z":[0.26,0.356,0.651,0.818]},"L-e":{"w":"E","s":[["Hold one pointer finger up","Touch its tip with the other"],["Tegakkan satu telunjuk","Sentuh hujungnya dengan yang lain"],["一根食指竖起","另一根食指碰它的指尖"]],"d":2.6,"z":[0.026,0.268,0.693,0.818]},"L-f":{"w":"F","s":[["Two fingers up on one hand","Lay two fingers across them"],["Dua jari tegak satu tangan","Letak dua jari melintang"],["一只手竖起两指","另一只手两指横放上去"]],"d":2.6,"z":[0.119,0.37,0.703,0.831]},"L-g":{"w":"G","s":[["Make two fists","Put one on top of the other"],["Genggam dua tangan","Letak satu di atas yang lain"],["双手握拳","一个叠在另一个上面"]],"d":2.6,"z":[0.348,0.419,0.726,0.82]},"L-h":{"w":"H","s":[["Hold one palm open","Slide your other hand across it"],["Buka satu tapak tangan","Luncurkan tangan lain di atasnya"],["一只手掌张开","另一只手从上面划过"]],"d":2.6,"z":[0.375,0.332,1,0.806],"c":1.07},"L-i":{"w":"I","s":[["Pointer finger out","Point to your eye"],["Luruskan telunjuk","Tunjuk ke mata"],["伸出食指","指向眼睛"]],"d":2.6,"z":[0.017,0.373,0.358,0.646]},"L-j":{"w":"J","s":[["Open one hand","Draw a J on it with your finger"],["Buka satu tangan","Lukis J di atasnya dengan jari"],["张开一只手","用手指在上面画 J"]],"d":3.0,"z":[0.176,0.382,0.801,1],"c":0.7},"L-k":{"w":"K","s":[["Hold one pointer finger up","Lean a bent finger against it"],["Tegakkan satu telunjuk","Sandarkan jari yang bengkok"],["一根食指竖起","另一根弯曲的食指靠上去"]],"d":2.6,"z":[0.159,0.393,0.679,0.818]},"L-m":{"w":"M","s":[["Open one palm","Lay three fingers on it"],["Buka satu tapak tangan","Letak tiga jari di atasnya"],["张开一只手掌","放上三根手指"]],"d":2.6,"z":[0.325,0.405,0.739,0.95]},"L-n":{"w":"N","s":[["Open one palm","Lay two fingers on it"],["Buka satu tapak tangan","Letak dua jari di atasnya"],["张开一只手掌","放上两根手指"]],"d":2.6,"z":[0.325,0.405,0.739,0.95]},"L-r":{"w":"R","s":[["Open one palm","Rest a bent finger on it"],["Buka satu tapak tangan","Letak jari yang bengkok di atasnya"],["张开一只手掌","放上弯曲的食指"]],"d":2.6,"z":[0.475,0.405,0.739,0.919]},"L-p":{"w":"P","s":[["Hold one pointer finger up","Touch a ring to its tip"],["Tegakkan satu telunjuk","Sentuh hujungnya dengan gelang jari"],["一根食指竖起","另一只手做圈，碰它的指尖"]],"d":2.6,"z":[0.281,0.371,0.665,0.861]},"L-q":{"w":"Q","s":[["Make a ring with one hand","Hook your other finger under it"],["Buat gelang dengan satu tangan","Cangkukkan jari lain di bawah"],["一只手做圈","另一根食指钩在下面"]],"d":2.6,"z":[0.155,0.481,0.771,0.843]},"L-s":{"w":"S","s":[["Little finger out on both hands","Hook them together"],["Keluarkan kelingking kedua-dua tangan","Cangkukkan bersama"],["双手伸出小指","勾在一起"]],"d":2.6,"z":[0.2,0.502,0.792,0.775]},"L-t":{"w":"T","s":[["One finger out to the side","Touch the middle from below"],["Satu jari ke tepi","Sentuh tengahnya dari bawah"],["一根手指横放","从下面碰它的中间"]],"d":2.6,"z":[0.298,0.442,0.839,1]},"L-w":{"w":"W","s":[["Open both hands","Lace your fingers together"],["Buka kedua-dua tangan","Jalinkan jari"],["双手张开","手指交叉在一起"]],"d":2.6,"z":[0.103,0.491,0.897,0.812]},"L-x":{"w":"X","s":[["Pointer finger out on both hands","Cross them"],["Luruskan telunjuk kedua-dua tangan","Silangkan"],["双手伸出食指","交叉"]],"d":2.6,"z":[0.163,0.517,0.832,0.77]},"L-y":{"w":"Y","s":[["Thumb and pointer finger open on one hand","Put your other finger between them"],["Buka ibu jari dan telunjuk satu tangan","Letak jari lain di tengah"],["一只手张开拇指和食指","另一根食指放在中间"]],"d":2.6,"z":[0.135,0.417,0.698,0.92]},"L-z":{"w":"Z","s":[["Hold one palm upright","Touch it with your other fingertips"],["Tegakkan satu tapak tangan","Sentuh dengan hujung jari lain"],["一只手掌竖直","另一只手的指尖碰上去"]],"d":2.6,"z":[0.129,0.364,0.701,0.832],"c":1.19},"N-1":{"w":"1","s":[["Make a fist","Pointer finger up"],["Genggam tangan","Telunjuk tegak"],["握拳","食指竖起"]],"d":2.6,"z":[0.164,0.306,0.392,0.841]},"N-2":{"w":"2","s":[["Pointer and middle finger up","Spread them apart"],["Telunjuk dan jari hantu tegak","Renggangkan"],["食指和中指竖起","分开"]],"d":2.6,"z":[0.164,0.265,0.413,0.841]},"N-3":{"w":"3","s":[["Three fingers up","Spread them apart"],["Tiga jari tegak","Renggangkan"],["三指竖起","分开"]],"d":2.6,"z":[0.155,0.26,0.422,0.841]},"N-4":{"w":"4","s":[["Four fingers up","Thumb across your palm"],["Empat jari tegak","Ibu jari di tapak tangan"],["四指竖起","拇指放在手心"]],"d":2.6,"z":[0.098,0.26,0.408,0.841]},"N-5":{"w":"5","s":[["Open your hand","Spread all five fingers"],["Buka tangan","Renggangkan lima jari"],["张开手","五指分开"]],"d":2.6,"z":[0.084,0.261,0.567,0.841]},"N-6":{"w":"6","s":[["Make a fist","Little finger up"],["Genggam tangan","Kelingking tegak"],["握拳","小指竖起"]],"d":2.6,"z":[0.129,0.383,0.403,0.841]},"N-7":{"w":"7","s":[["Make a fist","Bend your pointer finger like a hook"],["Genggam tangan","Bengkokkan telunjuk seperti cangkuk"],["握拳","食指弯成钩子"]],"d":2.6,"z":[0.198,0.452,0.441,0.841]},"N-8":{"w":"8","s":[["Pointer and middle finger up","Thumb out too"],["Telunjuk dan jari hantu tegak","Ibu jari keluar juga"],["食指和中指竖起","拇指也伸出来"]],"d":2.6,"z":[0.164,0.263,0.567,0.841]},"N-9":{"w":"9","s":[["Make a fist","Point your thumb down"],["Genggam tangan","Ibu jari ke bawah"],["握拳","拇指朝下"]],"d":2.6,"z":[0.091,0.326,0.354,0.758]},"N-10":{"w":"10","s":[["Show one finger","Then make a zero"],["Tunjuk satu jari","Kemudian buat sifar"],["先伸出一根手指","再做一个零"]],"d":3.0,"z":[0.165,0.32,0.484,0.854],"c":1.37}}}
+{
+  "ms": {
+    "hello": {
+      "w": "Hai",
+      "s": [
+        ["Flat hand at your forehead", "Move it out, like a salute"],
+        ["Tapak tangan di dahi", "Gerakkan ke luar, seperti tabik"],
+        ["手掌放在额头旁", "向外移开，像敬礼"]
+      ],
+      "d": 2.4,
+      "z": [0.051, 0.069, 0.354, 0.482],
+      "c": 0.74
+    },
+    "yes": {
+      "w": "Ya",
+      "s": [
+        ["Thumb and little finger out", "Nod your hand two times"],
+        ["Keluarkan ibu jari dan kelingking", "Anggukkan tangan dua kali"],
+        ["伸出拇指和小指", "手像点头一样动两下"]
+      ],
+      "d": 2.6,
+      "z": [0.037, 0.365, 0.377, 0.703],
+      "c": 0.87
+    },
+    "no": {
+      "w": "Tidak",
+      "s": [
+        ["Hold up your pointer finger", "Wag it side to side"],
+        ["Tegakkan jari telunjuk", "Goyang ke kiri dan ke kanan"],
+        ["竖起食指", "左右摇一摇"]
+      ],
+      "d": 2.6,
+      "z": [0.085, 0.334, 0.399, 0.664],
+      "c": 0.82
+    },
+    "please": {
+      "w": "Tolong",
+      "s": [
+        ["Flat hand on your chest", "Rub it in a circle"],
+        ["Tapak tangan di dada", "Gosok dalam bulatan"],
+        ["手掌放在胸前", "画圈揉一揉"]
+      ],
+      "d": 2.9,
+      "z": [0.331, 0.628, 0.766, 0.882],
+      "c": 0.66
+    },
+    "thanks": {
+      "w": "Terima kasih",
+      "s": [
+        ["Fingertips on your chin", "Move your hand forward and down"],
+        ["Hujung jari di dagu", "Gerakkan tangan ke depan dan ke bawah"],
+        ["指尖碰下巴", "手向前向下移"]
+      ],
+      "d": 2.5,
+      "z": [0.315, 0.525, 0.559, 0.884],
+      "c": 0.8
+    },
+    "sorry": {
+      "w": "Maaf",
+      "s": [
+        ["Make a fist on your chest", "Rub it in a small circle"],
+        ["Genggam tangan di dada", "Gosok bulatan kecil"],
+        ["握拳放在胸前", "小小地画圈"]
+      ],
+      "d": 2.9,
+      "z": [0.293, 0.633, 0.554, 0.889],
+      "c": 0.66
+    },
+    "help": {
+      "w": "Bantu",
+      "s": [
+        ["Thumb up on your other flat hand", "Lift both hands together"],
+        ["Ibu jari ke atas di atas tapak tangan", "Angkat kedua-dua tangan"],
+        ["竖起拇指放在另一只手掌上", "两手一起抬高"]
+      ],
+      "d": 2.7,
+      "z": [0.257, 0.428, 0.594, 0.894],
+      "c": 0.87
+    },
+    "more": {
+      "w": "Lebih",
+      "s": [
+        ["One flat hand on the back of the other", "Lift the top hand up"],
+        ["Satu tapak tangan di atas belakang tangan lain", "Angkat tangan yang di atas"],
+        ["一只手掌叠在另一只手背上", "上面的手抬高"]
+      ],
+      "d": 2.7,
+      "z": [0.326, 0.428, 0.827, 0.854],
+      "c": 0.92
+    },
+    "done": {
+      "w": "Habis",
+      "s": [
+        ["One hand across the back of the other", "Slide it along and let it drop off"],
+        ["Satu tangan merentasi belakang tangan lain", "Luncurkan sehingga jatuh di hujung"],
+        ["一只手横放在另一只手背上", "向外滑，然后落下"]
+      ],
+      "d": 2.7,
+      "z": [0.227, 0.432, 0.73, 0.879],
+      "c": 0.82
+    },
+    "stop": {
+      "w": "Berhenti",
+      "s": [
+        ["Hold one hand out flat", "Chop down on it with your other hand"],
+        ["Hulurkan satu tapak tangan", "Tetak di atasnya dengan tangan lain"],
+        ["一只手掌平放", "另一只手往上面一切"]
+      ],
+      "d": 2.4,
+      "z": [0.295, 0.389, 0.672, 0.861],
+      "c": 0.74
+    },
+    "wait": {
+      "w": "Tunggu",
+      "s": [
+        ["Both hands open, palms up", "Wiggle your fingers"],
+        ["Buka kedua-dua tangan, tapak ke atas", "Gerak-gerakkan jari"],
+        ["双手张开，手心朝上", "手指动一动"]
+      ],
+      "d": 3.0,
+      "z": [0.038, 0.441, 0.853, 0.894],
+      "c": 1.37
+    },
+    "good": {
+      "w": "Baik",
+      "s": [
+        ["Fingertips on your chin", "Bring your hand down onto your other palm"],
+        ["Hujung jari di dagu", "Turunkan tangan ke atas tapak tangan lain"],
+        ["指尖碰下巴", "手落到另一只手掌上"]
+      ],
+      "d": 2.5,
+      "z": [0.303, 0.526, 0.786, 0.889],
+      "c": 0.77
+    },
+    "play": {
+      "w": "Main",
+      "s": [
+        ["Thumb and little finger out on both hands", "Shake them"],
+        ["Keluarkan ibu jari dan kelingking kedua-dua tangan", "Goncangkan"],
+        ["双手伸出拇指和小指", "摇一摇"]
+      ],
+      "d": 2.8,
+      "z": [0.098, 0.571, 0.902, 0.845],
+      "c": 1.28
+    },
+    "friend": {
+      "w": "Kawan",
+      "s": [
+        ["Hook your pointer fingers together", "Swap which one is on top"],
+        ["Cangkukkan jari telunjuk", "Tukar jari yang di atas"],
+        ["两根食指勾在一起", "换另一根在上面"]
+      ],
+      "d": 3.0,
+      "z": [0.121, 0.601, 0.867, 0.867],
+      "c": 1.12
+    },
+    "family": {
+      "w": "Keluarga",
+      "s": [
+        ["Both hands together, palms out", "Draw a circle until they meet again"],
+        ["Rapatkan kedua-dua tangan, tapak ke luar", "Lukis bulatan sehingga bertemu semula"],
+        ["双手靠拢，手心朝外", "画一个圈，直到再碰到一起"]
+      ],
+      "d": 3.0,
+      "z": [0.245, 0.477, 0.755, 0.836],
+      "c": 0.82
+    },
+    "eat": {
+      "w": "Makan",
+      "s": [
+        ["Bunch your fingertips", "Tap them to your mouth"],
+        ["Cantumkan hujung jari", "Sentuh ke mulut"],
+        ["把指尖捏在一起", "碰碰嘴巴"]
+      ],
+      "d": 2.7,
+      "z": [0.343, 0.485, 0.537, 0.797],
+      "c": 0.77
+    },
+    "drink": {
+      "w": "Minum",
+      "s": [
+        ["Make a fist with your thumb out", "Tip your thumb to your mouth"],
+        ["Genggam dengan ibu jari keluar", "Halakan ibu jari ke mulut"],
+        ["握拳伸出拇指", "拇指朝嘴巴倾斜"]
+      ],
+      "d": 2.6,
+      "z": [0.126, 0.382, 0.48, 0.614],
+      "c": 0.82
+    },
+    "water": {
+      "w": "Air",
+      "s": [
+        ["Three fingers up, like a W", "Tap them on your chin"],
+        ["Tegakkan tiga jari, seperti W", "Sentuh ke dagu"],
+        ["竖起三根手指，像 W", "碰碰下巴"]
+      ],
+      "d": 2.5,
+      "z": [0.278, 0.503, 0.467, 0.889],
+      "c": 0.72
+    },
+    "sleep": {
+      "w": "Tidur",
+      "s": [
+        ["Put your palm on your cheek", "Tilt your head and close your eyes"],
+        ["Letak tapak tangan di pipi", "Sengetkan kepala dan pejam mata"],
+        ["手掌贴着脸颊", "歪头，闭上眼睛"]
+      ],
+      "d": 3.0,
+      "z": [0.174, 0.314, 0.244, 0.641],
+      "c": 1.37
+    },
+    "toilet": {
+      "w": "Tandas",
+      "s": [
+        ["Pinch your thumb and pointer finger", "Move your hand down two times"],
+        ["Cubit ibu jari dan telunjuk", "Gerakkan tangan ke bawah dua kali"],
+        ["拇指和食指捏在一起", "手往下动两下"]
+      ],
+      "d": 2.5,
+      "z": [0.121, 0.377, 0.292, 0.709],
+      "c": 0.82
+    },
+    "school": {
+      "w": "Sekolah",
+      "s": [
+        ["Both palms up, side by side", "Move them apart and together"],
+        ["Kedua-dua tapak ke atas, bersebelahan", "Jauhkan dan rapatkan semula"],
+        ["双手手心朝上，并排放", "分开，再合拢"]
+      ],
+      "d": 2.7,
+      "z": [0.159, 0.628, 0.841, 0.84],
+      "c": 0.77
+    },
+    "home": {
+      "w": "Rumah",
+      "s": [
+        ["Touch your fingertips to make a roof", "Draw the walls down"],
+        ["Temukan hujung jari menjadi bumbung", "Lukis dinding ke bawah"],
+        ["指尖相碰，做一个屋顶", "往下画出墙壁"]
+      ],
+      "d": 2.9,
+      "z": [0.064, 0.506, 0.936, 1],
+      "c": 0.87
+    },
+    "love": {
+      "w": "Sayang",
+      "s": [
+        ["Make two fists and cross your arms", "Hug them to your chest"],
+        ["Genggam dua tangan dan silangkan lengan", "Peluk ke dada"],
+        ["双手握拳，手臂交叉", "抱在胸前"]
+      ],
+      "d": 2.8,
+      "z": [0.338, 0.649, 0.659, 0.845],
+      "c": 1.28
+    },
+    "me": {
+      "w": "Saya",
+      "s": [
+        ["Point your finger at yourself", "Touch your chest"],
+        ["Halakan jari ke diri sendiri", "Sentuh dada"],
+        ["手指指向自己", "碰碰胸口"]
+      ],
+      "d": 2.2,
+      "z": [0.145, 0.765, 0.505, 0.901],
+      "c": 0.7
+    },
+    "you": {
+      "w": "Awak",
+      "s": [
+        ["Point your finger", "Aim it at the other person"],
+        ["Luruskan jari telunjuk", "Tunjuk kepada orang itu"],
+        ["伸出食指", "指向对方"]
+      ],
+      "d": 2.2,
+      "z": [0.232, 0.678, 0.456, 0.805],
+      "c": 0.77
+    },
+    "name": {
+      "w": "Nama",
+      "s": [
+        ["Two fingers out on each hand", "Tap one pair on top of the other"],
+        ["Luruskan dua jari setiap tangan", "Ketuk satu pasang di atas yang lain"],
+        ["双手各伸出两根手指", "一对轻拍在另一对上面"]
+      ],
+      "d": 2.5,
+      "z": [0.097, 0.573, 0.672, 0.873],
+      "c": 0.77
+    },
+    "learn": {
+      "w": "Belajar",
+      "s": [
+        ["Pick something up from your open hand", "Bring it to your forehead"],
+        ["Ambil sesuatu dari tapak tangan", "Bawa ke dahi"],
+        ["从手掌上拿起东西", "放到额头"]
+      ],
+      "d": 2.8,
+      "z": [0.318, 0.176, 0.68, 0.885],
+      "c": 0.87
+    },
+    "happy": {
+      "w": "Gembira",
+      "s": [
+        ["Both hands on your chest", "Brush them up and out, two times"],
+        ["Kedua-dua tangan di dada", "Sapu ke atas dan ke luar dua kali"],
+        ["双手放在胸前", "向上向外扫两次"]
+      ],
+      "d": 2.9,
+      "z": [0.066, 0.396, 0.934, 0.894],
+      "c": 0.82
+    },
+    "sad": {
+      "w": "Sedih",
+      "s": [
+        ["Thumb and pointer finger beside your mouth", "Slide them down"],
+        ["Ibu jari dan telunjuk di tepi mulut", "Luncurkan ke bawah"],
+        ["拇指和食指放在嘴边", "往下滑"]
+      ],
+      "d": 2.8,
+      "z": [0.401, 0.411, 0.624, 0.823],
+      "c": 0.92
+    },
+    "angry": {
+      "w": "Marah",
+      "s": [
+        ["Curl your fingers in front of your chest", "Pull them up and apart"],
+        ["Bengkokkan jari di depan dada", "Tarik ke atas dan ke luar"],
+        ["手指弯曲放在胸前", "向上向外拉"]
+      ],
+      "d": 2.6,
+      "z": [0.125, 0.522, 0.875, 0.903],
+      "c": 0.82
+    },
+    "scared": {
+      "w": "Takut",
+      "s": [
+        ["Open both hands wide", "Jump them in front of your chest"],
+        ["Buka kedua-dua tangan luas-luas", "Rapatkan cepat di depan dada"],
+        ["张开双手", "很快收到胸前"]
+      ],
+      "d": 2.7,
+      "z": [0.099, 0.504, 0.901, 0.83],
+      "c": 0.82
+    },
+    "tired": {
+      "w": "Letih",
+      "s": [
+        ["Open hand on your chest", "Breathe out and let it sink"],
+        ["Tangan terbuka di dada", "Hembus nafas dan biarkan turun"],
+        ["张开手放在胸前", "呼气，手往下沉"]
+      ],
+      "d": 2.9,
+      "z": [0.394, 0.574, 0.715, 0.879],
+      "c": 0.87
+    },
+    "calm": {
+      "w": "Tenang",
+      "s": [
+        ["Touch your forehead", "Bring both open hands slowly down"],
+        ["Sentuh dahi", "Turunkan kedua-dua tangan perlahan-lahan"],
+        ["碰一下额头", "双手张开，慢慢放下"]
+      ],
+      "d": 3.3,
+      "z": [0.136, 0.239, 0.986, 1],
+      "c": 0.82
+    },
+    "proud": {
+      "w": "Bangga",
+      "s": [
+        ["Fist with your thumb pointing down", "Slide it up your chest"],
+        ["Genggam dengan ibu jari ke bawah", "Luncurkan naik di dada"],
+        ["握拳，拇指朝下", "沿着胸口往上滑"]
+      ],
+      "d": 2.7,
+      "z": [0.406, 0.609, 0.587, 0.928],
+      "c": 0.77
+    },
+    "worried": {
+      "w": "Risau",
+      "s": [
+        ["Make a fist", "Knock it gently on your forehead"],
+        ["Genggam tangan", "Ketuk perlahan di dahi"],
+        ["握拳", "轻敲额头"]
+      ],
+      "d": 2.7,
+      "z": [0.163, 0.041, 0.417, 0.244],
+      "c": 0.77
+    },
+    "L-a": {
+      "w": "A",
+      "s": [
+        ["Make a fist", "Thumb up at the side"],
+        ["Genggam tangan", "Ibu jari di sisi"],
+        ["握拳", "拇指靠在旁边"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.549, 0.43, 0.841]
+    },
+    "L-b": {
+      "w": "B",
+      "s": [
+        ["Four fingers up, close together", "Thumb across your palm"],
+        ["Empat jari tegak dan rapat", "Ibu jari melintang di tapak"],
+        ["四指并拢竖起", "拇指横放在手心"]
+      ],
+      "d": 2.6,
+      "z": [0.143, 0.26, 0.36, 0.841]
+    },
+    "L-c": {
+      "w": "C",
+      "s": [
+        ["Curve all your fingers", "Make the shape of a C"],
+        ["Lengkungkan semua jari", "Buat bentuk C"],
+        ["弯曲所有手指", "做成 C 的形状"]
+      ],
+      "d": 2.6,
+      "z": [0.234, 0.398, 0.526, 0.841]
+    },
+    "L-d": {
+      "w": "D",
+      "s": [
+        ["Pointer finger up", "The others touch your thumb"],
+        ["Jari telunjuk tegak", "Jari lain sentuh ibu jari"],
+        ["食指竖起", "其他手指碰拇指"]
+      ],
+      "d": 2.6,
+      "z": [0.179, 0.306, 0.448, 0.841]
+    },
+    "L-e": {
+      "w": "E",
+      "s": [
+        ["Bend all your fingers down", "Tuck your thumb under them"],
+        ["Bengkokkan semua jari", "Selit ibu jari di bawah"],
+        ["所有手指向下弯", "拇指收在下面"]
+      ],
+      "d": 2.6,
+      "z": [0.157, 0.434, 0.366, 0.841]
+    },
+    "L-f": {
+      "w": "F",
+      "s": [
+        ["Thumb touches your pointer finger", "Other three fingers up"],
+        ["Ibu jari sentuh telunjuk", "Tiga jari lain tegak"],
+        ["拇指碰食指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.091, 0.26, 0.395, 0.841]
+    },
+    "L-g": {
+      "w": "G",
+      "s": [
+        ["Thumb and pointer finger out to the side", "Keep a small gap between them"],
+        ["Ibu jari dan telunjuk ke tepi", "Biar ada ruang kecil"],
+        ["拇指和食指伸向旁边", "中间留一点空隙"]
+      ],
+      "d": 2.6,
+      "z": [0.045, 0.512, 0.578, 0.691]
+    },
+    "L-h": {
+      "w": "H",
+      "s": [
+        ["Pointer and middle finger together", "Point them to the side"],
+        ["Rapatkan telunjuk dan jari hantu", "Halakan ke tepi"],
+        ["食指和中指并拢", "指向旁边"]
+      ],
+      "d": 2.6,
+      "z": [0.045, 0.497, 0.623, 0.704]
+    },
+    "L-t": {
+      "w": "T",
+      "s": [
+        ["Touch your thumb and pointer finger", "Keep the other fingers closed"],
+        ["Temukan ibu jari dan telunjuk", "Tutup jari lain"],
+        ["拇指碰食指", "其他手指收起来"]
+      ],
+      "d": 2.6,
+      "z": [0.168, 0.465, 0.423, 0.841]
+    },
+    "L-i": {
+      "w": "I",
+      "s": [
+        ["Make a fist", "Little finger up"],
+        ["Genggam tangan", "Jari kelingking tegak"],
+        ["握拳", "小指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.129, 0.383, 0.403, 0.841]
+    },
+    "L-j": {
+      "w": "J",
+      "s": [
+        ["Little finger up", "Draw a J in the air"],
+        ["Jari kelingking tegak", "Lukis J di udara"],
+        ["小指竖起", "在空中画 J"]
+      ],
+      "d": 2.8,
+      "z": [0.102, 0.305, 0.486, 0.908],
+      "c": 1.07
+    },
+    "L-k": {
+      "w": "K",
+      "s": [
+        ["Two fingers up, like a V", "Thumb touches the middle finger"],
+        ["Dua jari tegak seperti V", "Ibu jari sentuh jari hantu"],
+        ["两指竖起像 V", "拇指碰中指"]
+      ],
+      "d": 2.6,
+      "z": [0.217, 0.308, 0.493, 0.841]
+    },
+    "L-l": {
+      "w": "L",
+      "s": [
+        ["Pointer finger up", "Thumb out to the side"],
+        ["Telunjuk tegak", "Ibu jari ke tepi"],
+        ["食指竖起", "拇指向旁边伸"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.306, 0.592, 0.841]
+    },
+    "L-m": {
+      "w": "M",
+      "s": [
+        ["Fold three fingers", "Tuck your thumb under them"],
+        ["Lipat tiga jari", "Selit ibu jari di bawah"],
+        ["三根手指弯下", "盖住拇指"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.528, 0.377, 0.841]
+    },
+    "L-n": {
+      "w": "N",
+      "s": [
+        ["Fold two fingers", "Tuck your thumb under them"],
+        ["Lipat dua jari", "Selit ibu jari di bawah"],
+        ["两根手指弯下", "盖住拇指"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.528, 0.377, 0.841]
+    },
+    "L-o": {
+      "w": "O",
+      "s": [
+        ["Curve all your fingers", "Touch your thumb to make an O"],
+        ["Lengkungkan semua jari", "Sentuh ibu jari menjadi O"],
+        ["弯曲所有手指", "碰到拇指，做成 O"]
+      ],
+      "d": 2.6,
+      "z": [0.234, 0.461, 0.491, 0.841]
+    },
+    "L-p": {
+      "w": "P",
+      "s": [
+        ["Make a K", "Point it down"],
+        ["Buat K", "Halakan ke bawah"],
+        ["做出 K", "指向下面"]
+      ],
+      "d": 2.6,
+      "z": [0.147, 0.348, 0.416, 0.862]
+    },
+    "L-q": {
+      "w": "Q",
+      "s": [
+        ["Make a G", "Point it down"],
+        ["Buat G", "Halakan ke bawah"],
+        ["做出 G", "指向下面"]
+      ],
+      "d": 2.6,
+      "z": [0.191, 0.333, 0.382, 0.861]
+    },
+    "L-r": {
+      "w": "R",
+      "s": [
+        ["Pointer and middle finger up", "Cross them"],
+        ["Telunjuk dan jari hantu tegak", "Silangkan"],
+        ["食指和中指竖起", "交叉"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.27, 0.387, 0.841]
+    },
+    "L-s": {
+      "w": "S",
+      "s": [
+        ["Make a fist", "Thumb across the front"],
+        ["Genggam tangan", "Ibu jari melintang di depan"],
+        ["握拳", "拇指横在前面"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.561, 0.4, 0.841]
+    },
+    "L-u": {
+      "w": "U",
+      "s": [
+        ["Two fingers up", "Keep them together"],
+        ["Dua jari tegak", "Rapatkan"],
+        ["两指竖起", "并在一起"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.26, 0.387, 0.841]
+    },
+    "L-v": {
+      "w": "V",
+      "s": [
+        ["Two fingers up", "Spread them apart"],
+        ["Dua jari tegak", "Renggangkan"],
+        ["两指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.265, 0.413, 0.841]
+    },
+    "L-w": {
+      "w": "W",
+      "s": [
+        ["Three fingers up", "Spread them apart"],
+        ["Tiga jari tegak", "Renggangkan"],
+        ["三指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.155, 0.26, 0.422, 0.841]
+    },
+    "L-x": {
+      "w": "X",
+      "s": [
+        ["Make a fist", "Bend your pointer finger like a hook"],
+        ["Genggam tangan", "Bengkokkan telunjuk seperti cangkuk"],
+        ["握拳", "食指弯成钩子"]
+      ],
+      "d": 2.6,
+      "z": [0.213, 0.452, 0.444, 0.841]
+    },
+    "L-y": {
+      "w": "Y",
+      "s": [
+        ["Make a fist", "Thumb and little finger out"],
+        ["Genggam tangan", "Keluarkan ibu jari dan kelingking"],
+        ["握拳", "伸出拇指和小指"]
+      ],
+      "d": 2.6,
+      "z": [0.072, 0.4, 0.577, 0.841]
+    },
+    "L-z": {
+      "w": "Z",
+      "s": [
+        ["Pointer finger out", "Draw a Z in the air"],
+        ["Luruskan telunjuk", "Lukis Z di udara"],
+        ["伸出食指", "在空中画 Z"]
+      ],
+      "d": 3.2,
+      "z": [0, 0.336, 0.476, 1],
+      "c": 0.6
+    },
+    "N-1": {
+      "w": "1",
+      "s": [
+        ["Make a fist", "Pointer finger up"],
+        ["Genggam tangan", "Telunjuk tegak"],
+        ["握拳", "食指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.306, 0.392, 0.841]
+    },
+    "N-2": {
+      "w": "2",
+      "s": [
+        ["Pointer and middle finger up", "Spread them apart"],
+        ["Telunjuk dan jari hantu tegak", "Renggangkan"],
+        ["食指和中指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.265, 0.413, 0.841]
+    },
+    "N-3": {
+      "w": "3",
+      "s": [
+        ["Pointer and middle finger up", "Thumb out too"],
+        ["Telunjuk dan jari hantu tegak", "Ibu jari keluar juga"],
+        ["食指和中指竖起", "拇指也伸出来"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.263, 0.567, 0.841]
+    },
+    "N-4": {
+      "w": "4",
+      "s": [
+        ["Four fingers up", "Thumb across your palm"],
+        ["Empat jari tegak", "Ibu jari di tapak tangan"],
+        ["四指竖起", "拇指放在手心"]
+      ],
+      "d": 2.6,
+      "z": [0.098, 0.26, 0.408, 0.841]
+    },
+    "N-5": {
+      "w": "5",
+      "s": [
+        ["Open your hand", "Spread all five fingers"],
+        ["Buka tangan", "Renggangkan lima jari"],
+        ["张开手", "五指分开"]
+      ],
+      "d": 2.6,
+      "z": [0.084, 0.261, 0.567, 0.841]
+    },
+    "N-6": {
+      "w": "6",
+      "s": [
+        ["Thumb touches your little finger", "Other three fingers up"],
+        ["Ibu jari sentuh kelingking", "Tiga jari lain tegak"],
+        ["拇指碰小指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.155, 0.26, 0.422, 0.841]
+    },
+    "N-7": {
+      "w": "7",
+      "s": [
+        ["Thumb touches your ring finger", "Other three fingers up"],
+        ["Ibu jari sentuh jari manis", "Tiga jari lain tegak"],
+        ["拇指碰无名指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.088, 0.261, 0.408, 0.841]
+    },
+    "N-8": {
+      "w": "8",
+      "s": [
+        ["Thumb touches your middle finger", "Other three fingers up"],
+        ["Ibu jari sentuh jari hantu", "Tiga jari lain tegak"],
+        ["拇指碰中指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.084, 0.296, 0.408, 0.841]
+    },
+    "N-9": {
+      "w": "9",
+      "s": [
+        ["Thumb touches your pointer finger", "Other three fingers up"],
+        ["Ibu jari sentuh telunjuk", "Tiga jari lain tegak"],
+        ["拇指碰食指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.091, 0.26, 0.395, 0.841]
+    },
+    "N-10": {
+      "w": "10",
+      "s": [
+        ["Thumb up", "Shake it a little"],
+        ["Ibu jari ke atas", "Goyang sedikit"],
+        ["竖起拇指", "轻轻摇一摇"]
+      ],
+      "d": 2.6,
+      "z": [0.06, 0.363, 0.374, 0.775],
+      "c": 1.19
+    }
+  },
+  "en": {
+    "hello": {
+      "w": "Hello",
+      "s": [
+        ["Flat hand at your forehead", "Move it out, like a salute"],
+        ["Tapak tangan di dahi", "Gerakkan ke luar, seperti tabik"],
+        ["手掌放在额头旁", "向外移开，像敬礼"]
+      ],
+      "d": 2.4,
+      "z": [0.051, 0.069, 0.354, 0.482],
+      "c": 0.74
+    },
+    "yes": {
+      "w": "Yes",
+      "s": [
+        ["Make a fist", "Nod it like a head"],
+        ["Genggam tangan", "Anggukkan seperti kepala"],
+        ["握拳", "像点头一样动"]
+      ],
+      "d": 2.6,
+      "z": [0.113, 0.471, 0.268, 0.727],
+      "c": 0.82
+    },
+    "no": {
+      "w": "No",
+      "s": [
+        ["Two fingers and your thumb, open", "Snap them shut"],
+        ["Dua jari dan ibu jari, terbuka", "Katupkan cepat"],
+        ["两根手指和拇指张开", "快速合上"]
+      ],
+      "d": 2.5,
+      "z": [0.206, 0.518, 0.48, 0.684],
+      "c": 0.77
+    },
+    "please": {
+      "w": "Please",
+      "s": [
+        ["Flat hand on your chest", "Rub it in a circle"],
+        ["Tapak tangan di dada", "Gosok dalam bulatan"],
+        ["手掌放在胸前", "画圈揉一揉"]
+      ],
+      "d": 2.9,
+      "z": [0.331, 0.628, 0.766, 0.882],
+      "c": 0.66
+    },
+    "thanks": {
+      "w": "Thank you",
+      "s": [
+        ["Fingertips on your chin", "Move your hand forward and down"],
+        ["Hujung jari di dagu", "Gerakkan tangan ke depan dan ke bawah"],
+        ["指尖碰下巴", "手向前向下移"]
+      ],
+      "d": 2.5,
+      "z": [0.315, 0.525, 0.559, 0.884],
+      "c": 0.8
+    },
+    "sorry": {
+      "w": "Sorry",
+      "s": [
+        ["Make a fist on your chest", "Rub it in a small circle"],
+        ["Genggam tangan di dada", "Gosok bulatan kecil"],
+        ["握拳放在胸前", "小小地画圈"]
+      ],
+      "d": 2.9,
+      "z": [0.293, 0.633, 0.554, 0.889],
+      "c": 0.66
+    },
+    "help": {
+      "w": "Help",
+      "s": [
+        ["Thumb up on your other flat hand", "Lift both hands together"],
+        ["Ibu jari ke atas di atas tapak tangan", "Angkat kedua-dua tangan"],
+        ["竖起拇指放在另一只手掌上", "两手一起抬高"]
+      ],
+      "d": 2.7,
+      "z": [0.257, 0.428, 0.594, 0.894],
+      "c": 0.87
+    },
+    "more": {
+      "w": "More",
+      "s": [
+        ["Pinch the fingers of both hands", "Tap them together two times"],
+        ["Cantumkan jari kedua-dua tangan", "Ketuk bersama dua kali"],
+        ["双手指尖各自捏拢", "互相轻碰两下"]
+      ],
+      "d": 2.6,
+      "z": [0.272, 0.673, 0.728, 0.941],
+      "c": 0.72
+    },
+    "done": {
+      "w": "All done",
+      "s": [
+        ["Hold both open hands up", "Turn them outward"],
+        ["Angkat kedua-dua tangan terbuka", "Pusingkan ke luar"],
+        ["举起张开的双手", "向外翻转"]
+      ],
+      "d": 2.4,
+      "z": [0.035, 0.402, 0.965, 0.756],
+      "c": 0.82
+    },
+    "stop": {
+      "w": "Stop",
+      "s": [
+        ["Hold one hand out flat", "Chop down on it with your other hand"],
+        ["Hulurkan satu tapak tangan", "Tetak di atasnya dengan tangan lain"],
+        ["一只手掌平放", "另一只手往上面一切"]
+      ],
+      "d": 2.4,
+      "z": [0.295, 0.389, 0.672, 0.861],
+      "c": 0.74
+    },
+    "wait": {
+      "w": "Wait",
+      "s": [
+        ["Both hands open, palms up", "Wiggle your fingers"],
+        ["Buka kedua-dua tangan, tapak ke atas", "Gerak-gerakkan jari"],
+        ["双手张开，手心朝上", "手指动一动"]
+      ],
+      "d": 3.0,
+      "z": [0.038, 0.441, 0.853, 0.894],
+      "c": 1.37
+    },
+    "good": {
+      "w": "Good",
+      "s": [
+        ["Fingertips on your chin", "Bring your hand down onto your other palm"],
+        ["Hujung jari di dagu", "Turunkan tangan ke atas tapak tangan lain"],
+        ["指尖碰下巴", "手落到另一只手掌上"]
+      ],
+      "d": 2.5,
+      "z": [0.303, 0.526, 0.786, 0.889],
+      "c": 0.77
+    },
+    "play": {
+      "w": "Play",
+      "s": [
+        ["Thumb and little finger out on both hands", "Shake them"],
+        ["Keluarkan ibu jari dan kelingking kedua-dua tangan", "Goncangkan"],
+        ["双手伸出拇指和小指", "摇一摇"]
+      ],
+      "d": 2.8,
+      "z": [0.098, 0.571, 0.902, 0.845],
+      "c": 1.28
+    },
+    "friend": {
+      "w": "Friend",
+      "s": [
+        ["Hook your pointer fingers together", "Swap which one is on top"],
+        ["Cangkukkan jari telunjuk", "Tukar jari yang di atas"],
+        ["两根食指勾在一起", "换另一根在上面"]
+      ],
+      "d": 3.0,
+      "z": [0.121, 0.601, 0.867, 0.867],
+      "c": 1.12
+    },
+    "family": {
+      "w": "Family",
+      "s": [
+        ["Touch thumb and pointer finger on both hands", "Draw a circle until they meet again"],
+        ["Temukan ibu jari dan telunjuk kedua-dua tangan", "Lukis bulatan sehingga bertemu semula"],
+        ["双手拇指碰食指", "画一个圈，直到再碰到一起"]
+      ],
+      "d": 3.0,
+      "z": [0.184, 0.498, 0.816, 0.864],
+      "c": 0.82
+    },
+    "eat": {
+      "w": "Eat",
+      "s": [
+        ["Bunch your fingertips", "Tap them to your mouth"],
+        ["Cantumkan hujung jari", "Sentuh ke mulut"],
+        ["把指尖捏在一起", "碰碰嘴巴"]
+      ],
+      "d": 2.7,
+      "z": [0.343, 0.485, 0.537, 0.797],
+      "c": 0.77
+    },
+    "drink": {
+      "w": "Drink",
+      "s": [
+        ["Hold a pretend cup", "Tip it to your mouth"],
+        ["Pegang cawan olok-olok", "Condongkan ke mulut"],
+        ["假装拿着杯子", "往嘴边倾斜"]
+      ],
+      "d": 2.6,
+      "z": [0.247, 0.401, 0.469, 0.787],
+      "c": 0.87
+    },
+    "water": {
+      "w": "Water",
+      "s": [
+        ["Three fingers up, like a W", "Tap them on your chin"],
+        ["Tegakkan tiga jari, seperti W", "Sentuh ke dagu"],
+        ["竖起三根手指，像 W", "碰碰下巴"]
+      ],
+      "d": 2.5,
+      "z": [0.278, 0.503, 0.467, 0.889],
+      "c": 0.72
+    },
+    "sleep": {
+      "w": "Sleep",
+      "s": [
+        ["Open hand in front of your face", "Bring it down and close it, eyes shut"],
+        ["Tangan terbuka di depan muka", "Turunkan dan tutup, pejam mata"],
+        ["张开手放在脸前", "往下移并合上，闭眼"]
+      ],
+      "d": 3.0,
+      "z": [0.296, 0.091, 0.585, 0.775],
+      "c": 0.82
+    },
+    "toilet": {
+      "w": "Toilet",
+      "s": [
+        ["Thumb between two fingers, like a T", "Shake your hand"],
+        ["Ibu jari di antara dua jari, seperti T", "Goyangkan tangan"],
+        ["拇指夹在两指之间，像 T", "摇一摇手"]
+      ],
+      "d": 2.5,
+      "z": [0.134, 0.487, 0.299, 0.663],
+      "c": 1.15
+    },
+    "school": {
+      "w": "School",
+      "s": [
+        ["Hold one palm up", "Clap down on it two times"],
+        ["Satu tapak tangan ke atas", "Tepuk ke bawah dua kali"],
+        ["一只手手心朝上", "往下拍两下"]
+      ],
+      "d": 2.5,
+      "z": [0.327, 0.612, 0.781, 0.838],
+      "c": 0.74
+    },
+    "home": {
+      "w": "Home",
+      "s": [
+        ["Bunched fingertips at your mouth", "Move them to your cheek"],
+        ["Hujung jari bercantum di mulut", "Gerakkan ke pipi"],
+        ["捏拢的指尖放在嘴边", "移到脸颊"]
+      ],
+      "d": 2.6,
+      "z": [0.159, 0.417, 0.472, 0.73],
+      "c": 0.87
+    },
+    "love": {
+      "w": "Love",
+      "s": [
+        ["Make two fists and cross your arms", "Hug them to your chest"],
+        ["Genggam dua tangan dan silangkan lengan", "Peluk ke dada"],
+        ["双手握拳，手臂交叉", "抱在胸前"]
+      ],
+      "d": 2.8,
+      "z": [0.338, 0.649, 0.659, 0.845],
+      "c": 1.28
+    },
+    "me": {
+      "w": "Me",
+      "s": [
+        ["Point your finger at yourself", "Touch your chest"],
+        ["Halakan jari ke diri sendiri", "Sentuh dada"],
+        ["手指指向自己", "碰碰胸口"]
+      ],
+      "d": 2.2,
+      "z": [0.145, 0.765, 0.505, 0.901],
+      "c": 0.7
+    },
+    "you": {
+      "w": "You",
+      "s": [
+        ["Point your finger", "Aim it at the other person"],
+        ["Luruskan jari telunjuk", "Tunjuk kepada orang itu"],
+        ["伸出食指", "指向对方"]
+      ],
+      "d": 2.2,
+      "z": [0.232, 0.678, 0.456, 0.805],
+      "c": 0.77
+    },
+    "name": {
+      "w": "Name",
+      "s": [
+        ["Two fingers out on each hand", "Tap one pair on top of the other"],
+        ["Luruskan dua jari setiap tangan", "Ketuk satu pasang di atas yang lain"],
+        ["双手各伸出两根手指", "一对轻拍在另一对上面"]
+      ],
+      "d": 2.5,
+      "z": [0.097, 0.573, 0.672, 0.873],
+      "c": 0.77
+    },
+    "learn": {
+      "w": "Learn",
+      "s": [
+        ["Pick something up from your open hand", "Bring it to your forehead"],
+        ["Ambil sesuatu dari tapak tangan", "Bawa ke dahi"],
+        ["从手掌上拿起东西", "放到额头"]
+      ],
+      "d": 2.8,
+      "z": [0.318, 0.176, 0.68, 0.885],
+      "c": 0.87
+    },
+    "happy": {
+      "w": "Happy",
+      "s": [
+        ["Flat hand on your chest", "Brush it up two times"],
+        ["Tapak tangan di dada", "Sapu ke atas dua kali"],
+        ["手掌放在胸前", "向上扫两次"]
+      ],
+      "d": 2.9,
+      "z": [0.382, 0.555, 0.726, 0.915],
+      "c": 0.87
+    },
+    "sad": {
+      "w": "Sad",
+      "s": [
+        ["Open hands in front of your face", "Slide them slowly down"],
+        ["Tangan terbuka di depan muka", "Turunkan perlahan-lahan"],
+        ["双手张开放在脸前", "慢慢往下滑"]
+      ],
+      "d": 3.0,
+      "z": [0.171, 0.099, 0.829, 0.691],
+      "c": 0.92
+    },
+    "angry": {
+      "w": "Angry",
+      "s": [
+        ["Curl your fingers in front of your chest", "Pull them up and apart"],
+        ["Bengkokkan jari di depan dada", "Tarik ke atas dan ke luar"],
+        ["手指弯曲放在胸前", "向上向外拉"]
+      ],
+      "d": 2.6,
+      "z": [0.197, 0.47, 0.803, 0.936],
+      "c": 0.82
+    },
+    "scared": {
+      "w": "Scared",
+      "s": [
+        ["Fists at your sides", "Open both hands in front of your chest"],
+        ["Genggam di sisi badan", "Buka kedua-dua tangan di depan dada"],
+        ["两边握拳", "双手在胸前张开"]
+      ],
+      "d": 2.7,
+      "z": [0.107, 0.589, 0.893, 0.857],
+      "c": 0.82
+    },
+    "tired": {
+      "w": "Tired",
+      "s": [
+        ["Fingertips on your chest", "Let your hands drop"],
+        ["Hujung jari di dada", "Biar tangan jatuh"],
+        ["指尖放在胸前", "双手往下垂"]
+      ],
+      "d": 2.9,
+      "z": [0.185, 0.63, 0.815, 0.88],
+      "c": 0.92
+    },
+    "calm": {
+      "w": "Calm",
+      "s": [
+        ["Cross your hands at your mouth", "Bring them down and apart"],
+        ["Silangkan tangan di mulut", "Turunkan dan jauhkan"],
+        ["双手在嘴前交叉", "往下分开"]
+      ],
+      "d": 3.2,
+      "z": [0.226, 0.438, 0.774, 0.835],
+      "c": 0.87
+    },
+    "proud": {
+      "w": "Proud",
+      "s": [
+        ["Fist with your thumb pointing down", "Slide it up your chest"],
+        ["Genggam dengan ibu jari ke bawah", "Luncurkan naik di dada"],
+        ["握拳，拇指朝下", "沿着胸口往上滑"]
+      ],
+      "d": 2.7,
+      "z": [0.406, 0.609, 0.587, 0.928],
+      "c": 0.77
+    },
+    "worried": {
+      "w": "Worried",
+      "s": [
+        ["Flat hands in front of your face", "Circle them, one after the other"],
+        ["Tapak tangan di depan muka", "Pusingkan silih berganti"],
+        ["手掌放在脸前", "一前一后轮流画圈"]
+      ],
+      "d": 3.0,
+      "z": [0.217, 0.125, 0.783, 0.646],
+      "c": 0.71
+    },
+    "L-a": {
+      "w": "A",
+      "s": [
+        ["Make a fist", "Thumb up at the side"],
+        ["Genggam tangan", "Ibu jari di sisi"],
+        ["握拳", "拇指靠在旁边"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.549, 0.43, 0.841]
+    },
+    "L-b": {
+      "w": "B",
+      "s": [
+        ["Four fingers up, close together", "Thumb across your palm"],
+        ["Empat jari tegak dan rapat", "Ibu jari melintang di tapak"],
+        ["四指并拢竖起", "拇指横放在手心"]
+      ],
+      "d": 2.6,
+      "z": [0.143, 0.26, 0.36, 0.841]
+    },
+    "L-c": {
+      "w": "C",
+      "s": [
+        ["Curve all your fingers", "Make the shape of a C"],
+        ["Lengkungkan semua jari", "Buat bentuk C"],
+        ["弯曲所有手指", "做成 C 的形状"]
+      ],
+      "d": 2.6,
+      "z": [0.234, 0.398, 0.526, 0.841]
+    },
+    "L-d": {
+      "w": "D",
+      "s": [
+        ["Pointer finger up", "The others touch your thumb"],
+        ["Jari telunjuk tegak", "Jari lain sentuh ibu jari"],
+        ["食指竖起", "其他手指碰拇指"]
+      ],
+      "d": 2.6,
+      "z": [0.179, 0.306, 0.448, 0.841]
+    },
+    "L-e": {
+      "w": "E",
+      "s": [
+        ["Bend all your fingers down", "Tuck your thumb under them"],
+        ["Bengkokkan semua jari", "Selit ibu jari di bawah"],
+        ["所有手指向下弯", "拇指收在下面"]
+      ],
+      "d": 2.6,
+      "z": [0.157, 0.434, 0.366, 0.841]
+    },
+    "L-f": {
+      "w": "F",
+      "s": [
+        ["Thumb touches your pointer finger", "Other three fingers up"],
+        ["Ibu jari sentuh telunjuk", "Tiga jari lain tegak"],
+        ["拇指碰食指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.091, 0.26, 0.395, 0.841]
+    },
+    "L-g": {
+      "w": "G",
+      "s": [
+        ["Pointer finger out to the side", "Thumb beside it, small gap"],
+        ["Telunjuk ke tepi", "Ibu jari di sebelahnya, ruang kecil"],
+        ["食指伸向旁边", "拇指在旁，留一点空隙"]
+      ],
+      "d": 2.6,
+      "z": [0.045, 0.414, 0.571, 0.744]
+    },
+    "L-h": {
+      "w": "H",
+      "s": [
+        ["Two fingers together", "Point them to the side"],
+        ["Rapatkan dua jari", "Halakan ke tepi"],
+        ["两指并拢", "指向旁边"]
+      ],
+      "d": 2.6,
+      "z": [0.045, 0.53, 0.621, 0.744]
+    },
+    "L-t": {
+      "w": "T",
+      "s": [
+        ["Make a fist", "Poke your thumb up between two fingers"],
+        ["Genggam tangan", "Keluarkan ibu jari di antara dua jari"],
+        ["握拳", "拇指从两指之间露出来"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.556, 0.37, 0.841]
+    },
+    "L-i": {
+      "w": "I",
+      "s": [
+        ["Make a fist", "Little finger up"],
+        ["Genggam tangan", "Jari kelingking tegak"],
+        ["握拳", "小指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.129, 0.383, 0.403, 0.841]
+    },
+    "L-j": {
+      "w": "J",
+      "s": [
+        ["Little finger up", "Draw a J in the air"],
+        ["Jari kelingking tegak", "Lukis J di udara"],
+        ["小指竖起", "在空中画 J"]
+      ],
+      "d": 2.8,
+      "z": [0.102, 0.305, 0.486, 0.908],
+      "c": 1.07
+    },
+    "L-k": {
+      "w": "K",
+      "s": [
+        ["Two fingers up, like a V", "Thumb touches the middle finger"],
+        ["Dua jari tegak seperti V", "Ibu jari sentuh jari hantu"],
+        ["两指竖起像 V", "拇指碰中指"]
+      ],
+      "d": 2.6,
+      "z": [0.217, 0.308, 0.493, 0.841]
+    },
+    "L-l": {
+      "w": "L",
+      "s": [
+        ["Pointer finger up", "Thumb out to the side"],
+        ["Telunjuk tegak", "Ibu jari ke tepi"],
+        ["食指竖起", "拇指向旁边伸"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.306, 0.592, 0.841]
+    },
+    "L-m": {
+      "w": "M",
+      "s": [
+        ["Fold three fingers", "Tuck your thumb under them"],
+        ["Lipat tiga jari", "Selit ibu jari di bawah"],
+        ["三根手指弯下", "盖住拇指"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.528, 0.377, 0.841]
+    },
+    "L-n": {
+      "w": "N",
+      "s": [
+        ["Fold two fingers", "Tuck your thumb under them"],
+        ["Lipat dua jari", "Selit ibu jari di bawah"],
+        ["两根手指弯下", "盖住拇指"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.528, 0.377, 0.841]
+    },
+    "L-o": {
+      "w": "O",
+      "s": [
+        ["Curve all your fingers", "Touch your thumb to make an O"],
+        ["Lengkungkan semua jari", "Sentuh ibu jari menjadi O"],
+        ["弯曲所有手指", "碰到拇指，做成 O"]
+      ],
+      "d": 2.6,
+      "z": [0.234, 0.461, 0.491, 0.841]
+    },
+    "L-p": {
+      "w": "P",
+      "s": [
+        ["Make a K", "Point it down"],
+        ["Buat K", "Halakan ke bawah"],
+        ["做出 K", "指向下面"]
+      ],
+      "d": 2.6,
+      "z": [0.147, 0.348, 0.416, 0.862]
+    },
+    "L-q": {
+      "w": "Q",
+      "s": [
+        ["Make a G", "Point it down"],
+        ["Buat G", "Halakan ke bawah"],
+        ["做出 G", "指向下面"]
+      ],
+      "d": 2.6,
+      "z": [0.191, 0.333, 0.382, 0.861]
+    },
+    "L-r": {
+      "w": "R",
+      "s": [
+        ["Pointer and middle finger up", "Cross them"],
+        ["Telunjuk dan jari hantu tegak", "Silangkan"],
+        ["食指和中指竖起", "交叉"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.27, 0.387, 0.841]
+    },
+    "L-s": {
+      "w": "S",
+      "s": [
+        ["Make a fist", "Thumb across the front"],
+        ["Genggam tangan", "Ibu jari melintang di depan"],
+        ["握拳", "拇指横在前面"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.561, 0.4, 0.841]
+    },
+    "L-u": {
+      "w": "U",
+      "s": [
+        ["Two fingers up", "Keep them together"],
+        ["Dua jari tegak", "Rapatkan"],
+        ["两指竖起", "并在一起"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.26, 0.387, 0.841]
+    },
+    "L-v": {
+      "w": "V",
+      "s": [
+        ["Two fingers up", "Spread them apart"],
+        ["Dua jari tegak", "Renggangkan"],
+        ["两指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.265, 0.413, 0.841]
+    },
+    "L-w": {
+      "w": "W",
+      "s": [
+        ["Three fingers up", "Spread them apart"],
+        ["Tiga jari tegak", "Renggangkan"],
+        ["三指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.155, 0.26, 0.422, 0.841]
+    },
+    "L-x": {
+      "w": "X",
+      "s": [
+        ["Make a fist", "Bend your pointer finger like a hook"],
+        ["Genggam tangan", "Bengkokkan telunjuk seperti cangkuk"],
+        ["握拳", "食指弯成钩子"]
+      ],
+      "d": 2.6,
+      "z": [0.213, 0.452, 0.444, 0.841]
+    },
+    "L-y": {
+      "w": "Y",
+      "s": [
+        ["Make a fist", "Thumb and little finger out"],
+        ["Genggam tangan", "Keluarkan ibu jari dan kelingking"],
+        ["握拳", "伸出拇指和小指"]
+      ],
+      "d": 2.6,
+      "z": [0.072, 0.4, 0.577, 0.841]
+    },
+    "L-z": {
+      "w": "Z",
+      "s": [
+        ["Pointer finger out", "Draw a Z in the air"],
+        ["Luruskan telunjuk", "Lukis Z di udara"],
+        ["伸出食指", "在空中画 Z"]
+      ],
+      "d": 3.2,
+      "z": [0, 0.336, 0.476, 1],
+      "c": 0.6
+    },
+    "N-1": {
+      "w": "1",
+      "s": [
+        ["Make a fist", "Pointer finger up"],
+        ["Genggam tangan", "Telunjuk tegak"],
+        ["握拳", "食指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.306, 0.392, 0.841]
+    },
+    "N-2": {
+      "w": "2",
+      "s": [
+        ["Pointer and middle finger up", "Spread them apart"],
+        ["Telunjuk dan jari hantu tegak", "Renggangkan"],
+        ["食指和中指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.265, 0.413, 0.841]
+    },
+    "N-3": {
+      "w": "3",
+      "s": [
+        ["Pointer and middle finger up", "Thumb out too"],
+        ["Telunjuk dan jari hantu tegak", "Ibu jari keluar juga"],
+        ["食指和中指竖起", "拇指也伸出来"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.263, 0.567, 0.841]
+    },
+    "N-4": {
+      "w": "4",
+      "s": [
+        ["Four fingers up", "Thumb across your palm"],
+        ["Empat jari tegak", "Ibu jari di tapak tangan"],
+        ["四指竖起", "拇指放在手心"]
+      ],
+      "d": 2.6,
+      "z": [0.098, 0.26, 0.408, 0.841]
+    },
+    "N-5": {
+      "w": "5",
+      "s": [
+        ["Open your hand", "Spread all five fingers"],
+        ["Buka tangan", "Renggangkan lima jari"],
+        ["张开手", "五指分开"]
+      ],
+      "d": 2.6,
+      "z": [0.084, 0.261, 0.567, 0.841]
+    },
+    "N-6": {
+      "w": "6",
+      "s": [
+        ["Thumb touches your little finger", "Other three fingers up"],
+        ["Ibu jari sentuh kelingking", "Tiga jari lain tegak"],
+        ["拇指碰小指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.155, 0.26, 0.422, 0.841]
+    },
+    "N-7": {
+      "w": "7",
+      "s": [
+        ["Thumb touches your ring finger", "Other three fingers up"],
+        ["Ibu jari sentuh jari manis", "Tiga jari lain tegak"],
+        ["拇指碰无名指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.088, 0.261, 0.408, 0.841]
+    },
+    "N-8": {
+      "w": "8",
+      "s": [
+        ["Thumb touches your middle finger", "Other three fingers up"],
+        ["Ibu jari sentuh jari hantu", "Tiga jari lain tegak"],
+        ["拇指碰中指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.084, 0.296, 0.408, 0.841]
+    },
+    "N-9": {
+      "w": "9",
+      "s": [
+        ["Thumb touches your pointer finger", "Other three fingers up"],
+        ["Ibu jari sentuh telunjuk", "Tiga jari lain tegak"],
+        ["拇指碰食指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.091, 0.26, 0.395, 0.841]
+    },
+    "N-10": {
+      "w": "10",
+      "s": [
+        ["Thumb up", "Shake it a little"],
+        ["Ibu jari ke atas", "Goyang sedikit"],
+        ["竖起拇指", "轻轻摇一摇"]
+      ],
+      "d": 2.6,
+      "z": [0.06, 0.363, 0.374, 0.775],
+      "c": 1.19
+    }
+  },
+  "zh": {
+    "hello": {
+      "w": "你好",
+      "s": [
+        ["Point to the person", "Then thumb up"],
+        ["Tunjuk kepada orang itu", "Kemudian ibu jari ke atas"],
+        ["指向对方", "再竖起拇指"]
+      ],
+      "d": 3.0,
+      "z": [0.292, 0.554, 0.561, 0.845],
+      "c": 0.72
+    },
+    "yes": {
+      "w": "是",
+      "s": [
+        ["Cross your pointer and middle finger", "Nod your hand"],
+        ["Silangkan telunjuk dan jari hantu", "Anggukkan tangan"],
+        ["食指和中指交叉", "手点一点"]
+      ],
+      "d": 2.4,
+      "z": [0.192, 0.328, 0.401, 0.706],
+      "c": 0.82
+    },
+    "no": {
+      "w": "不",
+      "s": [
+        ["Open hand, palm out", "Shake it side to side"],
+        ["Tangan terbuka, tapak ke luar", "Goyang ke kiri dan ke kanan"],
+        ["张开手，手心向外", "左右摆动"]
+      ],
+      "d": 2.5,
+      "z": [0, 0.333, 0.413, 0.686],
+      "c": 0.8
+    },
+    "please": {
+      "w": "请",
+      "s": [
+        ["Both palms up", "Move them to one side"],
+        ["Kedua-dua tapak ke atas", "Gerakkan ke satu sisi"],
+        ["双手手心向上", "一起移向一侧"]
+      ],
+      "d": 2.6,
+      "z": [0.197, 0.829, 0.899, 0.863],
+      "c": 0.87
+    },
+    "thanks": {
+      "w": "谢谢",
+      "s": [
+        ["Thumb up", "Bend your thumb two times"],
+        ["Ibu jari ke atas", "Bengkokkan ibu jari dua kali"],
+        ["竖起拇指", "拇指弯动两下"]
+      ],
+      "d": 2.6,
+      "z": [0.315, 0.566, 0.506, 0.821],
+      "c": 0.87
+    },
+    "sorry": {
+      "w": "对不起",
+      "s": [
+        ["Flat hand at your forehead", "Then little finger taps your chest"],
+        ["Tapak tangan di dahi", "Kemudian kelingking sentuh dada"],
+        ["手掌放在额旁，像敬礼", "再用小指点点胸口"]
+      ],
+      "d": 3.2,
+      "z": [0.135, 0.194, 0.483, 0.794],
+      "c": 0.97
+    },
+    "help": {
+      "w": "帮助",
+      "s": [
+        ["Both palms facing out", "Pat forward two times"],
+        ["Kedua-dua tapak ke luar", "Tolak ke depan dua kali"],
+        ["双手手心向外", "向前拍两下"]
+      ],
+      "d": 2.6,
+      "z": [0.301, 0.527, 0.699, 0.842],
+      "c": 0.77
+    },
+    "more": {
+      "w": "更多",
+      "s": [
+        ["Start near your chest", "Lift your open hand and wiggle the fingers"],
+        ["Mula dekat dada", "Angkat tangan terbuka dan gerakkan jari"],
+        ["从胸前开始", "张开手抬起，手指抖动"]
+      ],
+      "d": 3.2,
+      "z": [0.09, 0.321, 0.667, 0.685],
+      "c": 0.87
+    },
+    "done": {
+      "w": "完成",
+      "s": [
+        ["Curve both hands, close together", "Swing them down and open"],
+        ["Lengkungkan kedua-dua tangan rapat", "Hayun ke bawah dan buka"],
+        ["双手弯曲靠近", "向下甩开，张开手"]
+      ],
+      "d": 2.7,
+      "z": [0.125, 0.516, 0.875, 0.968],
+      "c": 0.77
+    },
+    "stop": {
+      "w": "停止",
+      "s": [
+        ["One hand flat on top", "Push the other up under it, like a T"],
+        ["Satu tangan rata di atas", "Tolak yang lain dari bawah, seperti T"],
+        ["一只手平放在上面", "另一只手从下面顶住，像 T"]
+      ],
+      "d": 2.4,
+      "z": [0.267, 0.546, 0.626, 1],
+      "c": 0.77
+    },
+    "wait": {
+      "w": "等待",
+      "s": [
+        ["Back of your hand under your chin", "Keep still"],
+        ["Belakang tangan di bawah dagu", "Diam sebentar"],
+        ["手背放在下巴下面", "保持不动"]
+      ],
+      "d": 2.9,
+      "z": [0.405, 0.606, 0.762, 0.63],
+      "c": 1.32
+    },
+    "good": {
+      "w": "好",
+      "s": [
+        ["Make a fist", "Thumb up"],
+        ["Genggam tangan", "Ibu jari ke atas"],
+        ["握拳", "竖起拇指"]
+      ],
+      "d": 2.3,
+      "z": [0.295, 0.531, 0.506, 0.839],
+      "c": 0.82
+    },
+    "play": {
+      "w": "玩",
+      "s": [
+        ["Thumb and little finger out on both hands", "Swing them in circles"],
+        ["Keluarkan ibu jari dan kelingking kedua-dua tangan", "Pusingkan"],
+        ["双手伸出拇指和小指", "交替转动"]
+      ],
+      "d": 3.0,
+      "z": [0.103, 0.662, 0.897, 0.879],
+      "c": 0.72
+    },
+    "friend": {
+      "w": "朋友",
+      "s": [
+        ["Thumbs up on both hands", "Tap them together two times"],
+        ["Ibu jari kedua-dua tangan ke atas", "Ketuk bersama dua kali"],
+        ["双手竖起拇指", "互碰两下"]
+      ],
+      "d": 2.7,
+      "z": [0.24, 0.541, 0.76, 0.798],
+      "c": 0.77
+    },
+    "family": {
+      "w": "家庭",
+      "s": [
+        ["Fingertips together, like a roof", "Then pointer and little finger up"],
+        ["Hujung jari bertemu seperti bumbung", "Kemudian telunjuk dan kelingking tegak"],
+        ["双手指尖相抵，像屋顶", "再竖起食指和小指"]
+      ],
+      "d": 3.2,
+      "z": [0.104, 0.35, 0.819, 1],
+      "c": 1.17
+    },
+    "eat": {
+      "w": "吃",
+      "s": [
+        ["Two fingers out, like chopsticks", "Scoop them to your mouth"],
+        ["Dua jari seperti penyepit", "Cedok ke mulut"],
+        ["伸出两指，像筷子", "往嘴边拨动"]
+      ],
+      "d": 2.7,
+      "z": [0.122, 0.483, 0.489, 0.769],
+      "c": 0.77
+    },
+    "drink": {
+      "w": "喝",
+      "s": [
+        ["Hold a pretend cup", "Tip it to your mouth"],
+        ["Pegang cawan olok-olok", "Condongkan ke mulut"],
+        ["假装拿着杯子", "往嘴边倾斜"]
+      ],
+      "d": 2.6,
+      "z": [0.247, 0.401, 0.469, 0.787],
+      "c": 0.87
+    },
+    "water": {
+      "w": "水",
+      "s": [
+        ["Flat hand, palm down", "Move it along like a wave"],
+        ["Tapak tangan ke bawah", "Gerakkan seperti ombak"],
+        ["手掌向下平放", "像波浪一样移动"]
+      ],
+      "d": 3.0,
+      "z": [0.125, 0.691, 0.855, 0.864],
+      "c": 0.76
+    },
+    "sleep": {
+      "w": "睡觉",
+      "s": [
+        ["Put your palm on your cheek", "Tilt your head and close your eyes"],
+        ["Letak tapak tangan di pipi", "Sengetkan kepala dan pejam mata"],
+        ["手掌贴着脸颊", "歪头，闭上眼睛"]
+      ],
+      "d": 3.0,
+      "z": [0.174, 0.314, 0.244, 0.641],
+      "c": 1.37
+    },
+    "toilet": {
+      "w": "厕所",
+      "s": [
+        ["Three fingers up, thumb and pointer curved", "Shake your hand a little"],
+        ["Tiga jari tegak, ibu jari dan telunjuk melengkung", "Goyang sedikit"],
+        ["三指竖起，拇指和食指弯曲", "轻轻晃动"]
+      ],
+      "d": 2.5,
+      "z": [0.07, 0.322, 0.321, 0.675],
+      "c": 1.15
+    },
+    "school": {
+      "w": "学校",
+      "s": [
+        ["Hold your hands like an open book", "Then make a roof"],
+        ["Pegang tangan seperti buku terbuka", "Kemudian buat bumbung"],
+        ["双手像打开的书", "再搭成屋顶"]
+      ],
+      "d": 3.2,
+      "z": [0.263, 0.473, 0.737, 0.855],
+      "c": 1.22
+    },
+    "home": {
+      "w": "家",
+      "s": [
+        ["Slope both hands", "Touch the fingertips, like a roof"],
+        ["Condongkan kedua-dua tangan", "Temukan hujung jari seperti bumbung"],
+        ["双手倾斜", "指尖相抵，像屋顶"]
+      ],
+      "d": 2.4,
+      "z": [0.263, 0.506, 0.737, 0.791],
+      "c": 0.87
+    },
+    "love": {
+      "w": "爱",
+      "s": [
+        ["Thumb up on one hand", "Stroke it gently with the other"],
+        ["Ibu jari satu tangan ke atas", "Usap lembut dengan tangan lain"],
+        ["一只手竖起拇指", "另一只手轻轻抚摸它"]
+      ],
+      "d": 3.0,
+      "z": [0.212, 0.54, 0.799, 0.885],
+      "c": 0.87
+    },
+    "me": {
+      "w": "我",
+      "s": [
+        ["Point your finger at yourself", "Touch your chest"],
+        ["Halakan jari ke diri sendiri", "Sentuh dada"],
+        ["手指指向自己", "碰碰胸口"]
+      ],
+      "d": 2.2,
+      "z": [0.145, 0.765, 0.505, 0.901],
+      "c": 0.7
+    },
+    "you": {
+      "w": "你",
+      "s": [
+        ["Point your finger", "Aim it at the other person"],
+        ["Luruskan jari telunjuk", "Tunjuk kepada orang itu"],
+        ["伸出食指", "指向对方"]
+      ],
+      "d": 2.2,
+      "z": [0.232, 0.678, 0.456, 0.805],
+      "c": 0.77
+    },
+    "name": {
+      "w": "姓名",
+      "s": [
+        ["Open one hand to the side", "Run a finger down the fingertips"],
+        ["Buka satu tangan ke tepi", "Luncurkan satu jari di hujung jari"],
+        ["一只手横着张开", "另一只手的食指沿指尖往下划"]
+      ],
+      "d": 2.7,
+      "z": [0.061, 0.631, 0.729, 0.961],
+      "c": 0.87
+    },
+    "learn": {
+      "w": "学习",
+      "s": [
+        ["Hold your hands like a book", "Bring bunched fingers to your forehead"],
+        ["Pegang tangan seperti buku", "Bawa jari bercantum ke dahi"],
+        ["双手像打开的书", "指尖捏拢，移到额头"]
+      ],
+      "d": 3.3,
+      "z": [0.301, 0.178, 0.795, 1],
+      "c": 1.32
+    },
+    "happy": {
+      "w": "高兴",
+      "s": [
+        ["Both palms up", "Move them up and down in turn"],
+        ["Kedua-dua tapak ke atas", "Gerakkan naik turun silih berganti"],
+        ["双手手心向上", "上下交替移动"]
+      ],
+      "d": 2.9,
+      "z": [0.232, 0.73, 0.768, 0.873],
+      "c": 0.77
+    },
+    "sad": {
+      "w": "难过",
+      "s": [
+        ["Fist on your chest", "Turn it slowly"],
+        ["Genggam di dada", "Pusing perlahan-lahan"],
+        ["握拳贴在胸口", "慢慢转动"]
+      ],
+      "d": 3.0,
+      "z": [0.315, 0.638, 0.556, 0.883],
+      "c": 0.76
+    },
+    "angry": {
+      "w": "生气",
+      "s": [
+        ["Hand at your chest", "Raise it and open your fingers"],
+        ["Tangan di dada", "Angkat dan buka jari"],
+        ["手放在胸前", "往上移，张开手指"]
+      ],
+      "d": 2.6,
+      "z": [0.154, 0.446, 0.596, 0.871],
+      "c": 0.87
+    },
+    "scared": {
+      "w": "害怕",
+      "s": [
+        ["Open hand on your chest", "Pat two times"],
+        ["Tangan terbuka di dada", "Tepuk dua kali"],
+        ["张开手放在胸口", "拍两下"]
+      ],
+      "d": 2.6,
+      "z": [0.379, 0.641, 0.712, 0.823],
+      "c": 0.73
+    },
+    "tired": {
+      "w": "累",
+      "s": [
+        ["Make a fist", "Tap your other arm"],
+        ["Genggam tangan", "Ketuk lengan yang lain"],
+        ["握拳", "敲敲另一只手臂"]
+      ],
+      "d": 2.9,
+      "z": [0.53, 0.647, 0.781, 0.827],
+      "c": 0.87
+    },
+    "calm": {
+      "w": "放心",
+      "s": [
+        ["Make a heart with both hands", "Lower it slowly"],
+        ["Buat bentuk hati dengan dua tangan", "Turunkan perlahan-lahan"],
+        ["双手比一颗心", "慢慢放下"]
+      ],
+      "d": 3.2,
+      "z": [0.305, 0.507, 0.695, 0.996],
+      "c": 0.97
+    },
+    "proud": {
+      "w": "骄傲",
+      "s": [
+        ["Thumbs up on both hands", "Move them up and down in turn"],
+        ["Ibu jari kedua-dua tangan ke atas", "Gerakkan naik turun silih berganti"],
+        ["双手竖起拇指", "上下交替移动"]
+      ],
+      "d": 2.9,
+      "z": [0.245, 0.478, 0.755, 0.832],
+      "c": 0.82
+    },
+    "worried": {
+      "w": "担心",
+      "s": [
+        ["Make a heart with both hands", "Lift it up"],
+        ["Buat bentuk hati dengan dua tangan", "Angkat"],
+        ["双手比一颗心", "往上提"]
+      ],
+      "d": 2.9,
+      "z": [0.305, 0.53, 0.695, 0.996],
+      "c": 0.92
+    },
+    "L-a": {
+      "w": "A",
+      "s": [
+        ["Make a fist", "Thumb up"],
+        ["Genggam tangan", "Ibu jari ke atas"],
+        ["握拳", "拇指伸直向上"]
+      ],
+      "d": 2.6,
+      "z": [0.155, 0.37, 0.43, 0.785]
+    },
+    "L-b": {
+      "w": "B",
+      "s": [
+        ["Four fingers up, close together", "Thumb across your palm"],
+        ["Empat jari tegak dan rapat", "Ibu jari melintang di tapak"],
+        ["四指并拢竖起", "拇指横放在手心"]
+      ],
+      "d": 2.6,
+      "z": [0.15, 0.26, 0.38, 0.841]
+    },
+    "L-c": {
+      "w": "C",
+      "s": [
+        ["Curve all your fingers", "Make the shape of a C"],
+        ["Lengkungkan semua jari", "Buat bentuk C"],
+        ["弯曲所有手指", "做成 C 的形状"]
+      ],
+      "d": 2.6,
+      "z": [0.234, 0.398, 0.526, 0.841]
+    },
+    "L-d": {
+      "w": "D",
+      "s": [
+        ["Make a fist", "Thumb over your fingers"],
+        ["Genggam tangan", "Ibu jari di atas jari"],
+        ["握拳", "拇指搭在手指上"]
+      ],
+      "d": 2.6,
+      "z": [0.162, 0.542, 0.418, 0.841]
+    },
+    "L-e": {
+      "w": "E",
+      "s": [
+        ["Thumb on your pointer finger", "Other three point to the side"],
+        ["Ibu jari di atas telunjuk", "Tiga jari lain ke tepi"],
+        ["拇指搭在食指上", "其他三指横伸"]
+      ],
+      "d": 2.6,
+      "z": [0.045, 0.528, 0.619, 0.78]
+    },
+    "L-f": {
+      "w": "F",
+      "s": [
+        ["Pointer and middle finger to the side", "A little apart"],
+        ["Telunjuk dan jari hantu ke tepi", "Renggang sedikit"],
+        ["食指和中指横伸", "稍微分开"]
+      ],
+      "d": 2.6,
+      "z": [0.045, 0.465, 0.621, 0.73]
+    },
+    "L-g": {
+      "w": "G",
+      "s": [
+        ["Make a fist", "Pointer finger to the side"],
+        ["Genggam tangan", "Telunjuk ke tepi"],
+        ["握拳", "食指横伸"]
+      ],
+      "d": 2.6,
+      "z": [0.045, 0.513, 0.573, 0.73]
+    },
+    "L-h": {
+      "w": "H",
+      "s": [
+        ["Pointer and middle finger up", "Keep them together"],
+        ["Telunjuk dan jari hantu tegak", "Rapatkan"],
+        ["食指和中指竖起", "并拢"]
+      ],
+      "d": 2.6,
+      "z": [0.167, 0.26, 0.402, 0.841]
+    },
+    "L-i": {
+      "w": "I",
+      "s": [
+        ["Make a fist", "Pointer finger up"],
+        ["Genggam tangan", "Telunjuk tegak"],
+        ["握拳", "食指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.167, 0.306, 0.406, 0.841]
+    },
+    "L-j": {
+      "w": "J",
+      "s": [
+        ["Pointer finger up", "Bend it like a hook"],
+        ["Telunjuk tegak", "Bengkokkan seperti cangkuk"],
+        ["食指竖起", "弯成钩子"]
+      ],
+      "d": 2.6,
+      "z": [0.192, 0.452, 0.438, 0.841],
+      "c": 1.19
+    },
+    "L-k": {
+      "w": "K",
+      "s": [
+        ["Pointer finger up, middle finger forward", "Thumb touches the middle finger"],
+        ["Telunjuk tegak, jari hantu ke depan", "Ibu jari sentuh jari hantu"],
+        ["食指竖起，中指伸向前", "拇指搭在中指上"]
+      ],
+      "d": 2.6,
+      "z": [0.228, 0.308, 0.499, 0.841]
+    },
+    "L-l": {
+      "w": "L",
+      "s": [
+        ["Pointer finger up", "Thumb out to the side"],
+        ["Telunjuk tegak", "Ibu jari ke tepi"],
+        ["食指竖起", "拇指向旁边伸"]
+      ],
+      "d": 2.6,
+      "z": [0.064, 0.309, 0.492, 0.841]
+    },
+    "L-m": {
+      "w": "M",
+      "s": [
+        ["Fold three fingers", "Tuck your thumb under them"],
+        ["Lipat tiga jari", "Selit ibu jari di bawah"],
+        ["三根手指弯下", "盖住拇指"]
+      ],
+      "d": 2.6,
+      "z": [0.189, 0.523, 0.505, 0.841]
+    },
+    "L-n": {
+      "w": "N",
+      "s": [
+        ["Fold two fingers", "Tuck your thumb under them"],
+        ["Lipat dua jari", "Selit ibu jari di bawah"],
+        ["两根手指弯下", "盖住拇指"]
+      ],
+      "d": 2.6,
+      "z": [0.189, 0.523, 0.505, 0.841]
+    },
+    "L-o": {
+      "w": "O",
+      "s": [
+        ["Curve all your fingers", "Touch your thumb to make an O"],
+        ["Lengkungkan semua jari", "Sentuh ibu jari menjadi O"],
+        ["弯曲所有手指", "碰到拇指，做成 O"]
+      ],
+      "d": 2.6,
+      "z": [0.234, 0.461, 0.491, 0.841]
+    },
+    "L-p": {
+      "w": "P",
+      "s": [
+        ["Thumb and pointer finger make a ring", "Other three point down"],
+        ["Ibu jari dan telunjuk jadi gelang", "Tiga jari lain ke bawah"],
+        ["拇指和食指成圈", "其他三指向下"]
+      ],
+      "d": 2.6,
+      "z": [0.117, 0.286, 0.286, 0.858]
+    },
+    "L-q": {
+      "w": "Q",
+      "s": [
+        ["Pointer and middle finger together", "Pinch them onto your thumb"],
+        ["Rapatkan telunjuk dan jari hantu", "Cubit pada ibu jari"],
+        ["食指和中指并拢", "和拇指捏在一起"]
+      ],
+      "d": 2.6,
+      "z": [0.205, 0.455, 0.499, 0.841]
+    },
+    "L-r": {
+      "w": "R",
+      "s": [
+        ["Thumb up", "Pointer finger to the side"],
+        ["Ibu jari ke atas", "Telunjuk ke tepi"],
+        ["拇指向上", "食指横伸"]
+      ],
+      "d": 2.6,
+      "z": [0.014, 0.351, 0.542, 0.761]
+    },
+    "L-s": {
+      "w": "S",
+      "s": [
+        ["Bend four fingers over", "Thumb out to the side"],
+        ["Bengkokkan empat jari", "Ibu jari ke tepi"],
+        ["四指并拢弯下", "拇指向旁边伸"]
+      ],
+      "d": 2.6,
+      "z": [0.198, 0.546, 0.537, 0.841]
+    },
+    "L-t": {
+      "w": "T",
+      "s": [
+        ["Thumb holds the middle and ring finger", "Pointer and little finger up"],
+        ["Ibu jari pegang jari hantu dan jari manis", "Telunjuk dan kelingking tegak"],
+        ["拇指搭住中指和无名指", "食指和小指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.116, 0.309, 0.394, 0.841]
+    },
+    "L-u": {
+      "w": "U",
+      "s": [
+        ["Four fingers up, together", "Thumb close beside them"],
+        ["Empat jari tegak dan rapat", "Ibu jari rapat di sisi"],
+        ["四指并拢竖起", "拇指贴在旁边"]
+      ],
+      "d": 2.6,
+      "z": [0.15, 0.26, 0.508, 0.841]
+    },
+    "L-v": {
+      "w": "V",
+      "s": [
+        ["Two fingers up", "Spread them apart"],
+        ["Dua jari tegak", "Renggangkan"],
+        ["两指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.167, 0.265, 0.409, 0.841]
+    },
+    "L-w": {
+      "w": "W",
+      "s": [
+        ["Three fingers up", "Spread them apart"],
+        ["Tiga jari tegak", "Renggangkan"],
+        ["三指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.161, 0.26, 0.419, 0.841]
+    },
+    "L-x": {
+      "w": "X",
+      "s": [
+        ["Pointer and middle finger up", "Cross them"],
+        ["Telunjuk dan jari hantu tegak", "Silangkan"],
+        ["食指和中指竖起", "交叉"]
+      ],
+      "d": 2.6,
+      "z": [0.167, 0.27, 0.402, 0.841]
+    },
+    "L-y": {
+      "w": "Y",
+      "s": [
+        ["Make a fist", "Thumb and little finger out"],
+        ["Genggam tangan", "Keluarkan ibu jari dan kelingking"],
+        ["握拳", "伸出拇指和小指"]
+      ],
+      "d": 2.6,
+      "z": [0.081, 0.4, 0.566, 0.841]
+    },
+    "L-z": {
+      "w": "Z",
+      "s": [
+        ["Pointer and little finger out", "Point them to the side"],
+        ["Keluarkan telunjuk dan kelingking", "Halakan ke tepi"],
+        ["伸出食指和小指", "横着指向旁边"]
+      ],
+      "d": 2.6,
+      "z": [0.045, 0.502, 0.572, 0.762],
+      "c": 1.19
+    },
+    "N-1": {
+      "w": "1",
+      "s": [
+        ["Make a fist", "Pointer finger up"],
+        ["Genggam tangan", "Telunjuk tegak"],
+        ["握拳", "食指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.306, 0.392, 0.841]
+    },
+    "N-2": {
+      "w": "2",
+      "s": [
+        ["Pointer and middle finger up", "Spread them apart"],
+        ["Telunjuk dan jari hantu tegak", "Renggangkan"],
+        ["食指和中指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.265, 0.413, 0.841]
+    },
+    "N-3": {
+      "w": "3",
+      "s": [
+        ["Thumb touches your pointer finger", "Other three fingers up"],
+        ["Ibu jari sentuh telunjuk", "Tiga jari lain tegak"],
+        ["拇指碰食指", "其他三指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.091, 0.26, 0.395, 0.841]
+    },
+    "N-4": {
+      "w": "4",
+      "s": [
+        ["Four fingers up", "Thumb across your palm"],
+        ["Empat jari tegak", "Ibu jari di tapak tangan"],
+        ["四指竖起", "拇指放在手心"]
+      ],
+      "d": 2.6,
+      "z": [0.098, 0.26, 0.408, 0.841]
+    },
+    "N-5": {
+      "w": "5",
+      "s": [
+        ["Open your hand", "Spread all five fingers"],
+        ["Buka tangan", "Renggangkan lima jari"],
+        ["张开手", "五指分开"]
+      ],
+      "d": 2.6,
+      "z": [0.084, 0.261, 0.567, 0.841]
+    },
+    "N-6": {
+      "w": "6",
+      "s": [
+        ["Make a fist", "Thumb and little finger out"],
+        ["Genggam tangan", "Keluarkan ibu jari dan kelingking"],
+        ["握拳", "伸出拇指和小指"]
+      ],
+      "d": 2.6,
+      "z": [0.072, 0.4, 0.577, 0.841]
+    },
+    "N-7": {
+      "w": "7",
+      "s": [
+        ["Thumb, pointer and middle finger", "Pinch the tips together"],
+        ["Ibu jari, telunjuk dan jari hantu", "Cantumkan hujungnya"],
+        ["拇指、食指和中指", "指尖捏在一起"]
+      ],
+      "d": 2.6,
+      "z": [0.198, 0.456, 0.495, 0.841]
+    },
+    "N-8": {
+      "w": "8",
+      "s": [
+        ["Make a fist", "Thumb and pointer finger out"],
+        ["Genggam tangan", "Keluarkan ibu jari dan telunjuk"],
+        ["握拳", "伸出拇指和食指"]
+      ],
+      "d": 2.6,
+      "z": [0.08, 0.301, 0.518, 0.841]
+    },
+    "N-9": {
+      "w": "9",
+      "s": [
+        ["Make a fist", "Bend your pointer finger like a hook"],
+        ["Genggam tangan", "Bengkokkan telunjuk seperti cangkuk"],
+        ["握拳", "食指弯成钩子"]
+      ],
+      "d": 2.6,
+      "z": [0.205, 0.452, 0.444, 0.841]
+    },
+    "N-10": {
+      "w": "10",
+      "s": [
+        ["Pointer and middle finger up", "Cross them"],
+        ["Telunjuk dan jari hantu tegak", "Silangkan"],
+        ["食指和中指竖起", "交叉"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.27, 0.387, 0.841],
+      "c": 1.19
+    }
+  },
+  "ta": {
+    "hello": {
+      "w": "வணக்கம்",
+      "s": [
+        ["Open hand beside your face", "Wave it"],
+        ["Tangan terbuka di tepi muka", "Lambaikan"],
+        ["张开手放在脸旁", "挥一挥"]
+      ],
+      "d": 2.6,
+      "z": [0, 0.244, 0.378, 0.595],
+      "c": 0.79
+    },
+    "yes": {
+      "w": "ஆம்",
+      "s": [
+        ["Make a fist", "Nod it like a head"],
+        ["Genggam tangan", "Anggukkan seperti kepala"],
+        ["握拳", "像点头一样动"]
+      ],
+      "d": 2.6,
+      "z": [0.113, 0.471, 0.268, 0.727],
+      "c": 0.82
+    },
+    "no": {
+      "w": "இல்லை",
+      "s": [
+        ["Flat hand up, palm out", "Wave it side to side"],
+        ["Tapak tangan ke luar", "Goyang ke kiri dan ke kanan"],
+        ["竖起手掌，手心向外", "左右摆动"]
+      ],
+      "d": 2.5,
+      "z": [0.045, 0.366, 0.393, 0.722],
+      "c": 0.8
+    },
+    "please": {
+      "w": "தயவுசெய்து",
+      "s": [
+        ["Put your palms together", "Bow your head a little"],
+        ["Rapatkan kedua-dua tapak tangan", "Tunduk sedikit"],
+        ["双手合十", "轻轻低头"]
+      ],
+      "d": 2.6,
+      "z": [0.437, 0.485, 0.563, 0.885],
+      "c": 0.87
+    },
+    "thanks": {
+      "w": "நன்றி",
+      "s": [
+        ["Fingertips on your chin", "Move your hand forward and down"],
+        ["Hujung jari di dagu", "Gerakkan tangan ke depan dan ke bawah"],
+        ["指尖碰下巴", "手向前向下移"]
+      ],
+      "d": 2.5,
+      "z": [0.315, 0.525, 0.559, 0.884],
+      "c": 0.8
+    },
+    "sorry": {
+      "w": "மன்னிக்கவும்",
+      "s": [
+        ["Hold both your ears", "Tilt your head"],
+        ["Pegang kedua-dua telinga", "Sengetkan kepala"],
+        ["双手捏住耳朵", "歪一歪头"]
+      ],
+      "d": 2.9,
+      "z": [0.044, 0.233, 0.956, 0.459],
+      "c": 0.97
+    },
+    "help": {
+      "w": "உதவி",
+      "s": [
+        ["Thumb up on your other flat hand", "Lift both hands together"],
+        ["Ibu jari ke atas di atas tapak tangan", "Angkat kedua-dua tangan"],
+        ["竖起拇指放在另一只手掌上", "两手一起抬高"]
+      ],
+      "d": 2.7,
+      "z": [0.257, 0.428, 0.594, 0.894],
+      "c": 0.87
+    },
+    "more": {
+      "w": "இன்னும்",
+      "s": [
+        ["Flat hand, palm down", "Climb up in small steps"],
+        ["Tapak tangan ke bawah", "Naikkan sedikit demi sedikit"],
+        ["手掌向下平放", "一步一步往上升"]
+      ],
+      "d": 2.8,
+      "z": [0.172, 0.475, 0.508, 0.835],
+      "c": 0.82
+    },
+    "done": {
+      "w": "முடிந்தது",
+      "s": [
+        ["Cross your hands, palms out", "Swing them apart"],
+        ["Silangkan tangan, tapak ke luar", "Hayun ke luar"],
+        ["双手交叉，手心向外", "向两边打开"]
+      ],
+      "d": 2.5,
+      "z": [0.11, 0.565, 0.89, 0.859],
+      "c": 0.87
+    },
+    "stop": {
+      "w": "நிறுத்து",
+      "s": [
+        ["Flat hand up", "Push it forward"],
+        ["Tapak tangan tegak", "Tolak ke depan"],
+        ["竖起手掌", "向前推"]
+      ],
+      "d": 2.3,
+      "z": [0.202, 0.36, 0.389, 0.732],
+      "c": 0.72
+    },
+    "wait": {
+      "w": "காத்திரு",
+      "s": [
+        ["Hand up beside your face, palm to the side", "Move it gently, then hold still"],
+        ["Tangan tegak di tepi muka, tapak ke sisi", "Gerak perlahan, kemudian diam"],
+        ["手竖在脸旁，手心朝侧面", "轻轻动一下，然后停住"]
+      ],
+      "d": 2.8,
+      "z": [0.14, 0.347, 0.258, 0.675],
+      "c": 0.87
+    },
+    "good": {
+      "w": "நல்லது",
+      "s": [
+        ["Thumb up", "Move it forward"],
+        ["Ibu jari ke atas", "Gerakkan ke depan"],
+        ["竖起拇指", "向前送出"]
+      ],
+      "d": 2.3,
+      "z": [0.274, 0.473, 0.483, 0.779],
+      "c": 0.82
+    },
+    "play": {
+      "w": "விளையாடு",
+      "s": [
+        ["Thumb and little finger out on both hands", "Twist your wrists"],
+        ["Keluarkan ibu jari dan kelingking kedua-dua tangan", "Pusingkan pergelangan"],
+        ["双手伸出拇指和小指", "转动手腕"]
+      ],
+      "d": 2.8,
+      "z": [0.127, 0.6, 0.873, 0.813],
+      "c": 1.28
+    },
+    "friend": {
+      "w": "நண்பர்",
+      "s": [
+        ["Clasp your hands together", "Shake them"],
+        ["Genggam kedua-dua tangan", "Goncangkan"],
+        ["双手握在一起", "摇一摇"]
+      ],
+      "d": 2.7,
+      "z": [0.201, 0.554, 0.454, 0.8],
+      "c": 0.97
+    },
+    "family": {
+      "w": "குடும்பம்",
+      "s": [
+        ["Two fingers out on each hand, tips touching", "Draw a circle until they meet again"],
+        ["Dua jari setiap tangan, hujung bertemu", "Lukis bulatan sehingga bertemu semula"],
+        ["双手各伸两指，指尖相碰", "画一个圈，直到再碰到一起"]
+      ],
+      "d": 3.1,
+      "z": [0.108, 0.506, 0.892, 0.9],
+      "c": 0.87
+    },
+    "eat": {
+      "w": "சாப்பிடு",
+      "s": [
+        ["Bunch your fingertips", "Tap them to your mouth"],
+        ["Cantumkan hujung jari", "Sentuh ke mulut"],
+        ["把指尖捏在一起", "碰碰嘴巴"]
+      ],
+      "d": 2.7,
+      "z": [0.343, 0.485, 0.537, 0.797],
+      "c": 0.77
+    },
+    "drink": {
+      "w": "குடி",
+      "s": [
+        ["Make a fist with your thumb out", "Tip your thumb to your mouth"],
+        ["Genggam dengan ibu jari keluar", "Halakan ibu jari ke mulut"],
+        ["握拳伸出拇指", "拇指朝嘴巴倾斜"]
+      ],
+      "d": 2.6,
+      "z": [0.126, 0.382, 0.48, 0.614],
+      "c": 0.82
+    },
+    "water": {
+      "w": "தண்ணீர்",
+      "s": [
+        ["Make a fist with your thumb out", "Tap your thumb to your mouth two times"],
+        ["Genggam dengan ibu jari keluar", "Sentuh ibu jari ke mulut dua kali"],
+        ["握拳伸出拇指", "拇指碰嘴巴两下"]
+      ],
+      "d": 2.6,
+      "z": [0.126, 0.382, 0.48, 0.614],
+      "c": 0.77
+    },
+    "sleep": {
+      "w": "தூங்கு",
+      "s": [
+        ["Palms together beside your cheek", "Tilt your head and close your eyes"],
+        ["Rapatkan tapak tangan di tepi pipi", "Sengetkan kepala dan pejam mata"],
+        ["双手合拢放在脸颊旁", "歪头，闭上眼睛"]
+      ],
+      "d": 3.0,
+      "z": [0.623, 0.306, 0.879, 0.631],
+      "c": 1.37
+    },
+    "toilet": {
+      "w": "கழிப்பறை",
+      "s": [
+        ["Little finger up", "Then touch your pointer fingertips together"],
+        ["Kelingking tegak", "Kemudian temukan hujung telunjuk"],
+        ["竖起小指", "再让两根食指指尖相碰"]
+      ],
+      "d": 3.0,
+      "z": [0.145, 0.397, 0.826, 1],
+      "c": 0.97
+    },
+    "school": {
+      "w": "பள்ளி",
+      "s": [
+        ["Hold your hands like a book", "Open and close them"],
+        ["Pegang tangan seperti buku", "Buka dan tutup"],
+        ["双手像一本书", "打开，合上"]
+      ],
+      "d": 2.7,
+      "z": [0.26, 0.564, 0.74, 0.918],
+      "c": 0.82
+    },
+    "home": {
+      "w": "வீடு",
+      "s": [
+        ["Touch your fingertips to make a roof", "Draw the walls down"],
+        ["Temukan hujung jari menjadi bumbung", "Lukis dinding ke bawah"],
+        ["指尖相碰，做一个屋顶", "往下画出墙壁"]
+      ],
+      "d": 2.9,
+      "z": [0.064, 0.506, 0.936, 1],
+      "c": 0.87
+    },
+    "love": {
+      "w": "அன்பு",
+      "s": [
+        ["Make two fists and cross your arms", "Hug them to your chest"],
+        ["Genggam dua tangan dan silangkan lengan", "Peluk ke dada"],
+        ["双手握拳，手臂交叉", "抱在胸前"]
+      ],
+      "d": 2.8,
+      "z": [0.338, 0.649, 0.659, 0.845],
+      "c": 1.28
+    },
+    "me": {
+      "w": "நான்",
+      "s": [
+        ["Point your finger at yourself", "Touch your chest"],
+        ["Halakan jari ke diri sendiri", "Sentuh dada"],
+        ["手指指向自己", "碰碰胸口"]
+      ],
+      "d": 2.2,
+      "z": [0.145, 0.765, 0.505, 0.901],
+      "c": 0.7
+    },
+    "you": {
+      "w": "நீ",
+      "s": [
+        ["Point your finger", "Aim it at the other person"],
+        ["Luruskan jari telunjuk", "Tunjuk kepada orang itu"],
+        ["伸出食指", "指向对方"]
+      ],
+      "d": 2.2,
+      "z": [0.232, 0.678, 0.456, 0.805],
+      "c": 0.77
+    },
+    "name": {
+      "w": "பெயர்",
+      "s": [
+        ["Two fingers out on each hand", "Tap one pair on top of the other"],
+        ["Luruskan dua jari setiap tangan", "Ketuk satu pasang di atas yang lain"],
+        ["双手各伸出两根手指", "一对轻拍在另一对上面"]
+      ],
+      "d": 2.5,
+      "z": [0.097, 0.573, 0.672, 0.873],
+      "c": 0.77
+    },
+    "learn": {
+      "w": "கற்றுக்கொள்",
+      "s": [
+        ["Open hands in front of your face", "Grab to your forehead, one hand then the other"],
+        ["Tangan terbuka di depan muka", "Genggam ke dahi, silih berganti"],
+        ["双手张开放在脸前", "轮流抓向额头"]
+      ],
+      "d": 3.0,
+      "z": [0.169, 0.197, 0.831, 0.661],
+      "c": 0.9
+    },
+    "happy": {
+      "w": "மகிழ்ச்சி",
+      "s": [
+        ["Bunch your fingers at your tummy", "Lift your hand and open it"],
+        ["Cantumkan jari di perut", "Angkat tangan dan buka"],
+        ["指尖捏拢放在肚子前", "往上抬并张开"]
+      ],
+      "d": 2.7,
+      "z": [0.252, 0.499, 0.576, 0.979],
+      "c": 0.87
+    },
+    "sad": {
+      "w": "சோகம்",
+      "s": [
+        ["Open hand in front of your face", "Lower it and close your fingers"],
+        ["Tangan terbuka di depan muka", "Turunkan dan tutup jari"],
+        ["张开手放在脸前", "往下移，合拢手指"]
+      ],
+      "d": 2.9,
+      "z": [0.261, 0.455, 0.563, 0.936],
+      "c": 0.92
+    },
+    "angry": {
+      "w": "கோபம்",
+      "s": [
+        ["Curl your hand beside your head", "Burst it open"],
+        ["Bengkokkan tangan di tepi kepala", "Buka dengan cepat"],
+        ["手弯曲放在头旁", "猛地张开"]
+      ],
+      "d": 2.5,
+      "z": [0, 0.034, 0.32, 0.386],
+      "c": 0.87
+    },
+    "scared": {
+      "w": "பயம்",
+      "s": [
+        ["Open hand on your chest", "Pat it quickly"],
+        ["Tangan terbuka di dada", "Tepuk cepat"],
+        ["张开手放在胸口", "快速轻拍"]
+      ],
+      "d": 2.6,
+      "z": [0.379, 0.626, 0.69, 0.823],
+      "c": 0.73
+    },
+    "tired": {
+      "w": "சோர்வு",
+      "s": [
+        ["Open hand in front of your face", "Let it drop, palm up"],
+        ["Tangan terbuka di depan muka", "Biar jatuh, tapak ke atas"],
+        ["张开手放在脸前", "垂下，手心向上"]
+      ],
+      "d": 2.8,
+      "z": [0.146, 0.424, 0.552, 0.956],
+      "c": 0.92
+    },
+    "calm": {
+      "w": "அமைதி",
+      "s": [
+        ["Flat hand on your chest", "Stroke slowly down"],
+        ["Tapak tangan di dada", "Usap perlahan ke bawah"],
+        ["手掌放在胸前", "慢慢往下抚"]
+      ],
+      "d": 3.2,
+      "z": [0.385, 0.547, 0.72, 0.91],
+      "c": 0.92
+    },
+    "proud": {
+      "w": "பெருமை",
+      "s": [
+        ["Two fingers at your nose", "Sweep them up to your forehead"],
+        ["Dua jari di hidung", "Sapu naik ke dahi"],
+        ["两指放在鼻子前", "往上划到额头"]
+      ],
+      "d": 2.6,
+      "z": [0.161, 0.206, 0.483, 0.602],
+      "c": 0.87
+    },
+    "worried": {
+      "w": "கவலை",
+      "s": [
+        ["Hook your finger beside your head", "Twist it"],
+        ["Bengkokkan jari di tepi kepala", "Pusingkan"],
+        ["食指弯曲放在头旁", "转一转"]
+      ],
+      "d": 2.7,
+      "z": [0.119, 0.187, 0.28, 0.405],
+      "c": 1.24
+    },
+    "L-a": {
+      "w": "A",
+      "s": [
+        ["Thumb out on both hands", "Touch the thumb tips together"],
+        ["Keluarkan ibu jari kedua-dua tangan", "Temukan hujung ibu jari"],
+        ["双手伸出拇指", "拇指指尖相碰"]
+      ],
+      "d": 2.6,
+      "z": [0.22, 0.523, 0.78, 0.847]
+    },
+    "L-b": {
+      "w": "B",
+      "s": [
+        ["Make a ring with each hand", "Join them side by side"],
+        ["Buat gelang dengan setiap tangan", "Rapatkan bersebelahan"],
+        ["双手各做一个圈", "并排靠在一起"]
+      ],
+      "d": 2.6,
+      "z": [0.274, 0.452, 0.726, 0.773]
+    },
+    "L-c": {
+      "w": "C",
+      "s": [
+        ["Curve your thumb and pointer finger", "Make the shape of a C"],
+        ["Lengkungkan ibu jari dan telunjuk", "Buat bentuk C"],
+        ["拇指和食指弯曲", "做成 C 的形状"]
+      ],
+      "d": 2.6,
+      "z": [0.234, 0.416, 0.545, 0.841]
+    },
+    "L-l": {
+      "w": "L",
+      "s": [
+        ["Pointer finger up", "Thumb out to the side"],
+        ["Telunjuk tegak", "Ibu jari ke tepi"],
+        ["食指竖起", "拇指向旁边伸"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.306, 0.592, 0.841]
+    },
+    "L-o": {
+      "w": "O",
+      "s": [
+        ["Curve all your fingers", "Touch your thumb to make an O"],
+        ["Lengkungkan semua jari", "Sentuh ibu jari menjadi O"],
+        ["弯曲所有手指", "碰到拇指，做成 O"]
+      ],
+      "d": 2.6,
+      "z": [0.234, 0.461, 0.491, 0.841]
+    },
+    "L-u": {
+      "w": "U",
+      "s": [
+        ["Thumb and pointer finger up", "Leave a gap, like a U"],
+        ["Ibu jari dan telunjuk tegak", "Biar ruang seperti U"],
+        ["拇指和食指竖起", "中间空开，像 U"]
+      ],
+      "d": 2.6,
+      "z": [0.159, 0.305, 0.484, 0.841]
+    },
+    "L-v": {
+      "w": "V",
+      "s": [
+        ["Two fingers up", "Spread them apart"],
+        ["Dua jari tegak", "Renggangkan"],
+        ["两指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.265, 0.413, 0.841]
+    },
+    "L-d": {
+      "w": "D",
+      "s": [
+        ["Hold one pointer finger up", "Curve your other hand against it"],
+        ["Tegakkan satu telunjuk", "Lengkungkan tangan lain padanya"],
+        ["一根食指竖起", "另一只手弯曲靠上去"]
+      ],
+      "d": 2.6,
+      "z": [0.26, 0.356, 0.651, 0.818]
+    },
+    "L-e": {
+      "w": "E",
+      "s": [
+        ["Hold one pointer finger up", "Touch its tip with the other"],
+        ["Tegakkan satu telunjuk", "Sentuh hujungnya dengan yang lain"],
+        ["一根食指竖起", "另一根食指碰它的指尖"]
+      ],
+      "d": 2.6,
+      "z": [0.026, 0.268, 0.693, 0.818]
+    },
+    "L-f": {
+      "w": "F",
+      "s": [
+        ["Two fingers up on one hand", "Lay two fingers across them"],
+        ["Dua jari tegak satu tangan", "Letak dua jari melintang"],
+        ["一只手竖起两指", "另一只手两指横放上去"]
+      ],
+      "d": 2.6,
+      "z": [0.119, 0.37, 0.703, 0.831]
+    },
+    "L-g": {
+      "w": "G",
+      "s": [
+        ["Make two fists", "Put one on top of the other"],
+        ["Genggam dua tangan", "Letak satu di atas yang lain"],
+        ["双手握拳", "一个叠在另一个上面"]
+      ],
+      "d": 2.6,
+      "z": [0.348, 0.419, 0.726, 0.82]
+    },
+    "L-h": {
+      "w": "H",
+      "s": [
+        ["Hold one palm open", "Slide your other hand across it"],
+        ["Buka satu tapak tangan", "Luncurkan tangan lain di atasnya"],
+        ["一只手掌张开", "另一只手从上面划过"]
+      ],
+      "d": 2.6,
+      "z": [0.375, 0.332, 1, 0.806],
+      "c": 1.07
+    },
+    "L-i": {
+      "w": "I",
+      "s": [
+        ["Pointer finger out", "Point to your eye"],
+        ["Luruskan telunjuk", "Tunjuk ke mata"],
+        ["伸出食指", "指向眼睛"]
+      ],
+      "d": 2.6,
+      "z": [0.017, 0.373, 0.358, 0.646]
+    },
+    "L-j": {
+      "w": "J",
+      "s": [
+        ["Open one hand", "Draw a J on it with your finger"],
+        ["Buka satu tangan", "Lukis J di atasnya dengan jari"],
+        ["张开一只手", "用手指在上面画 J"]
+      ],
+      "d": 3.0,
+      "z": [0.176, 0.382, 0.801, 1],
+      "c": 0.7
+    },
+    "L-k": {
+      "w": "K",
+      "s": [
+        ["Hold one pointer finger up", "Lean a bent finger against it"],
+        ["Tegakkan satu telunjuk", "Sandarkan jari yang bengkok"],
+        ["一根食指竖起", "另一根弯曲的食指靠上去"]
+      ],
+      "d": 2.6,
+      "z": [0.159, 0.393, 0.679, 0.818]
+    },
+    "L-m": {
+      "w": "M",
+      "s": [
+        ["Open one palm", "Lay three fingers on it"],
+        ["Buka satu tapak tangan", "Letak tiga jari di atasnya"],
+        ["张开一只手掌", "放上三根手指"]
+      ],
+      "d": 2.6,
+      "z": [0.325, 0.405, 0.739, 0.95]
+    },
+    "L-n": {
+      "w": "N",
+      "s": [
+        ["Open one palm", "Lay two fingers on it"],
+        ["Buka satu tapak tangan", "Letak dua jari di atasnya"],
+        ["张开一只手掌", "放上两根手指"]
+      ],
+      "d": 2.6,
+      "z": [0.325, 0.405, 0.739, 0.95]
+    },
+    "L-r": {
+      "w": "R",
+      "s": [
+        ["Open one palm", "Rest a bent finger on it"],
+        ["Buka satu tapak tangan", "Letak jari yang bengkok di atasnya"],
+        ["张开一只手掌", "放上弯曲的食指"]
+      ],
+      "d": 2.6,
+      "z": [0.475, 0.405, 0.739, 0.919]
+    },
+    "L-p": {
+      "w": "P",
+      "s": [
+        ["Hold one pointer finger up", "Touch a ring to its tip"],
+        ["Tegakkan satu telunjuk", "Sentuh hujungnya dengan gelang jari"],
+        ["一根食指竖起", "另一只手做圈，碰它的指尖"]
+      ],
+      "d": 2.6,
+      "z": [0.281, 0.371, 0.665, 0.861]
+    },
+    "L-q": {
+      "w": "Q",
+      "s": [
+        ["Make a ring with one hand", "Hook your other finger under it"],
+        ["Buat gelang dengan satu tangan", "Cangkukkan jari lain di bawah"],
+        ["一只手做圈", "另一根食指钩在下面"]
+      ],
+      "d": 2.6,
+      "z": [0.155, 0.481, 0.771, 0.843]
+    },
+    "L-s": {
+      "w": "S",
+      "s": [
+        ["Little finger out on both hands", "Hook them together"],
+        ["Keluarkan kelingking kedua-dua tangan", "Cangkukkan bersama"],
+        ["双手伸出小指", "勾在一起"]
+      ],
+      "d": 2.6,
+      "z": [0.2, 0.502, 0.792, 0.775]
+    },
+    "L-t": {
+      "w": "T",
+      "s": [
+        ["One finger out to the side", "Touch the middle from below"],
+        ["Satu jari ke tepi", "Sentuh tengahnya dari bawah"],
+        ["一根手指横放", "从下面碰它的中间"]
+      ],
+      "d": 2.6,
+      "z": [0.298, 0.442, 0.839, 1]
+    },
+    "L-w": {
+      "w": "W",
+      "s": [
+        ["Open both hands", "Lace your fingers together"],
+        ["Buka kedua-dua tangan", "Jalinkan jari"],
+        ["双手张开", "手指交叉在一起"]
+      ],
+      "d": 2.6,
+      "z": [0.103, 0.491, 0.897, 0.812]
+    },
+    "L-x": {
+      "w": "X",
+      "s": [
+        ["Pointer finger out on both hands", "Cross them"],
+        ["Luruskan telunjuk kedua-dua tangan", "Silangkan"],
+        ["双手伸出食指", "交叉"]
+      ],
+      "d": 2.6,
+      "z": [0.163, 0.517, 0.832, 0.77]
+    },
+    "L-y": {
+      "w": "Y",
+      "s": [
+        ["Thumb and pointer finger open on one hand", "Put your other finger between them"],
+        ["Buka ibu jari dan telunjuk satu tangan", "Letak jari lain di tengah"],
+        ["一只手张开拇指和食指", "另一根食指放在中间"]
+      ],
+      "d": 2.6,
+      "z": [0.135, 0.417, 0.698, 0.92]
+    },
+    "L-z": {
+      "w": "Z",
+      "s": [
+        ["Hold one palm upright", "Touch it with your other fingertips"],
+        ["Tegakkan satu tapak tangan", "Sentuh dengan hujung jari lain"],
+        ["一只手掌竖直", "另一只手的指尖碰上去"]
+      ],
+      "d": 2.6,
+      "z": [0.129, 0.364, 0.701, 0.832],
+      "c": 1.19
+    },
+    "N-1": {
+      "w": "1",
+      "s": [
+        ["Make a fist", "Pointer finger up"],
+        ["Genggam tangan", "Telunjuk tegak"],
+        ["握拳", "食指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.306, 0.392, 0.841]
+    },
+    "N-2": {
+      "w": "2",
+      "s": [
+        ["Pointer and middle finger up", "Spread them apart"],
+        ["Telunjuk dan jari hantu tegak", "Renggangkan"],
+        ["食指和中指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.265, 0.413, 0.841]
+    },
+    "N-3": {
+      "w": "3",
+      "s": [
+        ["Three fingers up", "Spread them apart"],
+        ["Tiga jari tegak", "Renggangkan"],
+        ["三指竖起", "分开"]
+      ],
+      "d": 2.6,
+      "z": [0.155, 0.26, 0.422, 0.841]
+    },
+    "N-4": {
+      "w": "4",
+      "s": [
+        ["Four fingers up", "Thumb across your palm"],
+        ["Empat jari tegak", "Ibu jari di tapak tangan"],
+        ["四指竖起", "拇指放在手心"]
+      ],
+      "d": 2.6,
+      "z": [0.098, 0.26, 0.408, 0.841]
+    },
+    "N-5": {
+      "w": "5",
+      "s": [
+        ["Open your hand", "Spread all five fingers"],
+        ["Buka tangan", "Renggangkan lima jari"],
+        ["张开手", "五指分开"]
+      ],
+      "d": 2.6,
+      "z": [0.084, 0.261, 0.567, 0.841]
+    },
+    "N-6": {
+      "w": "6",
+      "s": [
+        ["Make a fist", "Little finger up"],
+        ["Genggam tangan", "Kelingking tegak"],
+        ["握拳", "小指竖起"]
+      ],
+      "d": 2.6,
+      "z": [0.129, 0.383, 0.403, 0.841]
+    },
+    "N-7": {
+      "w": "7",
+      "s": [
+        ["Make a fist", "Bend your pointer finger like a hook"],
+        ["Genggam tangan", "Bengkokkan telunjuk seperti cangkuk"],
+        ["握拳", "食指弯成钩子"]
+      ],
+      "d": 2.6,
+      "z": [0.198, 0.452, 0.441, 0.841]
+    },
+    "N-8": {
+      "w": "8",
+      "s": [
+        ["Pointer and middle finger up", "Thumb out too"],
+        ["Telunjuk dan jari hantu tegak", "Ibu jari keluar juga"],
+        ["食指和中指竖起", "拇指也伸出来"]
+      ],
+      "d": 2.6,
+      "z": [0.164, 0.263, 0.567, 0.841]
+    },
+    "N-9": {
+      "w": "9",
+      "s": [
+        ["Make a fist", "Point your thumb down"],
+        ["Genggam tangan", "Ibu jari ke bawah"],
+        ["握拳", "拇指朝下"]
+      ],
+      "d": 2.6,
+      "z": [0.091, 0.326, 0.354, 0.758]
+    },
+    "N-10": {
+      "w": "10",
+      "s": [
+        ["Show one finger", "Then make a zero"],
+        ["Tunjuk satu jari", "Kemudian buat sifar"],
+        ["先伸出一根手指", "再做一个零"]
+      ],
+      "d": 3.0,
+      "z": [0.165, 0.32, 0.484, 0.854],
+      "c": 1.37
+    }
+  }
+}

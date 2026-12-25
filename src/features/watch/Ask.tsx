@@ -20,7 +20,11 @@ export function AskOkay({ kind, onDone }: { kind: Danger; onDone: (how: 'ok' | '
   const title = kind === 'away' ? t('Are you still there?') : t('Are you okay?');
   useEffect(() => {
     okRef.current?.focus();
-    say(kind === 'away' ? t('Are you still there? Come back, or tap the green button.') : t('Are you okay? Tap the green button if you are okay.'));
+    say(
+      kind === 'away'
+        ? t('Are you still there? Come back, or tap the green button.')
+        : t('Are you okay? Tap the green button if you are okay.'),
+    );
     chime(3, true);
     let n = SECONDS;
     const id = setInterval(() => {
@@ -41,7 +45,15 @@ export function AskOkay({ kind, onDone }: { kind: Danger; onDone: (how: 'ok' | '
         <div className="sw-ring" aria-hidden="true">
           <svg viewBox="0 0 120 120">
             <circle cx="60" cy="60" r="52" />
-            <circle cx="60" cy="60" r="52" pathLength={SECONDS} strokeDasharray={SECONDS} strokeDashoffset={SECONDS - left} transform="rotate(-90 60 60)" />
+            <circle
+              cx="60"
+              cy="60"
+              r="52"
+              pathLength={SECONDS}
+              strokeDasharray={SECONDS}
+              strokeDashoffset={SECONDS - left}
+              transform="rotate(-90 60 60)"
+            />
           </svg>
           <b>{left}</b>
         </div>

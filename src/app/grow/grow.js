@@ -1,20 +1,15 @@
 import { TF } from '../account/onboarding.js';
-import { calmOpen } from '../billing/trial.js';
 import { pip } from '../core/buddy.js';
 import { $, $$, esc, shuffle, toast, todayStr } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
 import { go } from '../core/router.js';
-import { teardowns } from '../core/routes.js';
 import { G, P } from '../core/state.js';
 import { calmMotion } from '../core/theme.js';
 import { award, recordAnswer, starTxt, touchDay } from '../family/stars.js';
-import { DISL_L, EMO_SC, INT_L, LIFE, LIKE_L, TALK_SC, TALK_ST, TALK_STEPS, intWord } from './scenes.js';
-import { FACE, nmStory } from './story-names.js';
+import { DISL_L, INT_L, LIFE, LIKE_L, TALK_SC, TALK_ST, TALK_STEPS, intWord } from './scenes.js';
 import { confettiAt } from '../learn/star-rush.js';
-import { lookingAway } from '../../features/watch/bridge';
 import { sfxPop, sfxStar } from '../sound/effects.js';
-import { stopSay } from '../voice/playback.js';
 import { hear, say } from '../voice/say.js';
 
 let dooSeg;
@@ -110,7 +105,7 @@ export function grGoSync() {
 
 export function growStart(arg) {
   const [k, id] = [arg.split('-')[0], arg.split('-').slice(1).join('-')];
-  if (k === 'emo') return id ? emoScene(id) : emoList();
+  if (k === 'emo') return go('learn-make-story-' + (id || 'feel')); /* feelings stories live with the other stories */
   if (k === 'int') return intPage();
   if (k === 'talk') return id ? talkChat(id) : talkList();
   if (k === 'life') return id ? lifeRoutine(id) : lifeList();
@@ -253,177 +248,6 @@ function doo(str) {
       return h ? `<img class="doo" src="assets/doodle/${h}.svg" alt="" draggable="false" loading="lazy">` : esc(g);
     })
     .join('');
-}
-
-function emoList() {
-  const dn = EMO_SC.filter(s => growDone('emo', s.id)).length;
-  $('#page').innerHTML = growShell(
-    'Feelings in real life',
-    'learn',
-    `<div class="gr-list">${EMO_SC.map((s, i) => growCard('learn-grow-emo-' + s.id, FACE[s.feel][0], s.t, 'Story · ' + FACE[s.feel][1].toLowerCase(), growDone('emo', s.id), i)).join('')}</div>`,
-    { e: '🎬', sub: 'Watch a short story. Say how the person feels. Pick what they can do.', c: '--sun', done: dn, total: EMO_SC.length },
-  );
-}
-
-function emoScene(id) {
-  const S = nmStory(EMO_SC.find(x => x.id === id));
-  if (!S) return emoList();
-  let i = 0,
-    playing = true,
-    t0 = Date.now(),
-    dur = 0,
-    tm = 0,
-    away = 0,
-    manual = false,
-    phase = 'watch';
-  const phs = n =>
-    $$('#grph li').forEach((l, k) => {
-      l.classList.toggle('on', k === n);
-      l.classList.toggle('dn', k < n);
-    });
-  const nsc = S.sc.length,
-    dFor = s => 3800 + s[2].length * 55;
-  const draw = () => {
-    const s = S.sc[i];
-    dur = dFor(s);
-    t0 = Date.now();
-    const st = $('#grst');
-    if (!st) return;
-    st.className = 'gr-stage bg-' + s[0];
-    $('#grch').innerHTML = doo(s[1]);
-    $('#grch').classList.remove('gin');
-    void $('#grch').offsetWidth;
-    $('#grch').classList.add('gin');
-    $('#grcap').textContent = s[2];
-    $('#grcap').setAttribute('data-notr', '');
-    $$('.gr-seg i').forEach((e, k) => {
-      e.style.setProperty('--w', k < i ? '100%' : '0');
-    });
-    say(s[2]);
-  };
-  const quiz = () => {
-    phase = 'quiz';
-    clearInterval(tm);
-    stopSay();
-    phs(1);
-    const ops = shuffle([S.feel, ...shuffle(Object.keys(FACE).filter(k => k !== S.feel)).slice(0, 2)]);
-    $('#grbox').innerHTML =
-      `<div class="card stack" style="gap:16px"><h3>How does the person feel?</h3><div class="gr-faces">${ops.map(k => `<button class="gr-face" data-k="${k}"><span>${doo(FACE[k][0])}</span><b>${FACE[k][1]}</b></button>`).join('')}</div><div id="grfb" aria-live="polite"></div></div>`;
-    say('How does the person feel?');
-    $$('.gr-face').forEach(
-      b =>
-        (b.onclick = () => {
-          const ok = b.dataset.k === S.feel;
-          recordAnswer('feel', ok);
-          if (ok) {
-            $$('.gr-face').forEach(x => (x.disabled = true));
-            b.classList.add('right');
-            $('#grfb').innerHTML =
-              `<div class="fb"><strong>Yes! ${FACE[S.feel][1]}.</strong><span>Now, what can they do?</span></div><button class="btn pri" id="grnx">Next ${ic('arrow', 17)}</button>`;
-            $('#grnx').onclick = help;
-            sfxStar(2);
-          } else {
-            b.classList.add('soft');
-            b.disabled = true;
-            $('#grfb').innerHTML = '<div class="fb"><span>Look at the story again. Try another face.</span></div>';
-          }
-        }),
-    );
-  };
-  const help = () => {
-    phase = 'help';
-    phs(2);
-    const ops = shuffle(S.help.slice());
-    $('#grbox').innerHTML =
-      `<div class="card stack" style="gap:16px"><h3>What can they do?</h3><div class="gr-opts">${ops.map((o, k) => `<button class="qopt" data-g="${o[1]}">${esc(o[0])}</button>`).join('')}</div><div id="grfb" aria-live="polite"></div></div>`;
-    say('What can they do?');
-    $$('.qopt', $('#grbox')).forEach(
-      b =>
-        (b.onclick = () => {
-          const ok = b.dataset.g === '1';
-          recordAnswer('feel', ok);
-          if (ok) {
-            $$('.qopt', $('#grbox')).forEach(x => (x.disabled = true));
-            b.classList.add('right');
-            const f = growMark('emo', S.id, 5);
-            const ni = EMO_SC[(EMO_SC.findIndex(x => x.id === S.id) + 1) % EMO_SC.length];
-            $('#grfb').innerHTML =
-              `<div class="fb"><strong>Great choice!</strong><span>${f ? starTxt() : 'Well done.'}</span></div><div class="row"><button class="btn pri" data-go="learn-grow-emo-${ni.id}">Next story ${ic('arrow', 17)}</button><button class="btn" data-go="learn-grow-emo">All stories</button><button class="btn ghost" id="grre">Watch again</button></div>`;
-            $('#grre').onclick = () => emoScene(id);
-            sfxStar(4, true);
-          } else {
-            b.classList.add('soft');
-            b.disabled = true;
-            $('#grfb').innerHTML = '<div class="fb"><span>That could make things harder. Try another.</span></div>';
-          }
-        }),
-    );
-  };
-  $('#page').innerHTML = growShell(
-    S.t,
-    'learn-grow-emo',
-    `<ol class="gr-ph" id="grph"><li class="on"><i>1</i>Watch</li><li><i>2</i>Feel</li><li><i>3</i>Help</li></ol><div class="gr-stage" id="grst"><div class="gr-chars" id="grch" aria-hidden="true"></div><div class="gr-cap" id="grcap" aria-live="polite"></div></div>
-   <div class="gr-seg">${S.sc.map(() => '<i></i>').join('')}</div>
-   <div class="row" style="justify-content:center;gap:10px"><button class="btn" id="grp">${ic('pause', 16)} <span id="grpt">Pause</span></button><button class="btn" id="grn">Next ${ic('arrow', 16)}</button></div><p class="dv-away" id="graway" hidden>Paused. Look at the screen to keep watching.</p><div id="grbox"></div>`,
-    { e: FACE[S.feel][0], sub: 'Story ' + (EMO_SC.findIndex(x => x.id === S.id) + 1) + ' of ' + EMO_SC.length, c: '--sun' },
-  );
-  const adv = () => {
-    if (i < nsc - 1) {
-      i++;
-      draw();
-    } else quiz();
-  };
-  $('#grn').onclick = () => {
-    if (phase === 'watch') adv();
-    else quiz();
-  };
-  $('#grp').onclick = () => {
-    if (phase !== 'watch') return;
-    if (playing) {
-      playing = false;
-      manual = true;
-      stopSay();
-      $('#grpt').textContent = 'Play';
-    } else {
-      playing = true;
-      manual = false;
-      t0 = Date.now();
-      say(S.sc[i][2]);
-      $('#grpt').textContent = 'Pause';
-    }
-  };
-  tm = setInterval(() => {
-    if (phase !== 'watch' || calmOpen) return;
-    const aw = lookingAway();
-    if (aw) {
-      if (!away) away = Date.now();
-      if (playing && Date.now() - away > 3500) {
-        playing = false;
-        stopSay();
-        $('#graway').hidden = false;
-        $('#grpt').textContent = 'Play';
-      }
-    } else {
-      away = 0;
-      if (!playing && !manual) {
-        playing = true;
-        $('#graway').hidden = true;
-        $('#grpt').textContent = 'Pause';
-        t0 = Date.now();
-        say(S.sc[i][2]);
-      }
-    }
-    if (!playing) return;
-    const f = (Date.now() - t0) / dur,
-      segs = $$('.gr-seg i');
-    if (segs[i]) segs[i].style.setProperty('--w', Math.min(100, f * 100) + '%');
-    if (f >= 1) adv();
-  }, 200);
-  teardowns.push(() => {
-    clearInterval(tm);
-    stopSay();
-  });
-  draw();
 }
 
 function intPage() {

@@ -42,7 +42,8 @@ export function jumped(before: ArrayLike<number>, now: ArrayLike<number>, skip: 
   const still = misfit(0, 0);
   if (still < 5) return false;
   let best = still;
-  for (let dy = -8; dy <= 8; dy += 1) for (let dx = -9; dx <= 9; dx += 1) if (Math.abs(dx) + Math.abs(dy) > 1) best = Math.min(best, misfit(dx, dy));
+  for (let dy = -8; dy <= 8; dy += 1)
+    for (let dx = -9; dx <= 9; dx += 1) if (Math.abs(dx) + Math.abs(dy) > 1) best = Math.min(best, misfit(dx, dy));
   // pushed back into place, the room fits again; or nothing fits any more
   return best < still * 0.6 || still > 26;
 }

@@ -31,8 +31,6 @@ import { init as learnLearnPage } from './learn/learn-page.js';
 import { init as learnStarRush } from './learn/star-rush.js';
 import { init as growScenes } from './grow/scenes.js';
 import { init as growGrow } from './grow/grow.js';
-import { init as createActs } from './create/acts.js';
-import { init as createSongs } from './create/songs.js';
 import { init as createStrokes } from './create/strokes.js';
 import { init as playTalk } from './play/talk.js';
 import { init as playMemory } from './play/memory.js';
@@ -92,8 +90,6 @@ for (const run of [
   learnStarRush,
   growScenes,
   growGrow,
-  createActs,
-  createSongs,
   createStrokes,
   playTalk,
   playMemory,

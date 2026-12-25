@@ -1,8 +1,28 @@
+import { LANG } from '../i18n/translate.js';
 import { setPipTalk } from '../pip/config.js';
 import { voxGet } from './config.js';
 import { MOODS, sayEnded, sayMood, sayPace, sayVol } from './moods.js';
 import { sayId } from './playback.js';
 import { setSayStarted } from './say.js';
+
+/* Malay and Chinese words need a voice that speaks them. Indonesian voices read Malay well when a device has no Malay one. */
+const TONGUE = { ms: [/^ms/i, /^id/i], zh: [/^(zh|cmn)[-_](Hans[-_])?CN/i, /^(zh|cmn)[-_](Hant[-_])?TW/i, /^(zh|cmn|yue)/i] };
+export const tongueOf = text =>
+  /[\u3400-\u9fff]/.test(text)
+    ? 'zh'
+    : LANG === 'ms' && !/\b(the|is|are|you|and|of|to|with|this|that|what|your)\b/i.test(text)
+      ? 'ms'
+      : 'en';
+export function voiceFor(tongue) {
+  if (tongue === 'en') return bestVoice();
+  const vs = speechSynthesis.getVoices();
+  for (const re of TONGUE[tongue]) {
+    const fit = vs.filter(v => re.test(v.lang)).sort((a, b) => good(b) - good(a));
+    if (fit.length) return fit[0];
+  }
+  return null;
+}
+const good = v => (v.localService ? 2 : 0) + (/natural|neural|premium|enhanced|siri/i.test(v.name) ? 3 : 0);
 
 /* Pip should sound like a warm person, not a robot: pick the most natural English voice this device has
    (the Natural/Neural/Premium/Enhanced ones first), speak at an easy pace with a little lift, and never read emoji aloud. */
@@ -53,12 +73,13 @@ export function sayDevice(text, pref) {
     u.pitch = md.pitch;
     u.volume = sayVol();
     const want = pref || voxGet().device.voice;
-    let v = want ? speechSynthesis.getVoices().find(x => x.voiceURI === want || x.name === want) : null;
-    if (!v) v = bestVoice();
+    const tongue = tongueOf(text);
+    let v = want && tongue === 'en' ? speechSynthesis.getVoices().find(x => x.voiceURI === want || x.name === want) : null;
+    if (!v) v = voiceFor(tongue);
     if (v) {
       u.voice = v;
       u.lang = v.lang;
-    }
+    } else if (tongue !== 'en') u.lang = tongue === 'zh' ? 'zh-CN' : 'ms-MY';
     u.onstart = () => {
       setPipTalk(1);
       setSayStarted(Date.now());

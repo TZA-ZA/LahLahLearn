@@ -569,48 +569,6 @@
 .pl-cr .row {
   gap: 8px;
 }
-.bk-emo {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: clamp(28px, 16cqw, 96px);
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-}
-.bk-ico {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #2a2620;
-}
-.bk-ico svg {
-  width: 38%;
-  height: auto;
-  max-height: 70%;
-}
-.bk-ico.sm {
-  inset: auto 4cqw 4cqw auto;
-  width: 16cqw;
-  height: 16cqw;
-  border-radius: 5cqw;
-  background: #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-.bk-ico.sm svg {
-  width: 60%;
-}
-.bk-wrap {
-  padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important;
-}
-.bk-end {
-  display: flex;
-  justify-content: center;
-  margin-top: 4px;
-  animation: mmIn 480ms cubic-bezier(0.23, 1, 0.32, 1);
-}
 .lq-top {
   margin-bottom: 12px;
 }

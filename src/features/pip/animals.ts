@@ -125,16 +125,40 @@ export const ANIMALS: Animal[] = TABLE.trim()
   });
 
 const KINDS: Record<Kind, Three> = {
-  mammal: ['a mammal. It has warm blood, and the babies drink milk', 'mamalia. Darahnya panas dan anaknya minum susu', '哺乳动物，身体是暖的，宝宝喝奶'],
-  bird: ['a bird. It has feathers and a beak, and it lays eggs', 'burung. Ia ada bulu pelepah dan paruh, dan ia bertelur', '鸟类，有羽毛和嘴巴，会下蛋'],
+  mammal: [
+    'a mammal. It has warm blood, and the babies drink milk',
+    'mamalia. Darahnya panas dan anaknya minum susu',
+    '哺乳动物，身体是暖的，宝宝喝奶',
+  ],
+  bird: [
+    'a bird. It has feathers and a beak, and it lays eggs',
+    'burung. Ia ada bulu pelepah dan paruh, dan ia bertelur',
+    '鸟类，有羽毛和嘴巴，会下蛋',
+  ],
   fish: ['a fish. It breathes under water with gills', 'ikan. Ia bernafas dalam air dengan insang', '鱼类，用鳃在水里呼吸'],
-  reptile: ['a reptile. It has scales and likes warm places', 'reptilia. Ia bersisik dan suka tempat panas', '爬行动物，身上有鳞片，喜欢温暖的地方'],
-  amphibian: ['an amphibian. It starts life in the water and later lives on land too', 'amfibia. Ia mula hidup di air dan kemudian di darat juga', '两栖动物，小时候住在水里，长大后也住在陆地上'],
+  reptile: [
+    'a reptile. It has scales and likes warm places',
+    'reptilia. Ia bersisik dan suka tempat panas',
+    '爬行动物，身上有鳞片，喜欢温暖的地方',
+  ],
+  amphibian: [
+    'an amphibian. It starts life in the water and later lives on land too',
+    'amfibia. Ia mula hidup di air dan kemudian di darat juga',
+    '两栖动物，小时候住在水里，长大后也住在陆地上',
+  ],
   insect: ['an insect. Insects have 6 legs', 'serangga. Serangga ada 6 kaki', '昆虫，昆虫有六条腿'],
-  spider: ['an arachnid. It has 8 legs, so it is not an insect', 'araknid. Ia ada 8 kaki, jadi ia bukan serangga', '蛛形动物，有八条腿，所以不是昆虫'],
+  spider: [
+    'an arachnid. It has 8 legs, so it is not an insect',
+    'araknid. Ia ada 8 kaki, jadi ia bukan serangga',
+    '蛛形动物，有八条腿，所以不是昆虫',
+  ],
   sea: ['a sea animal without bones', 'haiwan laut tanpa tulang', '没有骨头的海洋动物'],
   worm: ['a small animal without bones', 'haiwan kecil tanpa tulang', '没有骨头的小动物'],
-  dino: ['a dinosaur. It lived millions of years ago, long before people', 'dinosaur. Ia hidup berjuta-juta tahun dahulu, lama sebelum manusia', '恐龙，活在几百万年前，那时候还没有人'],
+  dino: [
+    'a dinosaur. It lived millions of years ago, long before people',
+    'dinosaur. Ia hidup berjuta-juta tahun dahulu, lama sebelum manusia',
+    '恐龙，活在几百万年前，那时候还没有人',
+  ],
 };
 const KIND_WORDS: [Kind, RegExp][] = [
   ['mammal', /\bmammals?\b|\bmamalia\b|哺乳/],
@@ -163,7 +187,8 @@ export function animalsIn(text: string, l: L): Animal[] {
       // "whale shark" is not a whale and a shark
       const cover = hits.find(h => at >= h.at && at < h.at + h.long);
       if (cover && cover.long >= n.length) continue;
-      for (let i = hits.length - 1; i >= 0; i--) if (hits[i]!.at >= at && hits[i]!.at < at + n.length && hits[i]!.long < n.length) hits.splice(i, 1);
+      for (let i = hits.length - 1; i >= 0; i--)
+        if (hits[i]!.at >= at && hits[i]!.at < at + n.length && hits[i]!.long < n.length) hits.splice(i, 1);
       if (!hits.some(h => h.a === a)) hits.push({ a, at, long: n.length });
     }
     if (hits.length) break;
@@ -171,7 +196,10 @@ export function animalsIn(text: string, l: L): Animal[] {
   if (!hits.length && l !== 2) {
     // wobbly spelling: "elefant"
     for (const w of s.split(' ')) {
-      const m = meant(stem(w), [...names[l]!.keys()].filter(n => !n.includes(' ')));
+      const m = meant(
+        stem(w),
+        [...names[l]!.keys()].filter(n => !n.includes(' ')),
+      );
       const a = m && names[l]!.get(m);
       if (a) hits.push({ a, at: 0, long: 1 });
     }
@@ -184,14 +212,39 @@ export const nameOf = (a: Animal, l: L): string => a.names[l][0]!;
 export function many(a: Animal, l: L): string {
   const n = nameOf(a, l);
   if (l) return n;
-  return ({ mouse: 'mice', wolf: 'wolves', sheep: 'sheep', deer: 'deer', fish: 'fish', 'mouse deer': 'mouse deer', octopus: 'octopuses', platypus: 'platypuses', jellyfish: 'jellyfish', starfish: 'starfish', butterfly: 'butterflies', firefly: 'fireflies', dragonfly: 'dragonflies', donkey: 'donkeys', monkey: 'monkeys', turtle: 'turtles' } as Record<string, string>)[n] ?? (/(s|x|ch|sh)$/.test(n) ? n + 'es' : n + 's');
+  return (
+    (
+      {
+        mouse: 'mice',
+        wolf: 'wolves',
+        sheep: 'sheep',
+        deer: 'deer',
+        fish: 'fish',
+        'mouse deer': 'mouse deer',
+        octopus: 'octopuses',
+        platypus: 'platypuses',
+        jellyfish: 'jellyfish',
+        starfish: 'starfish',
+        butterfly: 'butterflies',
+        firefly: 'fireflies',
+        dragonfly: 'dragonflies',
+        donkey: 'donkeys',
+        monkey: 'monkeys',
+        turtle: 'turtles',
+      } as Record<string, string>
+    )[n] ?? (/(s|x|ch|sh)$/.test(n) ? n + 'es' : n + 's')
+  );
 }
 const an = (w: string): string => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
 const Cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 export const NEXT_ANIMAL: Three[] = [
   ['Which animal shall we talk about next?', 'Haiwan apa pula selepas ini?', '接下来想聊哪种动物？'],
-  ['Do you want to know what it eats, or where it lives?', 'Nak tahu apa yang ia makan, atau di mana ia tinggal?', '想知道它吃什么，还是住在哪里？'],
+  [
+    'Do you want to know what it eats, or where it lives?',
+    'Nak tahu apa yang ia makan, atau di mana ia tinggal?',
+    '想知道它吃什么，还是住在哪里？',
+  ],
   ['Can you move like one?', 'Boleh kamu bergerak macam haiwan itu?', '你能学它走路吗？'],
 ];
 
@@ -200,56 +253,236 @@ export function animals(text: string, l: L, about: string | null): Reply | null 
   const s = plain(text),
     found = animalsIn(text, l),
     // "what do they eat?" and "babies?" are about the animal we were talking about, "what do you eat?" is not
-    they = !/\b(you|your|awak|kamu)\b|你/.test(s) && (/\b(it|they|them|its|their|he|she|dia|ia|mereka|nya)\b|nya\b|它|他们|它们/.test(s) || s.split(' ').length <= 3);
+    they =
+      !/\b(you|your|awak|kamu)\b|你/.test(s) &&
+      (/\b(it|they|them|its|their|he|she|dia|ia|mereka|nya)\b|nya\b|它|他们|它们/.test(s) || s.split(' ').length <= 3);
   const a = found[0] ?? (they && about?.startsWith('animal.') ? animalById(about.slice(7)) : undefined);
-  const r = (t: Three, v: Record<string, string | number> = {}, sure = 1): Reply => ({ kind: 'animal', sure, about: a ? 'animal.' + a.id : undefined, text: fill(l, t, { n: a ? nameOf(a, l) : '', N: a ? Cap(nameOf(a, l)) : '', m: a ? many(a, l) : '', M: a ? Cap(many(a, l)) : '', an: a ? an(nameOf(a, 0)) : '', An: a ? Cap(an(nameOf(a, 0))) : '', ...v }) });
+  const r = (t: Three, v: Record<string, string | number> = {}, sure = 1): Reply => ({
+    kind: 'animal',
+    sure,
+    about: a ? 'animal.' + a.id : undefined,
+    text: fill(l, t, {
+      n: a ? nameOf(a, l) : '',
+      N: a ? Cap(nameOf(a, l)) : '',
+      m: a ? many(a, l) : '',
+      M: a ? Cap(many(a, l)) : '',
+      an: a ? an(nameOf(a, 0)) : '',
+      An: a ? Cap(an(nameOf(a, 0))) : '',
+      ...v,
+    }),
+  });
 
   /* the most, among all animals */
   const most = (t: Three, id: string): Reply => ({ kind: 'animal', sure: 1, about: 'animal.' + id, text: fill(l, t) });
   if (!found.length || /\banimals?\b|\bhaiwan\b|动物/.test(s)) {
-    if (/\b(biggest|largest|heaviest|paling besar|terbesar)\b|最大|最重/.test(s) && /\b(animal|haiwan|land|darat|bird|burung|fish|ikan)\b|动物|鸟|鱼/.test(s)) {
-      if (/\bland\b|\bdarat\b|陆地/.test(s)) return most(['The African elephant is the biggest animal on land. It weighs as much as four cars.', 'Gajah Afrika haiwan darat paling besar. Beratnya sama dengan empat buah kereta.', '非洲象是陆地上最大的动物，大约有四辆汽车那么重。'], 'elephant');
-      if (/\bbird\b|\bburung\b|鸟/.test(s)) return most(['The ostrich is the biggest bird. It is taller than a grown-up, and it cannot fly.', 'Burung unta ialah burung paling besar. Ia lebih tinggi daripada orang dewasa dan tidak boleh terbang.', '鸵鸟是最大的鸟，比大人还高，而且不会飞。'], 'ostrich');
-      if (/\bfish\b|\bikan\b|鱼/.test(s)) return most(['The whale shark is the biggest fish. It is as long as a bus, and it is gentle.', 'Jerung paus ialah ikan paling besar. Panjangnya macam bas, dan ia lembut.', '鲸鲨是最大的鱼，像巴士那么长，而且很温和。'], 'whale-shark');
-      return most(['The blue whale is the biggest animal ever. It is longer than two buses, and it lives in the sea.', 'Paus biru ialah haiwan paling besar. Ia lebih panjang daripada dua buah bas dan tinggal di laut.', '蓝鲸是最大的动物，比两辆巴士还长，住在海里。'], 'whale');
+    if (
+      /\b(biggest|largest|heaviest|paling besar|terbesar)\b|最大|最重/.test(s) &&
+      /\b(animal|haiwan|land|darat|bird|burung|fish|ikan)\b|动物|鸟|鱼/.test(s)
+    ) {
+      if (/\bland\b|\bdarat\b|陆地/.test(s))
+        return most(
+          [
+            'The African elephant is the biggest animal on land. It weighs as much as four cars.',
+            'Gajah Afrika haiwan darat paling besar. Beratnya sama dengan empat buah kereta.',
+            '非洲象是陆地上最大的动物，大约有四辆汽车那么重。',
+          ],
+          'elephant',
+        );
+      if (/\bbird\b|\bburung\b|鸟/.test(s))
+        return most(
+          [
+            'The ostrich is the biggest bird. It is taller than a grown-up, and it cannot fly.',
+            'Burung unta ialah burung paling besar. Ia lebih tinggi daripada orang dewasa dan tidak boleh terbang.',
+            '鸵鸟是最大的鸟，比大人还高，而且不会飞。',
+          ],
+          'ostrich',
+        );
+      if (/\bfish\b|\bikan\b|鱼/.test(s))
+        return most(
+          [
+            'The whale shark is the biggest fish. It is as long as a bus, and it is gentle.',
+            'Jerung paus ialah ikan paling besar. Panjangnya macam bas, dan ia lembut.',
+            '鲸鲨是最大的鱼，像巴士那么长，而且很温和。',
+          ],
+          'whale-shark',
+        );
+      return most(
+        [
+          'The blue whale is the biggest animal ever. It is longer than two buses, and it lives in the sea.',
+          'Paus biru ialah haiwan paling besar. Ia lebih panjang daripada dua buah bas dan tinggal di laut.',
+          '蓝鲸是最大的动物，比两辆巴士还长，住在海里。',
+        ],
+        'whale',
+      );
     }
-    if (/\b(smallest|tiniest|paling kecil|terkecil)\b|最小/.test(s) && /\b(animal|haiwan|bird|burung)\b|动物|鸟/.test(s)) return most(['Some animals are too small to see! The smallest bird is the bee hummingbird. It is as light as a coin.', 'Ada haiwan yang terlalu kecil untuk dilihat! Burung paling kecil ialah burung madu lebah. Beratnya macam duit syiling.', '有些动物小得看不见！最小的鸟是吸蜜蜂鸟，像一枚硬币那么轻。'], 'bee');
-    if (/\b(fastest|quickest|paling laju|paling pantas|terpantas)\b|最快/.test(s)) return most(['On land it is the cheetah, about 100 kilometres an hour. In the air it is the peregrine falcon. It dives faster than a racing car!', 'Di darat, cheetah, kira-kira 100 kilometer sejam. Di udara, burung falko peregrin. Ia menjunam lebih laju daripada kereta lumba!', '陆地上最快的是猎豹，每小时大约一百公里。空中最快的是游隼，俯冲比赛车还快！'], 'cheetah');
-    if (/\b(tallest|paling tinggi|tertinggi)\b|最高/.test(s) && /\b(animal|haiwan)\b|动物/.test(s)) return most(['The giraffe is the tallest animal. It could look into a window on the second floor.', 'Zirafah haiwan paling tinggi. Ia boleh menjenguk tingkap di tingkat dua.', '长颈鹿是最高的动物，可以看进二楼的窗户。'], 'giraffe');
-    if (/\b(slowest|paling perlahan|paling lambat)\b|最慢/.test(s)) return most(['The three-toed sloth is one of the slowest. It moves so slowly that tiny plants grow in its fur.', 'Sloth antara yang paling perlahan. Ia bergerak begitu perlahan sehingga tumbuhan kecil tumbuh pada bulunya.', '三趾树懒是最慢的动物之一，慢到毛上会长出小小的植物。'], 'snail');
+    if (/\b(smallest|tiniest|paling kecil|terkecil)\b|最小/.test(s) && /\b(animal|haiwan|bird|burung)\b|动物|鸟/.test(s))
+      return most(
+        [
+          'Some animals are too small to see! The smallest bird is the bee hummingbird. It is as light as a coin.',
+          'Ada haiwan yang terlalu kecil untuk dilihat! Burung paling kecil ialah burung madu lebah. Beratnya macam duit syiling.',
+          '有些动物小得看不见！最小的鸟是吸蜜蜂鸟，像一枚硬币那么轻。',
+        ],
+        'bee',
+      );
+    if (/\b(fastest|quickest|paling laju|paling pantas|terpantas)\b|最快/.test(s))
+      return most(
+        [
+          'On land it is the cheetah, about 100 kilometres an hour. In the air it is the peregrine falcon. It dives faster than a racing car!',
+          'Di darat, cheetah, kira-kira 100 kilometer sejam. Di udara, burung falko peregrin. Ia menjunam lebih laju daripada kereta lumba!',
+          '陆地上最快的是猎豹，每小时大约一百公里。空中最快的是游隼，俯冲比赛车还快！',
+        ],
+        'cheetah',
+      );
+    if (/\b(tallest|paling tinggi|tertinggi)\b|最高/.test(s) && /\b(animal|haiwan)\b|动物/.test(s))
+      return most(
+        [
+          'The giraffe is the tallest animal. It could look into a window on the second floor.',
+          'Zirafah haiwan paling tinggi. Ia boleh menjenguk tingkap di tingkat dua.',
+          '长颈鹿是最高的动物，可以看进二楼的窗户。',
+        ],
+        'giraffe',
+      );
+    if (/\b(slowest|paling perlahan|paling lambat)\b|最慢/.test(s))
+      return most(
+        [
+          'The three-toed sloth is one of the slowest. It moves so slowly that tiny plants grow in its fur.',
+          'Sloth antara yang paling perlahan. Ia bergerak begitu perlahan sehingga tumbuhan kecil tumbuh pada bulunya.',
+          '三趾树懒是最慢的动物之一，慢到毛上会长出小小的植物。',
+        ],
+        'snail',
+      );
   }
 
   /* which of two is bigger */
-  if (found.length >= 2 && /\b(bigger|larger|heavier|smaller|lighter|lebih besar|lebih berat|lebih kecil)\b|更大|比较大|更重|更小|比较小|谁大|哪个大/.test(s)) {
+  if (
+    found.length >= 2 &&
+    /\b(bigger|larger|heavier|smaller|lighter|lebih besar|lebih berat|lebih kecil)\b|更大|比较大|更重|更小|比较小|谁大|哪个大/.test(s)
+  ) {
     const b = found[1]!,
       x = found[0]!,
       big = x.kg >= b.kg ? x : b,
       low = big === x ? b : x,
       small = /smaller|lighter|kecil|小/.test(s),
       t = Math.round(big.kg / low.kg);
-    const times = t >= 3 ? fill(l, ['about {t} times', 'kira-kira {t} kali', '大约{t}倍'], { t: t > 1000 ? Math.round(t / 1000) * 1000 : t > 100 ? Math.round(t / 100) * 100 : t > 20 ? Math.round(t / 10) * 10 : t }) : '';
-    return { kind: 'animal', sure: 1, about: 'animal.' + (small ? low : big).id, text: fill(l, small ? ['{Low} is smaller than {big}.', '{Low} lebih kecil daripada {big}.', '{low}比{big}小。'] : ['{Big} is bigger than {low}.', '{Big} lebih besar daripada {low}.', '{big}比{low}大。'], { big: l ? nameOf(big, l) : an(nameOf(big, 0)), low: l ? nameOf(low, l) : an(nameOf(low, 0)), Big: Cap(l ? nameOf(big, l) : an(nameOf(big, 0))), Low: Cap(l ? nameOf(low, l) : an(nameOf(low, 0))) }) + (times ? ' ' + fill(l, ['The big one is {t} heavier!', 'Yang besar itu {t} lebih berat!', '大的那个重{t}！'], { t: times }) : '') };
+    const times =
+      t >= 3
+        ? fill(l, ['about {t} times', 'kira-kira {t} kali', '大约{t}倍'], {
+            t: t > 1000 ? Math.round(t / 1000) * 1000 : t > 100 ? Math.round(t / 100) * 100 : t > 20 ? Math.round(t / 10) * 10 : t,
+          })
+        : '';
+    return {
+      kind: 'animal',
+      sure: 1,
+      about: 'animal.' + (small ? low : big).id,
+      text:
+        fill(
+          l,
+          small
+            ? ['{Low} is smaller than {big}.', '{Low} lebih kecil daripada {big}.', '{low}比{big}小。']
+            : ['{Big} is bigger than {low}.', '{Big} lebih besar daripada {low}.', '{big}比{low}大。'],
+          {
+            big: l ? nameOf(big, l) : an(nameOf(big, 0)),
+            low: l ? nameOf(low, l) : an(nameOf(low, 0)),
+            Big: Cap(l ? nameOf(big, l) : an(nameOf(big, 0))),
+            Low: Cap(l ? nameOf(low, l) : an(nameOf(low, 0))),
+          },
+        ) +
+        (times ? ' ' + fill(l, ['The big one is {t} heavier!', 'Yang besar itu {t} lebih berat!', '大的那个重{t}！'], { t: times }) : ''),
+    };
   }
   if (!a) return null;
 
   if (/\b(sound|noise|say|says|noises|sounds|bunyi|berbunyi)\b|叫声|怎么叫|声音|叫什么声/.test(s) && !/letter|huruf/.test(s))
-    return r(/^(no |almost no|most are|nobody|too quiet|tiny clicks|a click|a soft rattle)/.test(a.sound![0]) ? ['{M}: {x}.', '{N}: {x}.', '{n}：{x}。'] : ['{M} go: {x}. Can you make that sound?', '{N} berbunyi {x}. Boleh kamu tiru?', '{n}的叫声是{x}。你能学一学吗？'], { x: a.sound![l] });
-  if (/\b(eat|eats|food|feed|hungry|makan|makanan)\b|吃/.test(s)) return r(['{M} eat {x}.', '{N} makan {x}.', '{n}吃{x}。'], { x: a.eats[l] });
-  if (/\b(live|lives|home|house|found|come from|where|tinggal|rumah|habitat|mana)\b|住|在哪/.test(s)) return r(['{M} live {x}.', '{N} tinggal {x}.', '{n}住{x}。'], { x: a.lives[l] });
-  if (/\b(baby|babies|young|child|called|anak|bayi)\b|宝宝|小时候|幼/.test(s)) return r(/^baby/.test(a.baby![0]) && !l ? ['It has no special name. We just say {x}.', '', ''] : ['A baby {n} is called a {x}.', 'Anak {n} dipanggil {x}.', '{n}的宝宝叫{x}。'], { x: a.baby![l] });
-  if (/\b(legs?|feet|foot|arms?|kaki)\b|几条腿|多少条腿|几只脚|脚/.test(s) && /\b(how many|does|do|have|has|berapa|ada)\b|几|多少|有/.test(s))
-    return r(a.legs ? (a.id === 'octopus' ? ['{An} has 8 arms.', '{N} ada 8 lengan.', '{n}有八只手臂。'] : a.id === 'bat' ? ['A bat has 2 legs and 2 wings.', 'Kelawar ada 2 kaki dan 2 sayap.', '蝙蝠有两条腿和两只翅膀。'] : ['{An} has {k} legs.', '{N} ada {k} kaki.', '{n}有{k}条腿。']) : ['{An} has no legs.', '{N} tiada kaki.', '{n}没有腿。'], { k: a.legs });
-  if (/\b(fly|terbang)\b|飞/.test(s)) return r(a.can.includes('f') ? ['Yes, {m} can fly.', 'Ya, {n} boleh terbang.', '会，{n}会飞。'] : a.kind === 'bird' ? ['No, {m} are birds that cannot fly.', 'Tidak, {n} ialah burung yang tidak boleh terbang.', '不会，{n}是不会飞的鸟。'] : ['No, {m} cannot fly.', 'Tidak, {n} tidak boleh terbang.', '不会，{n}不会飞。']);
-  if (/\b(swim|berenang|renang)\b|游泳/.test(s)) return r(a.can.includes('s') ? ['Yes, {m} are good in the water.', 'Ya, {n} pandai di dalam air.', '会，{n}在水里很厉害。'] : ['{M} are happier on dry land.', '{N} lebih suka di darat.', '{n}更喜欢待在陆地上。']);
-  if (/\b(eggs?|telur|bertelur)\b|下蛋|产卵/.test(s)) return r(a.can.includes('g') ? ['Yes, {m} lay eggs.', 'Ya, {n} bertelur.', '会，{n}会下蛋。'] : ['No, {m} do not lay eggs. Their babies are born from the mum.', 'Tidak, {n} tidak bertelur. Anaknya lahir dari perut ibu.', '不会，{n}不下蛋，宝宝是妈妈生出来的。']);
-  if (/\b(sleep|night|awake|nocturnal|malam|tidur)\b|晚上|睡/.test(s) && !/\bwhy|kenapa|为什么/.test(s)) return r(a.can.includes('n') ? ['{M} are busy at night and sleep in the day.', '{N} aktif pada waktu malam dan tidur pada waktu siang.', '{n}晚上活动，白天睡觉。'] : ['{M} are awake in the day and sleep at night, like you.', '{N} berjaga pada waktu siang dan tidur pada waktu malam, macam kamu.', '{n}白天活动，晚上睡觉，和你一样。']);
+    return r(
+      /^(no |almost no|most are|nobody|too quiet|tiny clicks|a click|a soft rattle)/.test(a.sound![0])
+        ? ['{M}: {x}.', '{N}: {x}.', '{n}：{x}。']
+        : ['{M} go: {x}. Can you make that sound?', '{N} berbunyi {x}. Boleh kamu tiru?', '{n}的叫声是{x}。你能学一学吗？'],
+      { x: a.sound![l] },
+    );
+  if (/\b(eat|eats|food|feed|hungry|makan|makanan)\b|吃/.test(s))
+    return r(['{M} eat {x}.', '{N} makan {x}.', '{n}吃{x}。'], { x: a.eats[l] });
+  if (/\b(live|lives|home|house|found|come from|where|tinggal|rumah|habitat|mana)\b|住|在哪/.test(s))
+    return r(['{M} live {x}.', '{N} tinggal {x}.', '{n}住{x}。'], { x: a.lives[l] });
+  if (/\b(baby|babies|young|child|called|anak|bayi)\b|宝宝|小时候|幼/.test(s))
+    return r(
+      /^baby/.test(a.baby![0]) && !l
+        ? ['It has no special name. We just say {x}.', '', '']
+        : ['A baby {n} is called a {x}.', 'Anak {n} dipanggil {x}.', '{n}的宝宝叫{x}。'],
+      { x: a.baby![l] },
+    );
+  if (
+    /\b(legs?|feet|foot|arms?|kaki)\b|几条腿|多少条腿|几只脚|脚/.test(s) &&
+    /\b(how many|does|do|have|has|berapa|ada)\b|几|多少|有/.test(s)
+  )
+    return r(
+      a.legs
+        ? a.id === 'octopus'
+          ? ['{An} has 8 arms.', '{N} ada 8 lengan.', '{n}有八只手臂。']
+          : a.id === 'bat'
+            ? ['A bat has 2 legs and 2 wings.', 'Kelawar ada 2 kaki dan 2 sayap.', '蝙蝠有两条腿和两只翅膀。']
+            : ['{An} has {k} legs.', '{N} ada {k} kaki.', '{n}有{k}条腿。']
+        : ['{An} has no legs.', '{N} tiada kaki.', '{n}没有腿。'],
+      { k: a.legs },
+    );
+  if (/\b(fly|terbang)\b|飞/.test(s))
+    return r(
+      a.can.includes('f')
+        ? ['Yes, {m} can fly.', 'Ya, {n} boleh terbang.', '会，{n}会飞。']
+        : a.kind === 'bird'
+          ? ['No, {m} are birds that cannot fly.', 'Tidak, {n} ialah burung yang tidak boleh terbang.', '不会，{n}是不会飞的鸟。']
+          : ['No, {m} cannot fly.', 'Tidak, {n} tidak boleh terbang.', '不会，{n}不会飞。'],
+    );
+  if (/\b(swim|berenang|renang)\b|游泳/.test(s))
+    return r(
+      a.can.includes('s')
+        ? ['Yes, {m} are good in the water.', 'Ya, {n} pandai di dalam air.', '会，{n}在水里很厉害。']
+        : ['{M} are happier on dry land.', '{N} lebih suka di darat.', '{n}更喜欢待在陆地上。'],
+    );
+  if (/\b(eggs?|telur|bertelur)\b|下蛋|产卵/.test(s))
+    return r(
+      a.can.includes('g')
+        ? ['Yes, {m} lay eggs.', 'Ya, {n} bertelur.', '会，{n}会下蛋。']
+        : [
+            'No, {m} do not lay eggs. Their babies are born from the mum.',
+            'Tidak, {n} tidak bertelur. Anaknya lahir dari perut ibu.',
+            '不会，{n}不下蛋，宝宝是妈妈生出来的。',
+          ],
+    );
+  if (/\b(sleep|night|awake|nocturnal|malam|tidur)\b|晚上|睡/.test(s) && !/\bwhy|kenapa|为什么/.test(s))
+    return r(
+      a.can.includes('n')
+        ? [
+            '{M} are busy at night and sleep in the day.',
+            '{N} aktif pada waktu malam dan tidur pada waktu siang.',
+            '{n}晚上活动，白天睡觉。',
+          ]
+        : [
+            '{M} are awake in the day and sleep at night, like you.',
+            '{N} berjaga pada waktu siang dan tidur pada waktu malam, macam kamu.',
+            '{n}白天活动，晚上睡觉，和你一样。',
+          ],
+    );
   const kind = KIND_WORDS.find(([, re]) => re.test(found.length && l !== 2 ? s.replace(new RegExp(`\\b${nameOf(a, l)}(e?s)?\\b`), '') : s));
-  if (kind && /^(is|are|adakah)\b|\bor\b|是不是|是.*吗|还是/.test(s)) return r(a.kind === kind[0] ? ['Yes! {An} is {k}.', 'Ya! {N} ialah {k}.', '是的！{n}是{k}。'] : ['No. {An} is {k}.', 'Tidak. {N} ialah {k}.', '不是。{n}是{k}。'], { k: KINDS[a.kind][l] });
-  if (/\b(dangerous|bite|scary|bahaya|gigit)\b|危险|咬/.test(s)) return r(['Wild animals need space. Look at {m} from far away, and stay with a grown-up.', 'Haiwan liar perlukan ruang. Lihat {n} dari jauh dan tunggu dengan orang dewasa.', '野生动物需要空间。看{n}要离远一点，和大人待在一起。']);
+  if (kind && /^(is|are|adakah)\b|\bor\b|是不是|是.*吗|还是/.test(s))
+    return r(
+      a.kind === kind[0]
+        ? ['Yes! {An} is {k}.', 'Ya! {N} ialah {k}.', '是的！{n}是{k}。']
+        : ['No. {An} is {k}.', 'Tidak. {N} ialah {k}.', '不是。{n}是{k}。'],
+      { k: KINDS[a.kind][l] },
+    );
+  if (/\b(dangerous|bite|scary|bahaya|gigit)\b|危险|咬/.test(s))
+    return r([
+      'Wild animals need space. Look at {m} from far away, and stay with a grown-up.',
+      'Haiwan liar perlukan ruang. Lihat {n} dari jauh dan tunggu dengan orang dewasa.',
+      '野生动物需要空间。看{n}要离远一点，和大人待在一起。',
+    ]);
   if (/\bwhy|\bhow\b|kenapa|bagaimana|为什么|怎么/.test(s)) return null;
   if (!found.length) return null;
   // just the name, or "tell me about lions"
-  const short = s.split(' ').length <= 3 || /\b(about|what is|what are|who is|fact|tentang|apa itu|fakta|cerita)\b|是什么|介绍|说说|关于/.test(s) || (l === 2 && s.length <= 6);
+  const short =
+    s.split(' ').length <= 3 ||
+    /\b(about|what is|what are|who is|fact|tentang|apa itu|fakta|cerita)\b|是什么|介绍|说说|关于/.test(s) ||
+    (l === 2 && s.length <= 6);
   return r(['{An} is {k}. {f}', '{N} ialah {k}. {f}', '{n}是{k}。{f}'], { k: KINDS[a.kind][l], f: a.fact[l] }, short ? 1 : 0.55);
 }
 export const animalTalk = (l: L): string => fill(l, take(NEXT_ANIMAL));

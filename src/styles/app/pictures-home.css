@@ -310,11 +310,6 @@ body.pics #topnav .tl {
   position: absolute;
   inset: 0;
 }
-.hp-scene .bk-art {
-  position: absolute;
-  inset: 0;
-  border-radius: 0;
-}
 .hp-ear {
   position: absolute;
   right: 12px;
@@ -2911,22 +2906,6 @@ body.jr-full #ptBadge {
   overflow: hidden;
   padding: 0;
 }
-.lpx-stc .bk-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-}
-.lpx-stc {
-  position: absolute;
-  inset: 0;
-}
-.lpx-stc svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
 .lpx-st .lpx-ear {
   width: 48px;
   height: 48px;
@@ -2969,32 +2948,6 @@ body.jr-full #ptBadge {
   background: var(--brand);
   color: #fff;
   font: 800 1.1rem/34px var(--f-d);
-}
-.lpx-books {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
-}
-.lpx-bk {
-  position: relative;
-  padding: 0;
-  border: 4px solid var(--bc);
-  border-radius: 28px;
-  overflow: hidden;
-  cursor: pointer;
-  background: var(--surf);
-  transition: transform 400ms;
-}
-.lpx-bk:hover {
-  transform: scale(1.04) rotate(-1deg);
-}
-.lpx-bk {
-  aspect-ratio: 400/260;
-}
-.lpx-bk .bk-art {
-  position: absolute;
-  inset: 0;
-  border-radius: 0;
 }
 .lpx-ear {
   position: absolute;
@@ -3477,10 +3430,6 @@ body.noanim .lpx {
   .pv-t td:first-child {
     white-space: normal;
   }
-}
-/* cookie banner */
-
-@media (max-width: 640px) {
 }
 
 .fox .fx-air path {

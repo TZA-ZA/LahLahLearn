@@ -848,84 +848,10 @@ body.calming .guidepop {
   border-radius: 14px;
   border: 1px dashed var(--line);
 }
-#grst .gr-chars.rigon,
-#grst[class*='mv-'] .gr-chars.rigon {
-  animation: none !important;
-  transform: none !important;
-}
-.rg-beat {
-  position: absolute;
-  right: 28px;
-  bottom: 70px;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.85);
-  font: 800 1.6rem var(--f-d);
-  color: #1d2a23;
-}
-.rg-beat.pop {
-  animation: rgBeat 640ms ease;
-}
 @keyframes rgBeat {
   40% {
     transform: scale(1.25);
   }
-}
-.gr-stage:has(.rigon) {
-  justify-content: flex-start;
-}
-.gr-chars.rigon {
-  height: calc(100% - 54px) !important;
-}
-.gr-stage:has(.rigon) {
-  position: relative;
-}
-.gr-chars.rigon {
-  position: static;
-  font-size: 1rem;
-  height: 100%;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  filter: none;
-}
-.gr-chars.rigon .rig {
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-}
-.rg-badge {
-  position: absolute;
-  left: 26px;
-  top: 22px;
-  font-size: 2.4rem;
-  line-height: 1;
-  background: rgba(255, 255, 255, 0.75);
-  border-radius: 18px;
-  padding: 6px 8px;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
-}
-.rg-live {
-  position: absolute;
-  right: 28px;
-  top: 24px;
-  font: 800 0.75rem var(--f-d);
-  color: #fff;
-  background: #e2574c;
-  border-radius: 6px;
-  padding: 3px 7px;
-}
-.gr-stage:has(.rigon) .gr-cap {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  border-radius: 16px;
-  padding: 8px 12px;
 }
 .gr-chars {
   font-size: clamp(3.4rem, calc(11vw / var(--z, 1)), 6rem);

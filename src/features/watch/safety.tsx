@@ -53,7 +53,10 @@ export class Eye {
     const quick = store.get('ll.quickBody', false);
     return new Eye(await poseModel(2, quick), quick, care);
   }
-  read(video: HTMLVideoElement, now: number): { reading: BodyReading; dots: PoseLandmarkerResult['landmarks'][number] | null; people: number } {
+  read(
+    video: HTMLVideoElement,
+    now: number,
+  ): { reading: BodyReading; dots: PoseLandmarkerResult['landmarks'][number] | null; people: number } {
     const r = this.model.detectForVideo(video, now),
       i = pickBody(r.landmarks, this.spot && now - this.seenAt < 4000 ? this.spot : null),
       dots = r.landmarks[i] ?? null,
@@ -64,7 +67,14 @@ export class Eye {
       this.spot = spot;
       this.seenAt = now;
     }
-    const reading = this.body.step({ t: now, dots, world: r.worldLandmarks[i] ?? null, aspect: video.videoWidth / video.videoHeight, bumped: s.bumped, stir: s.stir });
+    const reading = this.body.step({
+      t: now,
+      dots,
+      world: r.worldLandmarks[i] ?? null,
+      aspect: video.videoWidth / video.videoHeight,
+      bumped: s.bumped,
+      stir: s.stir,
+    });
     this.pace(performance.now() - now);
     return { reading, dots, people: r.landmarks.length };
   }
@@ -226,10 +236,18 @@ export function ask(kind: Danger, practice = false): void {
       nfyAdd('danger', t('{what}. {name} pressed “I’m okay”.', { what: what(kind, name), name }));
       toast(t('Great! Keep going.'));
     } else if (how === 'up') {
-      nfyAdd('danger', t(kind === 'away' ? '{what}, and is back now.' : '{what}, then got up and moved about again.', { what: what(kind, name) }));
+      nfyAdd(
+        'danger',
+        t(kind === 'away' ? '{what}, and is back now.' : '{what}, then got up and moved about again.', { what: what(kind, name) }),
+      );
       toast(t('Good to see you!'));
     } else {
-      nfyAdd('danger', t(how === 'help' ? '{what} and asked for help. Please check now.' : '{what} and did not answer. Please check now.', { what: what(kind, name) }));
+      nfyAdd(
+        'danger',
+        t(how === 'help' ? '{what} and asked for help. Please check now.' : '{what} and did not answer. Please check now.', {
+          what: what(kind, name),
+        }),
+      );
       mail(how === 'help' ? 'help' : kind, how === 'help');
       help(kind, false);
     }
@@ -258,5 +276,6 @@ function help(kind: Danger, practice: boolean): void {
 function mail(kind: Danger | 'help' | 'okay', answered: boolean): void {
   const id = child()?.kid,
     family = state.UID as string | null;
-  if (cloudLive() && family && id) void Promise.resolve(cloudInvoke('safety-alert', { family_id: family, child_id: id, kind, answered })).catch(() => undefined);
+  if (cloudLive() && family && id)
+    void Promise.resolve(cloudInvoke('safety-alert', { family_id: family, child_id: id, kind, answered })).catch(() => undefined);
 }

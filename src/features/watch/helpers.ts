@@ -88,7 +88,10 @@ let stream: MediaStream | null = null,
 const ticks: number[] = [];
 
 const allowed = (what: 'camera' | 'microphone'): boolean => {
-  const d = document as Document & { permissionsPolicy?: { allowsFeature(n: string): boolean }; featurePolicy?: { allowsFeature(n: string): boolean } };
+  const d = document as Document & {
+    permissionsPolicy?: { allowsFeature(n: string): boolean };
+    featurePolicy?: { allowsFeature(n: string): boolean };
+  };
   try {
     return (d.permissionsPolicy ?? d.featurePolicy)?.allowsFeature(what) ?? true;
   } catch {
@@ -196,7 +199,13 @@ function remember(r: FaceReading, at: number): void {
   const old = cam.minute[cam.minute.length - 1];
   if (!old || at - old.t > 240) {
     cam.minute = cam.minute.filter(m => at - m.t < 60_000);
-    cam.minute.push({ t: at, here: r.here, calm: r.here && r.feeling ? r.scores.calm : null, looking: r.looking, shut: r.here && r.eyes < 0.45 });
+    cam.minute.push({
+      t: at,
+      here: r.here,
+      calm: r.here && r.feeling ? r.scores.calm : null,
+      looking: r.looking,
+      shut: r.here && r.eyes < 0.45,
+    });
   }
   const p = progress();
   if (!p || !signedIn()) return;
@@ -214,7 +223,16 @@ function remember(r: FaceReading, at: number): void {
     saveSoon();
   }
   // sleepy: the calm corner opens by itself, no question first
-  if (r.tired && r.here && signedIn() && kidMode() && !calmOpen && !document.hidden && !['care', 'profile'].includes(cur) && Date.now() > Math.max(sleepyAt, quiet.until)) {
+  if (
+    r.tired &&
+    r.here &&
+    signedIn() &&
+    kidMode() &&
+    !calmOpen &&
+    !document.hidden &&
+    !['care', 'profile'].includes(cur) &&
+    Date.now() > Math.max(sleepyAt, quiet.until)
+  ) {
     sleepyAt = Date.now() + 10 * 60_000;
     const n = book<Count>('tiredN');
     n[todayStr()] = (n[todayStr()] ?? 0) + 1;
@@ -242,7 +260,10 @@ export async function startMic(): Promise<void> {
   tell(true);
   try {
     // the browser's own clean-up would remove the breathing
-    const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false });
+    const s = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      video: false,
+    });
     if (me !== micRun) return s.getTracks().forEach(x => x.stop());
     sound = s;
     const ctx = new AudioContext();
@@ -304,7 +325,14 @@ export async function startMic(): Promise<void> {
     if (me !== micRun) return;
     stopMic();
     const n = (e as DOMException).name;
-    mic.problem = n === 'NotAllowedError' || n === 'SecurityError' ? 'blocked' : n === 'NotFoundError' ? 'none' : n === 'NotReadableError' ? 'busy' : 'failed';
+    mic.problem =
+      n === 'NotAllowedError' || n === 'SecurityError'
+        ? 'blocked'
+        : n === 'NotFoundError'
+          ? 'none'
+          : n === 'NotReadableError'
+            ? 'busy'
+            : 'failed';
   }
   tell(true);
 }
@@ -341,10 +369,26 @@ export function helperChip(): void {
   if (el.hidden) return;
   el.innerHTML = (c ? icon('eye', 16) : '') + (m ? icon('mic', 16) : '');
   el.style.color = mic.reading?.state === 'fast' ? 'var(--coral)' : '';
-  const label = c && m ? t('The camera and the microphone helper are on') : c ? t('The camera helper is on') : t('The microphone helper is on');
+  const label =
+    c && m ? t('The camera and the microphone helper are on') : c ? t('The camera helper is on') : t('The microphone helper is on');
   el.setAttribute('data-notr', '');
   el.setAttribute('aria-label', label);
   el.title = label;
 }
 
-ready({ cam, mic, listen, news, canUse, startCamera, stopCamera, startMic, stopMic, helpersOn, stopHelpers, lookingAway, rested, helperChip });
+ready({
+  cam,
+  mic,
+  listen,
+  news,
+  canUse,
+  startCamera,
+  stopCamera,
+  startMic,
+  stopMic,
+  helpersOn,
+  stopHelpers,
+  lookingAway,
+  rested,
+  helperChip,
+});

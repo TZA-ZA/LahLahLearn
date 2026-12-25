@@ -291,7 +291,8 @@ export class FaceReader {
 
     /* ---------- eyes and blinks ---------- */
     const eye = (a: number, b: number, c: number, d: number): number =>
-      Math.hypot((L[a]!.x - L[b]!.x) * f.aspect, L[a]!.y - L[b]!.y) / Math.max(1e-4, Math.hypot((L[c]!.x - L[d]!.x) * f.aspect, L[c]!.y - L[d]!.y));
+      Math.hypot((L[a]!.x - L[b]!.x) * f.aspect, L[a]!.y - L[b]!.y) /
+      Math.max(1e-4, Math.hypot((L[c]!.x - L[d]!.x) * f.aspect, L[c]!.y - L[d]!.y));
     const gap = (eye(159, 145, 33, 133) + eye(386, 374, 362, 263)) / 2,
       lids = two('eyeBlink'),
       lids0 = U?.lids ?? 0.15,
@@ -446,7 +447,16 @@ export class FaceReader {
       parts[p] = mid(x => x.parts[p]);
       wobble[p] = 1.4826 * middle(all.map(x => Math.abs(x.parts[p] - parts[p])));
     }
-    this.usual = { parts, wobble, turn: mid(x => x.turn), nod: mid(x => x.nod), lean: mid(x => x.lean), lids: mid(x => x.lids), gap: mid(x => x.gap), jaw: mid(x => x.jaw) };
+    this.usual = {
+      parts,
+      wobble,
+      turn: mid(x => x.turn),
+      nod: mid(x => x.nod),
+      lean: mid(x => x.lean),
+      lids: mid(x => x.lids),
+      gap: mid(x => x.gap),
+      jaw: mid(x => x.jaw),
+    };
     this.samples = [];
     out.learned = 1;
   }
@@ -464,15 +474,24 @@ export class FaceReader {
     d.squint *= 1 - 0.8 * glad;
     d.sneer *= 1 - 0.7 * glad;
     // a wide open mouth with screwed-up eyes and no smile
-    const crying = clamp((0.5 * d.squint + 0.35 * Math.max(d.brow, d.inner) + 0.3 * Math.max(d.stretch, d.frown)) * open * 1.25) * (1 - 0.85 * glad),
+    const crying =
+        clamp((0.5 * d.squint + 0.35 * Math.max(d.brow, d.inner) + 0.3 * Math.max(d.stretch, d.frown)) * open * 1.25) * (1 - 0.85 * glad),
       // while talking, the mouth moves for other reasons
       mouth = out.talking ? 0.35 : 1,
       raw = {
         happy: glad * (1 - 0.4 * d.brow),
         frowning: d.brow * (1 - 0.5 * glad),
-        frustrated: clamp(0.5 * d.brow + mouth * 0.42 * d.press + 0.25 * d.sneer + 0.12 * d.squint) * (1 - 0.7 * glad) * (d.press * mouth + d.sneer > 0.25 ? 1 : 0.55),
-        sad: Math.max(clamp(0.5 * d.inner + mouth * (0.5 * d.frown + 0.35 * d.pout)) * (d.inner > 0.12 || d.frown > 0.3 ? 1 : 0.5), crying) * (1 - 0.7 * glad),
-        surprised: clamp(0.45 * d.outer + 0.35 * d.inner + 0.3 * d.wide + 0.25 * open) * (d.outer > 0.35 || d.wide > 0.4 ? 1 : 0.4) * (1 - 0.4 * d.brow),
+        frustrated:
+          clamp(0.5 * d.brow + mouth * 0.42 * d.press + 0.25 * d.sneer + 0.12 * d.squint) *
+          (1 - 0.7 * glad) *
+          (d.press * mouth + d.sneer > 0.25 ? 1 : 0.55),
+        sad:
+          Math.max(clamp(0.5 * d.inner + mouth * (0.5 * d.frown + 0.35 * d.pout)) * (d.inner > 0.12 || d.frown > 0.3 ? 1 : 0.5), crying) *
+          (1 - 0.7 * glad),
+        surprised:
+          clamp(0.45 * d.outer + 0.35 * d.inner + 0.3 * d.wide + 0.25 * open) *
+          (d.outer > 0.35 || d.wide > 0.4 ? 1 : 0.4) *
+          (1 - 0.4 * d.brow),
       };
     // half a picture says half as much
     const k = (1 - Math.exp(-dt / 0.85)) * ramp(0.15, 0.6, out.quality),
@@ -491,7 +510,9 @@ export class FaceReader {
     out.upset = this.upset;
     out.scores = { ...S };
 
-    const worst = (['frustrated', 'sad', 'frowning'] as const).reduce((a, b) => (S[b] * (b === 'frowning' ? 0.9 : 1) > S[a] * (a === 'frowning' ? 0.9 : 1) ? b : a));
+    const worst = (['frustrated', 'sad', 'frowning'] as const).reduce((a, b) =>
+      S[b] * (b === 'frowning' ? 0.9 : 1) > S[a] * (a === 'frowning' ? 0.9 : 1) ? b : a,
+    );
     const want: Feeling = this.upset
       ? 'upset'
       : S.happy > 0.42 && S.happy > bad

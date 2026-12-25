@@ -144,18 +144,16 @@ export async function book(when: string, who: string, helper: string, mode: Visi
   const f = family(),
     c = child();
   if (!f || !c) throw new Offline();
-  const r = await db()
-    .from('appointments')
-    .insert({
-      child_id: c.kid,
-      family_id: f.family_id,
-      starts_at: when,
-      therapist_user_id: helper,
-      therapist_name: who,
-      mode,
-      note: '',
-      booked_by_name: '',
-    });
+  const r = await db().from('appointments').insert({
+    child_id: c.kid,
+    family_id: f.family_id,
+    starts_at: when,
+    therapist_user_id: helper,
+    therapist_name: who,
+    mode,
+    note: '',
+    booked_by_name: '',
+  });
   if (r.error)
     throw new Error(/duplicate|unique/i.test(r.error.message) ? 'That time was just booked. Please pick another.' : r.error.message);
 }

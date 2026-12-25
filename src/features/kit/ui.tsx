@@ -30,6 +30,21 @@ export function useQuiet(on: boolean): void {
   }, [on]);
 }
 
+/** One thing at a time: a whole screen without the header, the bottom bar and the footer. */
+export function Full({ children, className, label }: { children: ReactNode; className: string; label?: string }) {
+  useQuiet(true);
+  useEffect(() => {
+    document.documentElement.classList.add('fx-lock');
+    return () => document.documentElement.classList.remove('fx-lock');
+  }, []);
+  return createPortal(
+    <main className={'fx fx-full ' + className} aria-label={label} data-notr="">
+      {children}
+    </main>,
+    document.body,
+  );
+}
+
 export interface Option<K extends string> {
   id: K;
   label: ReactNode;

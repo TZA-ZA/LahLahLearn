@@ -19,7 +19,6 @@ import { si } from './scene-icons.js';
 import { questStart } from '../quest/lantern-quest.js';
 import { JR_STAR, RW, RWI, rwHas, rwSync, set_RWNEW } from '../rewards/treasures.js';
 import { sfxPop } from '../sound/effects.js';
-import { BOOKS, bkScene, storyShelf, storyStart } from '../stories/books.js';
 import { say } from '../voice/say.js';
 
 /* Learn page look: 'simple' = big pictures and almost no words, 'full' = pictures with words and details */
@@ -103,15 +102,22 @@ function lvPicView(CATS, hosted) {
     <div class="lpx-grid">
       ${CATS.map(k => `<button class="lpx-t" style="--c:var(${k[3]})" data-kc="${k[0]}" aria-label="${esc(k[1])}">${ic(k[2], 70)}<span class="lv-cap" aria-hidden="true">${esc(tr(shortL(k[1])))}</span></button>`).join('')}
       ${hosted ? `<button class="lpx-t" style="--c:var(--sun)" data-go="learn-exam" aria-label="Test">${si('medal', 66)}<span class="lv-cap" aria-hidden="true">${'Test'}</span></button>` : ''}
-      ${hosted ? '' : `<button class="lpx-t lpx-st" style="--c:var(--kb)" data-kc="story" aria-label="Story time"><span class="lpx-stc" aria-hidden="true">${bkScene(BOOKS[0].pages[0][0], BOOKS[0]).replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ')}</span><span class="lpx-ear" aria-hidden="true">${ic('vol', 24)}</span><span class="lv-cap" aria-hidden="true">${'Story time'}</span></button>`}
+      ${hosted ? '' : `<button class="lpx-t lpx-st" style="--c:var(--kb)" data-go="learn-make-story" aria-label="Stories"><span class="lpx-stc" aria-hidden="true"><img src="films/books/kite-1.webp" alt="" loading="lazy"></span><span class="lpx-ear" aria-hidden="true">${ic('vol', 24)}</span><span class="lv-cap" aria-hidden="true">${'Stories'}</span></button>`}
       <button class="lpx-t tr" style="--c:var(--sun)" id="treGo" aria-label="${esc('My treasures: ' + has)}">${RWI.chest}<span class="lpx-n" aria-hidden="true">${has}</span><span class="lv-cap" aria-hidden="true">${'My treasures'}</span></button>
     </div>
   </section>`;
 }
 
-function lvPicStory() {
-  return `<div class="lpx-books">${BOOKS.map(s => `<button class="lpx-bk" data-go="learn-story-${s.id}" style="--bc:${s.c}" aria-label="${esc(s.title)}">${bkScene(s.pages[0][0], s)}<span class="lpx-ear" aria-hidden="true">${ic('vol', 26)}</span></button>`).join('')}</div>`;
-}
+const SHELF = [
+  ['kite', 'Pip and the Lost Kite'],
+  ['breath', 'Fox Takes a Big Breath'],
+  ['drop', 'The Little Water Drop'],
+];
+const storyShelf = () =>
+  `<div class="row between"><h3 class="kq-h">Stories</h3><button class="btn sm" data-go="learn-make-story">All stories</button></div><div class="bk-shelf">${SHELF.map(
+    ([id, name]) =>
+      `<button class="bk-sb" data-go="learn-make-story-${id}"><img src="films/books/${id}-1.webp" alt="" width="576" height="375" loading="lazy"><b>${name}</b></button>`,
+  ).join('')}</div>`;
 
 /* In kid mode the lesson path is drawn inside the home page (#learnHost); elsewhere it fills the page */
 const LT = () => $('#learnHost') || $('#page');
@@ -127,7 +133,7 @@ function klTop() {
 function pageLearn(arg) {
   if (arg === 'exam') return curStart(null, true); /* the class test can be tried any time, even before every step is done */
   if (arg && arg.startsWith('cu-')) return curStart(arg.slice(3));
-  if (arg && arg.startsWith('story-')) return storyStart(arg.slice(6));
+  if (arg && arg.startsWith('story-')) return go('learn-make-' + arg); /* links from before the stories moved */
   if (arg === 'quest') return questStart();
   if (arg && arg.startsWith('discover-')) return discoverStart(arg.slice(9));
   if (arg && arg.startsWith('grow-')) return growStart(arg.slice(5));
@@ -147,16 +153,6 @@ function pageLearn(arg) {
   ];
   const tile = x =>
     `<button class="kq-t" style="--c:var(${x.c})" data-go="${x.go}" aria-label="${esc(x.n + '. ' + x.d)}"><span class="kq-ic">${x.ico}</span><b>${esc(x.n)}</b><small class="kq-sh" aria-hidden="true">${esc(tr(shortL(x.n)))}</small>${x.lv ? `<span class="kq-lv" aria-hidden="true">${[1, 2, 3, 4].map(n => `<i class="${n <= x.lv ? 'on' : ''}"></i>`).join('')}</span>` : ''}</button>`;
-  if (KLCAT === 'story' && lvSimple()) {
-    LT().innerHTML = `<div class="wrap kl2 lv-s"><div class="kq-top"><button class="lpx-back" id="klBack" aria-label="Back">${BACK_SVG}</button></div>${lvPicStory()}</div>`;
-    $('#klBack').onclick = () => {
-      set_KLCAT(null);
-      R.learn();
-      klTop();
-    };
-    lvBind();
-    return;
-  }
   if (KLCAT === 'story') set_KLCAT(null);
   const cat = CATS.find(c => c[0] === KLCAT);
   if (cat) {

@@ -79,7 +79,10 @@ addWords({
     'Jauhkan sedikit. Wajah tidak muat dalam gambar.',
     '请离远一点，脸在画面里放不下。',
   ],
-  'It is too dark. Turn on a lamp in front of {name}.': ['Terlalu gelap. Hidupkan lampu di hadapan {name}.', '太暗了，请在{name}前面开一盏灯。'],
+  'It is too dark. Turn on a lamp in front of {name}.': [
+    'Terlalu gelap. Hidupkan lampu di hadapan {name}.',
+    '太暗了，请在{name}前面开一盏灯。',
+  ],
   'Move to the middle of the picture.': ['Bergerak ke tengah gambar.', '请移到画面中间。'],
   'Turn the screen towards {name}.': ['Halakan skrin ke arah {name}.', '请把屏幕转向{name}。'],
   'Not allowed yet. Open the site settings next to the web address, allow it, then try again.': [
@@ -135,7 +138,10 @@ addWords({
     'Nafas laju. Rehat tenang ditawarkan jika berterusan.',
     '呼吸较快，如果持续下去会建议平静休息。',
   ],
-  'That is a calm speed for a child at rest.': ['Itu kelajuan tenang bagi kanak-kanak yang sedang rehat.', '对休息中的孩子来说，这是平静的速度。'],
+  'That is a calm speed for a child at rest.': [
+    'Itu kelajuan tenang bagi kanak-kanak yang sedang rehat.',
+    '对休息中的孩子来说，这是平静的速度。',
+  ],
   'A little quicker than at rest, as after playing.': [
     'Sedikit lebih laju daripada waktu rehat, seperti selepas bermain.',
     '比休息时快一点，像刚玩过一样。',
@@ -177,14 +183,23 @@ addWords({
   '{what}. {name} pressed “I’m okay”.': ['{what}. {name} menekan “Saya okey”.', '{what}。{name}按了“我没事”。'],
   '{what}, and is back now.': ['{what}, dan kini sudah kembali.', '{what}，现在回来了。'],
   '{what}, then got up and moved about again.': ['{what}, kemudian bangun dan bergerak semula.', '{what}，之后自己起来活动了。'],
-  '{what} and asked for help. Please check now.': ['{what} dan meminta bantuan. Sila periksa sekarang.', '{what}并请求帮助，请马上去看看。'],
-  '{what} and did not answer. Please check now.': ['{what} dan tidak menjawab. Sila periksa sekarang.', '{what}并且没有回应，请马上去看看。'],
+  '{what} and asked for help. Please check now.': [
+    '{what} dan meminta bantuan. Sila periksa sekarang.',
+    '{what}并请求帮助，请马上去看看。',
+  ],
+  '{what} and did not answer. Please check now.': [
+    '{what} dan tidak menjawab. Sila periksa sekarang.',
+    '{what}并且没有回应，请马上去看看。',
+  ],
   '{name} says everything is okay now.': ['{name} berkata semuanya okey sekarang.', '{name}说现在没事了。'],
   'Great! Keep going.': ['Bagus! Teruskan.', '太好了！继续吧。'],
   'Good to see you!': ['Gembira melihat kamu!', '看到你真好！'],
   'Are you okay?': ['Kamu okey?', '你还好吗？'],
   'Are you still there?': ['Kamu masih di sana?', '你还在吗？'],
-  'Are you okay? Tap the green button if you are okay.': ['Kamu okey? Tekan butang hijau jika kamu okey.', '你还好吗？如果没事，请按绿色按钮。'],
+  'Are you okay? Tap the green button if you are okay.': [
+    'Kamu okey? Tekan butang hijau jika kamu okey.',
+    '你还好吗？如果没事，请按绿色按钮。',
+  ],
   'Are you still there? Come back, or tap the green button.': [
     'Kamu masih di sana? Mari kembali, atau tekan butang hijau.',
     '你还在吗？快回来，或者按绿色按钮。',
@@ -232,10 +247,11 @@ addWords({
     'Dari kepala hingga kaki ada dalam gambar. Jatuh, terbaring tanpa bergerak dan terkulai boleh dikesan.',
     '从头到脚都在画面里。可以发现摔倒、躺着不动和趴倒。',
   ],
-  'Only part of the body is in the picture. Slumping and dropping out of the picture can be noticed. For falls, move the device back until the feet show.': [
-    'Hanya sebahagian badan ada dalam gambar. Terkulai dan jatuh keluar dari gambar boleh dikesan. Untuk mengesan jatuh, undurkan peranti sehingga kaki kelihatan.',
-    '画面里只有部分身体。可以发现趴倒和跌出画面。若要发现摔倒，请把设备往后移，直到能看到脚。',
-  ],
+  'Only part of the body is in the picture. Slumping and dropping out of the picture can be noticed. For falls, move the device back until the feet show.':
+    [
+      'Hanya sebahagian badan ada dalam gambar. Terkulai dan jatuh keluar dari gambar boleh dikesan. Untuk mengesan jatuh, undurkan peranti sehingga kaki kelihatan.',
+      '画面里只有部分身体。可以发现趴倒和跌出画面。若要发现摔倒，请把设备往后移，直到能看到脚。',
+    ],
   'It is dark here. Turn on a lamp so the points stay steady.': [
     'Di sini gelap. Hidupkan lampu supaya titik kekal stabil.',
     '这里很暗。请开灯，让这些点保持稳定。',
@@ -250,10 +266,11 @@ addWords({
     '每秒检查 {n} 次。背部偏离直立 {d}°。',
   ],
   'Holding still.': ['Tidak bergerak.', '保持不动。'],
-  'Try it: lie down slowly until it says “Lying down”, then stand up again. The picture stays on this device and stops when you close this window.': [
-    'Cubalah: berbaring perlahan-lahan sehingga ia menulis “Berbaring”, kemudian berdiri semula. Gambar kekal pada peranti ini dan berhenti apabila anda menutup tetingkap ini.',
-    '试一试：慢慢躺下，直到显示“躺着”，然后再站起来。画面只留在这台设备上，关闭这个窗口就会停止。',
-  ],
+  'Try it: lie down slowly until it says “Lying down”, then stand up again. The picture stays on this device and stops when you close this window.':
+    [
+      'Cubalah: berbaring perlahan-lahan sehingga ia menulis “Berbaring”, kemudian berdiri semula. Gambar kekal pada peranti ini dan berhenti apabila anda menutup tetingkap ini.',
+      '试一试：慢慢躺下，直到显示“躺着”，然后再站起来。画面只留在这台设备上，关闭这个窗口就会停止。',
+    ],
   'Good place. Done': ['Tempat yang baik. Selesai', '位置很好，完成'],
   Done: ['Selesai', '完成'],
 });

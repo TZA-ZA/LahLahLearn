@@ -4,7 +4,22 @@ import { child, kidMode } from '../kit/app';
 import type { SafetySettings } from './safety';
 
 /** Pages where nobody is playing. */
-const GROWN = ['auth', 'onboard', 'welcome', 'care', 'pricing', 'school', 'guides', 'places', 'chat', 'profile', 'helpers', 'team', 'privacy', 'terms'];
+const GROWN = [
+  'auth',
+  'onboard',
+  'welcome',
+  'care',
+  'pricing',
+  'school',
+  'guides',
+  'places',
+  'chat',
+  'profile',
+  'helpers',
+  'team',
+  'privacy',
+  'terms',
+];
 export const wanted = (): boolean =>
   !!child() && !!(child()!.safety as SafetySettings | undefined)?.on && kidMode() && !document.hidden && !GROWN.includes(cur);
 

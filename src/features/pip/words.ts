@@ -123,7 +123,34 @@ bicycle|basikal|脚踏车|jiǎotàchē|மிதிவண்டி|midhivandi
   .trim()
   .split('\n')
   .map(l => l.split('|') as [string, string, string, string, string, string]);
-const ALSO: Record<string, string> = { mum: 'mother', dad: 'father', grandma: 'grandmother', grandpa: 'grandfather', thanks: 'thank you', bye: 'goodbye', bunny: 'rabbit', plane: 'aeroplane', bike: 'bicycle', kitty: 'cat', puppy: 'dog', hi: 'hello', pretty: 'beautiful', mak: 'ibu', emak: 'ibu', ayah: 'bapa', abah: 'bapa', atuk: 'datuk', tok: 'datuk', ais: 'air', 妈: '妈妈', 爸: '爸爸', 单车: '脚踏车', 树木: '树', 米饭: '饭', 老师们: '老师' };
+const ALSO: Record<string, string> = {
+  mum: 'mother',
+  dad: 'father',
+  grandma: 'grandmother',
+  grandpa: 'grandfather',
+  thanks: 'thank you',
+  bye: 'goodbye',
+  bunny: 'rabbit',
+  plane: 'aeroplane',
+  bike: 'bicycle',
+  kitty: 'cat',
+  puppy: 'dog',
+  hi: 'hello',
+  pretty: 'beautiful',
+  mak: 'ibu',
+  emak: 'ibu',
+  ayah: 'bapa',
+  abah: 'bapa',
+  atuk: 'datuk',
+  tok: 'datuk',
+  ais: 'air',
+  妈: '妈妈',
+  爸: '爸爸',
+  单车: '脚踏车',
+  树木: '树',
+  米饭: '饭',
+  老师们: '老师',
+};
 
 const LANG: [RegExp, 0 | 1 | 2 | 4, Three][] = [
   [/\bmalay\b|\bbm\b|\bbahasa melayu\b|\bmelayu\b|\bbahasa malaysia\b|马来语|马来文|国语/, 1, ['Malay', 'Bahasa Melayu', '马来语']],
@@ -138,7 +165,10 @@ function translate(s: string, l: L): Reply | null {
   let w = s;
   for (const [re] of LANG) w = w.replace(new RegExp(re.source, 'g'), ' ');
   w = w
-    .replace(/\b(how do you|how do i|how to|how can i|can you|what is|what are|what does|say|the word for|word for|the|a|an|in|mean|means|translate|to|please|tell me|call|called|apa|itu|ialah|dalam|bahasa|perkataan|sebut|maksud|cakap|bagaimana|nak|macam mana|tolong|terjemah|ke)\b/g, ' ')
+    .replace(
+      /\b(how do you|how do i|how to|how can i|can you|what is|what are|what does|say|the word for|word for|the|a|an|in|mean|means|translate|to|please|tell me|call|called|apa|itu|ialah|dalam|bahasa|perkataan|sebut|maksud|cakap|bagaimana|nak|macam mana|tolong|terjemah|ke)\b/g,
+      ' ',
+    )
     .replace(/用|怎么说|怎么讲|怎么念|的|是什么|翻译成|叫什么|意思/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -153,7 +183,15 @@ function translate(s: string, l: L): Reply | null {
   return {
     kind: 'word',
     sure: 1,
-    text: fill(l, ['“{w}” in {n} is {o}. Can you say it with me?', '“{w}” dalam {n} ialah {o}. Boleh sebut bersama saya?', '“{w}”用{n}说是{o}。跟我一起说说看？'], { w: from, n: to[2][l], o: out }),
+    text: fill(
+      l,
+      [
+        '“{w}” in {n} is {o}. Can you say it with me?',
+        '“{w}” dalam {n} ialah {o}. Boleh sebut bersama saya?',
+        '“{w}”用{n}说是{o}。跟我一起说说看？',
+      ],
+      { w: from, n: to[2][l], o: out },
+    ),
   };
 }
 
@@ -176,30 +214,96 @@ function opposite(s: string, l: L): Reply | null {
     const p = OPPOSITE[k]!.filter(x => x.includes(w));
     if (p.length) {
       const other = [...new Set(p.map(x => (x[0] === w ? x[1] : x[0])))];
-      return { kind: 'word', sure: 1, text: fill(l, ['The opposite of {w} is {o}.', 'Lawan bagi {w} ialah {o}.', '{w}的相反是{o}。'], { w, o: other.join(l === 2 ? '、' : l ? ' atau ' : ' or ') }) + ' ' + fill(l, take([['Can you act it out?', 'Boleh kamu lakonkan?', '你能演出来吗？'], ['Can you find something like that near you?', 'Boleh cari benda seperti itu berhampiran kamu?', '你能在身边找到这样的东西吗？']])) };
+      return {
+        kind: 'word',
+        sure: 1,
+        text:
+          fill(l, ['The opposite of {w} is {o}.', 'Lawan bagi {w} ialah {o}.', '{w}的相反是{o}。'], {
+            w,
+            o: other.join(l === 2 ? '、' : l ? ' atau ' : ' or '),
+          }) +
+          ' ' +
+          fill(
+            l,
+            take([
+              ['Can you act it out?', 'Boleh kamu lakonkan?', '你能演出来吗？'],
+              [
+                'Can you find something like that near you?',
+                'Boleh cari benda seperti itu berhampiran kamu?',
+                '你能在身边找到这样的东西吗？',
+              ],
+            ]),
+          ),
+      };
     }
   }
   return null;
 }
 
 /* ---------- rhymes ---------- */
-const RHYMES = 'cat hat bat mat rat sat|dog frog log fog jog|sun fun run bun one|bee tree see me knee three sea key|star car jar far|cake snake lake rake make|moon spoon balloon soon tune|ball wall tall call small fall|king ring sing wing swing|night light kite bright white bite|boat goat coat float|bear chair hair pear care|house mouse|bed red head bread|pig wig big dig|hen pen ten men|fish dish wish|duck truck luck|cow now how|shoe blue two zoo moo you|box fox socks|bug hug mug rug|day play say way hay|train rain plane chain|clock sock rock block|book look cook hook|hand sand band stand|nose rose toes grows|sky fly high my pie eye|hop top mop pop stop|sheep sleep jeep deep|seed read feed need|door four more floor|tail snail whale mail|bell shell well smell|flower tower shower hour|farm arm charm|heart start smart|snow go toe slow|lamp stamp camp|nest best rest|win pin fin chin|cap map nap tap clap|pan man can van fan|net pet wet jet|hill pill will|toy boy joy|egg leg peg|cold gold old hold|mouth south|green queen bean|brown crown town down|pink drink think|juice goose moose|money honey funny bunny sunny|kitten mitten|table able|bump jump pump|fire tyre|water daughter|light night|friend end send|love glove dove'
-  .split('|')
-  .map(x => x.split(' '));
-const RIMA = 'kucing kancing cacing pancing|ikan bukan makan papan|buku kuku suku saku|meja saja kerja raja|bulan jalan makanan hutan|bintang datang petang pisang|gajah wajah sejarah|rumah ramah lemah|mata kata kota bata|kaki lelaki|gigi pagi lagi|bunga telinga singa|kuda muda pemuda|topi kopi sapi|tahu bahu perahu|kasut rambut lembut perut|roti hati mati|awan kawan|pokok kokok'.split('|').map(x => x.split(' '));
+const RHYMES =
+  'cat hat bat mat rat sat|dog frog log fog jog|sun fun run bun one|bee tree see me knee three sea key|star car jar far|cake snake lake rake make|moon spoon balloon soon tune|ball wall tall call small fall|king ring sing wing swing|night light kite bright white bite|boat goat coat float|bear chair hair pear care|house mouse|bed red head bread|pig wig big dig|hen pen ten men|fish dish wish|duck truck luck|cow now how|shoe blue two zoo moo you|box fox socks|bug hug mug rug|day play say way hay|train rain plane chain|clock sock rock block|book look cook hook|hand sand band stand|nose rose toes grows|sky fly high my pie eye|hop top mop pop stop|sheep sleep jeep deep|seed read feed need|door four more floor|tail snail whale mail|bell shell well smell|flower tower shower hour|farm arm charm|heart start smart|snow go toe slow|lamp stamp camp|nest best rest|win pin fin chin|cap map nap tap clap|pan man can van fan|net pet wet jet|hill pill will|toy boy joy|egg leg peg|cold gold old hold|mouth south|green queen bean|brown crown town down|pink drink think|juice goose moose|money honey funny bunny sunny|kitten mitten|table able|bump jump pump|fire tyre|water daughter|light night|friend end send|love glove dove'
+    .split('|')
+    .map(x => x.split(' '));
+const RIMA =
+  'kucing kancing cacing pancing|ikan bukan makan papan|buku kuku suku saku|meja saja kerja raja|bulan jalan makanan hutan|bintang datang petang pisang|gajah wajah sejarah|rumah ramah lemah|mata kata kota bata|kaki lelaki|gigi pagi lagi|bunga telinga singa|kuda muda pemuda|topi kopi sapi|tahu bahu perahu|kasut rambut lembut perut|roti hati mati|awan kawan|pokok kokok'
+    .split('|')
+    .map(x => x.split(' '));
 function rhyme(s: string, l: L): Reply | null {
-  const m = /\brhymes? (?:with|for|of)\s+([a-z]+)/.exec(s) ?? /\bwords? like\s+([a-z]+)/.exec(s) ?? /\b(?:berima|rima|sebunyi)(?: dengan| untuk| bagi)?\s+([a-z]+)/.exec(s);
+  const m =
+    /\brhymes? (?:with|for|of)\s+([a-z]+)/.exec(s) ??
+    /\bwords? like\s+([a-z]+)/.exec(s) ??
+    /\b(?:berima|rima|sebunyi)(?: dengan| untuk| bagi)?\s+([a-z]+)/.exec(s);
   if (!m) return null;
   const w = m[1]!,
     set = [...RHYMES, ...RIMA].find(x => x.includes(w));
   if (!set) return null;
   const o = set.filter(x => x !== w).slice(0, 4);
   if (!o.length) return null;
-  return { kind: 'word', sure: 1, text: fill(l, ['These rhyme with {w}: {o}. Listen to how they end!', 'Yang berima dengan {w}: {o}. Dengar bunyi hujungnya!', '和{w}押韵的词：{o}。听听它们的结尾！'], { w, o: o.join(', ') }) };
+  return {
+    kind: 'word',
+    sure: 1,
+    text: fill(
+      l,
+      [
+        'These rhyme with {w}: {o}. Listen to how they end!',
+        'Yang berima dengan {w}: {o}. Dengar bunyi hujungnya!',
+        '和{w}押韵的词：{o}。听听它们的结尾！',
+      ],
+      { w, o: o.join(', ') },
+    ),
+  };
 }
 
 /* ---------- letters ---------- */
-const SOUND: Record<string, string> = { a: 'a as in apple', b: 'b as in ball', c: 'c as in cat', d: 'd as in dog', e: 'e as in egg', f: 'f as in fish', g: 'g as in goat', h: 'h as in hat', i: 'i as in insect', j: 'j as in jam', k: 'k as in kite', l: 'l as in lion', m: 'm as in moon', n: 'n as in nose', o: 'o as in orange', p: 'p as in pig', q: 'q as in queen', r: 'r as in rain', s: 's as in sun', t: 't as in tree', u: 'u as in umbrella', v: 'v as in van', w: 'w as in water', x: 'x as in box', y: 'y as in yellow', z: 'z as in zoo' };
+const SOUND: Record<string, string> = {
+  a: 'a as in apple',
+  b: 'b as in ball',
+  c: 'c as in cat',
+  d: 'd as in dog',
+  e: 'e as in egg',
+  f: 'f as in fish',
+  g: 'g as in goat',
+  h: 'h as in hat',
+  i: 'i as in insect',
+  j: 'j as in jam',
+  k: 'k as in kite',
+  l: 'l as in lion',
+  m: 'm as in moon',
+  n: 'n as in nose',
+  o: 'o as in orange',
+  p: 'p as in pig',
+  q: 'q as in queen',
+  r: 'r as in rain',
+  s: 's as in sun',
+  t: 't as in tree',
+  u: 'u as in umbrella',
+  v: 'v as in van',
+  w: 'w as in water',
+  x: 'x as in box',
+  y: 'y as in yellow',
+  z: 'z as in zoo',
+};
 const START: Record<string, [string, string]> = {
   a: ['apple, ant, aeroplane', 'ayam, api, awan'], b: ['ball, bear, banana', 'bola, buku, burung'], c: ['cat, car, cake', 'cawan, cicak, cacing'], d: ['dog, duck, drum', 'daun, duit, dapur'], e: ['egg, elephant, elbow', 'epal, emas, ekor'], f: ['fish, frog, flower', 'filem, foto, fikir'],
   g: ['goat, game, grape', 'gajah, gigi, gunung'], h: ['hat, horse, house', 'harimau, hujan, hidung'], i: ['ice, insect, island', 'ikan, itik, ibu'], j: ['jam, jump, jelly', 'jam, jari, jambatan'], k: ['kite, king, key', 'kucing, kuda, kaki'], l: ['lion, lemon, lamp', 'lembu, laut, lampu'],
@@ -263,35 +367,136 @@ export function words(text: string, l: L): Reply | null {
   const other = translate(s, l) ?? opposite(s, l) ?? rhyme(s, l);
   if (other) return other;
 
-  let m = /\bspell(?:ing)?(?: of| for)?(?: the word)?\s+([a-z]{2,14})\b/.exec(s) ?? /\bhow (?:do you|do i|to|can i) spell\s+([a-z]{2,14})\b/.exec(s) ?? /\beja(?:kan|an)?(?: perkataan| untuk| bagi)?\s+([a-z]{2,14})\b/.exec(s);
+  let m =
+    /\bspell(?:ing)?(?: of| for)?(?: the word)?\s+([a-z]{2,14})\b/.exec(s) ??
+    /\bhow (?:do you|do i|to|can i) spell\s+([a-z]{2,14})\b/.exec(s) ??
+    /\beja(?:kan|an)?(?: perkataan| untuk| bagi)?\s+([a-z]{2,14})\b/.exec(s);
   if (m && !NOT_A_WORD.test(m[1]!)) {
     const w = m[1]!,
       malay = LEXICON.some(x => x[1] === w && x[0] !== w) || l === 1;
-    return r(fill(l, malay ? ['{u}. In beats: {b}.', '{u}. Suku katanya: {b}. Cuba tepuk tangan ikut suku kata!', '{u}。分成音节是：{b}。'] : ['{u}. Say it slowly, letter by letter, then all together: {w}!', '{u}. Sebut satu demi satu, kemudian semuanya: {w}!', '{u}。先一个一个字母念，再一起念：{w}！'], { u: w.toUpperCase().split('').join('-'), b: beats(w), w }));
+    return r(
+      fill(
+        l,
+        malay
+          ? ['{u}. In beats: {b}.', '{u}. Suku katanya: {b}. Cuba tepuk tangan ikut suku kata!', '{u}。分成音节是：{b}。']
+          : [
+              '{u}. Say it slowly, letter by letter, then all together: {w}!',
+              '{u}. Sebut satu demi satu, kemudian semuanya: {w}!',
+              '{u}。先一个一个字母念，再一起念：{w}！',
+            ],
+        { u: w.toUpperCase().split('').join('-'), b: beats(w), w },
+      ),
+    );
   }
-  m = /\b(?:first letter|start(?:s)? with|begin(?:s)? with|huruf pertama|bermula dengan huruf apa)\b.*?\b(?:of |in |does |bagi |untuk )?([a-z]{3,14})$/.exec(s) ?? /what (?:letter|sound) does (?:an? |the )?([a-z]{2,14}) (?:start|begin)/.exec(s) ?? /([a-z]{2,14}) (?:starts?|begins?) with what/.exec(s) ?? /\b([a-z]{2,14}) (?:ber)?mula (?:dengan )?huruf apa/.exec(s);
+  m =
+    /\b(?:first letter|start(?:s)? with|begin(?:s)? with|huruf pertama|bermula dengan huruf apa)\b.*?\b(?:of |in |does |bagi |untuk )?([a-z]{3,14})$/.exec(
+      s,
+    ) ??
+    /what (?:letter|sound) does (?:an? |the )?([a-z]{2,14}) (?:start|begin)/.exec(s) ??
+    /([a-z]{2,14}) (?:starts?|begins?) with what/.exec(s) ??
+    /\b([a-z]{2,14}) (?:ber)?mula (?:dengan )?huruf apa/.exec(s);
   if (m && !NOT_A_WORD.test(m[1]!) && !/letter$|huruf$/.test(m[1]!)) {
     const w = m[1]!,
       a = w[0]!;
-    return r(fill(l, ['{w} starts with {A}. {A} says {s}.', '{w} bermula dengan huruf {A}. Perkataan lain dengan {A}: {o}.', '{w}的第一个字母是{A}。{A}的声音是 {s}。'], { w, A: a.toUpperCase(), s: SOUND[a] ?? a, o: START[a]?.[1] ?? '' }));
+    return r(
+      fill(
+        l,
+        [
+          '{w} starts with {A}. {A} says {s}.',
+          '{w} bermula dengan huruf {A}. Perkataan lain dengan {A}: {o}.',
+          '{w}的第一个字母是{A}。{A}的声音是 {s}。',
+        ],
+        { w, A: a.toUpperCase(), s: SOUND[a] ?? a, o: START[a]?.[1] ?? '' },
+      ),
+    );
   }
-  m = /\b(?:word|words|things?|something|perkataan|benda)\b.*\b(?:start(?:s|ing)?|begin(?:s|ning)?|bermula|mula|with|dengan)\b.*\b(?:letter |huruf )?([a-z])$/.exec(s) ?? /([a-z])\s*(?:开头|开始)/.exec(s);
-  if (m) return r(fill(l, ['Words that start with {A}: {o}. Can you think of one more?', 'Perkataan yang bermula dengan {A}: {p}. Boleh fikirkan satu lagi?', '用{A}开头的词：{o}。你还能想到一个吗？'], { A: m[1]!.toUpperCase(), o: START[m[1]!]![0], p: START[m[1]!]![1] }));
-  m = /\b(?:what|which|apa|huruf)\b.*\b(after|before|selepas|sebelum)\b(?: the)?(?: letter| huruf)?\s+([a-z])$/.exec(s) ?? /字母\s*([a-z])\s*(后面|前面)/.exec(s);
+  m =
+    /\b(?:word|words|things?|something|perkataan|benda)\b.*\b(?:start(?:s|ing)?|begin(?:s|ning)?|bermula|mula|with|dengan)\b.*\b(?:letter |huruf )?([a-z])$/.exec(
+      s,
+    ) ?? /([a-z])\s*(?:开头|开始)/.exec(s);
+  if (m)
+    return r(
+      fill(
+        l,
+        [
+          'Words that start with {A}: {o}. Can you think of one more?',
+          'Perkataan yang bermula dengan {A}: {p}. Boleh fikirkan satu lagi?',
+          '用{A}开头的词：{o}。你还能想到一个吗？',
+        ],
+        { A: m[1]!.toUpperCase(), o: START[m[1]!]![0], p: START[m[1]!]![1] },
+      ),
+    );
+  m =
+    /\b(?:what|which|apa|huruf)\b.*\b(after|before|selepas|sebelum)\b(?: the)?(?: letter| huruf)?\s+([a-z])$/.exec(s) ??
+    /字母\s*([a-z])\s*(后面|前面)/.exec(s);
   if (m) {
     const [dir, a] = /[a-z]{2}/.test(m[1]!) ? [m[1]!, m[2]!] : [m[2]!, m[1]!],
       back = /before|sebelum|前/.test(dir),
       i = a.charCodeAt(0) - 97 + (back ? -1 : 1);
-    if (i < 0 || i > 25) return r(back ? fill(l, ['A is the very first letter. Nothing comes before it!', 'A ialah huruf yang pertama. Tiada huruf sebelumnya!', 'A是第一个字母，前面没有别的字母了！']) : fill(l, ['Z is the very last letter. You reached the end!', 'Z ialah huruf yang terakhir. Kamu sudah sampai ke penghujung!', 'Z是最后一个字母，到终点了！']));
-    return r(fill(l, back ? ['{B} comes before {A}.', '{B} datang sebelum {A}.', '{A}前面是{B}。'] : ['{B} comes after {A}.', '{B} datang selepas {A}.', '{A}后面是{B}。'], { A: a.toUpperCase(), B: String.fromCharCode(65 + i) }));
+    if (i < 0 || i > 25)
+      return r(
+        back
+          ? fill(l, [
+              'A is the very first letter. Nothing comes before it!',
+              'A ialah huruf yang pertama. Tiada huruf sebelumnya!',
+              'A是第一个字母，前面没有别的字母了！',
+            ])
+          : fill(l, [
+              'Z is the very last letter. You reached the end!',
+              'Z ialah huruf yang terakhir. Kamu sudah sampai ke penghujung!',
+              'Z是最后一个字母，到终点了！',
+            ]),
+      );
+    return r(
+      fill(
+        l,
+        back
+          ? ['{B} comes before {A}.', '{B} datang sebelum {A}.', '{A}前面是{B}。']
+          : ['{B} comes after {A}.', '{B} datang selepas {A}.', '{A}后面是{B}。'],
+        { A: a.toUpperCase(), B: String.fromCharCode(65 + i) },
+      ),
+    );
   }
-  m = /\bhow many letters (?:are |are there )?(?:in |does )?(?:the word |the name )?([a-z]{2,14})/.exec(s) ?? /\bberapa huruf (?:dalam |ada dalam |pada )?(?:perkataan )?([a-z]{2,14})/.exec(s);
-  if (m && !/^(alphabet|abjad|the|there|are)$/.test(m[1]!)) return r(fill(l, ['{w} has {n} letters: {u}.', '{w} ada {n} huruf: {u}.', '{w}有{n}个字母：{u}。'], { w: m[1]!, n: m[1]!.length, u: m[1]!.toUpperCase().split('').join('-') }));
-  if (/\bhow many letters\b|\bletters in the alphabet\b|\bberapa huruf\b|多少个字母|几个字母/.test(s)) return r(fill(l, ['The alphabet has 26 letters. Five of them are vowels: A, E, I, O and U.', 'Abjad ada 26 huruf. Lima daripadanya vokal: A, E, I, O dan U.', '英文字母有26个，其中五个是元音：A、E、I、O、U。']));
-  if (/\bvowels?\b|\bvokal\b|元音/.test(s)) return r(fill(l, ['The vowels are A, E, I, O and U. Almost every word needs at least one.', 'Vokal ialah A, E, I, O dan U. Hampir setiap perkataan memerlukan sekurang-kurangnya satu.', '元音是A、E、I、O和U。几乎每个英文单词都要有一个。']));
-  if (/\b(say|sing|tell|recite|sebut|baca)\b.*\b(alphabet|abc|abjad)\b|^(alphabet|abc|abjad)$|念字母/.test(s)) return r('A B C D E F G, H I J K L M N, O P Q, R S T, U V W, X Y Z. ' + fill(l, ['Now you try!', 'Sekarang giliran kamu!', '现在轮到你了！']));
+  m =
+    /\bhow many letters (?:are |are there )?(?:in |does )?(?:the word |the name )?([a-z]{2,14})/.exec(s) ??
+    /\bberapa huruf (?:dalam |ada dalam |pada )?(?:perkataan )?([a-z]{2,14})/.exec(s);
+  if (m && !/^(alphabet|abjad|the|there|are)$/.test(m[1]!))
+    return r(
+      fill(l, ['{w} has {n} letters: {u}.', '{w} ada {n} huruf: {u}.', '{w}有{n}个字母：{u}。'], {
+        w: m[1]!,
+        n: m[1]!.length,
+        u: m[1]!.toUpperCase().split('').join('-'),
+      }),
+    );
+  if (/\bhow many letters\b|\bletters in the alphabet\b|\bberapa huruf\b|多少个字母|几个字母/.test(s))
+    return r(
+      fill(l, [
+        'The alphabet has 26 letters. Five of them are vowels: A, E, I, O and U.',
+        'Abjad ada 26 huruf. Lima daripadanya vokal: A, E, I, O dan U.',
+        '英文字母有26个，其中五个是元音：A、E、I、O、U。',
+      ]),
+    );
+  if (/\bvowels?\b|\bvokal\b|元音/.test(s))
+    return r(
+      fill(l, [
+        'The vowels are A, E, I, O and U. Almost every word needs at least one.',
+        'Vokal ialah A, E, I, O dan U. Hampir setiap perkataan memerlukan sekurang-kurangnya satu.',
+        '元音是A、E、I、O和U。几乎每个英文单词都要有一个。',
+      ]),
+    );
+  if (/\b(say|sing|tell|recite|sebut|baca)\b.*\b(alphabet|abc|abjad)\b|^(alphabet|abc|abjad)$|念字母/.test(s))
+    return r(
+      'A B C D E F G, H I J K L M N, O P Q, R S T, U V W, X Y Z. ' + fill(l, ['Now you try!', 'Sekarang giliran kamu!', '现在轮到你了！']),
+    );
   m = /\bwhat (?:sound|noise) does (?:the )?(?:letter )?([a-z]) (?:make|say)/.exec(s) ?? /\bbunyi huruf ([a-z])\b/.exec(s);
-  if (m) return r(fill(l, ['{A} says {s}.', 'Huruf {A} berbunyi seperti dalam {o}.', '{A}的声音是 {s}。'], { A: m[1]!.toUpperCase(), s: SOUND[m[1]!]!, o: START[m[1]!]![1].split(',')[0]! }));
+  if (m)
+    return r(
+      fill(l, ['{A} says {s}.', 'Huruf {A} berbunyi seperti dalam {o}.', '{A}的声音是 {s}。'], {
+        A: m[1]!.toUpperCase(),
+        s: SOUND[m[1]!]!,
+        o: START[m[1]!]![1].split(',')[0]!,
+      }),
+    );
   return null;
 }
 /** for the quiz: a few words with their Malay and Chinese */

@@ -156,9 +156,12 @@ function Minute({ list }: { list: Moment[] }) {
 
 function sentence(r: FaceReading | null, name: string): { title: string; text: string; tone: 'off' | 'good' | 'warn' | 'bad' } {
   if (cam.state === 'camera') return { title: t('Opening the camera…'), text: t('Your browser may ask for permission.'), tone: 'off' };
-  if (cam.state === 'model') return { title: t('Getting the face reader ready…'), text: t('The first time takes a little longer.'), tone: 'off' };
-  if (cam.state === 'off') return { title: t('The camera helper is off'), text: t('Turn it on to see how {name} is doing.', { name }), tone: 'off' };
-  if (!r?.here) return { title: t('Nobody in the picture'), text: t('Sit {name} in front of the screen, about an arm away.', { name }), tone: 'off' };
+  if (cam.state === 'model')
+    return { title: t('Getting the face reader ready…'), text: t('The first time takes a little longer.'), tone: 'off' };
+  if (cam.state === 'off')
+    return { title: t('The camera helper is off'), text: t('Turn it on to see how {name} is doing.', { name }), tone: 'off' };
+  if (!r?.here)
+    return { title: t('Nobody in the picture'), text: t('Sit {name} in front of the screen, about an arm away.', { name }), tone: 'off' };
   if (r.learned < 1)
     return {
       title: t('Getting to know this face'),
@@ -282,7 +285,10 @@ export function LiveCheck() {
               </div>
             </dl>
             <p className="fx-small">
-              {t('Some children listen well without looking, and show feelings in their own way. Take this as a hint. You know {name} best.', { name })}
+              {t(
+                'Some children listen well without looking, and show feelings in their own way. Take this as a hint. You know {name} best.',
+                { name },
+              )}
             </p>
           </div>
         )}
@@ -318,7 +324,9 @@ export function LiveCheck() {
         </div>
         {mic.state === 'on' && curve.length > 2 && (
           <svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true" data-fast={b?.state === 'fast' || undefined}>
-            <polyline points={curve.map((v, i) => `${((i / (curve.length - 1)) * 300).toFixed(1)},${(45 - (v / top) * 41).toFixed(1)}`).join(' ')} />
+            <polyline
+              points={curve.map((v, i) => `${((i / (curve.length - 1)) * 300).toFixed(1)},${(45 - (v / top) * 41).toFixed(1)}`).join(' ')}
+            />
           </svg>
         )}
         <button

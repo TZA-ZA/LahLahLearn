@@ -12,7 +12,7 @@ import { askQ } from '../learn/ask.js';
 import { breakTxt, doneTxt, praiseTxt, stepTxt, tryTxt } from '../learn/support.js';
 import { fromIsl } from '../pip/config.js';
 import { signChip } from '../signs/page.js';
-import { flipBook, worldPages } from '../stories/books.js';
+import { lazyPage } from '../../features/kit/lazy';
 import { hear, say } from '../voice/say.js';
 import { WEMO, WGRP, WTOP, wico } from './goals-data.js';
 import { jnStopDone } from '../world3d/trail.js';
@@ -76,6 +76,8 @@ const sdgTile = g => {
 export const backBtn = (to, t) =>
   `<button class="btn sm ghost" data-go="${to}"><span style="display:inline-flex;transform:rotate(180deg)">${ic('arrow', 15)}</span> ${t}</button>`;
 
+const topicPage = lazyPage(() => import('../../features/stories/TopicPage'));
+
 const wSpeak = t => {
   if (P.prefs.voice) setTimeout(() => say(t), 350);
 };
@@ -90,7 +92,8 @@ function pageWorld(arg) {
     return sdgGrid();
   }
   const t = WTOP.find(x => x.id === arg);
-  if (t) return wSlides(t, 0);
+  if (/^quiz-/.test(arg)) return wStart(arg.slice(5));
+  if (t) return topicPage(t.id);
   const wd = G.wd || {},
     done = Object.keys(wd).length,
     tot = WTOP.length + 1;
@@ -132,10 +135,6 @@ function sdgOne(n) {
   $('#sgp').onclick = () => go('world-sdg-' + (n === 1 ? 17 : n - 1));
   $('#sgn').onclick = () => go('world-sdg-' + (n === 17 ? 1 : n + 1));
   wSpeak(txt);
-}
-
-function wSlides(t, i) {
-  return flipBook({ title: t.n, pages: worldPages(t), back: 'world', endLabel: 'Quiz time', onEnd: () => wStart(t.id) });
 }
 
 let WQ = null;

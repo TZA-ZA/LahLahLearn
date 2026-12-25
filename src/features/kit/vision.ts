@@ -90,7 +90,11 @@ export async function openCamera(video: HTMLVideoElement, want: MediaTrackConstr
     } catch (e) {
       const n = (e as DOMException).name;
       throw (
-        n === 'NotAllowedError' || n === 'SecurityError' ? 'blocked' : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'none' : 'busy'
+        n === 'NotAllowedError' || n === 'SecurityError'
+          ? 'blocked'
+          : n === 'NotFoundError' || n === 'OverconstrainedError'
+            ? 'none'
+            : 'busy'
       ) satisfies CameraProblem;
     }
   running.add(stream);

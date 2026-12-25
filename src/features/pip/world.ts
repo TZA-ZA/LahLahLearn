@@ -29,11 +29,28 @@ neptune|Neptune/Neptun/海王星|0|It is the farthest planet from the sun. It is
 ).map(c => ({ id: c[0]!, name: three(c[1]!), moons: +c[2]!, fact: three(c[3]!) }));
 
 function space(s: string, l: L): Reply | null {
-  const p = PLANETS.find(x => x.name.some((n, i) => (i === 2 ? s.includes(n) : new RegExp(`\\b${n.toLowerCase()}\\b`).test(s))) || (x.id === 'earth' && /\bearth\b/.test(s)));
-  const r = (t: Three, v = {}, about = p && 'space.' + p.id): Reply => ({ kind: 'space', sure: 1, about: about || 'space', text: fill(l, t, v) });
+  const p = PLANETS.find(
+    x =>
+      x.name.some((n, i) => (i === 2 ? s.includes(n) : new RegExp(`\\b${n.toLowerCase()}\\b`).test(s))) ||
+      (x.id === 'earth' && /\bearth\b/.test(s)),
+  );
+  const r = (t: Three, v = {}, about = p && 'space.' + p.id): Reply => ({
+    kind: 'space',
+    sure: 1,
+    about: about || 'space',
+    text: fill(l, t, v),
+  });
   const many = PLANETS.map(x => x.name[l]).join(l === 2 ? '、' : ', ');
   if (/\b(planets?|planet-planet)\b|行星/.test(s)) {
-    if (/\b(how many|all|name|names|list|order|berapa|senarai|nama|semua|susunan)\b|几|多少|哪些|所有|顺序/.test(s)) return r(['There are 8 planets. From the sun outwards: {x}.', 'Ada 8 planet. Dari matahari ke luar: {x}.', '一共有八颗行星，从太阳往外数：{x}。'], { x: many });
+    if (/\b(how many|all|name|names|list|order|berapa|senarai|nama|semua|susunan)\b|几|多少|哪些|所有|顺序/.test(s))
+      return r(
+        [
+          'There are 8 planets. From the sun outwards: {x}.',
+          'Ada 8 planet. Dari matahari ke luar: {x}.',
+          '一共有八颗行星，从太阳往外数：{x}。',
+        ],
+        { x: many },
+      );
     const ask: [RegExp, string][] = [
       [/biggest|largest|paling besar|terbesar|最大/, 'jupiter'],
       [/smallest|paling kecil|terkecil|最小/, 'mercury'],
@@ -51,11 +68,23 @@ function space(s: string, l: L): Reply | null {
     }
   }
   if (!p) return null;
-  if (/\bmoons?\b|\bbulan\b|卫星|月亮/.test(s) && /\b(how many|does|have|has|berapa|ada)\b|几|多少|有/.test(s) && p.moons) return r(['{n} has {k}.', '{n} ada {k}.', '{n}有{k}。'], { n: p.name[l], k: fill(l, p.moons === 1 ? ['one moon, our own', 'satu bulan, bulan kita', '一颗卫星，就是月亮'] : ['two small moons', 'dua bulan kecil', '两颗小卫星']) });
+  if (/\bmoons?\b|\bbulan\b|卫星|月亮/.test(s) && /\b(how many|does|have|has|berapa|ada)\b|几|多少|有/.test(s) && p.moons)
+    return r(['{n} has {k}.', '{n} ada {k}.', '{n}有{k}。'], {
+      n: p.name[l],
+      k: fill(
+        l,
+        p.moons === 1
+          ? ['one moon, our own', 'satu bulan, bulan kita', '一颗卫星，就是月亮']
+          : ['two small moons', 'dua bulan kecil', '两颗小卫星'],
+      ),
+    });
   if (/\bwhy|\bhow\b|kenapa|bagaimana|为什么|怎么|spin|round|day|earthquake|gempa|地震/.test(s)) return null;
   if (p.id === 'earth' && s.split(' ').length > 4) return null;
   const i = PLANETS.indexOf(p) + 1;
-  return r(['{n} is planet number {i} from the sun. {f}', '{n} ialah planet nombor {i} dari matahari. {f}', '{n}是离太阳第{i}近的行星。{f}'], { n: p.name[l], i, f: p.fact[l] });
+  return r(
+    ['{n} is planet number {i} from the sun. {f}', '{n} ialah planet nombor {i} dari matahari. {f}', '{n}是离太阳第{i}近的行星。{f}'],
+    { n: p.name[l], i, f: p.fact[l] },
+  );
 }
 
 /* ---------- places ---------- */
@@ -90,20 +119,51 @@ melaka|Melaka/Melaka/马六甲|-/-/-|-/-/-|It is a very old port town with red b
 `,
   5,
 ).map(c => ({ id: c[0]!, name: three(c[1]!), capital: three(c[2]!), hello: three(c[3]!), fact: three(c[4]!) }));
-const NICK: Record<string, string> = { england: 'uk', britain: 'uk', america: 'usa', 'amerika syarikat': 'usa', usa: 'usa', korea: 'korea', filipina: 'philippines', kuala: 'kl', 'pulau pinang': 'penang', 台湾: '' };
+const NICK: Record<string, string> = {
+  england: 'uk',
+  britain: 'uk',
+  america: 'usa',
+  'amerika syarikat': 'usa',
+  usa: 'usa',
+  korea: 'korea',
+  filipina: 'philippines',
+  kuala: 'kl',
+  'pulau pinang': 'penang',
+  台湾: '',
+};
 
 function places(s: string, l: L): Reply | null {
-  const at = (x: (typeof PLACES)[number]): number => Math.min(...x.name.map((n, i) => (i === 2 ? (s.indexOf(n) + 1 || 999) : new RegExp(`\\b${n.toLowerCase().replace(/^the /, '')}\\b`).exec(s)?.index ?? 999)));
-  let p = PLACES.map(x => ({ x, i: at(x) })).filter(q => q.i < 999).sort((a, b) => a.i - b.i)[0]?.x;
+  const at = (x: (typeof PLACES)[number]): number =>
+    Math.min(
+      ...x.name.map((n, i) =>
+        i === 2 ? s.indexOf(n) + 1 || 999 : (new RegExp(`\\b${n.toLowerCase().replace(/^the /, '')}\\b`).exec(s)?.index ?? 999),
+      ),
+    );
+  let p = PLACES.map(x => ({ x, i: at(x) }))
+    .filter(q => q.i < 999)
+    .sort((a, b) => a.i - b.i)[0]?.x;
   if (!p) {
     const k = Object.keys(NICK).find(n => NICK[n] && new RegExp(`\\b${n}\\b`).test(s));
     p = PLACES.find(x => k && x.id === NICK[k]);
   }
   if (!p || (s.split(' ').length > 9 && l !== 2)) return null;
-  const r = (t: Three, v = {}): Reply => ({ kind: 'place', sure: 1, about: 'place.' + p!.id, text: fill(l, t, { n: p!.name[l], N: p!.name[l].charAt(0).toUpperCase() + p!.name[l].slice(1), ...v }) });
-  if (/\bcapital\b|\bibu negara\b|\bibu negeri\b|首都|首府/.test(s) && p.capital[0] !== '-') return r(['The capital of {n} is {c}.', 'Ibu {k} {n} ialah {c}.', '{n}的{k}是{c}。'], { c: p.capital[l], k: ['sabah', 'sarawak'].includes(p.id) ? ['', 'negeri', '首府'][l]! : ['', 'negara', '首都'][l]! });
-  if (/\b(hello|hi|say|helo|sebut)\b|你好|打招呼/.test(s) && p.hello[0] !== '-') return r(['In {n} people say “{h}”.', 'Di {n}, orang kata “{h}”.', '在{n}，人们说“{h}”。'], { h: p.hello[l] });
-  if (/\b(why|when|how|flag|kenapa|bila|bendera|merdeka|day|hari|food|makanan|animal|haiwan|king|raja)\b|国旗|为什么|国庆|食物|动物/.test(s)) return null;
+  const r = (t: Three, v = {}): Reply => ({
+    kind: 'place',
+    sure: 1,
+    about: 'place.' + p!.id,
+    text: fill(l, t, { n: p!.name[l], N: p!.name[l].charAt(0).toUpperCase() + p!.name[l].slice(1), ...v }),
+  });
+  if (/\bcapital\b|\bibu negara\b|\bibu negeri\b|首都|首府/.test(s) && p.capital[0] !== '-')
+    return r(['The capital of {n} is {c}.', 'Ibu {k} {n} ialah {c}.', '{n}的{k}是{c}。'], {
+      c: p.capital[l],
+      k: ['sabah', 'sarawak'].includes(p.id) ? ['', 'negeri', '首府'][l]! : ['', 'negara', '首都'][l]!,
+    });
+  if (/\b(hello|hi|say|helo|sebut)\b|你好|打招呼/.test(s) && p.hello[0] !== '-')
+    return r(['In {n} people say “{h}”.', 'Di {n}, orang kata “{h}”.', '在{n}，人们说“{h}”。'], { h: p.hello[l] });
+  if (
+    /\b(why|when|how|flag|kenapa|bila|bendera|merdeka|day|hari|food|makanan|animal|haiwan|king|raja)\b|国旗|为什么|国庆|食物|动物/.test(s)
+  )
+    return null;
   return r(['{N}: {f} Would you like to go there?', '{N}: {f} Kamu nak pergi ke sana?', '{n}：{f}你想去那里吗？'], { f: p.fact[l] });
 }
 
@@ -130,25 +190,108 @@ cylinder/silinder/圆柱体|0|0|a tin of milk/tin susu/牛奶罐
 function shapes(s: string, l: L): Reply | null {
   const about = (t: Three, v = {}): Reply => ({ kind: 'shape', sure: 1, about: 'shape', text: fill(l, t, v) });
   const n = /\b(\d+|three|four|five|six|eight|tiga|empat|lima|enam|lapan)\b (sides|corners|sisi|bucu)|([三四五六八\d]+)(条边|个角)/.exec(s);
-  const p = SHAPES.find(x => (l === 2 ? s.includes(x.name[2]) || s.includes(x.name[2].slice(0, -1)) : new RegExp(`\\b${x.name[l].toLowerCase()}s?\\b`).test(s) || new RegExp(`\\b${x.name[0]}s?\\b`).test(s)));
+  const p = SHAPES.find(x =>
+    l === 2
+      ? s.includes(x.name[2]) || s.includes(x.name[2].slice(0, -1))
+      : new RegExp(`\\b${x.name[l].toLowerCase()}s?\\b`).test(s) || new RegExp(`\\b${x.name[0]}s?\\b`).test(s),
+  );
   if (n && /\b(shape|which|what|bentuk|apa)\b|什么|形/.test(s) && !p) {
-    const k = ({ three: 3, four: 4, five: 5, six: 6, eight: 8, tiga: 3, empat: 4, lima: 5, enam: 6, lapan: 8, 三: 3, 四: 4, 五: 5, 六: 6, 八: 8 } as Record<string, number>)[n[1] ?? n[3]!] ?? Number(n[1] ?? n[3]);
+    const k =
+      (
+        {
+          three: 3,
+          four: 4,
+          five: 5,
+          six: 6,
+          eight: 8,
+          tiga: 3,
+          empat: 4,
+          lima: 5,
+          enam: 6,
+          lapan: 8,
+          三: 3,
+          四: 4,
+          五: 5,
+          六: 6,
+          八: 8,
+        } as Record<string, number>
+      )[n[1] ?? n[3]!] ?? Number(n[1] ?? n[3]);
     const f = SHAPES.filter(x => x.sides === k && !/cube/.test(x.name[0]));
-    if (f.length) return about(['A shape with {k} sides is a {x}.', 'Bentuk dengan {k} sisi ialah {x}.', '有{k}条边的是{x}。'], { k, x: f.map(q => q.name[l]).join(l === 2 ? '或' : l ? ' atau ' : ' or a ') });
+    if (f.length)
+      return about(['A shape with {k} sides is a {x}.', 'Bentuk dengan {k} sisi ialah {x}.', '有{k}条边的是{x}。'], {
+        k,
+        x: f.map(q => q.name[l]).join(l === 2 ? '或' : l ? ' atau ' : ' or a '),
+      });
   }
-  if (!p || (p.name[0] === 'star' && !/\b(shape|sides|corners|points|bentuk|bucu)\b|形|角/.test(s)) || (p.name[0] === 'diamond' && /ring|gem|stone/.test(s))) return null;
-  if (/cube|kubus|正方体/.test(p.name[l])) return about(['A cube has 6 faces, 8 corners and 12 edges. {x} is like that.', 'Kubus ada 6 permukaan, 8 bucu dan 12 tepi. Contohnya {x}.', '正方体有六个面、八个角和十二条边，比如{x}。'], { x: l ? p.like[l] : p.like[0].charAt(0).toUpperCase() + p.like[0].slice(1) });
-  const same = p.name[0] === 'square' ? fill(l, [' All four sides are the same length.', ' Keempat-empat sisinya sama panjang.', '四条边都一样长。']) : p.name[0] === 'rectangle' ? fill(l, [' Two sides are long and two are short.', ' Dua sisi panjang dan dua sisi pendek.', '两条边长，两条边短。']) : '';
+  if (
+    !p ||
+    (p.name[0] === 'star' && !/\b(shape|sides|corners|points|bentuk|bucu)\b|形|角/.test(s)) ||
+    (p.name[0] === 'diamond' && /ring|gem|stone/.test(s))
+  )
+    return null;
+  if (/cube|kubus|正方体/.test(p.name[l]))
+    return about(
+      [
+        'A cube has 6 faces, 8 corners and 12 edges. {x} is like that.',
+        'Kubus ada 6 permukaan, 8 bucu dan 12 tepi. Contohnya {x}.',
+        '正方体有六个面、八个角和十二条边，比如{x}。',
+      ],
+      { x: l ? p.like[l] : p.like[0].charAt(0).toUpperCase() + p.like[0].slice(1) },
+    );
+  const same =
+    p.name[0] === 'square'
+      ? fill(l, [' All four sides are the same length.', ' Keempat-empat sisinya sama panjang.', '四条边都一样长。'])
+      : p.name[0] === 'rectangle'
+        ? fill(l, [' Two sides are long and two are short.', ' Dua sisi panjang dan dua sisi pendek.', '两条边长，两条边短。'])
+        : '';
   return about(p.sides ? ['A {n} has {k} sides and {c} corners.{s} Look at {x}!', '{N} ada {k} sisi dan {c} bucu.{s} Lihat {x}!', '{n}有{k}条边和{c}个角。{s}看看{x}！'] : ['A {n} is round, with no straight sides. Look at {x}!', '{N} melengkung, tanpa sisi lurus. Lihat {x}!', '{n}是圆圆的，没有直直的边。看看{x}！'], { n: p.name[l], N: p.name[l].charAt(0).toUpperCase() + p.name[l].slice(1), k: p.sides, c: p.corners, s: same, x: p.like[l] }); // prettier-ignore
 }
 
 /* ---------- colours ---------- */
-const COLOUR: Record<string, Three> = { red: ['red', 'merah', '红色'], blue: ['blue', 'biru', '蓝色'], yellow: ['yellow', 'kuning', '黄色'], white: ['white', 'putih', '白色'], black: ['black', 'hitam', '黑色'], green: ['green', 'hijau', '绿色'], orange: ['orange', 'oren', '橙色'], purple: ['purple', 'ungu', '紫色'], pink: ['pink', 'merah jambu', '粉红色'], grey: ['grey', 'kelabu', '灰色'], brown: ['brown', 'coklat', '棕色'] };
-const MIX: [string, string, string][] = [['red', 'yellow', 'orange'], ['red', 'blue', 'purple'], ['blue', 'yellow', 'green'], ['red', 'white', 'pink'], ['black', 'white', 'grey'], ['red', 'green', 'brown'], ['blue', 'orange', 'brown'], ['yellow', 'purple', 'brown']];
-const THINGS: Record<string, Three> = { red: ['strawberries and hibiscus flowers', 'strawberi dan bunga raya', '草莓和大红花'], blue: ['the sea and the sky', 'laut dan langit', '大海和天空'], yellow: ['bananas and the sun', 'pisang dan matahari', '香蕉和太阳'], white: ['clouds and milk', 'awan dan susu', '白云和牛奶'], black: ['the night sky and ants', 'langit malam dan semut', '夜空和蚂蚁'], green: ['grass and frogs', 'rumput dan katak', '草和青蛙'], orange: ['oranges and papaya', 'oren dan betik', '橙子和木瓜'], purple: ['grapes and mangosteens', 'anggur dan manggis', '葡萄和山竹'], pink: ['flamingos and dragon fruit skin', 'flamingo dan kulit buah naga', '火烈鸟和火龙果皮'], grey: ['elephants and rain clouds', 'gajah dan awan hujan', '大象和雨云'], brown: ['chocolate and soil', 'coklat dan tanah', '巧克力和泥土'] };
+const COLOUR: Record<string, Three> = {
+  red: ['red', 'merah', '红色'],
+  blue: ['blue', 'biru', '蓝色'],
+  yellow: ['yellow', 'kuning', '黄色'],
+  white: ['white', 'putih', '白色'],
+  black: ['black', 'hitam', '黑色'],
+  green: ['green', 'hijau', '绿色'],
+  orange: ['orange', 'oren', '橙色'],
+  purple: ['purple', 'ungu', '紫色'],
+  pink: ['pink', 'merah jambu', '粉红色'],
+  grey: ['grey', 'kelabu', '灰色'],
+  brown: ['brown', 'coklat', '棕色'],
+};
+const MIX: [string, string, string][] = [
+  ['red', 'yellow', 'orange'],
+  ['red', 'blue', 'purple'],
+  ['blue', 'yellow', 'green'],
+  ['red', 'white', 'pink'],
+  ['black', 'white', 'grey'],
+  ['red', 'green', 'brown'],
+  ['blue', 'orange', 'brown'],
+  ['yellow', 'purple', 'brown'],
+];
+const THINGS: Record<string, Three> = {
+  red: ['strawberries and hibiscus flowers', 'strawberi dan bunga raya', '草莓和大红花'],
+  blue: ['the sea and the sky', 'laut dan langit', '大海和天空'],
+  yellow: ['bananas and the sun', 'pisang dan matahari', '香蕉和太阳'],
+  white: ['clouds and milk', 'awan dan susu', '白云和牛奶'],
+  black: ['the night sky and ants', 'langit malam dan semut', '夜空和蚂蚁'],
+  green: ['grass and frogs', 'rumput dan katak', '草和青蛙'],
+  orange: ['oranges and papaya', 'oren dan betik', '橙子和木瓜'],
+  purple: ['grapes and mangosteens', 'anggur dan manggis', '葡萄和山竹'],
+  pink: ['flamingos and dragon fruit skin', 'flamingo dan kulit buah naga', '火烈鸟和火龙果皮'],
+  grey: ['elephants and rain clouds', 'gajah dan awan hujan', '大象和雨云'],
+  brown: ['chocolate and soil', 'coklat dan tanah', '巧克力和泥土'],
+};
 function colours(s: string, l: L): Reply | null {
   const has = Object.keys(COLOUR)
-    .map(k => ({ k, at: Math.min(...COLOUR[k]!.map((n, i) => (i === 2 ? s.indexOf(n.slice(0, -1)) + 1 || 999 : new RegExp(`\\b${n}\\b`).exec(s)?.index ?? 999))) }))
+    .map(k => ({
+      k,
+      at: Math.min(
+        ...COLOUR[k]!.map((n, i) => (i === 2 ? s.indexOf(n.slice(0, -1)) + 1 || 999 : (new RegExp(`\\b${n}\\b`).exec(s)?.index ?? 999))),
+      ),
+    }))
     .filter(x => x.at < 999)
     .sort((a, b) => a.at - b.at)
     .map(x => x.k)
@@ -157,15 +300,51 @@ function colours(s: string, l: L): Reply | null {
   if (/\b(mix|mixed|mixing|make|makes|combine|campur|campuran|hasil|and|dan|plus)\b|混|加|调/.test(s)) {
     if (has.length >= 2) {
       const m = MIX.find(x => (x[0] === has[0] && x[1] === has[1]) || (x[1] === has[0] && x[0] === has[1]));
-      if (m && !/\b(like|love|suka)\b|喜欢/.test(s)) return r(['{a} and {b} paint make {c}. Do you want to try it with real paint?', 'Cat {a} dan {b} jadi {c}. Nak cuba dengan cat betul?', '{a}和{b}颜料混在一起变成{c}。想用真的颜料试试吗？'], { a: l ? COLOUR[m[0]]![l] : m[0].charAt(0).toUpperCase() + m[0].slice(1), b: COLOUR[m[1]]![l], c: COLOUR[m[2]]![l] });
+      if (m && !/\b(like|love|suka)\b|喜欢/.test(s))
+        return r(
+          [
+            '{a} and {b} paint make {c}. Do you want to try it with real paint?',
+            'Cat {a} dan {b} jadi {c}. Nak cuba dengan cat betul?',
+            '{a}和{b}颜料混在一起变成{c}。想用真的颜料试试吗？',
+          ],
+          { a: l ? COLOUR[m[0]]![l] : m[0].charAt(0).toUpperCase() + m[0].slice(1), b: COLOUR[m[1]]![l], c: COLOUR[m[2]]![l] },
+        );
     } else if (has.length === 1 && /\b(how|make|get|buat|dapat|bagaimana)\b|怎么|调出/.test(s)) {
       const m = MIX.find(x => x[2] === has[0]);
-      if (m) return r(['Mix {a} and {b} to make {c}.', 'Campurkan {a} dan {b} untuk dapat {c}.', '把{a}和{b}混在一起就是{c}。'], { a: COLOUR[m[0]]![l], b: COLOUR[m[1]]![l], c: COLOUR[m[2]]![l] });
-      if (['red', 'blue', 'yellow'].includes(has[0]!)) return r(['{c} is a primary colour. You cannot mix it from other paints.', '{c} ialah warna asas. Kita tidak boleh dapatkannya dengan mencampur cat lain.', '{c}是原色，不能用别的颜料调出来。'], { c: l ? COLOUR[has[0]!]![l] : has[0]!.charAt(0).toUpperCase() + has[0]!.slice(1) });
+      if (m)
+        return r(['Mix {a} and {b} to make {c}.', 'Campurkan {a} dan {b} untuk dapat {c}.', '把{a}和{b}混在一起就是{c}。'], {
+          a: COLOUR[m[0]]![l],
+          b: COLOUR[m[1]]![l],
+          c: COLOUR[m[2]]![l],
+        });
+      if (['red', 'blue', 'yellow'].includes(has[0]!))
+        return r(
+          [
+            '{c} is a primary colour. You cannot mix it from other paints.',
+            '{c} ialah warna asas. Kita tidak boleh dapatkannya dengan mencampur cat lain.',
+            '{c}是原色，不能用别的颜料调出来。',
+          ],
+          { c: l ? COLOUR[has[0]!]![l] : has[0]!.charAt(0).toUpperCase() + has[0]!.slice(1) },
+        );
     }
   }
-  if (/\bprimary\b|\bwarna asas\b|原色/.test(s)) return r(['Red, blue and yellow are the primary colours. You can mix lots of other colours from them.', 'Merah, biru dan kuning ialah warna asas. Banyak warna lain boleh dicampur daripadanya.', '红、蓝、黄是三原色，可以调出很多别的颜色。']);
-  if (has.length === 1 && /\b(what is|what|things?|something|which|apa|benda|yang)\b|什么/.test(s) && /\b(things?|something|benda|are|is|berwarna)\b|东西/.test(s) && s.split(' ').length <= 6 && !/\bcolou?r (is|are)\b/.test(s)) return r(['{x} are {c}. What else can you find?', '{x} berwarna {c}. Apa lagi yang kamu jumpa?', '{x}都是{c}的。你还能找到什么？'], { x: l ? THINGS[has[0]!]![l] : THINGS[has[0]!]![0].charAt(0).toUpperCase() + THINGS[has[0]!]![0].slice(1), c: COLOUR[has[0]!]![l].replace(/色$/, '') });
+  if (/\bprimary\b|\bwarna asas\b|原色/.test(s))
+    return r([
+      'Red, blue and yellow are the primary colours. You can mix lots of other colours from them.',
+      'Merah, biru dan kuning ialah warna asas. Banyak warna lain boleh dicampur daripadanya.',
+      '红、蓝、黄是三原色，可以调出很多别的颜色。',
+    ]);
+  if (
+    has.length === 1 &&
+    /\b(what is|what|things?|something|which|apa|benda|yang)\b|什么/.test(s) &&
+    /\b(things?|something|benda|are|is|berwarna)\b|东西/.test(s) &&
+    s.split(' ').length <= 6 &&
+    !/\bcolou?r (is|are)\b/.test(s)
+  )
+    return r(['{x} are {c}. What else can you find?', '{x} berwarna {c}. Apa lagi yang kamu jumpa?', '{x}都是{c}的。你还能找到什么？'], {
+      x: l ? THINGS[has[0]!]![l] : THINGS[has[0]!]![0].charAt(0).toUpperCase() + THINGS[has[0]!]![0].slice(1),
+      c: COLOUR[has[0]!]![l].replace(/色$/, ''),
+    });
   return null;
 }
 
@@ -184,7 +363,9 @@ function time(s: string, l: L, now: Date): Reply | null {
   const r = (t: Three, v = {}): Reply => ({ kind: 'time', sure: 1, about: 'time', text: fill(l, t, v) });
   const which = (list: [string[], string[], string[]]): number => {
     for (const k of [l, 0, 1, 2] as L[]) {
-      const at = list[k].map((n, i) => ({ i, at: k === 2 ? s.indexOf(n) : new RegExp(`\\b${n.toLowerCase()}\\b`).exec(s)?.index ?? -1 })).filter(x => x.at >= 0);
+      const at = list[k]
+        .map((n, i) => ({ i, at: k === 2 ? s.indexOf(n) : (new RegExp(`\\b${n.toLowerCase()}\\b`).exec(s)?.index ?? -1) }))
+        .filter(x => x.at >= 0);
       if (at.length) return at.sort((a, b) => b.at - a.at)[0]!.i;
     }
     return -1;
@@ -194,23 +375,80 @@ function time(s: string, l: L, now: Date): Reply | null {
     m = /\bmay\b/.test(s) && !/month|before|after|birthday/.test(s) ? -1 : which(MONTHS),
     after = /\b(after|next|selepas)\b|后面|之后|下一/.test(s),
     before = /\b(before|sebelum)\b|前面|之前|上一/.test(s);
-  if (d >= 0 && (after || before)) return r(after ? ['After {a} comes {b}.', 'Selepas {a} ialah {b}.', '{a}后面是{b}。'] : ['Before {a} comes {b}.', 'Sebelum {a} ialah {b}.', '{a}前面是{b}。'], { a: DAYS[l][d]!, b: DAYS[l][(d + (after ? 1 : 6)) % 7]! });
-  if (m >= 0 && (after || before)) return r(after ? ['After {a} comes {b}.', 'Selepas {a} ialah {b}.', '{a}后面是{b}。'] : ['Before {a} comes {b}.', 'Sebelum {a} ialah {b}.', '{a}前面是{b}。'], { a: MONTHS[l][m]!, b: MONTHS[l][(m + (after ? 1 : 11)) % 12]! });
-  if (/\bdays?\b.*\bweek\b|\bseminggu\b.*\bhari\b|\bhari\b.*\bseminggu\b|\bhari dalam minggu\b|一个?星期.*天|星期有几天/.test(s)) return r(['A week has 7 days: {x}.', 'Seminggu ada 7 hari: {x}.', '一个星期有七天：{x}。'], { x: [1, 2, 3, 4, 5, 6, 0].map(i => DAYS[l][i]).join(l === 2 ? '、' : ', ') });
-  if (/\bmonths?\b.*\byear\b|\bsetahun\b.*\bbulan\b|\bbulan\b.*\bsetahun\b|一年.*月/.test(s)) return r(['A year has 12 months: {x}.', 'Setahun ada 12 bulan: {x}.', '一年有十二个月：{x}。'], { x: MONTHS[l].join(l === 2 ? '、' : ', ') });
-  if (/\bdays?\b.*\byear\b|\bhari\b.*\bsetahun\b|\bsetahun\b.*\bhari\b|一年.*天/.test(s)) return r(['A year has 365 days. Every four years there is one day more, in February. That is a leap year.', 'Setahun ada 365 hari. Setiap empat tahun ada satu hari lebih, pada bulan Februari. Itu tahun lompat.', '一年有三百六十五天，每四年会在二月多一天，叫闰年。']);
-  if (/\bhours?\b.*\bday\b|\bsehari\b.*\bjam\b|一天.*小时/.test(s)) return r(['A day has 24 hours.', 'Sehari ada 24 jam.', '一天有二十四个小时。']);
-  if (/\bminutes?\b.*\bhour\b|\bsejam\b.*\bminit\b|一个?小时.*分钟/.test(s)) return r(['An hour has 60 minutes, and a minute has 60 seconds.', 'Sejam ada 60 minit, dan seminit ada 60 saat.', '一小时有六十分钟，一分钟有六十秒。']);
-  const what = /\b(what|which|today|tomorrow|yesterday|apa|hari ini|esok|semalam|is it|it is)\b|今天|明天|昨天|几号|几月|星期几|几点/.test(s);
-  if (what && /\btomorrow\b|\besok\b|明天/.test(s) && s.split(' ').length <= 6) return r(['Tomorrow is {d}.', 'Esok hari {d}.', '明天是{d}。'], { d: day(1) });
-  if (what && /\byesterday\b|\bsemalam\b|昨天/.test(s) && s.split(' ').length <= 6) return r(['Yesterday was {d}.', 'Semalam hari {d}.', '昨天是{d}。'], { d: day(-1) });
+  if (d >= 0 && (after || before))
+    return r(
+      after
+        ? ['After {a} comes {b}.', 'Selepas {a} ialah {b}.', '{a}后面是{b}。']
+        : ['Before {a} comes {b}.', 'Sebelum {a} ialah {b}.', '{a}前面是{b}。'],
+      { a: DAYS[l][d]!, b: DAYS[l][(d + (after ? 1 : 6)) % 7]! },
+    );
+  if (m >= 0 && (after || before))
+    return r(
+      after
+        ? ['After {a} comes {b}.', 'Selepas {a} ialah {b}.', '{a}后面是{b}。']
+        : ['Before {a} comes {b}.', 'Sebelum {a} ialah {b}.', '{a}前面是{b}。'],
+      { a: MONTHS[l][m]!, b: MONTHS[l][(m + (after ? 1 : 11)) % 12]! },
+    );
+  if (/\bdays?\b.*\bweek\b|\bseminggu\b.*\bhari\b|\bhari\b.*\bseminggu\b|\bhari dalam minggu\b|一个?星期.*天|星期有几天/.test(s))
+    return r(['A week has 7 days: {x}.', 'Seminggu ada 7 hari: {x}.', '一个星期有七天：{x}。'], {
+      x: [1, 2, 3, 4, 5, 6, 0].map(i => DAYS[l][i]).join(l === 2 ? '、' : ', '),
+    });
+  if (/\bmonths?\b.*\byear\b|\bsetahun\b.*\bbulan\b|\bbulan\b.*\bsetahun\b|一年.*月/.test(s))
+    return r(['A year has 12 months: {x}.', 'Setahun ada 12 bulan: {x}.', '一年有十二个月：{x}。'], {
+      x: MONTHS[l].join(l === 2 ? '、' : ', '),
+    });
+  if (/\bdays?\b.*\byear\b|\bhari\b.*\bsetahun\b|\bsetahun\b.*\bhari\b|一年.*天/.test(s))
+    return r([
+      'A year has 365 days. Every four years there is one day more, in February. That is a leap year.',
+      'Setahun ada 365 hari. Setiap empat tahun ada satu hari lebih, pada bulan Februari. Itu tahun lompat.',
+      '一年有三百六十五天，每四年会在二月多一天，叫闰年。',
+    ]);
+  if (/\bhours?\b.*\bday\b|\bsehari\b.*\bjam\b|一天.*小时/.test(s))
+    return r(['A day has 24 hours.', 'Sehari ada 24 jam.', '一天有二十四个小时。']);
+  if (/\bminutes?\b.*\bhour\b|\bsejam\b.*\bminit\b|一个?小时.*分钟/.test(s))
+    return r([
+      'An hour has 60 minutes, and a minute has 60 seconds.',
+      'Sejam ada 60 minit, dan seminit ada 60 saat.',
+      '一小时有六十分钟，一分钟有六十秒。',
+    ]);
+  const what = /\b(what|which|today|tomorrow|yesterday|apa|hari ini|esok|semalam|is it|it is)\b|今天|明天|昨天|几号|几月|星期几|几点/.test(
+    s,
+  );
+  if (what && /\btomorrow\b|\besok\b|明天/.test(s) && s.split(' ').length <= 6)
+    return r(['Tomorrow is {d}.', 'Esok hari {d}.', '明天是{d}。'], { d: day(1) });
+  if (what && /\byesterday\b|\bsemalam\b|昨天/.test(s) && s.split(' ').length <= 6)
+    return r(['Yesterday was {d}.', 'Semalam hari {d}.', '昨天是{d}。'], { d: day(-1) });
   if (/\bwhat(?: is the)? time\b|\bpukul berapa\b|几点/.test(s)) {
     const h = now.getHours(),
-      part = fill(l, h < 5 ? ['in the night', 'malam', '夜里'] : h < 12 ? ['in the morning', 'pagi', '早上'] : h < 14 ? ['at noon time', 'tengah hari', '中午'] : h < 19 ? ['in the afternoon', 'petang', '下午'] : ['in the evening', 'malam', '晚上']);
-    return r(['It is {h}:{m} {p}.', 'Sekarang pukul {h}:{m} {p}.', '现在是{p}{h}点{m}分。'], { h: h % 12 || 12, m: l === 2 ? now.getMinutes() : String(now.getMinutes()).padStart(2, '0'), p: part });
+      part = fill(
+        l,
+        h < 5
+          ? ['in the night', 'malam', '夜里']
+          : h < 12
+            ? ['in the morning', 'pagi', '早上']
+            : h < 14
+              ? ['at noon time', 'tengah hari', '中午']
+              : h < 19
+                ? ['in the afternoon', 'petang', '下午']
+                : ['in the evening', 'malam', '晚上'],
+      );
+    return r(['It is {h}:{m} {p}.', 'Sekarang pukul {h}:{m} {p}.', '现在是{p}{h}点{m}分。'], {
+      h: h % 12 || 12,
+      m: l === 2 ? now.getMinutes() : String(now.getMinutes()).padStart(2, '0'),
+      p: part,
+    });
   }
-  if (/\bwhat(?: is the)? (day|date)\b|\bwhat.*\b(day|date)\b.*\b(today|it)\b|\bhari ini hari apa\b|\bhari apa\b|\btarikh\b|今天.*(星期|几号|日期)|星期几/.test(s))
-    return r(['Today is {d}, {n} {m} {y}.', 'Hari ini {d}, {n} {m} {y}.', '今天是{y}年{m}{n}日，{d}。'], { d: day(0), n: now.getDate(), m: MONTHS[l][now.getMonth()]!, y: now.getFullYear() });
+  if (
+    /\bwhat(?: is the)? (day|date)\b|\bwhat.*\b(day|date)\b.*\b(today|it)\b|\bhari ini hari apa\b|\bhari apa\b|\btarikh\b|今天.*(星期|几号|日期)|星期几/.test(
+      s,
+    )
+  )
+    return r(['Today is {d}, {n} {m} {y}.', 'Hari ini {d}, {n} {m} {y}.', '今天是{y}年{m}{n}日，{d}。'], {
+      d: day(0),
+      n: now.getDate(),
+      m: MONTHS[l][now.getMonth()]!,
+      y: now.getFullYear(),
+    });
   return null;
 }
 

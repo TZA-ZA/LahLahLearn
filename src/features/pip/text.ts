@@ -61,10 +61,7 @@ export function plain(text: string): string {
     .replace(/[,.](?!\d)/g, ' ')
     .replace(/([a-z])\1{2,}/g, '$1');
   for (const [a, b] of SHORT) s = s.replace(a, b);
-  return s
-    .replace(/'/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return s.replace(/'/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 const MALAY = new Set(
@@ -137,7 +134,11 @@ export function pieces(text: string, l: L): string[] {
   return s.split(' ').filter(Boolean).map(stem);
 }
 export const weightOf = (piece: string): number => (ZH_QUIET.has(piece) ? 0.12 : QUIET.has(piece) ? 0.1 : ASK.has(piece) ? 0.3 : 1);
-const ZH_QUIET = new Set('什么 为什 么是 是什 么会 我们 你们 他们 可以 怎么 么样 一个 这个 那个 是不 不是 的吗 会不 知道 告诉 诉我 我想 有什 么的 我的 你的'.split(' '));
+const ZH_QUIET = new Set(
+  '什么 为什 么是 是什 么会 我们 你们 他们 可以 怎么 么样 一个 这个 那个 是不 不是 的吗 会不 知道 告诉 诉我 我想 有什 么的 我的 你的'.split(
+    ' ',
+  ),
+);
 
 /** letters that have to change to get from one word to the other; stops counting above 2 */
 export function apart(a: string, b: string): number {

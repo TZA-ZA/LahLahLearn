@@ -77,7 +77,17 @@ export function CameraCheck({ onClose }: { onClose: () => void }) {
         while (ticks.length && at - ticks[0]! > 1000) ticks.shift();
         if (at - shown > 220) {
           shown = at;
-          setSeen({ view: r.view, pose: r.pose, points: r.points, tilt: r.tilt, moving: r.still < 1, dark, small, people, speed: ticks.length });
+          setSeen({
+            view: r.view,
+            pose: r.pose,
+            points: r.points,
+            tilt: r.tilt,
+            moving: r.still < 1,
+            dark,
+            small,
+            people,
+            speed: ticks.length,
+          });
         }
       }
       timer = window.setTimeout(loop, Math.max(70 - (performance.now() - at), 15));
@@ -151,21 +161,26 @@ export function CameraCheck({ onClose }: { onClose: () => void }) {
                   <Line ok>{t('Head to feet are in the picture. Falls, lying still and slumping can be noticed.')}</Line>
                 ) : (
                   <Line ok={s.view === 'upper' || s.view === 'body'}>
-                    {t('Only part of the body is in the picture. Slumping and dropping out of the picture can be noticed. For falls, move the device back until the feet show.')}
+                    {t(
+                      'Only part of the body is in the picture. Slumping and dropping out of the picture can be noticed. For falls, move the device back until the feet show.',
+                    )}
                   </Line>
                 )}
                 {s.dark && <Line ok={false}>{t('It is dark here. Turn on a lamp so the points stay steady.')}</Line>}
                 {s.small && <Line ok={false}>{t('Very far away. Move the device a little closer.')}</Line>}
                 {s.people > 1 && <Line ok={null}>{t('More than one person. It keeps following the one it saw first.')}</Line>}
                 <Line ok={null}>
-                  {t('{n} checks a second. The back is {d}° from upright.', { n: s.speed, d: s.tilt }) + (s.moving ? '' : ' ' + t('Holding still.'))}
+                  {t('{n} checks a second. The back is {d}° from upright.', { n: s.speed, d: s.tilt }) +
+                    (s.moving ? '' : ' ' + t('Holding still.'))}
                 </Line>
               </>
             )}
           </ul>
         )}
         <p className="fx-small">
-          {t('Try it: lie down slowly until it says “Lying down”, then stand up again. The picture stays on this device and stops when you close this window.')}
+          {t(
+            'Try it: lie down slowly until it says “Lying down”, then stand up again. The picture stays on this device and stops when you close this window.',
+          )}
         </p>
         <button className="btn pri" onClick={onClose}>
           {good ? t('Good place. Done') : t('Done')}
