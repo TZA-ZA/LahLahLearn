@@ -52,7 +52,9 @@ img {
   .top .bar > .sp {
     display: none;
   }
+  /* always the last column: children have no menu in the middle */
   .top .bar > .rtools {
+    grid-column: 3;
     justify-self: end;
   }
   body.guest .top .bar {
@@ -62,10 +64,6 @@ img {
   body.guest .top .bar > .navlinks {
     justify-self: start;
   }
-}
-.gd {
-  position: relative;
-  width: 100%;
 }
 .sf-err {
   min-height: 1em;

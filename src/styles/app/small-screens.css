@@ -16,30 +16,6 @@ body {
   width: fit-content;
 }
 
-@media (max-width: 720px) {
-  .who-c {
-    display: grid !important;
-    grid-template-columns: 104px minmax(0, 1fr);
-    grid-auto-rows: min-content;
-    align-content: center;
-    column-gap: 16px;
-    row-gap: 2px;
-    text-align: left;
-  }
-  .who-c > :first-child {
-    grid-row: 1 / span 4;
-    width: 104px;
-    height: auto;
-  }
-  .who-c .pip {
-    height: 104px;
-  }
-  .who-plus {
-    width: 88px;
-    height: 88px;
-  }
-}
-
 @media (max-width: 430px) {
   .top .logo-img {
     width: 108px;

@@ -1,50 +1,17 @@
 import { CONFIRM, set_CONFIRM } from './redraw.js';
-import { KIDS, KID_MAX } from '../billing/prices.js';
+import { KIDS } from '../billing/prices.js';
 import { confirmLogout } from '../billing/trial.js';
 import { cloudInvoke } from '../cloud/care.js';
 import { CLOUD } from '../cloud/client.js';
 import { kindError } from '../cloud/errors.js';
 import { cloudSignOut } from '../cloud/sign-in.js';
-import { buddySVG, sp } from '../core/buddy.js';
-import { $, $$, esc, esc as safe, toast } from '../core/dom.js';
+import { $, esc as safe, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { newG, save, wipe } from '../core/progress.js';
 import { go } from '../core/router.js';
-import { R } from '../core/routes.js';
 import { G, P, set_G } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
-import { ageLabel, kidAdd, kidBud, kidSwitch, kidsSync } from '../family/children.js';
 import { tr } from '../i18n/translate.js';
-
-function pageWho() {
-  if (!KIDS || !P) {
-    go('dashboard');
-    return;
-  }
-  kidsSync();
-  const L = KIDS.list;
-  const cards = L.map(
-    (k, i) =>
-      `<button class="pkcard who-c ${k.id === P.kid ? 'on' : ''}" data-kid="${k.id}" style="--d:${i}" aria-label="Learn as ${esc(k.name)}"><span class="pkart">${buddySVG(kidBud(k.buddy), 150, 'hello')}</span><b>${esc(k.name)}</b><span class="muted">${ageLabel(k)} · ${k.pts || 0} stars</span><span class="pkok" aria-hidden="true">${ic('check', 18)}</span></button>`,
-  ).join('');
-  const add =
-    L.length < KID_MAX
-      ? `<button class="pkcard who-add" id="whoAdd"><span class="pkart"><span class="who-plus">${ic('plus', 46)}</span></span><b>Add a child</b><span class="muted">${KID_MAX - L.length} more can join this account</span></button>`
-      : '';
-  $('#page').innerHTML =
-    `<div class="ob"><div class="wrap obbody" style="max-width:1100px"><div class="obq stack" style="gap:26px;align-items:center;text-align:center">
-   <span class="chip">${ic('users', 15)} Family account</span><h2>${sp('Who is learning today?')}</h2>
-   <p class="muted" style="margin-top:-10px">Tap your buddy to start. Each child keeps their own level, stars and buddy.</p>
-   <div class="pkgrid who-g" style="--n:${L.length + (L.length < KID_MAX ? 1 : 0)}">${cards}${add}</div>
-   <button class="btn ghost" id="whoMng">${ic('gear', 16)} Manage children</button></div></div></div>`;
-  $$('[data-kid]').forEach(b => (b.onclick = () => kidSwitch(b.dataset.kid)));
-  const a = $('#whoAdd');
-  if (a) a.onclick = kidAdd;
-  $('#whoMng').onclick = () => {
-    set_CONFIRM('');
-    go('profile-kids');
-  };
-}
 
 export function accountPanel(box, redraw) {
   box.innerHTML = `<div class="row"><button class="btn lgred" id="out">${ic('out', 18)} Log out</button><button class="btn ghost" id="rst">${CONFIRM === 'r' ? 'Press again to confirm' : 'Reset progress'}</button><button class="btn ghost" id="del" style="color:var(--warn)">Delete account</button></div>`;
@@ -242,6 +209,3 @@ function confirmDelete(done) {
   step1();
 }
 
-export function init() {
-  R.who = pageWho;
-}

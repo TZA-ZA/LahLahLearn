@@ -282,7 +282,7 @@ function Clips({ settings }: { settings: boolean }) {
   };
 
   return (
-    <div className="wrap fx-stack cl">
+    <div className="wrap fx-stack">
       {play && <Feed clips={play} onEnd={one ? null : end} onClose={close} />}
       <Back to={signedIn() ? 'dashboard' : 'welcome'}>{t('Home')}</Back>
       <section className="cl-lobby">

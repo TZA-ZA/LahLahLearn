@@ -34,15 +34,15 @@
   color: var(--ink);
   font: 700 1.2rem/1 var(--f-d);
 }
-.p1 .fm-n {
+.fm-1 .fm-n {
   background: #ffc933;
   color: #3a2c00;
 }
-.p2 .fm-n {
+.fm-2 .fm-n {
   background: #c9d5dc;
   color: #26343c;
 }
-.p3 .fm-n {
+.fm-3 .fm-n {
   background: #eda06b;
   color: #3d1d05;
 }

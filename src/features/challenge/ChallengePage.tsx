@@ -101,7 +101,7 @@ function Lobby({
       <section className="ch-top">
         <div className="ch-say">
           <p className="ch-when">
-            {c.kind === 'hosted' ? c.host_name || t('A competition by your school') : t('Week {n}', { n: c.week?.slice(-2) ?? '' })}
+            {c.kind === 'hosted' ? c.host_name || t('A competition by your school') : t('Week {n}', { n: c.week?.slice(-2) ?? '' })}{' '}
             <span>{left > 1 ? t('{n} days left', { n: left }) : t('Last day')}</span>
           </p>
           <h1>{c.kind === 'hosted' ? c.title : t('World challenge')}</h1>

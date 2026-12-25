@@ -447,43 +447,6 @@ body.jr-full #ptBadge {
     padding-top: 62px;
   }
 }
-.au2-steps {
-  list-style: none;
-  margin: 2px 0 4px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-.au2-steps li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-  font: 600 0.84rem/1.2 var(--f-b);
-  color: var(--muted);
-}
-.au2-steps i {
-  font-style: normal;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1.5px solid var(--line);
-  background: var(--surf);
-  font-size: 0.8rem;
-  position: relative;
-}
-.au2-steps li.on {
-  color: var(--ink);
-}
-.au2-steps li.on i {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #fff;
-}
 .au2-pw {
   position: relative;
   display: block;

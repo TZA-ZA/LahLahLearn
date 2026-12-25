@@ -72,6 +72,10 @@
 .se-body > h2 {
   margin: 6px 0 4px;
 }
+/* rows bring their own room above them; everything else needs some */
+.se-body > h2 + :not(.se-row, .fx-toggle) {
+  margin-top: 16px;
+}
 .se-row {
   display: grid;
   gap: 12px;

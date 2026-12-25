@@ -288,3 +288,64 @@
     font-size: 1.08rem;
   }
 }
+/* a phone held sideways: four doors in a row, and on the home page the lesson beside the choice */
+@media (max-height: 500px) and (orientation: landscape) {
+  .rm {
+    gap: 10px;
+  }
+  .rm-doors:not(.three) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .rm-door,
+  .rm-doors.three .rm-door {
+    padding-bottom: 8px;
+    border-radius: 18px;
+  }
+  .rm-door img {
+    aspect-ratio: 16 / 10.4;
+  }
+  .rm-door b,
+  .rm-doors.three b,
+  .rm-doors.three > :first-child b {
+    padding: 7px 6px 0;
+    font-size: 0.98rem;
+  }
+  .hm {
+    gap: 8px;
+  }
+  .hm-bud {
+    width: 52px;
+  }
+  .hm-hi h1 {
+    font-size: 1.4rem;
+  }
+  .hm-hi p {
+    font-size: 0.98rem;
+  }
+  .hm h2 {
+    margin-bottom: 6px;
+    font-size: 1.12rem;
+  }
+  .hm-two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: 16px;
+  }
+  .hm-lesson {
+    border-radius: 20px;
+  }
+  .hm-lesson img {
+    aspect-ratio: 16 / 6;
+  }
+  .hm-lesson b {
+    min-height: 52px;
+    padding: 6px 60px 6px 14px;
+    font-size: 1.12rem;
+  }
+  .hm-lesson i {
+    right: 8px;
+    bottom: 6px;
+    width: 42px;
+    height: 42px;
+  }
+}

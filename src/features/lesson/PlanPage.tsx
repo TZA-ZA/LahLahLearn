@@ -27,7 +27,7 @@ function Plan() {
   const all = CLASSES.flatMap(c => c.units);
   const list = cls.units.filter(u => area === 'all' || u.area === area);
   return (
-    <div className="wrap pl">
+    <div className="wrap pl-page">
       <Head title={t('What each lesson teaches')} back={signed ? 'learn' : 'welcome'}>
         {t('{n} lessons in three classes. A lesson takes about ten minutes, and it stops and waits whenever your child needs a break.', {
           n: all.length,
@@ -45,7 +45,7 @@ function Plan() {
           ))}
         </ol>
       </section>
-      <section className="pl-list">
+      <section>
         <Tabs
           label={t('Class')}
           value={cls.id}

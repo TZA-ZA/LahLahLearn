@@ -1260,6 +1260,11 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+@media (max-width: 480px) {
+  .le-opts.pics.n3.wordy {
+    grid-template-columns: repeat(2, minmax(0, 170px));
+  }
+}
 @media (orientation: landscape) and (max-height: 560px) {
   .le {
     padding-top: 6px;
@@ -1290,6 +1295,23 @@
   .le-look:not(.home) .le-show {
     grid-row: 1 / 3;
   }
+  .le-look:not(.home) .le-show.wide {
+    align-self: center;
+  }
+  .le-look.home {
+    grid-template-columns: auto minmax(0, max-content);
+    justify-content: center;
+    justify-items: start;
+    column-gap: 32px;
+    text-align: start;
+  }
+  .le-look.home > :first-child {
+    grid-row: 1 / span 4;
+    align-self: center;
+  }
+  .le-look.home .le-keys {
+    justify-content: start;
+  }
   .le-look:not(.home) p {
     align-self: end;
   }
@@ -1315,7 +1337,7 @@
 }
 
 /* my class: stones on a path */
-.cl {
+.cl-page {
   display: grid;
   gap: 18px;
 }
@@ -1449,11 +1471,12 @@
 }
 
 /* the plan for grown-ups */
-.pl {
+.pl-page {
   display: grid;
   gap: 30px;
+  max-width: 1120px;
 }
-.pl section {
+.pl-page section {
   display: grid;
   gap: 16px;
 }

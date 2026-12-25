@@ -1,17 +1,11 @@
-/* ---- parent pages: calm,
-flat,
-editorial ---- */
+/* the grown-ups' pages: calm and flat */
 #page[data-r='care'],
 #page[data-r='pricing'],
-#page[data-r='home'],
-#page[data-r='together'],
-#page[data-r='study'] {
+#page[data-r='home'] {
   --r: 18px;
   --shadow: none;
 }
-#page[data-r='care'] .card,
-#page[data-r='together'] .card,
-#page[data-r='study'] .card {
+#page[data-r='care'] .card {
   box-shadow: none;
   border: 1px solid var(--line);
   background: var(--surf);
@@ -19,12 +13,6 @@ editorial ---- */
 }
 #page[data-r='care'] .card.glow::before {
   display: none;
-}
-#page[data-r='together'] h2,
-#page[data-r='study'] h2 {
-  font-size: clamp(2rem, calc(4vw / var(--z, 1)), 2.9rem);
-  letter-spacing: -0.015em;
-  line-height: 1.08;
 }
 #page[data-r='care'] .wrap {
   gap: 28px !important;

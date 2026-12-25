@@ -565,3 +565,17 @@
     min-width: 0;
   }
 }
+@media (max-width: 360px) {
+  .sg-lang {
+    grid-template-columns: 54px 1fr;
+  }
+  .sg-lang img {
+    aspect-ratio: 0.72;
+  }
+  .sg-lang span {
+    padding: 6px 7px;
+  }
+  .sg-lang b {
+    font-size: 0.9rem;
+  }
+}

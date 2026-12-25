@@ -66,6 +66,11 @@ body.kid #foot {
 html:not(.game) body.kid #page {
   padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
 }
+@media (max-height: 500px) and (orientation: landscape) {
+  html:not(.game) body.kid #page {
+    padding: 64px 0 calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
 #plock {
   margin-left: 2px;
 }
@@ -83,16 +88,6 @@ html:not(.game) body.kid #page {
   50% {
     transform: translateY(-10px) rotate(1deg);
   }
-}
-
-/* plans */
-.pl {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 6px 16px 40px;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(26px, calc(4vw / var(--z, 1)), 44px);
 }
 
 .top .navlinks {

@@ -266,6 +266,7 @@ export const LP = [
   [/^(December|Dec)$/, 'Dis', '12月'],
   [/^(.+)'s learning$/, 'Pembelajaran $1', '$1的学习'],
   [/^Age (\d+)$/, 'Umur $1', '$1岁'],
+  [/^Age (\d) to (\d)$/, 'Umur $1 hingga $2', '$1至$2岁'],
   [/^(\d+) stars?$/, '$1 bintang', '$1颗星'],
   [/^Learn as (.+)$/, 'Belajar sebagai $1', '以$1的身份学习'],
   [/^How (.+) is doing right now$/, 'Keadaan $1 sekarang', '$1现在的状态'],

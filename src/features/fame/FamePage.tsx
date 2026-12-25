@@ -65,7 +65,7 @@ function FamePage() {
       {list.length ? (
         <ol className="fm-list">
           {list.map(r => (
-            <li key={r.id} className={(r.me ? 'me ' : '') + (r.rank <= 3 && r.val > 0 ? 'p' + r.rank : '')}>
+            <li key={r.id} className={(r.me ? 'me ' : '') + (r.rank <= 3 && r.val > 0 ? 'fm-' + r.rank : '')}>
               <b className="fm-n" aria-label={t('Place {n}', { n: r.rank })}>
                 {r.val > 0 ? r.rank : ''}
               </b>
@@ -104,7 +104,7 @@ function FamePage() {
         </h2>
         <ol>
           {GIFTS.map(([g, n], i) => (
-            <li key={g} className={'p' + (i + 1)}>
+            <li key={g} className={'fm-' + (i + 1)}>
               <b className="fm-n">{i + 1}</b>
               {t(g, { n })}
             </li>

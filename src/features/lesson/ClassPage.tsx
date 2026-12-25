@@ -164,7 +164,7 @@ function ClassPage() {
     if (got.length) rwShow(got);
   }, []);
   return (
-    <div className="wrap cl">
+    <div className="wrap cl-page">
       <Head title={lineOf(cls.name)} back="room-learn">
         {t('{n} of {m} lessons done.', { n, m: cls.units.length })}
       </Head>

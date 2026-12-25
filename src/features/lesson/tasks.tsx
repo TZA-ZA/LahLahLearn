@@ -65,6 +65,8 @@ function Choice(props: { o: Opt; onClick: () => void; state?: 'yes' | 'no' | 'gl
 }
 
 const cols = (n: number): React.CSSProperties => ({ ['--n' as string]: n });
+/** a long word does not fit under three pictures side by side on a phone */
+const wordy = (list: Opt[]): string => (list.some(o => o.text !== undefined && /[A-Za-z]{9}/.test(lineOf(o.text))) ? ' wordy' : '');
 const isNumber = (o: Opt): boolean => typeof o.text === 'string' && /^\d+$/.test(o.text);
 function Choose({ task, glow, over, lit, miss, win }: Part<'pick'>) {
   const [order] = useState(() => {
@@ -75,7 +77,11 @@ function Choose({ task, glow, over, lit, miss, win }: Part<'pick'>) {
   const pics = task.opts.every(seen),
     short = task.opts.every(o => !seen(o) && lineOf(o.text ?? '').length < 8);
   return (
-    <div className={'le-opts' + (pics ? ' pics n' + order.length : short ? ' short' : '')} style={cols(order.length)} role="group">
+    <div
+      className={'le-opts' + (pics ? ' pics n' + order.length + wordy(task.opts) : short ? ' short' : '')}
+      style={cols(order.length)}
+      role="group"
+    >
       {order.map(({ o, i }, k) => (
         <Choice
           key={i}
@@ -370,7 +376,10 @@ function Match({ task, glow, over, miss, win }: Part<'match'>) {
         </span>
       </div>
       <div
-        className={'le-opts' + (now[1].text && !seen(now[1]) ? (lineOf(now[1].text).length < 8 ? ' short' : '') : ' pics n3')}
+        className={
+          'le-opts' +
+          (now[1].text && !seen(now[1]) ? (lineOf(now[1].text).length < 8 ? ' short' : '') : ' pics n3' + wordy(task.pairs.map(x => x[1])))
+        }
         role="group"
       >
         {order.map(i => {
@@ -644,7 +653,7 @@ function Find({ task, glow, over, miss, win }: Part<'find'>) {
   const all = task.items.filter(x => x.ok).length;
   return (
     <>
-      <div className="le-opts pics n3 find" role="group">
+      <div className={'le-opts pics n3 find' + wordy(task.items.map(x => x.o))} role="group">
         {task.items.map((x, i) => (
           <Choice
             key={i}

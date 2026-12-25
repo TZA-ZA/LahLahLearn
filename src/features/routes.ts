@@ -28,6 +28,7 @@ export function addRoutes(): void {
   pages.together = lazyPage(() => import('./fame/FamePage'));
   titles.together = 'Hall of Fame - LahLahLearn';
 
+  pages.who = lazyPage(() => import('./who/WhoPage'));
   pages.profile = lazyPage(() => import('./settings/SettingsPage'));
   pages.helpers = () => go('profile-helpers');
 

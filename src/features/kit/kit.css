@@ -142,6 +142,16 @@ html.fx-quiet #foot {
   color: var(--muted);
   line-height: 1.55;
 }
+/* a phone held sideways: the way back stands beside the name */
+@media (max-height: 500px) and (orientation: landscape) {
+  .fx-head:has(> .fx-back) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+  .fx-head p {
+    margin-top: 2px;
+  }
+}
 .fx-small {
   font-size: 0.9rem;
   line-height: 1.55;

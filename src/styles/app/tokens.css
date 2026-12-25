@@ -1010,23 +1010,6 @@ html body .foot {
   flex-direction: column;
   padding-top: 84px;
 }
-.obbody {
-  flex: 1;
-  display: grid;
-  align-items: center;
-  padding: 36px 0;
-}
-.obq {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  width: min(780px, 100%);
-  margin-inline: auto;
-  animation: slidein 960ms var(--ease);
-}
-.obq.back {
-  animation-name: slideback;
-}
 @keyframes slidein {
   from {
     opacity: 0;
@@ -1046,9 +1029,6 @@ html body .foot {
     opacity: 1;
     transform: none;
   }
-}
-.obq h2 {
-  font-size: clamp(1.9rem, calc(5vw / var(--z, 1)), 3rem);
 }
 .tiles {
   display: grid;

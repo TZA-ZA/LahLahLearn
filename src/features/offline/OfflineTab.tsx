@@ -121,7 +121,7 @@ export function OfflineTab() {
     packed = list.filter(x => has(x.id) || part[x.id] !== undefined);
 
   return (
-    <div className="off">
+    <div className="off-tab">
       <section className="card off-trip">
         <div className="off-say">
           <h2>{t('Pack for a trip')}</h2>

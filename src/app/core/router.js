@@ -62,7 +62,7 @@ const HELPERS = [
   'challenge',
 ];
 
-export const FULL = ['welcome', 'onboard', 'who'];
+export const FULL = ['welcome', 'onboard'];
 
 /* The bottom bar: home and the four rooms (src/features/rooms). Grown-ups get the Care Circle in the last place. */
 const DOCK = [
