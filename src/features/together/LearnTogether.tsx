@@ -3,9 +3,9 @@ import type { Card } from '../../shared/visitors';
 import { award, chime, today, touchDay } from '../kit/app';
 import { t } from '../kit/i18n';
 import { Pic } from '../kit/Pic';
-import { Icon, useQuiet } from '../kit/ui';
+import { Icon } from '../kit/ui';
 import { makeSet } from '../questions';
-import { Beads, QuestionView } from '../questions/QuestionView';
+import { QuestionPage, QuestionView } from '../questions/QuestionView';
 import { Portrait } from '../wardrobe/Portrait';
 import { Jar } from './Jar';
 import { leaveRoom, REACTIONS, type Room, useRoom } from './room';
@@ -39,7 +39,6 @@ export function LearnTogether({ room }: { room: Room }) {
   const first = useRef(true);
   const set = useMemo(() => makeSet(seed, room.info.topic, room.info.level, N), [seed, room]);
   const over = q >= N;
-  useQuiet(!over);
 
   const note = useCallback((id: string, k: number, ok: boolean) => setGot(g => ({ ...g, [id]: { ...g[id], [k]: ok } })), []);
   const moveTo = useCallback((k: number) => {
@@ -126,13 +125,7 @@ export function LearnTogether({ room }: { room: Room }) {
     );
 
   return (
-    <>
-      <div className="tg-head">
-        <button className="btn sm ghost" onClick={leaveRoom}>
-          <Icon name="x" size={16} /> {t('Leave')}
-        </button>
-        <Beads n={N} done={q} />
-      </div>
+    <QuestionPage label={t('Learn together')} out={t('Leave')} onOut={leaveRoom} n={N} done={q}>
       <div className="tg-learn">
         <QuestionView
           key={seed + '-' + q}
@@ -182,6 +175,6 @@ export function LearnTogether({ room }: { room: Room }) {
           <Reactions onPick={e => room.react(e)} />
         </aside>
       </div>
-    </>
+    </QuestionPage>
   );
 }

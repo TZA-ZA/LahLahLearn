@@ -6,9 +6,9 @@ import { cloud, friendly } from '../kit/cloud';
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Pic } from '../kit/Pic';
-import { Back, Icon, Tabs, useQuiet } from '../kit/ui';
+import { Back, Icon, Tabs } from '../kit/ui';
 import { type Level, makeSet, nickname, SET_SIZE, type Topic } from '../questions';
-import { Beads, QuestionView } from '../questions/QuestionView';
+import { QuestionPage, QuestionView } from '../questions/QuestionView';
 import { Portrait } from '../wardrobe/Portrait';
 import { wearing } from '../wardrobe/wear';
 import { type Board, board as loadBoard, byCode, enter, type Entry, myEntry, sendWaiting, thisWeek } from './api';
@@ -391,7 +391,6 @@ function Challenge({ code, host }: { code: string; host: boolean }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once for each link
   }, [code]);
 
-  useQuiet(view.at === 'play');
   const set = view.at === 'play' ? makeSet(c.seed, c.topic, view.level) : [];
   const start = (level: Level) => {
     answers.current = [];
@@ -440,13 +439,7 @@ function Challenge({ code, host }: { code: string; host: boolean }) {
         />
       )}
       {view.at === 'play' && (
-        <>
-          <div className="ch-bar-top">
-            <button className="btn sm ghost" onClick={() => setView({ at: 'lobby' })}>
-              <Icon name="x" size={16} /> {t('Stop')}
-            </button>
-            <Beads n={set.length} done={i} />
-          </div>
+        <QuestionPage label={t('World challenge')} out={t('Stop')} onOut={() => setView({ at: 'lobby' })} n={set.length} done={i}>
           <QuestionView
             key={i}
             q={set[i]!}
@@ -454,7 +447,7 @@ function Challenge({ code, host }: { code: string; host: boolean }) {
             onNext={() => (i + 1 < set.length ? setI(i + 1) : void done())}
             nextLabel={i + 1 < set.length ? undefined : t('Finish')}
           />
-        </>
+        </QuestionPage>
       )}
       {view.at === 'end' && entry && <End c={c} entry={entry} again={view.again} data={data} onHome={() => setView({ at: 'lobby' })} />}
       {hosting && <HostPanel onClose={() => setHosting(false)} onBoard={setData} />}

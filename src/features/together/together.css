@@ -163,15 +163,6 @@
 .tg-over .tg-jar {
   width: 210px;
 }
-
-.tg-head {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-}
-.tg-head .btn {
-  justify-self: start;
-}
 .tg-learn {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 250px;
@@ -308,12 +299,36 @@
 .tg-turns b {
   font: 600 1.2rem/1.2 var(--f-d);
 }
-.tg-minijar {
-  display: grid;
-  justify-items: center;
+/* low screens: only whose turn it is, in one line */
+@media (max-height: 620px) {
+  .tg-turns span:not(.fx-portrait, .on) {
+    display: none;
+  }
+  .tg-turns .on {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .tg-turns .fx-portrait,
+  .tg-turns .fx-portrait img {
+    width: 56px !important;
+    height: 56px !important;
+  }
 }
-.tg-minijar .tg-jar {
-  width: 120px;
+@media (orientation: landscape) and (max-height: 560px) {
+  .tg-turns {
+    position: absolute;
+    top: 4px;
+    left: 74px;
+  }
+  .tg-turns .fx-portrait,
+  .tg-turns .fx-portrait img {
+    width: 46px !important;
+    height: 46px !important;
+  }
+  .tg-turns b {
+    font-size: 1rem;
+  }
 }
 
 .tg-codes {
@@ -470,18 +485,6 @@ html.game .tg-bar .tg-reacts,
   }
 }
 @media (max-width: 560px) {
-  .tg-head {
-    grid-template-columns: auto 1fr;
-    gap: 10px;
-  }
-  .fx .tg-head .qv-beads {
-    justify-content: flex-end;
-    gap: 6px;
-  }
-  .tg-head .qv-beads li {
-    width: 13px;
-    height: 13px;
-  }
   .tg-worlds {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -499,5 +502,25 @@ html.game .tg-bar .tg-reacts,
   .tg-reacts button {
     width: 46px;
     height: 46px;
+  }
+}
+/* a phone held sideways: the jar on the left, the words and buttons beside it */
+@media (orientation: landscape) and (max-height: 560px) {
+  .tg-over {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 26px;
+  }
+  .tg-over > * {
+    grid-column: 2;
+  }
+  .tg-over .tg-jar {
+    grid-area: 1 / 1 / 7 / 2;
+    width: 136px;
+  }
+  .tg-team .fx-portrait,
+  .tg-team .fx-portrait img {
+    width: 64px !important;
+    height: 64px !important;
   }
 }

@@ -42,11 +42,14 @@ function DoorTile({ x, line }: { x: Door; line?: boolean }) {
         if (x.to === 'calm!') startCalm();
         else go(x.to);
       }}
-      aria-label={say3(x.name) + (wait ? '. ' + t('Opens after your lesson') : shut ? '. ' + t('Not in your plan yet') : '')}
+      aria-label={
+        say3(x.name) +
+        (line ? '. ' + say3(x.line) : '') +
+        (wait ? '. ' + t('Opens after your lesson') : shut ? '. ' + t('Not in your plan yet') : '')
+      }
     >
       <img src={`assets/rooms/${x.id}.webp`} alt="" width={640} height={480} loading="lazy" draggable={false} />
-      <b>{say3(x.name)}</b>
-      {line && <span>{say3(x.line)}</span>}
+      <b>{say3(x.name)}</b> {line && <span>{say3(x.line)}</span>}
       {(wait || shut) && (
         <i className="rm-lock">
           <Icon name="lock" size={18} />

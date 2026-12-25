@@ -248,15 +248,6 @@
   align-items: center;
   gap: 7px;
 }
-
-.ch-bar-top {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-}
-.ch-bar-top .btn {
-  justify-self: start;
-}
 .ch-end {
   grid-template-columns: auto minmax(0, 1fr);
 }
@@ -354,5 +345,45 @@
   }
   .ch-board ol span:last-child {
     display: none;
+  }
+}
+/* a phone held sideways: the picture on the left, the words and buttons beside it */
+@media (orientation: landscape) and (max-height: 560px) {
+  .ch-end {
+    grid-template-columns: auto minmax(0, 1fr);
+    text-align: left;
+  }
+  .ch-end .ch-say {
+    justify-items: start;
+    gap: 8px;
+  }
+  .ch-end .fx-portrait,
+  .ch-end .fx-portrait img {
+    width: 150px !important;
+    height: 150px !important;
+  }
+  .ch-who {
+    grid-template-columns: auto minmax(0, 1fr);
+    width: min(660px, 100%);
+    gap: 10px 26px;
+    text-align: left;
+  }
+  .ch-who > * {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .ch-who .ch-nick {
+    grid-area: 1 / 1 / 5 / 2;
+    display: grid;
+    justify-items: center;
+    align-self: center;
+  }
+  .ch-nick div {
+    justify-items: center;
+  }
+  .ch-nick .fx-portrait,
+  .ch-nick .fx-portrait img {
+    width: 104px !important;
+    height: 104px !important;
   }
 }

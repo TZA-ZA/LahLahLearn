@@ -3,9 +3,8 @@ import { BUDDIES } from '../../app/core/buddy.js';
 import type { Kind } from '../../shared/outfits';
 import { award, chime, today, touchDay } from '../kit/app';
 import { t } from '../kit/i18n';
-import { Icon, useQuiet } from '../kit/ui';
 import { type Level, makeSet, type Topic } from '../questions';
-import { Beads, QuestionView } from '../questions/QuestionView';
+import { QuestionPage, QuestionView } from '../questions/QuestionView';
 import { Portrait } from '../wardrobe/Portrait';
 import { Jar } from './Jar';
 import { myCard } from './room';
@@ -21,7 +20,6 @@ export function SideBySide({ topic, level, onDone }: { topic: Topic; level: Leve
   const [stars, setStars] = useState(0);
   const first = useRef(true);
   const set = useMemo(() => makeSet(seed, topic, level, N), [seed, topic, level]);
-  useQuiet(other !== null && q < N);
 
   if (!other)
     return (
@@ -33,7 +31,7 @@ export function SideBySide({ topic, level, onDone }: { topic: Topic; level: Leve
             .map(b => (
               <button key={b[0]} onClick={() => setOther(b[0] as Kind)}>
                 <Portrait kind={b[0] as Kind} wear={{}} size={150} />
-                <b>{b[1]}</b>
+                <b>{t(b[1]!)}</b>
               </button>
             ))}
         </div>
@@ -45,7 +43,7 @@ export function SideBySide({ topic, level, onDone }: { topic: Topic; level: Leve
 
   const players = [
     { kind: me.buddy, wear: me.wear, name: me.name },
-    { kind: other, wear: {}, name: (BUDDIES as string[][]).find(b => b[0] === other)![1]! },
+    { kind: other, wear: {}, name: t((BUDDIES as string[][]).find(b => b[0] === other)![1]!) },
   ];
   if (q >= N)
     return (
@@ -79,13 +77,7 @@ export function SideBySide({ topic, level, onDone }: { topic: Topic; level: Leve
 
   const turn = q % 2;
   return (
-    <>
-      <div className="tg-head">
-        <button className="btn sm ghost" onClick={onDone}>
-          <Icon name="x" size={16} /> {t('Stop')}
-        </button>
-        <Beads n={N} done={q} />
-      </div>
+    <QuestionPage label={t('Play together')} out={t('Stop')} onOut={onDone} n={N} done={q} corner={<Jar stars={stars} of={N} />}>
       <div className="tg-turns" role="status">
         {players.map((p, i) => (
           <span key={i} className={i === turn ? 'on' : ''}>
@@ -110,9 +102,6 @@ export function SideBySide({ topic, level, onDone }: { topic: Topic; level: Leve
         }}
         nextLabel={q + 1 < N ? t('Pass it over') : t('Open the jar')}
       />
-      <div className="tg-minijar">
-        <Jar stars={stars} of={N} />
-      </div>
-    </>
+    </QuestionPage>
   );
 }

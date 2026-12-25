@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { type CSSProperties, Fragment, type ReactNode, useEffect, useRef, useState } from 'react';
 import { chime, hear, sayIfOn } from '../kit/app';
 import { t } from '../kit/i18n';
 import { Pic } from '../kit/Pic';
-import { Icon } from '../kit/ui';
+import { Full, Icon } from '../kit/ui';
 import { type Option, type Question, THINGS } from './index';
 import './words';
 import './question.css';
@@ -13,6 +13,13 @@ const CHEERS = ['Yes!', 'You found it!', 'Good thinking!'];
 export function sentence(q: Question): string {
   const thing = q.vars?.thing;
   return t(q.ask, thing ? { thing: t(String(thing)) } : (q.vars as Record<string, string>));
+}
+
+/** What there is to count: one group, or the two parts of a sum. Every picture keeps its place in the row. */
+export function parts(show: string[]): { e: string; i: number }[][] {
+  const out: { e: string; i: number }[][] = [[]];
+  show.forEach((e, i) => (e === '+' ? out.push([]) : out[out.length - 1]!.push({ e, i })));
+  return out;
 }
 
 const optionText = (o: Option, i: number) =>
@@ -26,7 +33,7 @@ export interface Props {
   onNext?: () => void;
   nextLabel?: string;
   /** shown in place of the next button, for example while waiting for a friend */
-  after?: React.ReactNode;
+  after?: ReactNode;
   /** a friend sent a clue: one wrong answer fades each time this number goes up */
   clue?: number;
   clueFrom?: string;
@@ -48,7 +55,13 @@ export function QuestionView({ q, onFirst, onSolved, onNext, nextLabel, after, c
   const off = (i: number) => tried.includes(i) || faded.includes(i);
   const cheer = CHEERS[(q.ask.length + q.answer) % CHEERS.length]!;
 
+  const page = useRef<HTMLElement>(null);
+
   useEffect(() => sayIfOn(ask), [ask]);
+  // the last button was at the bottom; the new question starts at the top
+  useEffect(() => {
+    page.current?.closest('.fx-full')?.scrollTo(0, 0);
+  }, []);
   useEffect(() => {
     if (solved) next.current?.focus({ preventScroll: true });
   }, [solved]);
@@ -76,7 +89,7 @@ export function QuestionView({ q, onFirst, onSolved, onNext, nextLabel, after, c
   const kind = q.options[0]!.n !== undefined ? 'n' : q.options[0]!.text ? (q.options.some(o => o.pic) ? 'mix' : 'text') : 'pic';
 
   return (
-    <section className={'qv' + (solved ? ' solved' : '')} aria-label={ask}>
+    <section ref={page} className={'qv' + (solved ? ' solved' : '')} aria-label={ask}>
       <div className="qv-ask">
         <h2>{ask}</h2>
         <button className="qv-hear" aria-label={t('Hear the question')} onClick={() => hear(ask)}>
@@ -86,24 +99,29 @@ export function QuestionView({ q, onFirst, onSolved, onNext, nextLabel, after, c
 
       {q.show && canCount && (
         <>
-          <div className={'qv-count' + (q.show.includes('+') ? ' two' : '') + (q.show.length > 10 ? ' many' : '')}>
-            {q.show.map((e, i) =>
-              e === '+' ? (
-                <b key={i} className="qv-plus" aria-label={t('plus')}>
-                  +
-                </b>
-              ) : (
-                <button
-                  key={i}
-                  className={counted.includes(i) ? 'on' : ''}
-                  aria-label={counted.includes(i) ? String(counted.indexOf(i) + 1) : t(THINGS[e]?.w ?? 'Picture')}
-                  onClick={() => count(i)}
-                >
-                  <Pic e={e} size={72} />
-                  {counted.includes(i) && <i>{counted.indexOf(i) + 1}</i>}
-                </button>
-              ),
-            )}
+          <div className={'qv-sum' + (q.show.includes('+') ? ' two' : '') + (q.show.length > 10 ? ' many' : '')}>
+            {parts(q.show).map((part, g) => (
+              <Fragment key={g}>
+                {g > 0 && (
+                  <b className="qv-plus" aria-label={t('plus')}>
+                    +
+                  </b>
+                )}
+                <div className="qv-count" style={{ '--n': Math.min(5, part.length) } as CSSProperties}>
+                  {part.map(({ e, i }) => (
+                    <button
+                      key={i}
+                      className={counted.includes(i) ? 'on' : ''}
+                      aria-label={counted.includes(i) ? String(counted.indexOf(i) + 1) : t(THINGS[e]?.w ?? 'Picture')}
+                      onClick={() => count(i)}
+                    >
+                      <Pic e={e} size={72} />
+                      {counted.includes(i) && <i>{counted.indexOf(i) + 1}</i>}
+                    </button>
+                  ))}
+                </div>
+              </Fragment>
+            ))}
           </div>
           <p className="fx-small qv-tip">{t('Tap each one to count it.')}</p>
         </>
@@ -199,5 +217,32 @@ export function Beads({ n, done }: { n: number; done: number }) {
         <li key={i} className={i < done ? 'done' : i === done ? 'now' : ''} />
       ))}
     </ol>
+  );
+}
+
+/** Questions take the whole screen, like a lesson: the way out, how far we are, and one question. */
+export function QuestionPage(props: {
+  label: string;
+  /** what the button at the top does */
+  out: string;
+  onOut: () => void;
+  n: number;
+  done: number;
+  /** something small for the corner on the right */
+  corner?: ReactNode;
+  children: ReactNode;
+}) {
+  const { label, out, onOut, n, done, corner, children } = props;
+  return (
+    <Full className="qp" label={label}>
+      <header className="qp-top">
+        <button className="fx-round" aria-label={out} onClick={onOut}>
+          <Icon name="arrow" size={22} className="flip" />
+        </button>
+        <Beads n={n} done={done} />
+        <span className="qp-corner">{corner}</span>
+      </header>
+      <div className="qp-main">{children}</div>
+    </Full>
   );
 }

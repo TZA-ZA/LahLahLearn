@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { isNickname, type Level, makeSet, mark, nickname, type Question, THINGS, TOPICS } from '../src/features/questions';
+import { parts } from '../src/features/questions/QuestionView';
 
 const LEVELS: Level[] = [1, 2, 3];
 const every = (f: (set: Question[], where: string) => void) => {
@@ -24,6 +25,27 @@ describe('the question maker', () => {
   it('is the same for everyone with the same seed, and different for another seed', () => {
     expect(makeSet(77, 'mix', 2)).toEqual(makeSet(77, 'mix', 2));
     expect(JSON.stringify(makeSet(77, 'mix', 2))).not.toBe(JSON.stringify(makeSet(78, 'mix', 2)));
+  });
+
+  it('keeps the two parts of a sum apart, and they add up to the answer', () => {
+    expect(parts(['a', 'a', '+', 'a'])).toEqual([
+      [
+        { e: 'a', i: 0 },
+        { e: 'a', i: 1 },
+      ],
+      [{ e: 'a', i: 3 }],
+    ]);
+    let sums = 0;
+    every((set, where) => {
+      for (const q of set) {
+        if (!q.show?.includes('+')) continue;
+        sums++;
+        const both = parts(q.show);
+        expect(both, where).toHaveLength(2);
+        expect(both[0]!.length + both[1]!.length, where).toBe(q.options[q.answer]!.n);
+      }
+    });
+    expect(sums).toBeGreaterThan(100);
   });
 
   it('never repeats a question inside a set', () => {
