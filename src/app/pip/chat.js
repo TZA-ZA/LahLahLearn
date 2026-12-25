@@ -5,7 +5,6 @@ import { ic } from '../core/icons.js';
 import { P } from '../core/state.js';
 import { tr } from '../i18n/translate.js';
 import { askPip } from './ask.js';
-import { aiCfg } from './config.js';
 import { aiBal, aiModel, aiOutMsg, aiPreview } from './credits.js';
 import { KS_REPLY, ksCheck, ksClean } from './kind-words.js';
 import { pipScripted } from './local-answers.js';
@@ -191,7 +190,7 @@ export async function tpSend(box, mode, text) {
   }, 1500);
   const hist = PIPCHAT.msgs.slice(0, -1).map(m => ({ role: m.r === 'me' ? 'user' : 'assistant', content: m.t }));
   let reply = memAnswer(text);
-  const outOfCredits = !(aiCfg().url && aiCfg().key) && aiBal().left < aiModel().cost && ((CLOUD.on && CLOUD.user) || aiPreview());
+  const outOfCredits = aiBal().left < aiModel().cost && ((CLOUD.on && CLOUD.user) || aiPreview());
   if (!reply && outOfCredits) {
     reply = pipScripted(text, mode, false);
     if (!PIPCHAT.outSaid) {

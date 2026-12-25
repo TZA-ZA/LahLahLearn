@@ -46,7 +46,6 @@ import { init as careAlertSettings } from './care/alert-settings.js';
 import { init as careBell } from './care/bell.js';
 import { init as careOverview } from './care/overview.js';
 import { init as billingPlans } from './billing/plans.js';
-import { init as accountSettings } from './account/settings.js';
 import { init as accountProfile } from './account/profile.js';
 import { init as motionPage } from './motion/page.js';
 import { init as start } from './start.js';
@@ -102,7 +101,6 @@ for (const run of [
   careBell,
   careOverview,
   billingPlans,
-  accountSettings,
   accountProfile,
   motionPage,
   addRoutes,

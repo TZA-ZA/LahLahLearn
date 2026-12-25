@@ -1,44 +1,32 @@
-/* ---- parent pages: calm, flat, editorial ---- */
+/* ---- parent pages: calm,
+flat,
+editorial ---- */
 #page[data-r='care'],
-#page[data-r='profile'],
 #page[data-r='pricing'],
 #page[data-r='home'],
 #page[data-r='together'],
-#page[data-r='study'],
-#page[data-r='helpers'] {
+#page[data-r='study'] {
   --r: 18px;
   --shadow: none;
 }
 #page[data-r='care'] .card,
-#page[data-r='profile'] .card,
 #page[data-r='together'] .card,
-#page[data-r='study'] .card,
-#page[data-r='helpers'] .card {
+#page[data-r='study'] .card {
   box-shadow: none;
   border: 1px solid var(--line);
   background: var(--surf);
   padding: clamp(20px, calc(2.4vw / var(--z, 1)), 30px);
 }
-#page[data-r='care'] .card.glow::before,
-#page[data-r='profile'] .card.glow::before {
+#page[data-r='care'] .card.glow::before {
   display: none;
 }
-#page[data-r='care'] h2,
-#page[data-r='profile'] h2,
 #page[data-r='together'] h2,
-#page[data-r='study'] h2,
-#page[data-r='helpers'] h2 {
+#page[data-r='study'] h2 {
   font-size: clamp(2rem, calc(4vw / var(--z, 1)), 2.9rem);
   letter-spacing: -0.015em;
   line-height: 1.08;
 }
-#page[data-r='care'] h3,
-#page[data-r='profile'] h3 {
-  font-size: 1.15rem;
-  letter-spacing: 0;
-}
-#page[data-r='care'] .wrap,
-#page[data-r='profile'] .wrap {
+#page[data-r='care'] .wrap {
   gap: 28px !important;
 }
 #page[data-r='care'] .kpis {
@@ -70,18 +58,6 @@
 }
 #page[data-r='care'] .tag {
   border-radius: 999px;
-}
-#page[data-r='profile'] .tabs,
-#page[data-r='profile'] [role='tablist'] {
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  padding: 0;
-  gap: 6px;
-}
-#page[data-r='profile'] [role='tab'] {
-  border-radius: 10px 10px 0 0;
 }
 #page[data-r='pricing'] .card,
 #page[data-r='pricing'] [class*='plan'] {

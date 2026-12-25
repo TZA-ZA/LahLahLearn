@@ -84,6 +84,40 @@ html[data-theme='dark'] .dk:not(.on) i {
     font-size: 0.92rem;
   }
 }
+@media (min-width: 900px) {
+  html.grown #dock {
+    display: none;
+  }
+}
+/* families already know the site: on a phone the footer is one line of links */
+@media (max-width: 640px) {
+  body:not(.guest) .foot .ft-b,
+  body:not(.guest) .foot .ft-col:not(:nth-of-type(2)),
+  body:not(.guest) .foot .ft-h,
+  body:not(.guest) .foot .ft-love {
+    display: none;
+  }
+  html body:not(.guest) .foot > .wrap.ft {
+    display: block;
+    padding: 8px;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    text-align: center;
+  }
+  html body:not(.guest) .foot .ft-col {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 0 18px;
+  }
+  html body:not(.guest) .foot .ft-x {
+    margin: 0;
+    padding: 6px 0 0;
+    border: 0;
+    justify-content: center;
+  }
+}
 /* one thing at a time */
 html.busy #dock,
 html.busy #foot,

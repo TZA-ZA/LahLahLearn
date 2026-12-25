@@ -7,7 +7,7 @@ import { $, $$, esc, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
 import { G, P, UID } from '../core/state.js';
-import { tr } from '../i18n/translate.js';
+import { tr, dateLang } from '../i18n/translate.js';
 import { mpUndo } from '../motion/primitives.js';
 
 const SLOT_D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
@@ -38,7 +38,7 @@ export function visitsHTML(user) {
     th = pt.acc.filter(a => a.role === 'therapist'),
     ap = (G.appts || []).filter(a => a.when > Date.now()).sort((a, b) => a.when - b.when);
   const fmt = t =>
-    new Date(t).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    new Date(t).toLocaleString(dateLang(), { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const sug =
     weekDays() < 3
       ? 'Only ' + weekDays() + ' learning day(s) this week. A short check-in could help.'
@@ -150,7 +150,7 @@ export function bindVisits(user) {
       const acc = pt.acc.find(a => 'a:' + a.id === v),
         sl = nextSlots(acc);
       box.innerHTML = sl.length
-        ? `<label class="stack" style="gap:4px"><b class="small">Pick a time</b><select class="in" id="vts">${sl.map(([t]) => `<option value="${t}">${new Date(t).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</option>`).join('')}</select></label>`
+        ? `<label class="stack" style="gap:4px"><b class="small">Pick a time</b><select class="in" id="vts">${sl.map(([t]) => `<option value="${t}">${new Date(t).toLocaleString(dateLang(), { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</option>`).join('')}</select></label>`
         : '<p class="muted">This therapist has not shared any times yet. Choose "Someone else" to pick your own time.</p>';
     }
   };

@@ -1,5 +1,5 @@
 import { OB } from '../account/onboarding.js';
-import { KIDS, feat, planNow } from '../billing/prices.js';
+import { KIDS, feat } from '../billing/prices.js';
 import { trialSync } from '../billing/trial.js';
 import { overlayClose } from '../calm/fox.js';
 import { CU, careUser, set_CU } from '../care/portal.js';
@@ -17,7 +17,7 @@ import { lvSimple } from '../learn/learn-page.js';
 import { pixWatch } from '../learn/pixels.js';
 import { arcSVG } from '../learn/topic-icons.js';
 import { guideSync, mpEnhance } from '../motion/primitives.js';
-import { aiCfg, curArg, fromIsl, setCurArg, setFromIsl } from '../pip/config.js';
+import { curArg, fromIsl, setCurArg, setFromIsl } from '../pip/config.js';
 import { PLAN_N } from '../pip/credits.js';
 import { helperChip, stopHelpers } from '../../features/watch/bridge';
 import { musSync } from '../sound/music.js';
@@ -87,7 +87,7 @@ function placeOf(base, arg) {
 
 /* While a child is busy with one thing, the bars step aside and only that thing is on the screen. */
 const busy = (base, arg) =>
-  (base === 'learn' && !!arg && !/^(make-(dance|move|act|story)(-(book|life|feel))?|grow-(emo|talk|life|int))$/.test(arg)) ||
+  (base === 'learn' && !!arg && !/^(plan|make-(dance|move|act|story)(-(book|life|feel))?|grow-(emo|talk|life|int))$/.test(arg)) ||
   base === 'play' ||
   (base === 'explore' && !!arg && arg !== 'island') ||
   (base === 'world' && !!arg && arg !== 'sdg');
@@ -175,6 +175,8 @@ export function chrome() {
     )
     .join('');
   document.documentElement.classList.toggle('busy', !!session && busy(cur, curArg));
+  /* on a wide screen a grown-up has the menu at the top, so the children's bar does not cover these pages */
+  document.documentElement.classList.toggle('grown', !kid && (cur === 'care' || curArg === 'plan' || GROWN.includes(cur)));
   const many = KIDS && KIDS.list.length > 1;
   let links = !session
     ? []
@@ -272,7 +274,7 @@ function resolve() {
   if (session && P) {
     let need = { myworld: 'world', journey: 'world', explore: 'world', study: 'ai', talk: 'signs', signs: 'signs', play: 'games' }[base];
     if (base === 'learn' && /^make-(draw|write)/.test(arg || '')) need = 'draw';
-    if (need && !feat(need) && !(need === 'ai' && aiCfg().url && aiCfg().key && planNow() !== 'free')) {
+    if (need && !feat(need)) {
       arg = need;
       base = 'locked';
     }

@@ -739,7 +739,7 @@ function pagePick() {
     OB.live = false;
     if (OB.addKid) {
       OB.addKid = false;
-      go(KIDS && KIDS.list.length > 1 ? 'who' : 'profile');
+      go(KIDS && KIDS.list.length > 1 ? 'who' : 'profile-learning');
       return;
     }
     go('auth-register');

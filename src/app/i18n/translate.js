@@ -54,7 +54,7 @@ function trWalk(root) {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: n => {
         const p = n.parentNode;
-        return p && (/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName) || (p.closest && p.closest('[data-notr]')))
+        return p && (/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName) || (p.closest && (p.closest('[data-notr],[data-tr]') || p).matches('[data-notr]')))
           ? NodeFilter.FILTER_REJECT
           : NodeFilter.FILTER_ACCEPT;
       },
@@ -117,6 +117,9 @@ export function trStart() {
     trAll();
   }
 }
+
+/* dates are written in the chosen language */
+export const dateLang = () => ({ ms: 'ms-MY', zh: 'zh-Hans' })[LANG] || 'en-GB';
 
 export function setLang(k) {
   if (!LANGS.some(x => x[0] === k) || k === LANG) return;

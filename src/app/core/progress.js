@@ -9,7 +9,7 @@ import { lbPush } from '../family/stars.js';
 
 export const newG = m => ({
   v: 1,
-  mastery: Object.assign({ read: 25, num: 25, pat: 35, feel: 40, know: 35, att: 35, talk: 35 }, m || {}),
+  mastery: Object.assign({ read: 25, num: 25, pat: 35, feel: 40, know: 35, life: 35, att: 35, talk: 35 }, m || {}),
   st: {},
   pts: 0,
   streak: 0,
@@ -37,6 +37,7 @@ export function normG(g) {
   const b = newG();
   g = Object.assign(b, g);
   g.mastery = Object.assign(b.mastery, g.mastery);
+  for (const k in g.mastery) if (!Number.isFinite(+g.mastery[k])) g.mastery[k] = 35;
   g.mins = g.mins || {};
   g.days = g.days || [];
   g.st = g.st || {};

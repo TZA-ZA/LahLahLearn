@@ -152,7 +152,7 @@ export function touchDay() {
 
 /* quiet: no confetti or messages on top of the page */
 export function recordAnswer(skill, ok, quiet) {
-  const m = G.mastery[skill],
+  const m = G.mastery[skill] ?? 35,
     s = G.st[skill] || (G.st[skill] = [0, 0]);
   s[0]++;
   if (ok) s[1]++;

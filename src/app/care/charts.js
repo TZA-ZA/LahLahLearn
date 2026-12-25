@@ -1,3 +1,4 @@
+import { dateLang } from '../i18n/translate.js';
 import { $, $$, dstr } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { G } from '../core/state.js';
@@ -121,8 +122,8 @@ export function pgData(metric, per) {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1),
         o = {
           k: dstr(d),
-          lab: d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }),
-          sh: d.toLocaleDateString('en-GB', { month: 'short' }),
+          lab: d.toLocaleDateString(dateLang(), { month: 'short', year: 'numeric' }),
+          sh: d.toLocaleDateString(dateLang(), { month: 'short' }),
           v: sumM(d.getFullYear(), d.getMonth()),
         };
       (i >= 12 ? prev : cur).push(o);
@@ -133,8 +134,8 @@ export function pgData(metric, per) {
         k = dstr(d),
         o = {
           k,
-          lab: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }),
-          sh: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+          lab: d.toLocaleDateString(dateLang(), { weekday: 'short', day: 'numeric', month: 'short' }),
+          sh: d.toLocaleDateString(dateLang(), { day: 'numeric', month: 'short' }),
           v: pgVal(k, metric),
         };
       (i >= per ? prev : cur).push(o);

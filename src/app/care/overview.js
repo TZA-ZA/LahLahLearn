@@ -1,4 +1,4 @@
-import { settingsPanel } from '../account/settings.js';
+import { dateLang } from '../i18n/translate.js';
 import { feat } from '../billing/prices.js';
 import { alertSetBind, alertSetHTML, safetyHTML } from './alert-settings.js';
 import { PC_ALL, PC_NOTE, PC_ROLE, PC_TABS, set_PC_TABS } from './alerts.js';
@@ -23,7 +23,6 @@ import { reveal } from '../core/theme.js';
 import { ageLabel } from '../family/children.js';
 import { careUnpro } from '../home/widgets.js';
 import { curName } from '../learn/course-state.js';
-import { aiOwnBind, aiOwnHTML, aiSetBind, aiSetHTML } from '../pip/model-settings.js';
 
 /* ---- Care Circle overview, laid out like a finance dashboard: sidebar, four summary cards, progress chart, practice donut, skills table, smart tips ---- */
 const PC_ICON = {
@@ -38,7 +37,7 @@ const PC_ICON = {
 
 const PCP = { per: 30 };
 
-const SK_C = ['--brand', '--c-sun', '--c-coral', '--c-sky', '--c-violet', '--c-teal', '--c-rose'];
+const SK_C = ['--brand', '--c-sun', '--c-coral', '--c-sky', '--c-violet', '--c-teal', '--c-rose', '--ink2'];
 
 const pcSum = a => a.reduce((t, x) => t + x.v, 0);
 
@@ -72,7 +71,7 @@ const pcBadge = k => `<span class="pc-ib" aria-hidden="true">${ic(k, 18)}</span>
 function pcSkills() {
   return Object.keys(SKN).map((k, i) => {
     const s = k === 'talk' ? [G.speaks || 0, G.speaks || 0] : G.st[k] || [0, 0];
-    return { k, i, n: SKN[k], m: Math.round(G.mastery[k]), tot: s[0], ok: s[1] };
+    return { k, i, n: SKN[k], m: Math.round(G.mastery[k] ?? 35), tot: s[0], ok: s[1] };
   });
 }
 
@@ -89,7 +88,7 @@ function pcCards(per) {
     mt = minsToday(),
     w7 = [...Array(7)].map((_, i) => {
       const d = new Date(Date.now() - (6 - i) * 864e5);
-      return { sh: d.toLocaleDateString('en-GB', { weekday: 'narrow' }), v: pgVal(dstr(d), 'min') };
+      return { sh: d.toLocaleDateString(dateLang(), { weekday: 'narrow' }), v: pgVal(dstr(d), 'min') };
     }),
     met = w7.filter(x => x.v >= goal).length,
     w7m = Math.max(goal, ...w7.map(x => x.v));
@@ -97,7 +96,7 @@ function pcCards(per) {
       .filter(s => s.tot > 0)
       .sort((a, b) => b.tot - a.tot),
     tot = sk.reduce((t, s) => t + s.tot, 0),
-    avg = Math.round(pcSkills().reduce((t, s) => t + s.m, 0) / 7);
+    avg = Math.round(pcSkills().reduce((t, s) => t + s.m, 0) / Object.keys(SKN).length);
   const card = (t, icn, val, suf, mid, foot) =>
     `<article class="pc-card pc-sc"><div class="pc-sch"><h3>${t}</h3>${pcBadge(icn)}</div><p class="pc-big tn">${val}${suf ? `<small>${suf}</small>` : ''}</p>${mid}${foot || ''}</article>`;
   const dl = (d, lab) => `<p class="pc-dl"><span class="pc-chg ${d.c}">${pcArrow(d.c)}${d.t}</span><span>${lab}</span></p>`;
@@ -254,7 +253,7 @@ function pcDonut() {
     a += sw;
     return o;
   });
-  return `<section class="pc-card pc-don" aria-labelledby="dnT"><div class="pc-ph"><h2 id="dnT">Practice mix</h2><span class="pc-tag">${list.length} of 7 skills</span></div>
+  return `<section class="pc-card pc-don" aria-labelledby="dnT"><div class="pc-ph"><h2 id="dnT">Practice mix</h2><span class="pc-tag">${list.length} of ${Object.keys(SKN).length} skills</span></div>
    <div class="pc-dw"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="${R}" fill="none" stroke="var(--surf2)" stroke-width="22"/>${segs.map(g => (g.t - g.f > 359 ? `<circle cx="110" cy="110" r="${R}" fill="none" style="stroke:var(${SK_C[g.s.i]})" stroke-width="22" data-i="${g.s.i}"/>` : `<path d="${arc(g.f, Math.max(g.f + 0.5, g.t))}" fill="none" style="stroke:var(${SK_C[g.s.i]})" stroke-width="22" stroke-linecap="round" data-i="${g.s.i}"/>`)).join('')}</svg>
     <div class="pc-dc"><b class="tn">${tot}</b><span>answers</span></div></div>
    ${
@@ -283,60 +282,19 @@ function pcTable() {
     lv = s =>
       s.tot < 5 ? ['Getting started', 'flat'] : s.m >= 65 ? ['Strength', 'up'] : s.m >= 40 ? ['Growing', 'mid'] : ['Needs support', 'dn'];
   return `<section class="pc-card pc-tab" aria-labelledby="tbT"><div class="pc-ph"><h2 id="tbT">Skills</h2><button class="pc-sb" data-k="strengths">Strengths ${ic('arrow', 14)}</button></div>
-   <div class="pc-tbl" role="table" aria-label="Skills"><div class="pc-tr pc-th" role="row"><span role="columnheader">No</span><span role="columnheader">Skill</span><span role="columnheader">Score</span><span role="columnheader">Answers</span><span role="columnheader">Accuracy</span><span role="columnheader">Status</span></div>
+   <div class="pc-tbl" role="table" aria-label="Skills"><div class="pc-tr pc-th" role="row"><span role="columnheader">No</span><span role="columnheader">Skill</span><span role="columnheader">Score</span><span role="columnheader">Answers</span><span role="columnheader">Accuracy</span></div>
    ${sk
      .map((s, i) => {
        const L = lv(s),
          acc = s.tot ? Math.round((s.ok / s.tot) * 100) : 0;
        return `<div class="pc-tr" role="row"><span role="cell" class="tn pc-no">${i + 1}</span><span role="cell" class="pc-sk"><span class="pc-skb" style="--k:var(${SK_C[s.i]})" aria-hidden="true">${esc(s.n[0])}</span><span><b>${s.n}</b><small>${L[0]}</small></span></span>
-     <span role="cell" class="tn" data-l="Score"><b>${s.m}%</b><i class="pc-mb"><u style="width:${s.m}%"></u></i></span><span role="cell" class="tn" data-l="Answers">${s.tot}</span><span role="cell" class="tn pc-chg ${s.tot ? (acc >= 70 ? 'up' : acc >= 50 ? 'flat' : 'dn') : 'flat'}" data-l="Accuracy">${s.tot ? acc + '%' : '–'}</span><span role="cell" data-l="Status"><span class="pc-st ${L[1]}">${L[0].split(' ')[0]}</span></span></div>`;
+     <span role="cell" class="tn" data-l="Score"><b>${s.m}%</b><i class="pc-mb"><u style="width:${s.m}%"></u></i></span><span role="cell" class="tn" data-l="Answers">${s.tot}</span><span role="cell" class="tn pc-chg ${s.tot ? (acc >= 70 ? 'up' : acc >= 50 ? 'flat' : 'dn') : 'flat'}" data-l="Accuracy">${s.tot ? acc + '%' : '–'}</span></div>`;
      })
      .join('')}</div></section>`;
 }
 
-function pcTips() {
-  const sk = pcSkills()
-      .filter(s => s.tot >= 3)
-      .sort((a, b) => a.m - b.m),
-    w = sk[0],
-    goal = Math.max(5, P.att || 5);
-  const met = [...Array(7)].filter((_, i) => pgVal(dstr(new Date(Date.now() - i * 864e5)), 'min') >= goal).length;
-  const nx = (G.appts || []).filter(a => a.when > Date.now()).length;
-  const T = [
-    w
-      ? [
-          'spark',
-          `Practise ${w.n.toLowerCase()}`,
-          `${esc(P.name)} scores ${w.m}% here. A few short games each day help the most.`,
-          'Strengths',
-          'strengths',
-        ]
-      : [
-          'spark',
-          'Try a little of everything',
-          `After a few more lessons, Pip will show which skills to focus on.`,
-          'Strengths',
-          'strengths',
-        ],
-    met < 4
-      ? [
-          'clock',
-          'Short and often works best',
-          `The daily goal was met on ${met} of the last 7 days. A smaller goal can make it easier to keep going.`,
-          'Change goal',
-          'settings',
-        ]
-      : ['flame', 'Great routine', `The daily goal was met on ${met} of the last 7 days. Keep the same time each day.`, 'Report', 'report'],
-    nx
-      ? ['users', 'Check-up booked', 'Add notes in the care team before the visit so everyone is ready.', 'Care team', 'team']
-      : ['users', 'Book a check-up', 'Share progress with a therapist or teacher and get ideas for home.', 'Book', 'visits'],
-  ];
-  return `<section class="pc-card pc-tips" aria-labelledby="tpT"><div class="pc-ph"><h2 id="tpT">Smart tips</h2><span class="pc-tag up">${T.length} new</span></div>
-   <ul>${T.map(t => `<li>${pcBadge(t[0])}<div><b>${t[1]}</b><p>${t[2]}</p><button class="pc-sb" data-k="${t[4]}">${t[3]} ${ic('arrow', 14)}</button></div></li>`).join('')}</ul></section>`;
-}
-
 function pcOverview() {
-  return `<div class="pc-ov"><div class="pc-row4">${pcCards(PCP.per)}</div><div class="pc-row3">${pcPerf(PCP.per)}${pcDonut()}</div><div class="pc-row3">${pcTable()}${pcTips()}</div></div>`;
+  return `<div class="pc-ov"><div class="pc-row4">${pcCards(PCP.per)}</div><div class="pc-row3">${pcPerf(PCP.per)}${pcDonut()}</div><div class="pc-row3">${pcTable()}</div></div>`;
 }
 
 /* the pages around the Care Circle that have their own address */
@@ -362,8 +320,12 @@ export function careFrame(active, { title, sub, acts = '' }) {
   set_PC_TABS(careTabs(user));
   const role = (ROLES.find(r => r[0] === user.role) || ROLES[0])[1],
     here = active in PC_ICON;
+  const parent = user.role === 'parent' || !user.role;
   const pick = k => {
     if (PC_LINKS.some(l => l[0] === k)) return go(k);
+    /* parents change settings in one place only */
+    if (parent && k === 'settings') return go('profile');
+    if (parent && k === 'safety') return go('profile-safety');
     setCareTab(k);
     if (cur !== 'care') return go('care');
     careDraw();
@@ -405,6 +367,36 @@ export function careFrame(active, { title, sub, acts = '' }) {
   return $('#pcBody');
 }
 
+/* every number and chart, opened from the first page of the Care Circle */
+function numbersPanel(host) {
+  host.innerHTML =
+    `<div class="pg-per pc-per" role="group" aria-label="Period"><i class="pg-pill" aria-hidden="true" style="transform:translateX(${PG_P.findIndex(p => p[0] === PCP.per) * 100}%)"></i>${PG_P.map(([v, l]) => `<button data-p="${v}" aria-pressed="${PCP.per === v}">${l}</button>`).join('')}</div>` +
+    '<div class="pc-numb"></div>';
+  const box = $('.pc-numb', host);
+  const paint = () => {
+    box.innerHTML = pcOverview();
+    pcPerfBind(PCP.per);
+    pcDonutBind();
+    $$('[data-k]', box).forEach(b => {
+      b.onclick = () => {
+        setCareTab(b.dataset.k);
+        careDraw();
+        scrollTo({ top: 0 });
+      };
+    });
+  };
+  paint();
+  $$('.pc-per [data-p]', host).forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        PCP.per = +b.dataset.p;
+        $$('.pc-per [data-p]', host).forEach(x => x.setAttribute('aria-pressed', x === b));
+        $('.pc-per .pg-pill', host).style.transform = `translateX(${i * 100}%)`;
+        paint();
+      }),
+  );
+}
+
 export function careDraw() {
   const user = careUser();
   if (!user) {
@@ -417,36 +409,14 @@ export function careDraw() {
   if (!shown) setCareTab('overview');
   careFrame(careTab, {
     title: careTab === 'overview' ? `${esc(greetWord())}, ${esc(user.name)}` : shown[1],
-    sub: `${d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} · ${esc(P.name)}'s learning`,
-    acts:
-      careTab === 'overview'
-        ? `<div class="pg-per pc-per" role="group" aria-label="Period"><i class="pg-pill" aria-hidden="true" style="transform:translateX(${PG_P.findIndex(p => p[0] === PCP.per) * 100}%)"></i>${PG_P.map(([v, l]) => `<button data-p="${v}" aria-pressed="${PCP.per === v}">${l}</button>`).join('')}</div>`
-        : '',
+    sub: `${d.toLocaleDateString(dateLang(), { weekday: 'long', day: 'numeric', month: 'long' })} · ${esc(P.name)}`,
   });
   const box = $('#pcBody');
-  const paint = () => {
-    box.innerHTML = (PC_NOTE[user.role] ? `<p class="pc-rnote">${PC_NOTE[user.role]}</p>` : '') + pcOverview();
-    pcPerfBind(PCP.per);
-    pcDonutBind();
-    $$('[data-k]', box).forEach(b => {
-      b.onclick = () => {
-        setCareTab(b.dataset.k);
-        careDraw();
-        scrollTo({ top: 0 });
-      };
-    });
-  };
   if (careTab === 'overview') {
-    paint();
-    $$('.pc-per [data-p]').forEach(
-      (b, i) =>
-        (b.onclick = () => {
-          PCP.per = +b.dataset.p;
-          $$('.pc-per [data-p]').forEach(x => x.setAttribute('aria-pressed', x === b));
-          $('.pc-per .pg-pill').style.transform = `translateX(${i * 100}%)`;
-          paint();
-        }),
-    );
+    if (PC_NOTE[user.role]) box.innerHTML = `<p class="pc-rnote">${PC_NOTE[user.role]}</p>`;
+    const part = document.createElement('div');
+    box.append(part);
+    import('../../features/care/Overview').then(m => part.isConnected && m.show(part, numbersPanel)).catch(e => console.warn(e));
   } else {
     box.innerHTML = `<div class="stack pc-sec" style="gap:16px"></div>`;
     const sec = $('.pc-sec', box);
@@ -476,15 +446,10 @@ export function careDraw() {
       sec.innerHTML = safetyHTML();
       alertSetBind(sec, careDraw);
     }
-    if (careTab === 'settings' && (user.role === 'parent' || !user.role)) {
-      settingsPanel(sec, careDraw);
-    } else if (careTab === 'settings') {
-      const pa = user.role === 'parent' || !user.role;
-      sec.innerHTML = settingsHTML(user) + alertSetHTML(false) + (pa ? aiSetHTML() : aiOwnHTML());
-      bindSettings(user);
+    if (careTab === 'settings') {
+      sec.innerHTML = settingsHTML() + alertSetHTML(false);
+      bindSettings();
       alertSetBind(sec, careDraw);
-      if (pa) aiSetBind(sec);
-      else aiOwnBind(sec);
     }
     $$('[data-k]', box).forEach(b => {
       b.onclick = () => {

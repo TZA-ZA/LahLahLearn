@@ -1,7 +1,6 @@
-import { SET_REDRAW } from '../account/settings.js';
+import { settingsRedraw } from '../account/settings.js';
 import { calmOpen } from '../billing/trial.js';
 import { nfyAdd } from '../care/alerts.js';
-import { careDraw } from '../care/overview.js';
 import { pip } from '../core/buddy.js';
 import { $, esc, toast } from '../core/dom.js';
 import { save } from '../core/progress.js';
@@ -42,7 +41,7 @@ export function breakSetHTML() {
     left = Math.max(0, Math.ceil((st.end - Date.now()) / 60000)),
     leftS = left >= 60 ? Math.floor(left / 60) + ' h ' + (left % 60) + ' min' : left + ' min',
     nx = Math.max(0, Math.ceil(c.every - (st.u || 0) / 60));
-  return `<section class="gr-sec" id="brkSec"><div class="gr-sh"><span class="gr-n">2</span><div><h3>Screen breaks</h3><p class="muted small">After some screen time, the app pauses so ${esc(P.name)} can rest their eyes and move. It starts again by itself when the break ends.</p></div></div>
+  return `<section class="gr-sec" id="brkSec"><div class="gr-sh"><div><h3>Screen breaks</h3><p class="muted small">After some screen time, the app pauses so ${esc(P.name)} can rest their eyes and move. It starts again by itself when the break ends.</p></div></div>
    <label class="row" style="gap:14px;flex-wrap:nowrap;cursor:pointer"><input type="checkbox" id="brkOn" role="switch" ${c.on ? 'checked' : ''}><b>Use screen breaks</b></label>
    <div class="brk-sl"><label for="brkE"><b>Screen time before a break</b><output id="brkEo">${brkFmt(c.every)}</output></label><input type="range" id="brkE" min="0" max="${BRK_USE.length - 1}" step="1" value="${brkIdx(BRK_USE, c.every)}" aria-valuetext="${brkFmt(c.every)}"><div class="brk-ticks"><span>5 min</span><span>2 h</span></div></div>
    <div class="brk-sl"><label for="brkL"><b>Each break lasts</b><output id="brkLo">${brkFmt(c.len)}</output></label><input type="range" id="brkL" min="0" max="${BRK_REST.length - 1}" step="1" value="${brkIdx(BRK_REST, c.len)}" aria-valuetext="${brkFmt(c.len)}"><div class="brk-ticks"><span>5 min</span><span>Until tomorrow</span></div></div>
@@ -77,7 +76,7 @@ export function breakSetBind() {
   };
   $('#brkOn').onchange = e => {
     upd({ on: e.target.checked });
-    (SET_REDRAW || careDraw)();
+    settingsRedraw();
   };
   const sl = (id, arr, key) => {
     const r = $('#' + id),
@@ -117,7 +116,7 @@ export function breakSetBind() {
       st.end = Date.now() + st.tot;
       save(true);
       toast(tr('Break started. It shows on the child screens.'));
-      (SET_REDRAW || careDraw)();
+      settingsRedraw();
     };
   const e = $('#brkEnd');
   if (e)
@@ -128,7 +127,7 @@ export function breakSetBind() {
       save(true);
       const o = $('#brkov');
       if (o) o.remove();
-      (SET_REDRAW || careDraw)();
+      settingsRedraw();
       toast(tr('The break is over.'));
     };
 }

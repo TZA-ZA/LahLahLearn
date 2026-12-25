@@ -1,7 +1,6 @@
-import { CONFIRM, setSetTab, set_CONFIRM, settingsPanel } from './settings.js';
+import { CONFIRM, set_CONFIRM } from './settings.js';
 import { KIDS, KID_MAX } from '../billing/prices.js';
 import { confirmLogout } from '../billing/trial.js';
-import { alertSetBind, alertSetHTML } from '../care/alert-settings.js';
 import { cloudInvoke } from '../cloud/care.js';
 import { CLOUD } from '../cloud/client.js';
 import { cloudSignOut } from '../cloud/sign-in.js';
@@ -15,8 +14,6 @@ import { G, P, set_G } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
 import { ageLabel, kidAdd, kidBud, kidSwitch, kidsSync } from '../family/children.js';
 import { tr } from '../i18n/translate.js';
-import { planName } from '../pip/credits.js';
-import { aiOwnBind, aiOwnHTML } from '../pip/model-settings.js';
 
 function pageWho() {
   if (!KIDS || !P) {
@@ -43,31 +40,25 @@ function pageWho() {
   const a = $('#whoAdd');
   if (a) a.onclick = kidAdd;
   $('#whoMng').onclick = () => {
-    setSetTab('kids');
     set_CONFIRM('');
-    go('profile');
+    go('profile-kids');
   };
 }
 
-export function setAccount(box) {
-  box.innerHTML =
-    alertSetHTML(true) +
-    aiOwnHTML() +
-    `<div class="row"><button class="btn lgred" id="out">${ic('out', 18)} Log out</button><button class="btn ghost" id="rst">${CONFIRM === 'r' ? 'Press again to confirm' : 'Reset progress'}</button><button class="btn ghost" id="del" style="color:var(--warn)">Delete account</button></div>`;
+export function accountPanel(box, redraw) {
+  box.innerHTML = `<div class="row"><button class="btn lgred" id="out">${ic('out', 18)} Log out</button><button class="btn ghost" id="rst">${CONFIRM === 'r' ? 'Press again to confirm' : 'Reset progress'}</button><button class="btn ghost" id="del" style="color:var(--warn)">Delete account</button></div>`;
   $('#out').onclick = confirmLogout;
-  aiOwnBind(box, () => R.profile());
-  alertSetBind(box, () => R.profile());
   $('#rst').onclick = () => {
     if (CONFIRM !== 'r') {
       set_CONFIRM('r');
-      R.profile();
+      redraw();
       return;
     }
     set_CONFIRM('');
     set_G(newG({ read: G.mastery.read, num: G.mastery.num, att: G.mastery.att, talk: G.mastery.talk }));
     save();
     toast('Progress reset.');
-    R.profile();
+    redraw();
   };
   $('#del').onclick = () =>
     confirmDelete(async () => {
@@ -265,14 +256,6 @@ function confirmDelete(done) {
   step1();
 }
 
-function pageProfile() {
-  $('#page').innerHTML = `<div class="wrap stack" style="gap:20px;max-width:820px">
-   <div class="row" style="flex-wrap:nowrap;gap:16px"><span class="av" style="width:60px;height:60px;font-size:1.5rem">${esc(P.name[0].toUpperCase())}</span><div class="stack" style="gap:2px"><h2>Settings</h2><span class="muted">${esc(P.name)} · ${planName()} plan · ${G.pts} stars</span></div></div>
-   <div id="setpanel" class="stack" style="gap:14px"></div></div>`;
-  settingsPanel($('#setpanel'), R.profile);
-}
-
 export function init() {
   R.who = pageWho;
-  R.profile = pageProfile;
 }

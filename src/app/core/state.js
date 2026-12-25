@@ -13,6 +13,7 @@ export const SKN = {
   pat: 'Patterns',
   feel: 'Feelings',
   know: 'World knowledge',
+  life: 'Daily life',
   att: 'Attention',
   talk: 'Communication',
 };

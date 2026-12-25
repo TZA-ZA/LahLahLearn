@@ -1,3 +1,4 @@
+import { dateLang } from '../i18n/translate.js';
 import { PREFS, featLines } from '../account/onboarding.js';
 import { cloudCare, cloudNotesSave } from '../cloud/care.js';
 import { pip, sp } from '../core/buddy.js';
@@ -35,7 +36,7 @@ function weekChart() {
   for (let i = 6; i >= 0; i--) {
     const d = new Date(Date.now() - i * 864e5);
     vals.push(Math.round((G.mins[dstr(d)] || 0) / 6) / 10);
-    days.push(d.toLocaleDateString('en-GB', { weekday: 'short' }));
+    days.push(d.toLocaleDateString(dateLang(), { weekday: 'short' }));
   }
   const W0 = 560,
     H = 230,

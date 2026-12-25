@@ -20,9 +20,10 @@ const SKT = {
   read: ['learn-read', 'Letters, sounds and words'],
   num: ['learn-num', 'Counting and number games'],
   pat: ['learn-pat', 'Patterns and shapes'],
-  feel: ['learn-grow-emo', 'Feelings stories'],
+  feel: ['learn-make-story-feel', 'Feelings stories'],
   know: ['world', 'Our World cards'],
-  att: ['play', 'Memory match and short tasks'],
+  life: ['learn-grow-life', 'Daily routines, one step at a time'],
+  att: ['memory', 'Memory match and short tasks'],
   talk: ['learn-grow-talk', 'Let us talk chats'],
 };
 

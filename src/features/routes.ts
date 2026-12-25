@@ -1,6 +1,6 @@
 /* Every newer screen, fetched the first time it is opened. */
 import { R, teardowns } from '../app/core/routes.js';
-import { PAGE_TITLE } from '../app/core/router.js';
+import { go, PAGE_TITLE } from '../app/core/router.js';
 import { cloud } from './kit/cloud';
 import { lazyPage } from './kit/lazy';
 import { startOffline } from './offline/start';
@@ -21,6 +21,9 @@ export function addRoutes(): void {
   pages.lesson = lazyPage(() => import('./lesson/LessonPage'));
   pages.plan = lazyPage(() => import('./lesson/PlanPage'));
   pages.practice = lazyPage(() => import('./lesson/PracticePage'));
+
+  pages.profile = lazyPage(() => import('./settings/SettingsPage'));
+  pages.helpers = () => go('profile-helpers');
 
   pages.wardrobe = lazyPage(() => import('./wardrobe/WardrobePage'));
   titles.wardrobe = 'Dress up - LahLahLearn';

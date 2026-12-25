@@ -1,3 +1,4 @@
+import { dateLang } from '../i18n/translate.js';
 import { NFK, nfyAdd, nfyList, nfyUnread } from './alerts.js';
 import { $, $$, dstr, esc, todayStr } from '../core/dom.js';
 import { ic } from '../core/icons.js';
@@ -29,9 +30,9 @@ export function nfyAgo(t) {
   if (s < 3600) return Math.floor(s / 60) + ' min';
   const d = new Date(t),
     td = new Date();
-  if (d.toDateString() === td.toDateString()) return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  if (s < 6 * 86400) return d.toLocaleDateString('en-GB', { weekday: 'short' });
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  if (d.toDateString() === td.toDateString()) return d.toLocaleTimeString(dateLang(), { hour: '2-digit', minute: '2-digit' });
+  if (s < 6 * 86400) return d.toLocaleDateString(dateLang(), { weekday: 'short' });
+  return d.toLocaleDateString(dateLang(), { day: 'numeric', month: 'short' });
 }
 
 /* watches progress every few seconds and turns changes into notifications, so no lesson code needs to know about them */
