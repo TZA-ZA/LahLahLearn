@@ -29,6 +29,13 @@ const things = (): Thing[] => {
   const signs = [...SIGNS].sort((a, b) => Number(b.id.endsWith(language())) - Number(a.id.endsWith(language())));
   return [
     {
+      id: 'films',
+      name: 'Moving pictures',
+      hint: 'For stories, dances and move breaks. Without them the pictures stand still.',
+      icon: 'reel',
+      colour: '#8fc7e8',
+    },
+    {
       id: 'voice',
       name: 'Pip’s recorded voice',
       hint: 'Questions, stories and letter sounds in English',
@@ -142,7 +149,7 @@ export function OfflineTab() {
         >
           <div className="off-lid" />
           <div className="off-in">
-            {packed.toReversed().map(x => (
+            {[...packed].reverse().map(x => (
               <i key={x.id} style={{ '--c': x.colour, '--p': part[x.id] ?? 1 } as CSSProperties}>
                 <Icon name={x.icon} size={15} />
                 <span>{t(x.name)}</span>

@@ -2,6 +2,7 @@ import { $, $$, FINE, REDUCED, lsGet, lsSet } from './dom.js';
 import { ic } from './icons.js';
 import { P } from './state.js';
 import { styleMenu } from './style-menu.js';
+import { LIGHT_ONLY } from '../../shared/older';
 
 export const isDark = () => {
   const a = document.documentElement.dataset.theme;
@@ -9,6 +10,7 @@ export const isDark = () => {
 };
 
 export function setTheme(v) {
+  if (LIGHT_ONLY) return;
   document.documentElement.dataset.theme = v;
   lsSet('ll.theme', v);
   themeSync();
@@ -16,6 +18,7 @@ export function setTheme(v) {
 
 export function themeSync() {
   $('#themebtn').innerHTML = ic(isDark() ? 'sun' : 'moon');
+  $('#themebtn').hidden = LIGHT_ONLY;
   themeHooks.forEach(f => {
     try {
       f();
@@ -105,7 +108,7 @@ export function init() {
   }
   {
     const s = lsGet('ll.theme');
-    if (s === 'light' || s === 'dark') document.documentElement.dataset.theme = s;
+    if (!LIGHT_ONLY && (s === 'light' || s === 'dark')) document.documentElement.dataset.theme = s;
   }
   IO = new IntersectionObserver(
     es =>

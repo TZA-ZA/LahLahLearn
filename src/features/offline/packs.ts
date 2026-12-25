@@ -96,10 +96,10 @@ interface Net {
   effectiveType?: string;
   type?: string;
 }
-/** False on a slow line or when somebody asked their phone to save data. */
+/** False on a slow line, on mobile data (where the browser tells), or when somebody asked their phone to save data. */
 export const goodLine = (): boolean => {
   const c = (navigator as Navigator & { connection?: Net }).connection;
-  return navigator.onLine && !c?.saveData && !/2g|3g/.test(c?.effectiveType ?? '');
+  return navigator.onLine && !c?.saveData && c?.type !== 'cellular' && !/2g|3g/.test(c?.effectiveType ?? '');
 };
 
 /** Lessons are always kept, without anybody having to think of it. */

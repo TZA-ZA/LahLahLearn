@@ -102,6 +102,32 @@
           transform: scale(1.2);
         }
       }
+      #sp-help {
+        max-width: 340px;
+        margin: 26px auto 0;
+        padding: 0 20px;
+        color: #22332a;
+        font:
+          500 1rem/1.5 Fredoka,
+          system-ui,
+          sans-serif;
+      }
+      #sp-help b {
+        font-size: 1.2rem;
+      }
+      #sp-help p {
+        margin: 6px 0 16px;
+      }
+      #sp-help button {
+        min-height: 48px;
+        padding: 0 26px;
+        border: 0;
+        border-radius: 99px;
+        background: #1f7a50;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+      }
       @media (prefers-reduced-motion: reduce) {
         .sp-d i {
           animation: none;
@@ -109,6 +135,7 @@
         }
       }
     </style>
+    <script src="/assets/start-check.js"></script>
     <!-- public settings (Supabase address and publishable key) -->
     <script src="/assets/config.js"></script>
     <script type="module" src="/src/main.ts"></script>

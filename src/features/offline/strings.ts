@@ -32,6 +32,11 @@ addWords({
   ],
   'Send now': ['Hantar sekarang', '现在发送'],
   'In the suitcase: {list}': ['Dalam beg: {list}', '箱子里有：{list}'],
+  'Moving pictures': ['Gambar bergerak', '会动的图画'],
+  'For stories, dances and move breaks. Without them the pictures stand still.': [
+    'Untuk cerita, tarian dan rehat bergerak. Tanpanya, gambar tidak bergerak.',
+    '用于故事、舞蹈和活动休息。没有它们，图画就不会动。',
+  ],
   'Lessons and stories': ['Pelajaran dan cerita', '课程和故事'],
   'Always packed, together with 3D World and 3D Journey': [
     'Sentiasa dikemas, bersama Dunia 3D dan Pengembaraan 3D',

@@ -7,6 +7,7 @@ import { build, defineConfig, type Plugin } from 'vite';
 import { type FileList, packOf } from './src/sw/files';
 import { appPolicy, headersFile } from './tools/headers';
 import { pages } from './tools/pages';
+import { plainColours } from './tools/plain-colours';
 
 /** Google's vision library needs a few files at a plain address. They are served from our own site, never from a CDN. */
 function visionFiles(): Plugin {
@@ -123,7 +124,7 @@ function offline(): Plugin {
           outDir: dist,
           emptyOutDir: false,
           copyPublicDir: false,
-          target: 'es2022',
+          target: BROWSERS,
           lib: { entry: resolve(import.meta.dirname, 'src/sw/sw.ts'), formats: ['iife'], name: 'sw', fileName: () => 'sw.js' },
         },
       });
@@ -131,13 +132,16 @@ function offline(): Plugin {
   };
 }
 
+/** From 2022 on, and iPads that stayed on iPadOS 15 (see src/shared/older.ts). Syntax and styles are made older where needed. */
+const BROWSERS = ['chrome103', 'edge103', 'firefox104', 'safari15.4', 'ios15.4'];
+
 export default defineConfig({
   // relative links, so the same build works on lahlahlearn.com, Netlify previews and GitHub Pages
   base: './',
   plugins: [react(), visionFiles(), plainPages(), guard(), offline()],
-  css: { postcss: { plugins: [mouseOnly] } },
+  css: { postcss: { plugins: [mouseOnly, plainColours()] } },
   build: {
-    target: 'es2022',
+    target: BROWSERS,
     assetsDir: 'app',
     chunkSizeWarningLimit: 1400,
     rollupOptions: {

@@ -1,7 +1,8 @@
 /* Which files belong together on a device. Used when the site is built, and by the page where a parent chooses what to keep. */
 
-/** core: needed to open the app. learn: lessons, stories and both 3D worlds. The rest is chosen by a parent. */
-export type Pack = 'core' | 'learn' | 'voice' | 'music' | 'camera' | 'signs-en' | 'signs-ms' | 'signs-zh' | 'signs-ta';
+/** core: needed to open the app. learn: lessons, stories with still pictures and both 3D worlds, about 15 MB, kept by itself.
+    The rest is chosen by a parent; what a child has used once is kept too. */
+export type Pack = 'core' | 'learn' | 'films' | 'voice' | 'music' | 'camera' | 'signs-en' | 'signs-ms' | 'signs-zh' | 'signs-ta';
 
 export interface FileList {
   /** the build */
@@ -13,10 +14,12 @@ export interface FileList {
 /** Null: this file is never kept (the team's own page, pictures for other websites). */
 export function packOf(path: string): Pack | null {
   if (/^(sw\.js|files\.json|admin\.html|robots\.txt|sitemap\.xml|llms\.txt|_|\.|404)/.test(path)) return null;
-  if (/^assets\/(vendor\/|img\/share\.png)|\.map$|LICENSE|README/.test(path)) return null;
+  // the pictures of the start page are for visitors, who are online
+  if (/^assets\/(start\/|img\/share\.png)|\.map$|LICENSE|README/.test(path)) return null;
   const sign = /^signs\/(en|ms|zh|ta)\//.exec(path);
   if (sign) return `signs-${sign[1] as 'en'}`;
   if (/^signs\//.test(path)) return 'learn';
+  if (/^films\/.*\.mp4$/.test(path)) return 'films';
   if (/^audio\/voice\//.test(path)) return 'voice';
   if (/^audio\/island/.test(path)) return 'learn';
   if (/^audio\//.test(path)) return 'music';

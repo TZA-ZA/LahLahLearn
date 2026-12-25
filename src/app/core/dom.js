@@ -1,3 +1,4 @@
+import { LIGHT_ONLY } from '../../shared/older';
 import { save } from './progress.js';
 import { P, session } from './state.js';
 import { applyA11y, themeSync } from './theme.js';
@@ -121,7 +122,8 @@ export function devRestore() {
   if (ch) {
     try {
       const t = d['ll.theme'];
-      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      if (LIGHT_ONLY) document.documentElement.dataset.theme = 'light';
+      else if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       else delete document.documentElement.dataset.theme;
     } catch (e) {}
     try {
