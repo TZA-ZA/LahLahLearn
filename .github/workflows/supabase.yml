@@ -1,18 +1,19 @@
-# Optional: redeploys the LahLahLearn backend to Supabase from GitHub.
-# The live project is already deployed and the weekly report runs inside Supabase (pg_cron), so this
-# workflow only runs when started by hand (Actions > Backend > Run workflow).
+# Brings the server up to date: database first, then the functions. It only runs when somebody starts it by hand
+# (Actions > Backend > Run workflow). Run it before the new site goes online: the site calls functions that an older
+# server does not have.
 #
 # Repository secrets it needs (Settings > Secrets and variables > Actions):
 #   SUPABASE_ACCESS_TOKEN   personal access token from supabase.com/dashboard/account/tokens
 #   SUPABASE_PROJECT_REF    vuhvvzmmnndrgxoywfem
 #   SUPABASE_DB_PASSWORD    Project Settings > Database > Reset database password
-# Server settings (cron secret, site URL, admin emails) live in Supabase Vault as app.<NAME>;
-# function secrets with the same names override them. RESEND_API_KEY, EMAIL_FROM and ANTHROPIC_API_KEY
-# can be added either way.
+# What the functions need (mail, Pip's key, team addresses) is set in the Supabase dashboard: see BACKEND.md.
 name: Backend
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: backend
@@ -26,13 +27,10 @@ jobs:
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       REF: ${{ secrets.SUPABASE_PROJECT_REF }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: latest
-      - name: Link project
-        run: supabase link --project-ref "$REF" -p "$SUPABASE_DB_PASSWORD"
-      - name: Database changes
-        run: supabase db push -p "$SUPABASE_DB_PASSWORD"
-      - name: Functions
-        run: supabase functions deploy --project-ref "$REF" --use-api
+          persist-credentials: false
+      # the Supabase program comes from npm in a fixed version
+      - run: npx --yes supabase@3.8.0 link --project-ref "$REF"
+      - run: npx --yes supabase@3.8.0 db push
+      - run: npx --yes supabase@3.8.0 functions deploy --project-ref "$REF" --use-api

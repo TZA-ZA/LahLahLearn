@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Sets up Supabase Auth for LahLahLearn through the Management API:
-// site URL and redirect list, 6-digit email codes (no passwords), friendly email templates,
-// and Resend as the email sender so codes are not limited by Supabase's test mailer.
+// site address and allowed redirects, the emails with their codes, safer passwords, and a mail service.
 //
-//   SUPABASE_ACCESS_TOKEN=sbp_... SUPABASE_PROJECT_REF=abcd1234 SITE_URL=https://tza-za.github.io/LahLahLearn/ \
+//   SUPABASE_ACCESS_TOKEN=sbp_... SUPABASE_PROJECT_REF=abcd1234 SITE_URL=https://lahlahlearn.com/ \
+//   ALLOWED_ORIGINS=https://lahlahlearn.netlify.app/**,https://tza-za.github.io/LahLahLearn/** \
 //   RESEND_API_KEY=re_... EMAIL_FROM="LahLahLearn <hello@yourdomain.com>" node scripts/supabase-configure.mjs
 //
-// RESEND_API_KEY and EMAIL_FROM are optional; without them Supabase's built-in mailer is used
-// (fine for testing, limited to a few emails an hour).
+// RESEND_API_KEY and EMAIL_FROM are optional. Without them Supabase's own mailer stays, which sends only a few
+// emails an hour. PRO=1 also switches on what needs the paid plan.
 
 const TOKEN = process.env.SUPABASE_ACCESS_TOKEN, REF = process.env.SUPABASE_PROJECT_REF;
 const SITE = process.env.SITE_URL;
@@ -32,9 +32,12 @@ const cfg = {
   external_email_enabled: true,
   mailer_autoconfirm: false,
   mailer_otp_exp: 3600,
-  mailer_otp_length: 6,
+  mailer_otp_length: 8,
   mailer_secure_email_change_enabled: true,
   security_update_password_require_reauthentication: true,
+  password_min_length: 8,
+  // refuses passwords known from leaks at other sites; needs the Pro plan
+  ...(process.env.PRO ? { password_hibp_enabled: true } : {}),
   mailer_subjects_magic_link: "Your LahLahLearn code: {{ .Token }}",
   mailer_subjects_confirmation: "Your LahLahLearn code: {{ .Token }}",
   mailer_subjects_email_change: "Confirm your new email for LahLahLearn",

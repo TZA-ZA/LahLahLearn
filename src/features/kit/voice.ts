@@ -2,11 +2,17 @@
 import { pipSay, setSayNext } from '../../app/voice/moods.js';
 import { stopSay } from '../../app/voice/playback.js';
 import { allowSay, say } from '../../app/voice/say.js';
-import { language } from './app';
+import { child, language } from './app';
+import { warm } from './recorded';
 
 /** A sentence in [English, Bahasa Melayu, Chinese]. A plain string is an English word or sentence the child is learning. */
 export type Line = string | readonly [string, string, string];
 export const lineOf = (x: Line): string => (typeof x === 'string' ? x : x[{ en: 0, ms: 1, zh: 2 }[language()]]!);
+
+/** Fetches the recordings of a lesson or a story while its first picture is looked at, where Pip reads aloud in English. */
+export function voiceFor(pack: string): void {
+  if (language() === 'en' && child()?.prefs.voice) warm(pack);
+}
 
 /** Says one sentence, then calls `done`. Returns a function that stops it. */
 export function tell(text: string, done: () => void, english = false): () => void {

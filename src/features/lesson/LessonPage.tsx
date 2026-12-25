@@ -4,7 +4,7 @@ import { child, go, recordAnswer, store, todayStr } from '../kit/app';
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Full, Icon } from '../kit/ui';
-import { lineOf } from '../kit/voice';
+import { lineOf, voiceFor } from '../kit/voice';
 import {
   CLASSES,
   course,
@@ -259,5 +259,6 @@ export function open(arg: string): void {
   }
   const f = find(arg.replace(/^cu-/, ''));
   if (!f) return go('learn');
+  voiceFor(`learn-${f.u.id}`);
   mountPage(<Lesson key={f.u.id} u={f.u} lv={f.lv} />);
 }

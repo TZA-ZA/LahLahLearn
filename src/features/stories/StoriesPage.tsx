@@ -5,7 +5,7 @@ import { child, chime, go, recordAnswer, save, sayIfOn, store, touchDay } from '
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Full, Head, Icon, Tabs } from '../kit/ui';
-import { stopSay } from '../kit/voice';
+import { stopSay, voiceFor } from '../kit/voice';
 import { Book } from './Book';
 import { FEELINGS, type Feeling, type Shelf, STORIES, type Story, storyOf, teller } from './data';
 
@@ -239,6 +239,7 @@ function Tale({ s }: { s: Story }) {
 /** arg: "" or the name of a shelf for the list, or the id of a story */
 export function open(arg: string): void {
   const s = arg ? storyOf(arg) : undefined;
+  if (s) voiceFor(`story-${s.id}`);
   const kept = store.get<string>('ll.shelf', 'book');
   const first = isShelf(arg) ? arg : isShelf(kept) ? kept : 'book';
   mountPage(s ? <Tale key={s.id} s={s} /> : <Shelves key={first} first={first} />);
