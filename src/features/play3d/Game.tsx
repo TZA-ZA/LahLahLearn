@@ -1,7 +1,7 @@
 /* One small 3D game: a question at the top, things on a table, big buttons at the bottom. After a mistake there is a hint
    and a second try; then the answer is shown with the reason. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { qCount } from '../../app/account/onboarding.js';
+import { qCount } from '../../app/family/ways.js';
 import { buddy } from '../../app/core/buddy.js';
 import { lvlOf } from '../../app/core/state.js';
 import { loadThree } from '../../app/world3d/loader.js';

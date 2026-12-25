@@ -15,7 +15,7 @@ export function Icon({ name, size = 20, className }: { name: string; size?: numb
 
 export function Back({ to, children }: { to: string; children?: ReactNode }) {
   return (
-    <button className="btn sm ghost fx-back" onClick={() => go(to)}>
+    <button type="button" className="btn sm ghost fx-back" onClick={() => go(to)}>
       <Icon name="arrow" size={15} /> {children ?? t('Back')}
     </button>
   );
@@ -89,7 +89,14 @@ export function Tabs<K extends string>(props: {
       }}
     >
       {options.map(o => (
-        <button key={o.id} role="radio" aria-checked={o.id === value} tabIndex={o.id === value ? 0 : -1} onClick={() => onChange(o.id)}>
+        <button
+          type="button"
+          key={o.id}
+          role="radio"
+          aria-checked={o.id === value}
+          tabIndex={o.id === value ? 0 : -1}
+          onClick={() => onChange(o.id)}
+        >
           {o.icon && <Icon name={o.icon} size={17} />}
           {o.label}
         </button>
@@ -111,7 +118,14 @@ export function Toggle({
 }) {
   const id = useId();
   return (
-    <button className="fx-toggle" role="switch" aria-checked={on} aria-describedby={hint ? id : undefined} onClick={() => onChange(!on)}>
+    <button
+      type="button"
+      className="fx-toggle"
+      role="switch"
+      aria-checked={on}
+      aria-describedby={hint ? id : undefined}
+      onClick={() => onChange(!on)}
+    >
       <span>
         <b>{children}</b>
         {hint && <small id={id}>{hint}</small>}
@@ -171,7 +185,7 @@ export function Dialog(props: { label: string; onClose: () => void; children: Re
         aria-label={label}
         tabIndex={-1}
       >
-        <button className="fx-x" aria-label={t('Close')} onClick={onClose}>
+        <button type="button" className="fx-x" aria-label={t('Close')} onClick={onClose}>
           <Icon name="x" size={18} />
         </button>
         {children}

@@ -5,6 +5,7 @@ import * as price from '../../app/billing/prices.js';
 import { CFG } from '../../app/cloud/client.js';
 import { AI_MODELS, AI_PACK_P, AI_PACKS } from '../../app/pip/credits.js';
 import { child, go, lsSetPlain, signedIn } from '../kit/app';
+import { friendly } from '../kit/cloud';
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Head, Icon, Tabs } from '../kit/ui';
@@ -61,7 +62,7 @@ function Tell() {
       await launchSignup(new FormData(e.currentTarget).get('mail'), 'plans');
       setDone(true);
     } catch (x) {
-      setNote((x as Error).message);
+      setNote(friendly(x));
     }
   };
   return (

@@ -5,7 +5,7 @@ import { CFG, CLOUD } from '../../app/cloud/client.js';
 import { buddy } from '../../app/core/buddy.js';
 import { ksCheck } from '../../app/pip/kind-words.js';
 import { chime, child, firstName, go, kidMode, sayIfOn, signedIn, store, toast } from '../kit/app';
-import { cloud } from '../kit/cloud';
+import { cloud, friendly } from '../kit/cloud';
 import { locale, t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Empty, Head, Icon, Tabs } from '../kit/ui';
@@ -165,7 +165,7 @@ function Parents() {
     const { error } = await sb
       .from('community_posts')
       .insert({ board: 'parents', author_name: name || t('A parent'), body, rating: stars });
-    if (error) return setNote(error.message);
+    if (error) return setNote(friendly(error));
     form.reset();
     setNote(t('Thank you for sharing.'));
     load();

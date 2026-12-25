@@ -23,18 +23,17 @@ export const helperReady = (): boolean =>
   navigator.onLine &&
   Number(aiBal().left) >= Number(aiModel()?.cost ?? 1);
 
-/** how to talk to this child, in words that name no condition */
+/** how to talk to this child: what the parents said helps */
 export function manner(): string[] {
-  const c = child() as Record<string, unknown> | null;
+  const c = child();
   if (!c) return [];
-  const needs = (c.diffs as string[] | undefined) ?? [],
-    senses = ((c.traits as { sens?: string[] } | undefined)?.sens ?? (c.sens as string[] | undefined) ?? []) as string[],
+  const ways = (c.ways as string[] | undefined) ?? [],
     how: string[] = [];
-  if (needs.includes('autism')) how.push('literal');
-  if (needs.includes('adhd')) how.push('short');
-  if (needs.includes('dyslexia')) how.push('keywords');
-  if (needs.includes('speech') || needs.includes('hearing') || c.comm === 'cards' || c.comm === 'point') how.push('few_words');
-  if (senses.length) how.push('gentle');
+  if (ways.includes('plain')) how.push('literal');
+  if (ways.includes('short')) how.push('short');
+  if (c.prefs.dys) how.push('keywords');
+  if (ways.includes('plain') || ['cards', 'point', 'sign'].includes(String(c.comm))) how.push('few_words');
+  if (['calm', 'quiet', 'soft'].some(x => ways.includes(x))) how.push('gentle');
   return how;
 }
 export function ageOf(): number {

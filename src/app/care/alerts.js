@@ -4,6 +4,7 @@ import { cthrow } from '../cloud/storage.js';
 import { lsGet, lsSet, toast } from '../core/dom.js';
 import { save } from '../core/progress.js';
 import { G, P, UID } from '../core/state.js';
+import { tr } from '../i18n/translate.js';
 
 export const PC_ALL = [
   ['overview', 'Overview'],
@@ -110,9 +111,9 @@ export async function nfyPush(n, who) {
   S.add(n.id);
   lsSet('ll.pushIds', [...S].slice(-120).join(','));
   const big = n.k === 'danger' || n.k === 'safety',
-    title = (big ? '⚠ ' : '') + (NFK[n.k] ? NFK[n.k][1] : 'LahLahLearn') + (who ? ' · ' + who : '');
+    title = (big ? '⚠ ' : '') + (NFK[n.k] ? tr(NFK[n.k][1]) : 'LahLahLearn') + (who ? ' · ' + who : '');
   const opt = {
-    body: n.m,
+    body: tr(n.m),
     tag: n.id,
     icon: 'icon-192.png',
     badge: 'favicon-48.png',

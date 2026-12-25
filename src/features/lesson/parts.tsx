@@ -1,6 +1,6 @@
 /* Pieces every lesson, test and practice round is made of. */
 import { type ReactNode, useEffect, useRef } from 'react';
-import { qCount } from '../../app/account/onboarding.js';
+import { qCount } from '../../app/family/ways.js';
 import { starsToday } from '../../app/family/stars.js';
 import { tr } from '../../app/i18n/translate.js';
 import { RWI, rwKind } from '../../app/rewards/treasures.js';

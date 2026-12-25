@@ -83,7 +83,7 @@ function nfyWatch() {
   if (m5 > NW.m5) {
     nfyAdd('time', `${nm} has learned ${m5 * 5} minutes today.`);
   }
-  if (G.calm > NW.calm) nfyAdd('calm', `${nm} took a calm break with Fox.`);
+  if (G.calm > NW.calm) nfyAdd('calm', `${nm} took a calm break.`);
   if (G.streak > NW.streak && G.streak > 1) nfyAdd('streak', `${nm} is on a ${G.streak}-day learning streak.`);
   const lim = (P.limit || 0) + (P.bonus && P.bonus.d === d ? P.bonus.m : 0);
   if (P.limit && sec >= lim * 60 && NW.lim !== d) {

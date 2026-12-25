@@ -3,8 +3,9 @@ import { CLOUD, cloudContext, cloudHelps, cloudInit, cloudWorks, famPick } from 
 import { cloudUseFamily } from '../cloud/storage.js';
 import { wait } from '../../features/offline/keep';
 import { $, lsDel, lsGet, lsSet, toast, todayStr, yesterStr } from './dom.js';
-import { DB, G, P, UID, mode, setMode, setSession, set_G, set_P } from './state.js';
-import { ageSync, kidDel, kidKey, kidsLoad, kidsSync, readsAloud } from '../family/children.js';
+import { DB, G, P, UID, mode, session, setMode, setSession, set_G, set_P } from './state.js';
+import { ageSync, kidDel, kidKey, kidsLoad, kidsSync } from '../family/children.js';
+import { tidyProfile } from '../family/ways.js';
 import { lbPush } from '../family/stars.js';
 
 export const newG = m => ({
@@ -99,7 +100,8 @@ export const dpath = n => 'data/users/' + UID + '/' + n;
 
 export async function loadAll() {
   let p = null,
-    g = null;
+    g = null,
+    old = false;
   if (mode === 'cloud') {
     try {
       const [a, b] = await Promise.all([DB.doc(dpath('profile')).get(), DB.doc(dpath('progress')).get()]);
@@ -122,21 +124,14 @@ export async function loadAll() {
   set_P(p ? JSON.parse(JSON.stringify(p)) : null);
   if (P) {
     ageSync(P);
-    P.prefs = P.prefs || {};
-    // earlier versions kept reading aloud off for everybody; the lessons are now made to be heard
-    if ((P.vx || 0) < 2) {
-      P.prefs.voice = P.prefs.voice || readsAloud(P);
-      P.vx = 2;
-    }
+    old = (P.vx || 0) < 3;
+    tidyProfile(P);
   }
-  try {
-    if (P && !lsGet('ll.style') && P.gender && P.gender !== 'na')
-      document.documentElement.dataset.style = P.gender === 'girl' ? 'candy' : 'lagoon';
-  } catch (e) {}
   set_G(P ? normG(g ? JSON.parse(JSON.stringify(g)) : {}) : null);
   setSession(lsGet('ll1.session') === '1' && !!P);
   setSync();
   await kidsLoad();
+  if (old && session) save(true);
 }
 
 export let saveT = 0;

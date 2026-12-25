@@ -1072,6 +1072,20 @@ $$;
 -- When payments begin: set these defaults back to 'free' and 'none'.
 alter table public.families alter column plan set default 'family', alter column plan_status set default 'active';
 
+-- Earlier versions asked parents about behaviour and kept what the app concluded from it, such as "autism" or "adhd".
+-- Only what helps the child stays (the app does the same in src/app/family/ways.js).
+update public.children c set profile = (c.profile - array['diffs', 'traits', 'sens', 'gender', 'time', 'tone', 'abc', 'words', 'sentence', 'world'])
+  || jsonb_build_object('ways', coalesce(c.profile->'ways', (
+    select coalesce(jsonb_agg(w.id order by w.n), '[]'::jsonb) from (values
+      (1, 'short', c.profile->'traits'->'energy' ?| array['restless', 'distracted', 'impulsive'] or c.profile->'diffs' ? 'adhd'),
+      (2, 'plain', c.profile->'diffs' ?| array['autism', 'speech', 'hearing']),
+      (3, 'calm', c.profile->'traits'->'react' ?| array['tantrum', 'irritable', 'meltdown', 'hit']),
+      (4, 'quiet', coalesce(c.profile->'traits'->'sens', c.profile->'sens') ? 'sound'),
+      (5, 'soft', coalesce(c.profile->'traits'->'sens', c.profile->'sens') ?| array['light', 'busy'])
+    ) w(n, id, yes) where w.yes)))
+  || case when c.profile ? 'comm' or c.profile->'traits'->>'comm' is null then '{}'::jsonb else jsonb_build_object('comm', c.profile->'traits'->'comm') end
+where c.profile ?| array['diffs', 'traits', 'sens', 'gender', 'time', 'tone', 'abc', 'words', 'sentence', 'world'];
+
 -- the weekly email in the language of the family (the app saves the language that is chosen there)
 alter table public.families add column report_lang text not null default 'en' check (report_lang in ('en', 'ms', 'zh'));
 grant update (report_lang) on public.families to authenticated;

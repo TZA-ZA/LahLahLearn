@@ -72,34 +72,8 @@ input[type='checkbox']:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent);
   outline-offset: 2px;
 }
-.lkw {
-  position: relative;
-  display: inline-flex;
-}
-.lk .lkw > img,
-.lk .lkw > svg:first-child {
-  filter: grayscale(1) brightness(0.55);
-  opacity: 0.8;
-}
-.lkb {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: rgba(20, 20, 40, 0.78);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 .pkcard.lk {
   cursor: not-allowed;
-}
-.pkcard.lk .lkb {
-  width: 64px;
-  height: 64px;
 }
 /* learn tiles: white cards with clear colour edges so they stand out from the background */
 .em-err {

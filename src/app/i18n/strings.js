@@ -9,6 +9,68 @@ export const LD = { ...journeyFar, ...journey, ...dictionary, ...more };
 
 /* Sentences with a number or a name inside: a pattern and its two translations */
 export const LP = [
+  /* the account */
+  [
+    /^Deleting the account removes your children’s learning records for good:$/,
+    'Memadam akaun akan membuang rekod pembelajaran anak-anak anda buat selama-lamanya:',
+    '删除账号会永久清除孩子们的学习记录：',
+  ],
+  [
+    /^Deleting the account removes (.+)’s learning records for good:$/,
+    'Memadam akaun akan membuang rekod pembelajaran $1 buat selama-lamanya:',
+    '删除账号会永久清除$1的学习记录：',
+  ],
+  [
+    /^\. It works for (\d+) minutes\. Check the spam folder if you cannot see it\.$/,
+    '. Ia boleh digunakan selama $1 minit. Semak folder spam jika anda tidak menemuinya.',
+    '。$1分钟内有效。如果没看到，请查看垃圾邮件。',
+  ],
+  [/^(\d+) more can join this account$/, '$1 orang lagi boleh menyertai akaun ini', '这个账号还可以加$1个孩子'],
+  [/^On a break: (.+) left$/, 'Sedang berehat: tinggal $1', '休息中：还剩$1'],
+  [
+    /^You're all caught up\. You'll see a note here when (.+) logs in, logs out, finishes a lesson, or learns for another 5 minutes\.$/,
+    'Tiada yang baharu. Nota akan muncul di sini apabila $1 log masuk, log keluar, menyiapkan pelajaran, atau belajar 5 minit lagi.',
+    '没有新消息。当$1登录、退出、完成一节课或再学5分钟时，这里会出现通知。',
+  ],
+  /* notifications in the Care Circle */
+  [/^(.+) logged in to learn\.$/, '$1 log masuk untuk belajar.', '$1登录开始学习了。'],
+  [/^(.+) logged out\.$/, '$1 log keluar.', '$1退出了。'],
+  [/^(.+) finished a lesson\.$/, '$1 menyiapkan satu pelajaran.', '$1完成了一节课。'],
+  [/^(.+) finished (\d+) lessons\.$/, '$1 menyiapkan $2 pelajaran.', '$1完成了$2节课。'],
+  [/^(.+) finished a game\.$/, '$1 menyiapkan satu permainan.', '$1玩完了一个游戏。'],
+  [/^(.+) has learned (\d+) minutes today\.$/, '$1 sudah belajar $2 minit hari ini.', '$1今天已经学了$2分钟。'],
+  [/^(.+) took a calm break(?: with Fox)?\.$/, '$1 berehat dengan tenang.', '$1做了一次安静休息。'],
+  [/^(.+) is on a (\d+)-day learning streak\.$/, '$1 belajar $2 hari berturut-turut.', '$1已经连续学习$2天。'],
+  [/^(.+) reached today's (\d+)-minute limit\.$/, '$1 mencapai had $2 minit hari ini.', '$1到了今天$2分钟的上限。'],
+  [/^(.+) started a screen break \((.+)\)\.$/, '$1 memulakan rehat skrin (@2).', '$1开始了屏幕休息（@2）。'],
+  [
+    /^(.+) found the Lost Starlight Crown in the 3D Journey, first in the whole world!$/,
+    '$1 menjumpai Mahkota Cahaya Bintang yang Hilang dalam Pengembaraan 3D, yang pertama di seluruh dunia!',
+    '$1在3D旅程中找到了失落的星光王冠，是全世界第一个！',
+  ],
+  [
+    /^(.+) finished #(\d) on last month's leaderboard and won a (.+) in the 3D Journey\.$/,
+    '$1 mendapat tempat ke-$2 dalam senarai bulan lepas dan memenangi hadiah dalam Pengembaraan 3D: @3.',
+    '$1在上个月的榜单上排第$2名，在3D旅程中得到奖品：@3。',
+  ],
+  [
+    /^(.+) finished stop (\d+) \((.+)\) in the 3D Journey with (\d) stars?\.$/,
+    '$1 menyiapkan hentian $2 (@3) dalam Pengembaraan 3D dengan $4 bintang.',
+    '$1完成了3D旅程的第$2站（@3），得到$4颗星。',
+  ],
+  [/^(.+) finished a whole 3D Journey!$/, '$1 menyiapkan seluruh Pengembaraan 3D!', '$1走完了整个3D旅程！'],
+  [
+    /^(.+) found map piece (\d) of 4 in the 3D Journey\.$/,
+    '$1 menjumpai kepingan peta $2 daripada 4 dalam Pengembaraan 3D.',
+    '$1在3D旅程中找到了4块地图碎片中的第$2块。',
+  ],
+  [/^Dismiss: (.+)$/, 'Buang: @1', '移除：@1'],
+  [/^(.+) alerts$/, 'Makluman: @1', '提醒：@1'],
+  [/^Contact (\d) country code$/, 'Kod negara kenalan $1', '联系人$1的国家代码'],
+  [/^Follow @lahlahlearn on (.+)$/, 'Ikuti @lahlahlearn di $1', '在$1关注@lahlahlearn'],
+  [/^Practise: (.+)$/, 'Berlatih: @1', '练习：@1'],
+  [/^Suggestion from the Care Circle: (.+)$/, 'Cadangan daripada Bulatan Penjagaan: @1', '关爱圈的建议：@1'],
+  [/^(.+) \(on LahLahLearn\)$/, '$1 (di LahLahLearn)', '$1（在LahLahLearn上）'],
   [
     /^(.+) had a calm break\. It started by itself \((.+)\)\.$/,
     '$1 berehat dengan tenang. Ia bermula sendiri (@2).',

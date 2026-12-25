@@ -1010,21 +1010,6 @@ html body .foot {
   flex-direction: column;
   padding-top: 84px;
 }
-.obtop {
-  position: fixed;
-  top: 78px;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--line);
-  z-index: 30;
-}
-.obtop i {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--brand2), var(--sun));
-  transition: width 1120ms var(--ease);
-}
 .obbody {
   flex: 1;
   display: grid;
@@ -1065,12 +1050,6 @@ html body .foot {
 .obq h2 {
   font-size: clamp(1.9rem, calc(5vw / var(--z, 1)), 3rem);
 }
-.obfoot {
-  position: sticky;
-  bottom: 0;
-  padding: 16px 0 calc(16px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(transparent, var(--bg) 40%);
-}
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
@@ -1110,38 +1089,6 @@ html body .foot {
   border-radius: 50%;
   background: var(--brand2);
   margin-right: 8px;
-}
-.scan {
-  display: grid;
-  gap: 12px;
-  width: min(460px, 100%);
-  margin-inline: auto;
-}
-.scan div {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  opacity: 0.25;
-  transition: opacity 640ms;
-  font-weight: 600;
-}
-.scan div.on {
-  opacity: 1;
-}
-.scan div i {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid var(--brand2);
-  display: grid;
-  place-items: center;
-  font-style: normal;
-  font-size: 0.8rem;
-  color: var(--on-brand);
-  transition: background 480ms;
-}
-.scan div.on i {
-  background: var(--brand2);
 }
 .sec {
   padding-block: clamp(40px, calc(7vw / var(--z, 1)), 90px);
@@ -1355,25 +1302,24 @@ html body .foot {
 }
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 28px;
   margin: 0;
 }
-.kpis div {
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: var(--surf);
-  border: 1px solid var(--line);
+.kpis > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
 }
 .kpis dt {
-  font-size: 0.84rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--ink2);
 }
 .kpis dd {
-  margin: 2px 0 0;
-  font: 600 1.6rem var(--f-d);
+  margin: 0;
+  font: 600 1.25rem var(--f-d);
 }
 .chart {
   width: 100%;
@@ -1513,11 +1459,6 @@ h2 {
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   gap: 16px;
 }
-.stts {
-  display: grid;
-  grid-template-rows: repeat(3, 1fr);
-  gap: 12px;
-}
 .skills {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
@@ -1558,10 +1499,6 @@ h2 {
 }
 @media (max-width: 760px) {
   .dash {
-    grid-template-columns: 1fr;
-  }
-  .stts {
-    grid-template-rows: none;
     grid-template-columns: 1fr;
   }
 }
@@ -1733,8 +1670,7 @@ button.card:hover,
 .card[style*='linear-gradient'] {
   background: var(--mint) !important;
 }
-.meter > i,
-.obtop i {
+.meter > i {
   background: var(--brand);
 }
 h1,

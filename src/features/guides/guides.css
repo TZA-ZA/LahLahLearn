@@ -74,7 +74,6 @@
 .gd-open {
   position: sticky;
   top: 86px;
-  scroll-margin-top: 90px;
 }
 .gd-card {
   gap: 12px;

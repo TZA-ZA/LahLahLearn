@@ -1,4 +1,5 @@
 import { cloudCare, cloudInvoke } from '../cloud/care.js';
+import { kindError } from '../cloud/errors.js';
 import { $, dstr, esc } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { flush, save } from '../core/progress.js';
@@ -52,7 +53,7 @@ export function strengthsHTML(role) {
   const beh = `<dl class="kpis"><div><dt>Focus today</dt><dd class="tn">${focusPct()}</dd></div><div><dt>Calm breaks</dt><dd class="tn">${G.calm}</dd></div><div><dt>Upset moments this week</dt><dd class="tn">${upsetWeek()}</dd></div><div><dt>Breathing alerts</dt><dd class="tn">${restOffers()}</dd></div></dl>`;
   return `<div class="g2"><section class="gr-sec"><div class="gr-sh"><span class="gr-n">+</span><div><h3>Strengths</h3><p class="muted small">What ${esc(P.name)} does best.</p></div></div>${none ? '<p class="muted">Not enough activity yet. Play and learn for a few days to see strengths.</p>' : st.map(([k, v]) => row(k, v, 1)).join('')}</section>
    <section class="gr-sec"><div class="gr-sh"><span class="gr-n" style="background:var(--coral)">!</span><div><h3>Needs support</h3><p class="muted small">Where a little extra help would be good.</p></div></div>${none ? '<p class="muted">Not enough activity yet.</p>' : wk.map(([k, v]) => row(k, v, 0)).join('')}</section></div>
-   <section class="gr-sec"><div class="gr-sh"><span class="gr-n">~</span><div><h3>${role === 'therapist' ? 'Behaviour signals' : 'How are feelings and focus?'}</h3><p class="muted small">From the camera and microphone helpers, if they are on.</p></div></div>${beh}${role === 'therapist' && P.traits ? `<p class="muted small">Parent answers at sign-up: ${[...(P.traits.react || []), ...(P.traits.energy || []), ...(P.traits.social || []), ...(P.traits.routine || [])].map(x => esc(x)).join(', ') || 'none'}.</p>` : ''}</section>`;
+   <section class="gr-sec"><div class="gr-sh"><span class="gr-n">~</span><div><h3>How are feelings and focus?</h3><p class="muted small">From the camera and microphone helpers, if they are on.</p></div></div>${beh}</section>`;
 }
 
 /* the same text as the email (supabase/functions/_shared/report.ts), in the language of the app */
@@ -75,7 +76,7 @@ export function reportHTML() {
   const rp = G.rep || (G.rep = {}),
     due = !cloudCare() && rp.auto && rp.last !== weekKey() && (new Date().getDay() + 6) % 7 >= (rp.day || 6);
   return `${due ? `<div class="trialb"><span class="chip sun">Ready</span><b>Your weekly report is ready to send.</b></div>` : ''}<section class="gr-sec"><div class="gr-sh"><span class="gr-n">1</span><div><h3>Weekly report</h3><p class="muted small">A clear summary from this week's results.</p></div></div>
-   <textarea class="in" id="wrt" readonly style="min-height:300px;font-family:inherit"></textarea>
+   <textarea class="in" id="wrt" readonly style="min-height:240px;font-family:inherit;resize:none;overflow:hidden"></textarea>
    <label class="stack" style="gap:4px"><b class="small">Send to (email)</b><input class="in" id="wre" type="email" placeholder="parent@example.com, therapist@clinic.com" value="${esc(rp.email || '')}"></label>
    <div class="row" style="gap:10px"><button class="btn pri" id="wrs">${ic('arrow', 16)} Send by email</button><button class="btn" id="wrc">Copy</button><button class="btn" id="wrd">Download</button><span class="muted small" id="wrm" aria-live="polite"></span></div>
    ${cloudCare() ? `<p class="muted small">${tr('LahLahLearn emails the report to the first address above.')}</p>` : `<p class="muted small">"Send by email" opens your email app with the report already written. LahLahLearn works on this device only, so you press Send yourself.</p>`}</section>
@@ -85,6 +86,8 @@ export function reportHTML() {
 export function bindReport() {
   const t = reportWeek();
   $('#wrt').value = t;
+  // the whole report at once, without a second scroll bar
+  $('#wrt').style.height = $('#wrt').scrollHeight + 6 + 'px';
   const rp = G.rep;
   $('#wre').onchange = e => {
     rp.email = e.target.value.trim();
@@ -101,7 +104,7 @@ export function bindReport() {
         const d = await cloudInvoke('weekly-report', { family_id: UID });
         $('#wrm').textContent = tr('Sent to') + ' ' + d.to;
       } catch (e) {
-        $('#wrm').textContent = e.message;
+        $('#wrm').textContent = kindError(e);
       }
     };
   else

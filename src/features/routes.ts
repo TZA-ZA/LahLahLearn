@@ -12,6 +12,7 @@ const titles = PAGE_TITLE as Record<string, string>;
 export function addRoutes(): void {
   startOffline();
 
+  pages.onboard = lazyPage(() => import('./hello/HelloPage'));
   const rooms = lazyPage(() => import('./rooms/Rooms'));
   pages.room = rooms;
   titles.room = 'LahLahLearn';

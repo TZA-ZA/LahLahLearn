@@ -29,39 +29,7 @@ editorial ---- */
 #page[data-r='care'] .wrap {
   gap: 28px !important;
 }
-#page[data-r='care'] .kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 0;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surf);
-  overflow: hidden;
-}
-#page[data-r='care'] .kpis > div {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: none;
-  padding: 18px 20px;
-  border-right: 1px solid var(--line);
-}
-#page[data-r='care'] .kpis > div:last-child {
-  border-right: 0;
-}
-#page[data-r='care'] .kpis dt {
-  font-size: 0.84rem;
-  letter-spacing: 0.1em;
-}
-#page[data-r='care'] .kpis dd {
-  font-size: 1.7rem;
-}
 #page[data-r='pricing'] .card,
 #page[data-r='pricing'] [class*='plan'] {
   box-shadow: none;
-}
-@media (max-width: 640px) {
-  #page[data-r='care'] .kpis > div {
-    border-bottom: 1px solid var(--line);
-  }
 }

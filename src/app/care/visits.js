@@ -3,6 +3,7 @@ import { portalGet, portalSet } from './portal.js';
 import { upsetWeek, weekDays } from './strengths.js';
 import { careAcc, cloudCare, cloudInvoke, cloudRefreshCare } from '../cloud/care.js';
 import { CLOUD } from '../cloud/client.js';
+import { kindError } from '../cloud/errors.js';
 import { $, $$, esc, toast } from '../core/dom.js';
 import { withUndo } from '../core/undo.js';
 import { ic } from '../core/icons.js';
@@ -209,7 +210,7 @@ export function bindVisits(user) {
           if (r.error) {
             m.textContent = /duplicate|unique/i.test(r.error.message)
               ? tr('That time was just booked. Please pick another.')
-              : r.error.message;
+              : kindError(r.error);
             return;
           }
           cloudInvoke('checkup', { appointment_id: r.data.id, action: 'booked' }).catch(() => {});

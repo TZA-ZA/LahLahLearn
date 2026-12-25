@@ -2,7 +2,7 @@
 import { calmOpen } from '../../app/calm/state.js';
 import { cur } from '../../app/core/routes.js';
 import { curArg } from '../../app/pip/config.js';
-import { TF } from '../../app/account/onboarding.js';
+import { way as helps } from '../../app/family/ways.js';
 import { child, kidMode, progress, save, signedIn, today, todayStr } from '../kit/app';
 import { mountIn } from '../kit/mount';
 import { createElement } from 'react';
@@ -33,7 +33,6 @@ const OFF = [
     'welcome',
     'auth',
     'onboard',
-    'pick',
     'who',
     'care',
     'profile',
@@ -243,7 +242,7 @@ export function init(): void {
     if (!on()) return;
     const s = settings();
     signs.when = s.when ?? 'usual';
-    signs.soon = !!(TF() as { big: boolean }).big;
+    signs.soon = helps('calm');
     signs.learned = s.learned ?? {};
     decide(signs.look(now()));
   }, 400);

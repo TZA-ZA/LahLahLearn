@@ -39,11 +39,8 @@ function soundFirst(why: Reason[]): boolean {
   const c = child(),
     mine = localStorage.getItem(SOUND);
   if (mine) return mine === 'on';
-  const no = [
-    ...((c?.dislikes as string[] | undefined) ?? []),
-    ...(((c?.traits as { sens?: string[] } | undefined)?.sens ?? []) as string[]),
-  ];
-  return !why.includes('loud') && !no.some(x => /loud|noise|sound/.test(x));
+  const no = [...((c?.dislikes as string[] | undefined) ?? []), ...((c?.ways as string[] | undefined) ?? [])];
+  return !why.includes('loud') && !no.some(x => /loud|noise|sound|quiet/.test(x));
 }
 
 const TELL = [

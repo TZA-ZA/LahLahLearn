@@ -35,7 +35,7 @@ const aloud = (x: Txt): Line => {
 };
 const nameOf = (o: Opt): string => lineOf(o.say ?? o.text ?? '');
 const voiceOn = (): boolean => !!child()?.prefs?.voice;
-const hearsLittle = (): boolean => !!(child()?.diffs as string[] | undefined)?.includes('hearing');
+const hearsLittle = (): boolean => child()?.comm === 'sign';
 
 function Choice(props: { o: Opt; onClick: () => void; state?: 'yes' | 'no' | 'glow' | 'lit' | ''; className?: string; badge?: ReactNode }) {
   const { o, state } = props,

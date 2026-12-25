@@ -3,6 +3,7 @@ import { KIDS, KID_MAX } from '../billing/prices.js';
 import { confirmLogout } from '../billing/trial.js';
 import { cloudInvoke } from '../cloud/care.js';
 import { CLOUD } from '../cloud/client.js';
+import { kindError } from '../cloud/errors.js';
 import { cloudSignOut } from '../cloud/sign-in.js';
 import { buddySVG, sp } from '../core/buddy.js';
 import { $, $$, esc, esc as safe, toast } from '../core/dom.js';
@@ -182,7 +183,7 @@ function confirmDelete(done) {
         b.disabled = false;
         b.textContent = tr('Email me the code');
         er.hidden = false;
-        er.textContent = e.message;
+        er.textContent = kindError(e);
       }
     };
     b.focus();
@@ -216,7 +217,7 @@ function confirmDelete(done) {
         say('');
         toast(tr('We sent a new code.'));
       } catch (e) {
-        say(e.message);
+        say(kindError(e));
       }
       a.disabled = false;
     };
@@ -230,7 +231,7 @@ function confirmDelete(done) {
         done();
       } catch (e) {
         yes.textContent = tr('Delete forever');
-        say(e.message);
+        say(kindError(e));
         inp.focus();
         inp.select();
       }

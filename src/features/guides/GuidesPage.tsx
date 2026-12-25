@@ -52,7 +52,10 @@ function GuidesPage({ arg }: { arg: string }) {
   useEffect(() => store.set('ll.guide', where), [where]);
   // a link to one guide lands on that guide, also where the list stands above it
   useEffect(() => {
-    if (arg && arg === open && matchMedia('(max-width: 900px)').matches) detail.current?.scrollIntoView({ block: 'start' });
+    if (!arg || arg !== open || !matchMedia('(max-width: 900px)').matches) return;
+    // the app first puts every new page to its top
+    const w = window.setTimeout(() => detail.current?.scrollIntoView({ block: 'start' }), 80);
+    return () => window.clearTimeout(w);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const list = found?.s ?? SITUATIONS;

@@ -44,11 +44,10 @@ function pageAuth(arg) {
       ],
       reg ? 'register' : 'login',
     )}
-    <div class="au2-hd"><h1>${reg ? 'Create your account' : 'Welcome back!'}</h1><p>${reg ? 'Free to start. About three minutes in 4 short steps.' : has ? 'Continue where ' + esc(P.name) + ' left off.' : 'Log in to continue.'}</p></div>
+    <div class="au2-hd"><h1>${reg ? 'Create your account' : 'Welcome back!'}</h1><p>${reg ? 'Free to start. It takes about a minute.' : has ? 'Continue where ' + esc(P.name) + ' left off.' : 'Log in to continue.'}</p></div>
     ${
       reg
-        ? `<ol class="au2-steps" aria-label="How set-up works"><li class="on" aria-current="step"><i>1</i><span>Account</span></li><li><i>2</i><span>Your child</span></li><li><i>3</i><span>How they learn</span></li><li><i>4</i><span>Colours and sound</span></li></ol>
-    <div class="au2-now"><b>Step 1 of 4: your parent account</b><span>This account is for you, the grown-up. Your child never needs an email or password.</span></div>`
+        ? `<p class="au2-now">This account is for you, the grown-up. Your child never needs an email or password.</p>`
         : ''
     }
     <label class="au2-f"><span>${reg ? 'Your email' : 'Email'}${reg ? '<small>We send a code to check it.</small>' : ''}</span><input class="au2-in" id="aEm" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-label="Email address" aria-describedby="aEmErr"></label><p class="em-err" id="aEmErr" role="alert" hidden></p>

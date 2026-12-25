@@ -152,11 +152,28 @@
   }
 }
 @media (max-width: 620px) {
-  .pc2 .pc-top {
-    align-items: flex-start;
+  /* the name, then one row with the menu, the bell and the lock */
+  .pc-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px 10px;
+  }
+  .pc-top {
+    display: contents;
+  }
+  .pc-main > *,
+  .pc-id {
+    grid-column: 1 / -1;
+  }
+  .pc-main > .care-menu {
+    grid-area: 2 / 1;
   }
   .pc-acts {
-    width: 100%;
-    justify-content: space-between;
+    grid-area: 2 / 2;
+  }
+  .care-menu nav {
+    right: auto;
+    width: calc(100vw / var(--z, 1) - 32px);
   }
 }

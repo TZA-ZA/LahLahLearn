@@ -62,15 +62,7 @@ export function init() {
     };
     const limitCheck = () => {
       const ov = $('#limitov');
-      if (
-        !session ||
-        !G ||
-        !P ||
-        !P.limit ||
-        !kidMode() ||
-        ['welcome', 'auth', 'onboard', 'pick', 'who', 'care'].includes(cur) ||
-        calmOpen
-      ) {
+      if (!session || !G || !P || !P.limit || !kidMode() || ['welcome', 'auth', 'onboard', 'who', 'care'].includes(cur) || calmOpen) {
         if (ov) ov.remove();
         return;
       }

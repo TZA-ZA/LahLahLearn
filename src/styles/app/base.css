@@ -14,8 +14,9 @@
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+/* what the page scrolls to (a field with an error, a guide, a heading) stays clear of the bars above and below */
 html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-padding: calc(90px + env(safe-area-inset-top, 0px)) 0 calc(96px + env(safe-area-inset-bottom, 0px));
 }
 body {
   margin: 0;

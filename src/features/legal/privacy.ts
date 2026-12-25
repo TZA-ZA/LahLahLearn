@@ -69,9 +69,9 @@ export const PRIVACY: Doc = {
             [
               ['Your child', 'Anak anda', '您的孩子'],
               [
-                'First name or nickname, age, language, how your child likes to learn, and what you tell us about needs such as autism, ADHD or hearing loss. That is health information, so we keep it only with your clear consent. You can leave it out.',
-                'Nama pertama atau nama panggilan, umur, bahasa, cara anak suka belajar, dan apa yang anda beritahu tentang keperluan seperti autisme, ADHD atau masalah pendengaran. Itu maklumat kesihatan, jadi kami menyimpannya hanya dengan persetujuan jelas anda. Anda boleh meninggalkannya kosong.',
-                '名字或昵称、年龄、语言、喜欢的学习方式，以及您告诉我们的特殊需要，例如自闭症、多动症或听力障碍。这属于健康资料，只有您明确同意我们才会保存。您也可以不填。',
+                'First name or nickname, age, language, what your child can do already, how your child tells you things, what helps (such as short lessons or a quiet page) and what your child loves. Only a name and an age are needed. We do not ask for a diagnosis. Answers and notes about what helps can still say something about health, so we keep them only with your clear consent.',
+                'Nama pertama atau nama panggilan, umur, bahasa, apa yang anak sudah boleh buat, cara anak memberitahu anda sesuatu, apa yang membantu (seperti pelajaran pendek atau halaman yang senyap) dan apa yang anak suka. Hanya nama dan umur diperlukan. Kami tidak bertanya tentang diagnosis. Jawapan dan nota tentang apa yang membantu masih boleh menceritakan sesuatu tentang kesihatan, jadi kami menyimpannya hanya dengan persetujuan jelas anda.',
+                '名字或昵称、年龄、语言、孩子已经会什么、怎样表达、什么能帮到孩子（例如较短的课程或安静的页面），以及孩子喜欢什么。只有名字和年龄是必填的。我们不询问诊断。关于什么能帮到孩子的回答和笔记仍可能透露健康情况，所以只有您明确同意我们才会保存。',
               ],
             ],
             [

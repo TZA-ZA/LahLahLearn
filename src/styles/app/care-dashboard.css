@@ -417,6 +417,21 @@ body.noanim .au2-fox img {
     z-index: 5;
   }
 }
+@media (max-width: 640px) {
+  .au2-top {
+    height: 128px;
+    padding: 0 !important;
+  }
+  /* the logo stands in the bar above */
+  .au2-badge,
+  .au2-h,
+  .au2-logo {
+    display: none;
+  }
+  .au2-fox {
+    width: 96px;
+  }
+}
 /* the bar at the top: plain, so that text never shines through it */
 .top .navpill {
   background: color-mix(in srgb, var(--surf) 96%, transparent);

@@ -62,7 +62,7 @@ const HELPERS = [
   'challenge',
 ];
 
-export const FULL = ['welcome', 'onboard', 'pick', 'who'];
+export const FULL = ['welcome', 'onboard', 'who'];
 
 /* The bottom bar: home and the four rooms (src/features/rooms). Grown-ups get the Care Circle in the last place. */
 const DOCK = [
@@ -119,7 +119,7 @@ const timeTxt = sec => {
 export function updateClock() {
   const c = $('#clockchip');
   if (!c) return;
-  const show = session && G && !['welcome', 'auth', 'onboard', 'pick'].includes(cur);
+  const show = session && G && !['welcome', 'auth', 'onboard'].includes(cur);
   c.hidden = !show;
   if (!show) return;
   const sec = G.mins[todayStr()] || 0,
@@ -158,7 +158,7 @@ export function chrome() {
   document.body.classList.toggle('guest', !session);
   $('#dock').classList.toggle(
     'on',
-    !!(session && !(CLOUD.helperOnly || CLOUD.readonly) && !['welcome', 'auth', 'onboard', 'pick', 'who', 'helping'].includes(cur)),
+    !!(session && !(CLOUD.helperOnly || CLOUD.readonly) && !['welcome', 'auth', 'onboard', 'who', 'helping'].includes(cur)),
   );
   const place = placeOf(cur, curArg);
   $('#dock').innerHTML = DOCK.filter(d => d[0] !== (kid ? 'care' : 'room-calm'))
@@ -261,8 +261,8 @@ function resolve() {
       base = 'locked';
     }
   }
-  if (!session && !PUBLIC.includes(base) && base !== 'onboard' && base !== 'pick') base = 'auth';
-  if ((base === 'onboard' || base === 'pick') && !session && !OB.live) base = 'auth';
+  if (!session && !PUBLIC.includes(base) && base !== 'onboard') base = 'auth';
+  if (base === 'onboard' && !session && !OB.live) base = 'auth';
   if (session && (base === 'welcome' || base === 'auth') && !OB.live) base = 'dashboard';
   return { base, arg };
 }

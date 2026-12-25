@@ -1,0 +1,442 @@
+/* the questions about a new child */
+.ny {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--bg);
+}
+.ny > header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 8px;
+}
+.ny > header > :last-child {
+  justify-self: end;
+}
+.ny > header p {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+.ny > header i {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  transition: width 0.25s;
+}
+.ny > header i.was {
+  background: color-mix(in srgb, var(--brand) 55%, transparent);
+}
+.ny > header i.on {
+  width: 28px;
+  background: var(--brand);
+}
+.ny > form {
+  display: grid;
+  grid-template: 'q show' auto 'foot show' auto / minmax(0, 560px) minmax(0, 360px);
+  place-content: start center;
+  gap: 0 56px;
+  width: 100%;
+  padding: 12px 20px 32px;
+}
+.ny > form.one {
+  grid-template: 'q' auto 'foot' auto / minmax(0, 560px);
+}
+.ny-q {
+  grid-area: q;
+}
+.ny h1 {
+  margin: 8px 0 4px;
+  font: 700 clamp(1.7rem, 5.4vw / var(--z, 1), 2.3rem) / 1.12 var(--f-d);
+  text-wrap: balance;
+}
+.ny h1:focus-visible {
+  outline: 0;
+}
+.ny > header .btn {
+  white-space: nowrap;
+}
+.ny-q > p {
+  margin: 0;
+  color: var(--ink2);
+}
+.ny fieldset {
+  min-width: 0;
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+}
+.ny legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 700;
+}
+.ny :is(input[type='radio'], input[type='checkbox']) {
+  position: absolute;
+  opacity: 0;
+}
+.ny label:has(:focus-visible) > span {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+.ny-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.ny-names > label {
+  align-content: end;
+}
+.ny-age {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.ny-age span {
+  display: grid;
+  place-items: center;
+  min-height: 60px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--surf);
+  font: 700 1.5rem var(--f-d);
+  cursor: pointer;
+}
+.ny-one {
+  display: grid;
+  gap: 8px;
+}
+.ny-one.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ny-one legend {
+  grid-column: 1 / -1;
+}
+.ny-one span {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--surf);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ny label > input:checked + span {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 14%, var(--surf));
+}
+.ny-q > .ny-why {
+  margin: 18px 0 0;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+.ny-class {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 16px 18px 14px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--brand) 10%, var(--surf));
+}
+.ny-class > * {
+  max-width: 100%;
+}
+.ny-class p {
+  margin: 0;
+  color: var(--ink2);
+}
+.ny-ways {
+  display: grid;
+  margin-top: 12px;
+}
+.ny-way {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.ny-way > span {
+  display: grid;
+  gap: 1px;
+  padding: 11px 44px 11px 8px;
+  border: 0;
+}
+.ny-way small {
+  color: var(--ink2);
+  font-size: 0.92rem;
+}
+.ny-way > span::before,
+.ny-way > span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border-radius: 9px;
+}
+.ny-way > span::before {
+  border: 2px solid color-mix(in srgb, var(--ink) 36%, transparent);
+  background: var(--surf);
+}
+.ny-way > input:checked + span::before {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+.ny-way > input:checked + span::after {
+  right: 15px;
+  width: 9px;
+  height: 16px;
+  margin-top: -10px;
+  border: solid var(--on-brand);
+  border-width: 0 3px 3px 0;
+  border-radius: 0;
+  rotate: 45deg;
+}
+.ny .ny-way > input:checked + span {
+  background: none;
+}
+.ny-loves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.ny-loves button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 6px 12px;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background: var(--surf);
+  color: inherit;
+  font: 600 0.95rem/1.2 var(--f-b);
+  cursor: pointer;
+}
+.ny-loves button[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 14%, var(--surf));
+}
+.ny-loves button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ny-colours {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+.ny-colours legend {
+  grid-column: 1 / -1;
+}
+.ny-colours span {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--surf);
+  font: 600 0.92rem/1.2 var(--f-b);
+  text-align: center;
+  cursor: pointer;
+}
+.ny-colours i {
+  display: flex;
+  width: 58px;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.ny-colours u {
+  flex: 1;
+}
+.ny form > footer {
+  grid-area: foot;
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: end;
+  padding: 20px 0 calc(8px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 18px);
+}
+
+/* the picture beside the questions */
+.ny-show {
+  grid-area: show;
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  display: grid;
+  gap: 14px;
+  padding: 18px 22px 150px;
+  overflow: hidden;
+  border-radius: 28px;
+  color: #17301f;
+}
+.ny-show > p {
+  margin: 0;
+  font-weight: 600;
+}
+.ny-card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 18px 14px 16px;
+  border-radius: 24px;
+  background: #fff;
+  text-align: center;
+}
+.ny-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 700 1.2rem/1.25 var(--f-d);
+  transition: font-size 0.2s;
+}
+.ny-ducks {
+  display: flex;
+  gap: 6px;
+}
+.ny-ducks img {
+  width: 64px;
+  height: auto;
+  animation: ny-bob 2.6s ease-in-out infinite;
+}
+@keyframes ny-bob {
+  50% {
+    translate: 0 -5px;
+  }
+}
+.ny-keys {
+  display: flex;
+  gap: 8px;
+}
+.ny-keys span {
+  display: grid;
+  place-items: center;
+  min-width: 62px;
+  min-height: 56px;
+  padding: 6px 8px;
+  border-radius: 16px;
+  background: #eef3ee;
+  font: 700 1.35rem/1.05 var(--f-d);
+}
+.ny-keys small {
+  font: 600 0.84rem/1.1 var(--f-b);
+}
+.ny-dots {
+  display: flex;
+  gap: 6px;
+}
+.ny-dots i {
+  width: 22px;
+  height: 8px;
+  border-radius: 4px;
+}
+.ny-pip :is(svg, img) {
+  display: block;
+  width: 118px;
+  height: auto;
+}
+.ny-show > .ny-pip {
+  position: absolute;
+  right: 26px;
+  bottom: -6px;
+}
+.ny-show.big .ny-card h3 {
+  font-size: 1.5rem;
+}
+.ny-show.big .ny-keys span {
+  font-size: 1.7rem;
+}
+.ny-show.dys .ny-card {
+  font-family: Lexend, var(--f-b);
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+}
+.ny-show.dys :is(h3, .ny-keys span) {
+  font-family: Lexend, var(--f-b);
+}
+.ny-show.soft {
+  filter: saturate(0.55);
+}
+.ny-show.still img,
+body.noanim .ny-ducks img {
+  animation: none;
+}
+
+.ny-end {
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  text-align: center;
+}
+.ny-end > div {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px;
+}
+.ny-end .ny-pip :is(svg, img) {
+  width: 190px;
+}
+.ny-end ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+.ny-end li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.ny-end li .fx-ic {
+  color: var(--brand);
+}
+@media (max-width: 900px) {
+  .ny > form,
+  .ny > form.one {
+    grid-template: 'q' auto 'show' auto 'foot' auto / minmax(0, 560px);
+  }
+  /* on a phone the picture stands only below the last question */
+  .ny-show {
+    display: none;
+  }
+  .ny-q:has(.ny-colours) + .ny-show {
+    display: grid;
+    position: relative;
+    top: 0;
+    margin-top: 24px;
+    padding-bottom: 22px;
+  }
+  .ny-show > .ny-pip {
+    display: none;
+  }
+  .ny form > footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .ny-names {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ny-loves {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ny-colours {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

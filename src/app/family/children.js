@@ -7,15 +7,13 @@ import { go, kidMode } from '../core/router.js';
 import { DB, G, P, UID, mode, set_G, set_P } from '../core/state.js';
 import { applyA11y, setStyle, styleKey } from '../core/theme.js';
 import { tr } from '../i18n/translate.js';
+import { tidyProfile } from './ways.js';
 import { studyStop } from '../pip/focus.js';
 
 /* Exact age: saved with the year it was given, so a child who was 3 in 2026 is 4 in 2027. The age band used by lessons follows it. */
-function ageBand(n) {
+export function ageBand(n) {
   return n <= 4 ? '3-4' : n <= 6 ? '5-6' : '7-8';
 }
-
-/** Pip reads to every child who cannot read a sentence alone, except where sudden sounds are hard. Parents can change it. */
-export const readsAloud = a => (a.sentence || (a.read === 'sent' ? 'yes' : 'no')) !== 'yes' && !(a.sens || []).includes('sound');
 
 export function ageNow(p) {
   if (!p || !p.ageN) return null;
@@ -25,20 +23,13 @@ export function ageNow(p) {
 
 export function ageSync(p) {
   const n = ageNow(p);
-  if (n) {
-    p.age = ageBand(n);
-    if (p.traits) p.traits.age = p.age;
-  }
+  if (n) p.age = ageBand(n);
   return p;
 }
 
 export function ageLabel(p) {
   const n = ageNow(p);
   return n ? 'Age ' + n : { '3-4': 'Age 3 to 4', '5-6': 'Age 5 to 6', '7-8': 'Age 7 to 8' }[p && p.age] || '';
-}
-
-export function ageOf(v) {
-  return /^\d+$/.test(String(v || '')) ? ageBand(+v) : v;
 }
 
 export const kidNewId = () => 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -53,7 +44,6 @@ export const kidMeta = (p, g) => ({
   age: p.age,
   ageN: p.ageN,
   ageYr: p.ageYr,
-  gender: p.gender,
   buddy: p.buddy || 'pip',
   pts: (g && g.pts) || 0,
 });
@@ -172,8 +162,7 @@ export async function kidSwitch(id, stay) {
   } catch (e) {}
   const plan = P.plan,
     trial = P.trial;
-  set_P(snap.p);
-  P.prefs = P.prefs || {};
+  set_P(tidyProfile(snap.p));
   P.kid = id;
   P.plan = plan || 'free';
   if (trial) P.trial = trial;

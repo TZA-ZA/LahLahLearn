@@ -13,7 +13,6 @@ import { init as calmWatch } from '../features/calm/watcher';
 import { init as minutes } from './family/minutes.js';
 import { init as calmBreaks } from './calm/breaks.js';
 import { init as accountSignIn } from './account/sign-in.js';
-import { init as accountOnboarding } from './account/onboarding.js';
 import { init as worldMyWorld } from './world/my-world.js';
 import { init as worldJourneyBridge } from './world/journey-bridge.js';
 import { init as learnLearnPage } from './learn/learn-page.js';
@@ -47,7 +46,6 @@ for (const run of [
   minutes,
   calmBreaks,
   accountSignIn,
-  accountOnboarding,
   worldMyWorld,
   worldJourneyBridge,
   learnLearnPage,

@@ -72,8 +72,8 @@ function Room({ id }: { id: RoomId }) {
   );
 }
 
-/** The picture for a lesson, by what it is about. */
-const PIC: Record<string, string> = {
+/** The picture for a lesson, by its name without the letter of the class. */
+export const PIC: Record<string, string> = {
   colshape: 'col',
   count: 'num',
   abc: 'abc',
@@ -81,18 +81,18 @@ const PIC: Record<string, string> = {
   write: 'write',
   words: 'read',
   daily: 'daily',
-  feelw: 'feelings',
+  feel: 'feelings',
   safe: 'world',
   vocab: 'look',
-  addten: 'practice',
-  taketen: 'practice',
-  meaning: 'read',
+  add: 'practice',
+  take: 'practice',
+  mean: 'read',
   sight: 'read',
   readpic: 'stories',
   order: 'read',
   capital: 'write',
   ask: 'chat',
-  sum20: 'practice',
+  sum: 'practice',
   story: 'stories',
   money: 'treasure',
   time: 'daily',
@@ -116,7 +116,6 @@ const PIC: Record<string, string> = {
 interface Unit {
   id: string;
   n: string;
-  g?: string;
 }
 const dayNumber = (): number => Math.floor(new Date(todayStr() + 'T12:00').getTime() / 864e5);
 
@@ -169,7 +168,7 @@ function Home() {
             aria-label={done ? `${t('Done for today')}. ${name}` : t('Start my lesson: {name}', { name })}
           >
             <img
-              src={`assets/rooms/${PIC[next?.g ?? (next ? 'write' : 'time')] ?? 'lessons'}.webp`}
+              src={`assets/rooms/${(next && PIC[next.id.slice(2)]) ?? 'lessons'}.webp`}
               alt=""
               width={640}
               height={480}

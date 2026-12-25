@@ -1,6 +1,8 @@
 /* Talking to our database. Every table is protected there; this file only makes calls short and errors friendly. */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { CLOUD, cloudInit } from '../../app/cloud/client.js';
+import { plainError } from '../../app/cloud/errors.js';
+import { language } from './app';
 import { t } from './i18n';
 
 export class Offline extends Error {}
@@ -24,16 +26,13 @@ export async function openCloud(): Promise<SupabaseClient | null> {
   return (CLOUD.sb as SupabaseClient | undefined) ?? null;
 }
 
-const NO_NET = /fetch|network|load failed|timeout|aborted/i;
-
 /** One short sentence a family can understand. */
 export function friendly(e: unknown): string {
   if (e instanceof Offline) return t('Please log in to use this.');
-  const m = String((e as { message?: string } | null)?.message ?? e ?? '');
-  if (!navigator.onLine || NO_NET.test(m)) return t('There is no internet connection right now.');
-  // our own database messages are written for people; anything else is not
-  if (/^[A-Z][^{}<>_]{3,120}[.!?]$/.test(m) && !/function|relation|column|schema|violates|syntax|JWT/i.test(m)) return t(m);
-  console.warn(m);
+  const m = plainError(e) as string | null,
+    said = m && t(m);
+  if (said && (language() === 'en' || said !== m)) return said;
+  console.warn(e);
   return t('That did not work. Please try again in a moment.');
 }
 

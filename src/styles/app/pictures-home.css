@@ -354,21 +354,9 @@ body.jr-full #ptBadge {
   flex: none;
 }
 .au2-now {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--brand) 9%, var(--surf));
-  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
-}
-.au2-now b {
-  font: 700 0.95rem var(--f-d);
-}
-.au2-now span {
-  font-size: 0.84rem;
+  margin: 0;
   color: var(--muted);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 .au2-f > span small {
   display: block;

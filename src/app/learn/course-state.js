@@ -1,29 +1,11 @@
 import { G, P } from '../core/state.js';
 import { CURR } from './curriculum.js';
 
-/* where a new child starts, from the sign-up answers (everyday questions, not a test) */
-export function curRead(a) {
-  return a.sentence === 'yes' ? 'sent' : a.words && a.words !== 'none' ? 'words' : a.abc && a.abc !== 'none' ? 'letters' : 'pre';
-}
-
-export function curPlace(a) {
-  const abc = { none: 0, some: 1, all: 2 }[a.abc] ?? 0,
-    wd = { none: 0, few: 1, many: 2 }[a.words] ?? 0,
-    se = { no: 0, help: 1, yes: 2 }[a.sentence] ?? 0,
-    wo = { no: 0, little: 1, lots: 2 }[a.world] ?? 0;
-  if (se === 2 && wd === 2 && wo >= 1) return 2;
-  if (abc === 2 && wd >= 1) return 1;
-  return 0;
-}
-
 export function curGet() {
   if (!G.cur) {
     let lv = 0;
     if (P && typeof P.cl === 'number') lv = P.cl;
-    else if (P) {
-      const r = P.read || (P.traits || {}).read;
-      lv = r === 'sent' ? 1 : 0;
-    }
+    else if (P) lv = P.read === 'sent' ? 1 : 0;
     G.cur = { lv, done: {}, best: {}, grad: false };
   }
   G.cur.done = G.cur.done || {};

@@ -3,6 +3,7 @@ import { careLock } from '../care/portal.js';
 import { tmPick } from '../care/team-roles.js';
 import { cloudInvoke, cloudRefreshCare } from './care.js';
 import { CLOUD, cloudApplyPlan, cloudContext, cloudLive } from './client.js';
+import { kindError } from './errors.js';
 import { cloudAfterLogin } from './sign-in.js';
 import { $, $$, esc, lsSet, toast } from '../core/dom.js';
 import { save } from '../core/progress.js';
@@ -123,7 +124,7 @@ export function bindTeamCloud(user) {
           '</code>';
       setTimeout(cloudRefreshCare, d.emailed ? 2500 : 20000);
     } catch (e) {
-      m.textContent = e.message;
+      m.textContent = kindError(e);
     } finally {
       $('#tmadd').disabled = false;
     }

@@ -1,4 +1,5 @@
 import { CLOUD, cloudApplyPlan, cloudContext, cloudInit, cloudLive } from '../cloud/client.js';
+import { kindError } from '../cloud/errors.js';
 import { $, esc, lsDel, lsGet, lsSet, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { closeModal, modal } from '../core/modal.js';
@@ -20,7 +21,7 @@ export async function launchSignup(email, src) {
   email = String(email || '')
     .trim()
     .toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error(tr('Please check the email address.'));
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Please check the email address.');
   const list = JSON.parse(lsGet('ll.launch') || '[]');
   if (!list.includes(email)) {
     list.push(email);
@@ -59,7 +60,7 @@ export function demoNotice(plan) {
         sfxPop && sfxPop();
       } catch (_) {}
     } catch (x) {
-      m.textContent = x.message;
+      m.textContent = kindError(x);
       m.className = 'bad';
     } finally {
       b.disabled = false;
@@ -85,7 +86,7 @@ export async function planSwitch(id, o = {}) {
       await cloudContext();
       cloudApplyPlan();
     } catch (e) {
-      toast(e.message || tr('Could not change the plan. Please try again.'));
+      toast(kindError(e));
       return;
     }
   } else {

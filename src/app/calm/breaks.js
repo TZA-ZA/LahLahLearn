@@ -136,7 +136,6 @@ const BRK_SKIP = [
   'welcome',
   'auth',
   'onboard',
-  'pick',
   'who',
   'care',
   'profile',

@@ -1,4 +1,4 @@
-import { TF } from '../account/onboarding.js';
+import { way } from '../family/ways.js';
 import { openCalm } from '../../features/calm/bridge';
 import { helpFor } from '../../features/help/lines';
 import { calmOpen } from '../calm/state.js';
@@ -17,7 +17,7 @@ export function guideSync() {
   $('#calmfab')?.remove();
   if (!session || !G || FULL.includes(cur) || calmOpen) return;
   // the lessons, books and cards have their own heart, and the 3D World has it in its menu
-  if (TF().big && kidMode() && document.documentElement.classList.contains('game') && curArg !== 'island') {
+  if (way('calm') && kidMode() && document.documentElement.classList.contains('game') && curArg !== 'island') {
     const c = document.createElement('button');
     c.id = 'calmfab';
     c.className = 'calmfab';

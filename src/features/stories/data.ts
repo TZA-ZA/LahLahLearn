@@ -654,6 +654,8 @@ export const STORIES: Story[] = [
 
 interface Names {
   hero?: boolean;
+  /** the word the family chose for the child */
+  says?: 'he' | 'she';
   main?: string;
   second?: string;
   mum?: string;
@@ -670,7 +672,7 @@ export function teller(s: Story): (x: T3) => string {
     n = (c?.names as Names | undefined) ?? {},
     l = { en: 0, ms: 1, zh: 2 }[language()],
     kid = (c?.firstName || c?.name || '').trim().split(/\s+/)[0] ?? '',
-    is = c?.gender === 'girl' ? 'f' : c?.gender === 'boy' ? 'm' : null;
+    is = n.says === 'she' ? 'f' : n.says === 'he' ? 'm' : null;
   let a = s.a?.called ?? '',
     sex = s.a?.is ?? 'm';
   if (s.a) {

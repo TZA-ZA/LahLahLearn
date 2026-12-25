@@ -1,7 +1,7 @@
 /* Every place a child can go, sorted into four rooms: learn, play, make and calm. */
 import { feat } from '../../app/billing/prices.js';
 import { playLocked } from '../../app/world/my-world.js';
-import { language } from '../kit/app';
+import { child, language } from '../kit/app';
 
 export type T3 = readonly [string, string, string];
 export type RoomId = 'learn' | 'play' | 'make' | 'calm' | 'look' | 'practice';
@@ -269,15 +269,21 @@ export const say3 = (x: T3): string => x[{ en: 0, ms: 1, zh: 2 }[language()]]!;
 export const open = (x: Door): boolean => !x.needs || !!feat(x.needs);
 export const waiting = (x: Door): boolean => !!x.after && !!playLocked();
 
-/** Three things to choose from after the lesson. They change every day; My World stays first. */
+/** Three things to choose from after the lesson. They change every day; My World stays first. A child who tells things
+    with pictures or with signs always finds them here too. */
 export function choices(day: number): Door[] {
   const all = [
     ...ROOMS.play.doors.filter(x => ['myworld', 'friends', 'memory'].includes(x.id)),
     ...ROOMS.make.doors,
     ...ROOMS.learn.doors.filter(x => ['stories', 'signs', 'clips'].includes(x.id)),
   ].filter(open);
+  const tells = child()?.comm,
+    own = tells === 'sign' ? 'signs' : tells === 'cards' || tells === 'point' ? 'talk' : '';
   const first = all.find(x => x.id === 'myworld'),
-    rest = all.filter(x => x !== first),
+    mine = [...all, ...ROOMS.calm.doors.filter(open)].find(x => x.id === own),
+    rest = all.filter(x => x !== first && x !== mine),
     from = (day * 2) % rest.length;
-  return [first, rest[from], rest[(from + 1) % rest.length], rest[(from + 2) % rest.length]].filter((x): x is Door => !!x).slice(0, 3);
+  return [first, mine, rest[from], rest[(from + 1) % rest.length], rest[(from + 2) % rest.length]]
+    .filter((x): x is Door => !!x)
+    .slice(0, 3);
 }
