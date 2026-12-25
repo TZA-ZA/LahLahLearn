@@ -150,7 +150,8 @@ export function touchDay() {
   streakCheck();
 }
 
-export function recordAnswer(skill, ok) {
+/* quiet: no confetti or messages on top of the page */
+export function recordAnswer(skill, ok, quiet) {
   const m = G.mastery[skill],
     s = G.st[skill] || (G.st[skill] = [0, 0]);
   s[0]++;
@@ -165,6 +166,7 @@ export function recordAnswer(skill, ok) {
   }
   touchDay();
   save();
+  if (quiet) return;
   try {
     comboHit(ok);
   } catch (e) {}

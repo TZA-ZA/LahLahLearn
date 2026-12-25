@@ -7,7 +7,7 @@ import { ic } from '../core/icons.js';
 import { kidMode } from '../core/router.js';
 import { R, cur } from '../core/routes.js';
 import { P, session } from '../core/state.js';
-import { lvBind, lvSimple } from '../learn/learn-page.js';
+import { lvSimple } from '../learn/learn-page.js';
 import { ksCheck } from '../pip/kind-words.js';
 import { sfxPop, sfxStar } from '../sound/effects.js';
 import { say } from '../voice/say.js';
@@ -234,7 +234,6 @@ function pageCommunity(arg) {
       }),
   );
   cmFeedbackBind();
-  if (kid) lvBind();
 }
 
 function cmFeedbackHTML() {

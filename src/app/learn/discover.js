@@ -90,7 +90,7 @@ export const ABCW = [
   ['zebra', '🦓'],
 ];
 
-export const DISC = {
+const DISC = {
   abc: {
     n: 'Letters',
     d: 'Say each letter and its word.',
@@ -341,7 +341,6 @@ export const DISC = {
   },
 };
 
-export const DISC_ORDER = ['abc', 'num', 'col', 'shp', 'ani', 'fee'];
 
 export function discoverStart(id) {
   const D = DISC[id];

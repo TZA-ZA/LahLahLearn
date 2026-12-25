@@ -4,7 +4,7 @@ import { tr } from '../i18n/translate.js';
 import { setPipTalk } from '../pip/config.js';
 import { sndMuted } from '../sound/music.js';
 import { voxGet } from './config.js';
-import { sayDevice, speakable } from './device.js';
+import { sayDevice, speakable, tongueOf, voiceFor } from './device.js';
 import { voxSpeak } from './engines.js';
 import { pipSay, sayEnded, sayMood, sayPace, sayVol } from './moods.js';
 import { haltOut, sayId, setSayAudio, stopSay, ttsAu, vpkGet } from './playback.js';
@@ -12,6 +12,9 @@ import { haltOut, sayId, setSayAudio, stopSay, ttsAu, vpkGet } from './playback.
 export let sayCalm = 0;
 
 let sayForceUntil = 0;
+
+/* somebody asked to hear this, so it plays even when sounds are off */
+export const allowSay = ms => (sayForceUntil = Date.now() + ms);
 
 /* "Hear it" buttons: the child asked to hear it, so it plays even when sounds are muted, one sentence at a time so long text is never cut off */
 export function hear(text) {
@@ -26,7 +29,7 @@ export function hear(text) {
     return false;
   }
   stopSay();
-  sayForceUntil = Date.now() + text.length * 120 + 6000;
+  allowSay(text.length * 120 + 6000);
   try {
     speechSynthesis.resume();
   } catch (e) {}
@@ -40,7 +43,11 @@ export function hear(text) {
     try {
       stopSay();
       const u = new SpeechSynthesisUtterance(speakable(text));
-      u.lang = 'en-US';
+      u.lang = { ms: 'ms-MY', zh: 'zh-CN' }[tongueOf(text)] || 'en-US';
+      {
+        const v = voiceFor(tongueOf(text));
+        if (v) u.lang = (u.voice = v).lang;
+      }
       u.rate = 0.95;
       u.volume = sayVol();
       u.onstart = () => {
@@ -59,7 +66,8 @@ export function hear(text) {
 
 export let sayStarted = 0;
 
-export function say(text) {
+/* tongue: 'en' for an English word inside another language */
+export function say(text, tongue) {
   const forced = Date.now() < sayForceUntil;
   if (!text || (!forced && typeof sndMuted === 'function' && sndMuted())) return false;
   if (typeof calmOpen !== 'undefined' && calmOpen && !sayCalm && !forced)
@@ -94,7 +102,7 @@ export function say(text) {
       const fall = () => {
         if (fell || id !== sayId) return;
         fell = true;
-        sayDevice(text);
+        sayDevice(text, null, tongue);
       };
       au.onended = () => {
         if (!fell) sayEnded();
@@ -103,10 +111,11 @@ export function say(text) {
       au.play().catch(fall);
       return true;
     }
-    return sayDevice(text);
+    return sayDevice(text, null, tongue);
   }
   const eng = voxGet().engine;
-  if (eng === 'device') return sayDevice(text);
+  /* the free natural voice only speaks English */
+  if (eng === 'device' || (eng === 'kokoro' && (tongue || tongueOf(text)) !== 'en')) return sayDevice(text, null, tongue);
   voxSpeak(text, false);
   return true;
 }

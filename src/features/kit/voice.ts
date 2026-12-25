@@ -1,10 +1,15 @@
-/* Reading a sentence out loud and knowing when it is finished. */
+/* Reading sentences out loud and knowing when they are finished. */
 import { setSayNext } from '../../app/voice/moods.js';
 import { stopSay } from '../../app/voice/playback.js';
-import { say } from '../../app/voice/say.js';
+import { allowSay, say } from '../../app/voice/say.js';
+import { language } from './app';
+
+/** A sentence in [English, Bahasa Melayu, Chinese]. A plain string is an English word or sentence the child is learning. */
+export type Line = string | readonly [string, string, string];
+export const lineOf = (x: Line): string => (typeof x === 'string' ? x : x[{ en: 0, ms: 1, zh: 2 }[language()]]!);
 
 /** Says one sentence, then calls `done`. Returns a function that stops it. */
-export function tell(text: string, done: () => void): () => void {
+export function tell(text: string, done: () => void, english = false): () => void {
   let over = false;
   const end = () => {
     if (over) return;
@@ -13,7 +18,7 @@ export function tell(text: string, done: () => void): () => void {
     done();
   };
   stopSay();
-  const heard = say(text);
+  const heard = say(text, english ? 'en' : undefined);
   // a device without a voice still moves on, after the time it takes to read the words
   const late = window.setTimeout(end, heard ? 5000 + text.length * 170 : 1600 + text.length * 60);
   if (heard) setSayNext(end);
@@ -22,6 +27,25 @@ export function tell(text: string, done: () => void): () => void {
     over = true;
     window.clearTimeout(late);
     stopSay();
+  };
+}
+
+/** Says a few sentences one after another. `asked` is for a "Hear it" button, which also works when sounds are off. */
+export function read(lines: Line[], done?: () => void, asked = false): () => void {
+  let stop: (() => void) | null = null,
+    wait = 0,
+    i = 0;
+  const list = lines.filter(x => lineOf(x).trim());
+  if (asked) allowSay(4000 + list.reduce((n, x) => n + lineOf(x).length * 130 + 900, 0));
+  const next = () => {
+    const x = list[i++];
+    if (x === undefined) return done?.();
+    stop = tell(lineOf(x), () => (wait = window.setTimeout(next, 260)), typeof x === 'string');
+  };
+  next();
+  return () => {
+    window.clearTimeout(wait);
+    stop?.();
   };
 }
 export { stopSay };

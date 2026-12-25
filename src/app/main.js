@@ -21,12 +21,10 @@ import { init as accountOnboarding } from './account/onboarding.js';
 import { init as communityCommunity } from './community/community.js';
 import { init as worldMyWorld } from './world/my-world.js';
 import { init as worldJourneyBridge } from './world/journey-bridge.js';
-import { init as dashboardDashboard } from './dashboard/dashboard.js';
+import { init as billingLocked } from './billing/locked.js';
 import { init as signsData } from './signs/data.js';
 import { init as signsPage } from './signs/page.js';
 import { init as learnPixels } from './learn/pixels.js';
-import { init as learnAsk } from './learn/ask.js';
-import { init as learnTeaching } from './learn/teaching.js';
 import { init as learnLearnPage } from './learn/learn-page.js';
 import { init as learnStarRush } from './learn/star-rush.js';
 import { init as growScenes } from './grow/scenes.js';
@@ -79,12 +77,10 @@ for (const run of [
   communityCommunity,
   worldMyWorld,
   worldJourneyBridge,
-  dashboardDashboard,
+  billingLocked,
   signsData,
   signsPage,
   learnPixels,
-  learnAsk,
-  learnTeaching,
   learnLearnPage,
   learnStarRush,
   growScenes,

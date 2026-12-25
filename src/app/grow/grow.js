@@ -1,4 +1,3 @@
-import { TF } from '../account/onboarding.js';
 import { pip } from '../core/buddy.js';
 import { $, $$, esc, shuffle, toast, todayStr } from '../core/dom.js';
 import { ic } from '../core/icons.js';
@@ -13,27 +12,6 @@ import { sfxPop, sfxStar } from '../sound/effects.js';
 import { hear, say } from '../voice/say.js';
 
 let dooSeg;
-
-const GROW_HUB = [
-  ['emo', 'Feelings in real life', 'Watch short stories and learn how people feel.', 'smile', '--sun'],
-  ['int', 'All about me', 'Tell Pip what you love and what you do not.', 'heart', '--coral'],
-  ['talk', 'Let us talk', 'How to start a conversation and keep it going.', 'chat', '--brand2'],
-  ['life', 'Daily life', 'Steps for brushing, dressing, mealtime and more.', 'check', '--kb'],
-];
-
-export function growOrder() {
-  const f = TF(),
-    t = (P && P.traits) || {},
-    sc = {
-      emo: f.big ? 3 : t.react && t.react.length && !t.react.includes('calm') ? 2 : 0,
-      talk: f.soc ? 2.5 : 0,
-      life: f.rout ? 2.2 : 0,
-      int: 1,
-    };
-  const why = { emo: 'Picked for big feelings', talk: 'Picked for talking and playing', life: 'Picked for daily routines', int: '' };
-  const a = GROW_HUB.map(g => [...g.slice(0, 5), sc[g[0]] >= 2 ? why[g[0]] : '', sc[g[0]]]);
-  return a.sort((x, y) => y[6] - x[6]);
-}
 
 export const growG = () => {
   const g = G.grow || (G.grow = { emo: {}, talk: {}, life: {} });
@@ -112,7 +90,7 @@ export function growStart(arg) {
   go('learn');
 }
 
-export const growCard = (go2, e, t, sub, done, i = 0) =>
+const growCard = (go2, e, t, sub, done, i = 0) =>
   `<button class="sk-nb ${done ? 'done' : ''}" data-go="${go2}" aria-label="${esc(t + '. ' + sub + (done ? '. Done' : ''))}"><span class="sk-pg" aria-hidden="true">${i + 1}</span><span class="gr-nbt"><b>${esc(t)}</b><small>${esc(sub)}</small></span><span class="sk-st" aria-hidden="true">${done ? ic('check', 18) : ic('arrow', 18)}</span></button>`;
 
 /* hand-drawn pictures for Feelings and life (OpenMoji, CC BY-SA 4.0, redrawn with a wobbly marker look) */

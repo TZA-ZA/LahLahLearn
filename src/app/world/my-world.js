@@ -5,7 +5,6 @@ import { go } from '../core/router.js';
 import { R } from '../core/routes.js';
 import { G, P, session } from '../core/state.js';
 import { tr } from '../i18n/translate.js';
-import { curStart } from '../learn/course.js';
 import { curNext } from '../learn/course-state.js';
 import { lvSimple } from '../learn/learn-page.js';
 import { say } from '../voice/say.js';
@@ -39,10 +38,7 @@ export function playGate() {
    <h1>${tr('Learn first, then play')}</h1><p class="muted">${tr('Finish one lesson today and My World opens until tomorrow.')}</p>
    <ol class="pgl-steps">${stp(1, 'book', 'Do a lesson', 1)}${stp(2, 'lock', 'Earn the key', 0)}${stp(3, 'globe', 'Play in My World', 0)}</ol>
    <button class="btn pri lg" id="pglGo">${ic('play', 18)} ${nx ? esc(tr(nx.n)) : tr('Start a lesson')}</button><button class="btn ghost" data-go="dashboard">${tr('Back home')}</button></div></div>`;
-  $('#pglGo').onclick = () => {
-    if (nx && typeof curStart === 'function') curStart(nx.id);
-    else go('learn');
-  };
+  $('#pglGo').onclick = () => go(nx ? 'learn-cu-' + nx.id : 'learn');
 }
 
 function pageMyworld() {

@@ -48,7 +48,6 @@ const DEV_KEYS = [
   'll.wtime',
   'll.voice',
   'll.uisnd',
-  'll.tiles',
   'll.singm',
   'll.mute',
   'll.music',

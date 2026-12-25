@@ -10,7 +10,6 @@ import { G, P, setSession, set_G, set_P } from '../core/state.js';
 import { applyA11y, applySat, calmMotion, satVal, setStyle, styleKey } from '../core/theme.js';
 import { ageNow, ageOf, kidNewId, kidPut, kidsAfterOb, kidsSync } from '../family/children.js';
 import { curName, curPlace, curRead } from '../learn/course-state.js';
-import { QCOUNT } from '../learn/lessons.js';
 import { sfxPop, sfxStar } from '../sound/effects.js';
 import { sndBind, sndBtn } from '../sound/music.js';
 import { say } from '../voice/say.js';
@@ -373,6 +372,9 @@ export const TF = () => {
   const t = P && P.traits;
   return t ? deriveFlags(t) : { big: false, diffs: [], imp: false, dist: false, soc: false, rout: false };
 };
+
+/* questions in one lesson, by how many minutes a child likes to sit */
+const QCOUNT = { 2: 3, 3: 4, 5: 5, 10: 8 };
 
 export const qCount = () => {
   let n = QCOUNT[P && P.att] || 5;

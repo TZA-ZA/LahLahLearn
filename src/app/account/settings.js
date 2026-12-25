@@ -17,7 +17,6 @@ import { lbPush } from '../family/stars.js';
 import { namesBind, namesHTML } from '../grow/story-names.js';
 import { LANGS } from '../i18n/strings.js';
 import { LANG, setLang } from '../i18n/translate.js';
-import { tilesMode } from '../learn/topic-icons.js';
 import { aiCfg, aiReady, aiSave } from '../pip/config.js';
 import { planName } from '../pip/credits.js';
 import { aiSetBind, aiSetHTML } from '../pip/model-settings.js';
@@ -259,15 +258,6 @@ function setComfort(box) {
    }).join('')}</div></div>
    <div class="card stack" style="gap:12px"><div class="row between"><b>Click sounds</b><div class="mini-seg"><button data-uisnd="1" class="${uiSndOn() ? 'on' : ''}">On</button><button data-uisnd="0" class="${uiSndOn() ? '' : 'on'}">Off</button></div></div><span class="muted small">Soft pops when you tap buttons.</span></div>
    <div class="card stack" style="gap:12px"><div class="row between"><b>Background music</b><div class="mini-seg"><button data-music="1" class="${musOn() ? 'on' : ''}">On</button><button data-music="0" class="${musOn() ? '' : 'on'}">Off</button></div></div><span class="muted small">Plays softly while you use the app. It pauses for lessons, voices and My World.</span></div>
-   <div class="card stack" style="gap:12px"><b>Play tiles</b><div class="g3" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">${[
-     ['story', 'Storybook scenes', 'A little painted scene for each place'],
-     ['game', 'Game buttons', 'Big glossy buttons with your buddy'],
-   ]
-     .map(
-       ([k, n, d]) =>
-         `<button class="bpick ${tilesMode() === k ? 'on' : ''}" data-tiles="${k}" aria-pressed="${tilesMode() === k}"><b>${n}</b><span class="muted small">${d}</span></button>`,
-     )
-     .join('')}</div></div>
    ${voxCard()}
    <div class="card stack" style="gap:14px"><div class="row between"><b>My World time</b><div class="mini-seg">${WTIME.map(x => `<button data-wt="${x[0]}" class="${wtMode() === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div></div><p class="muted small">Auto follows the time where you are. Or pick day, sunset or night.</p></div>
    <div class="card stack" style="gap:12px"><div class="row between"><b>Colour intensity</b><span class="tn" id="satv" style="font-weight:700">${satVal(P.prefs)}%</span></div><input type="range" id="satr" min="20" max="200" step="5" value="${satVal(P.prefs)}" aria-label="Colour intensity" style="width:100%;accent-color:var(--brand)"><div class="row between muted small"><span>Calmer</span><button class="btn ghost sm" id="satz">Reset to normal</button><span>Brighter</span></div><span class="muted small">Slide to make colours gentler or brighter. Applies to every page.</span></div>
@@ -308,14 +298,6 @@ function setComfort(box) {
         lsSet('ll.uisnd', b.dataset.uisnd);
         if (b.dataset.uisnd === '1') sfxPop();
         setComfort(box);
-      }),
-  );
-  $$('[data-tiles]', box).forEach(
-    b =>
-      (b.onclick = () => {
-        lsSet('ll.tiles', b.dataset.tiles);
-        R.profile();
-        toast('Tiles: ' + (b.dataset.tiles === 'game' ? 'Game buttons' : 'Storybook scenes'));
       }),
   );
   $$('[data-buddy]', box).forEach(

@@ -16,6 +16,12 @@ export function addRoutes(): void {
   titles.room = 'LahLahLearn';
   pages.dashboard = () => rooms('home');
 
+  // "learn", "learn-cu-…", "learn-exam" and "learn-plan" come through the learn page
+  pages.class = lazyPage(() => import('./lesson/ClassPage'));
+  pages.lesson = lazyPage(() => import('./lesson/LessonPage'));
+  pages.plan = lazyPage(() => import('./lesson/PlanPage'));
+  pages.practice = lazyPage(() => import('./lesson/PracticePage'));
+
   pages.wardrobe = lazyPage(() => import('./wardrobe/WardrobePage'));
   titles.wardrobe = 'Dress up - LahLahLearn';
   pages.challenge = lazyPage(() => import('./challenge/ChallengePage'));

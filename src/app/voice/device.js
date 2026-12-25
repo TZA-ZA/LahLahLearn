@@ -61,7 +61,7 @@ export const speakable = t =>
     .replace(/\s+/g, ' ')
     .trim();
 
-export function sayDevice(text, pref) {
+export function sayDevice(text, pref, speak) {
   if (!('speechSynthesis' in window)) return false;
   try {
     text = speakable(text);
@@ -73,7 +73,7 @@ export function sayDevice(text, pref) {
     u.pitch = md.pitch;
     u.volume = sayVol();
     const want = pref || voxGet().device.voice;
-    const tongue = tongueOf(text);
+    const tongue = speak || tongueOf(text);
     let v = want && tongue === 'en' ? speechSynthesis.getVoices().find(x => x.voiceURI === want || x.name === want) : null;
     if (!v) v = voiceFor(tongue);
     if (v) {

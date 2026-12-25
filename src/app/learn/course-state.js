@@ -1,14 +1,6 @@
 import { G, P } from '../core/state.js';
 import { CURR } from './curriculum.js';
 
-export const CUR_Q = 5;
-
-export const CUR_PASS = 4;
-
-export const EXAM_Q = 10;
-
-export const EXAM_PASS = 8;
-
 /* where a new child starts, from the sign-up answers (everyday questions, not a test) */
 export function curRead(a) {
   return a.sentence === 'yes' ? 'sent' : a.words && a.words !== 'none' ? 'words' : a.abc && a.abc !== 'none' ? 'letters' : 'pre';
