@@ -1,3 +1,4 @@
+import { MODE } from '../core/play-styles.js';
 import { updFish } from '../animals/fish.js';
 import { updAnimals } from '../animals/land.js';
 import { updSea } from '../animals/open-sea.js';
@@ -69,7 +70,7 @@ export function loop() {
   updConfetti(dt);
   if (set_mmT(mmT + dt) > 0.08) {
     set_mmT(0);
-    if (!$('#mini').hidden) drawMini();
+    if (MODE().k.hud === 2 && !$('#mini').hidden) drawMini();
   }
   const b = $('#bub');
   if (!b.hidden) {

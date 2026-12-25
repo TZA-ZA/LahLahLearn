@@ -32,7 +32,7 @@ const lang = (): Lang => LNG() as Lang;
 const any = <V>(list: readonly V[]): V => pick(list as V[]) as V;
 const mix = <V>(list: readonly V[]): V[] => shuffle(list as V[]) as V[];
 
-const num = (v: number | string): string => `<span class="num${String(v).length > 3 ? ' long' : ''}">${v}</span>`;
+const num = (v: number | string): string => `<span class="num${String(v).length > 2 ? ' long' : ''}">${v}</span>`;
 const pic = (e: string, l: string): string => `<span class="lab"><span class="le">${e}</span><small>${esc(l)}</small></span>`;
 const row = (e: string, n: number, gone = 0): string =>
   `<div class="grp">${Array.from({ length: n }, (_, i) => `<span${i >= n - gone ? ' class="gone"' : ''}>${e}</span>`).join('')}</div>`;

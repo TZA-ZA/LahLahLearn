@@ -6,8 +6,8 @@ import { PL, rideBtn } from '../player/player.js';
 import { applyMagic } from '../scene/magic.js';
 import { setVol, sfx, speak } from '../sound/audio.js';
 import { W, renderer } from '../three/core.js';
-import { layoutHud } from './drawer.js';
 import { hud } from './hud.js';
+import { closePops } from './drawer.js';
 import { hideOv, showOv } from './messages.js';
 import { modeKey } from './settings.js';
 import { jcard } from './stop-card.js';
@@ -241,14 +241,7 @@ export function applyMode(first) {
   });
   b.classList.toggle('soft', !!m.soft);
   if (renderer) renderer.domElement.style.filter = m.soft ? 'saturate(.8) contrast(.94) brightness(1.03)' : '';
-  if (m.read && !document.getElementById('lexend')) {
-    const l = document.createElement('link');
-    l.id = 'lexend';
-    l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap';
-    document.head.appendChild(l);
-  }
-  layoutHud();
+  closePops();
   setVol();
   if (PL) rideBtn();
   if (!first) {

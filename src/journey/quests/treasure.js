@@ -1,3 +1,4 @@
+import { emo } from '../art/pics';
 import { ICON } from '../art/icons.js';
 import { CH } from '../challenges/pieces.js';
 import { $, SR, TAU, esc, pick } from '../core/helpers.js';
@@ -10,7 +11,7 @@ import { giveSticker } from '../rewards/levels.js';
 import { chestMesh } from '../scene/collectibles.js';
 import { zoneSpot } from '../scene/platforms.js';
 import { sfx, speak } from '../sound/audio.js';
-import { EMOJI_FONT, T, add, canvasTex, glowTex, scene, sprite, std } from '../three/core.js';
+import { T, add, canvasTex, glowTex, scene, sprite, std } from '../three/core.js';
 import { TIME } from '../three/loop.js';
 import { addCoins, addGems } from '../ui/hud.js';
 import { enqueue, hideOv, modalOpen, showOv, toast } from '../ui/messages.js';
@@ -105,8 +106,7 @@ function pieceTex(k) {
     x.textAlign = 'center';
     x.textBaseline = 'middle';
     x.fillText(String(k + 1), 128, 128);
-    x.font = '40px ' + EMOJI_FONT;
-    x.fillText(['🌴', '⛰️', '🌊', '🌋'][k], 128, 200);
+    emo(x, ['🌴', '⛰️', '🌊', '🌋'][k], 128, 196, 50);
   });
 }
 
@@ -366,7 +366,7 @@ function opCard(kind, d) {
   }[kind] || ['', ''];
   enqueue(done => {
     showOv(
-      `<div class="card reward op-card"><i class="tape"></i>${OP_SVG}<h2>${kind === 'won' ? '👑 ' : ''}${esc(T2[0])}</h2><p>${esc(T2[1])}</p>${T2[2] ? `<p><b>${T2[2]}</b></p>` : ''}<button class="btn go" data-focus id="opOk">${ICON('check', 24)}<span class="lb">OK</span></button></div>`,
+      `<div class="card reward op-card">${OP_SVG}<h2>${kind === 'won' ? '👑 ' : ''}${esc(T2[0])}</h2><p>${esc(T2[1])}</p>${T2[2] ? `<p><b>${T2[2]}</b></p>` : ''}<button class="btn go" data-focus id="opOk">${ICON('check', 24)}<span class="lb">OK</span></button></div>`,
     );
     if (kind === 'won') confettiCard();
     try {

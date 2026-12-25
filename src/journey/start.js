@@ -2,6 +2,7 @@ import { buildFish } from './animals/fish.js';
 import { buildAnimals } from './animals/land.js';
 import { buildSea } from './animals/open-sea.js';
 import { ICON, MASCOT_ART } from './art/icons.js';
+import { loadPics, watchPics } from './art/pics';
 import { $, $$, todayStr } from './core/helpers.js';
 import { S, SAVE_KEY, lsSet, needXP, save } from './core/save.js';
 import { fmBuddyShots } from './intro/film-shots.js';
@@ -52,8 +53,8 @@ import { enqueue, modalOpen, toast } from './ui/messages.js';
 import { closePanel } from './ui/panels.js';
 import { openSettings } from './ui/settings.js';
 import { jcard } from './ui/stop-card.js';
-import { N_STOPS } from './world/stops-plan.js';
-import { START } from './world/zones.js';
+import { N_STOPS, STOPS } from './world/stops-plan.js';
+import { START, ZONES } from './world/zones.js';
 
 const loadThree = () => import('three');
 
@@ -185,6 +186,7 @@ function buildWorld() {
   };
   $('#goal').onclick = () => {
     auInit();
+    closeDrawer();
     const g = nextGoal();
     openShop(g ? g.cat : null);
   };
@@ -198,16 +200,8 @@ function buildWorld() {
   };
   $('#badj').onclick = () => {
     auInit();
-    closeDrawer();
     if (!modalOpen()) enqueue(d => openAdjust(d));
   };
-  $('#bquest').addEventListener('click', closeDrawer);
-  $('#balbum').addEventListener('click', closeDrawer);
-  addEventListener('pointerdown', e => {
-    const d = $('#drawer');
-    if (d.hidden || !e.target || !e.target.closest) return;
-    if (!e.target.closest('#drawer') && !e.target.closest('#bmenu')) closeDrawer();
-  });
   $('#lvl').onclick = () => toast('Level ' + S.lvl + ' · ' + S.xp + '/' + needXP(S.lvl) + ' XP to the next level');
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
@@ -239,12 +233,15 @@ function buildWorld() {
   });
 }
 
-/* the 3D signs are painted once, so give the hand-drawn emoji font a moment to arrive first */
+/* the 3D signs are painted once, so give their pictures and the font a moment to arrive first */
 
 function fontsReady(ms) {
   const F = document.fonts;
   if (!F || !F.load) return Promise.resolve();
-  const all = Promise.all([F.load('40px OpenMojiColor', '🐰'), F.load('600 40px Fredoka'), F.load('40px "Patrick Hand"')]).catch(() => {});
+  const all = Promise.all([
+    loadPics([...STOPS.map(s => s.i), ...ZONES.map(z => z.icon), '🔒', '🗺️', '🏡', '💭']),
+    F.load('600 40px Fredoka'),
+  ]).catch(() => {});
   all.then(() => {
     if (renderer && W.stops && W.stops.length) for (let i = 0; i < N_STOPS; i++) drawStopSign(i);
   });
@@ -252,6 +249,7 @@ function fontsReady(ms) {
 }
 
 export function init() {
+  watchPics();
   /* hand-drawn icons into the page buttons, and Pip on the loading screen */
   $$('[data-ic]').forEach(el => el.insertAdjacentHTML('afterbegin', ICON(el.dataset.ic, +el.dataset.s || 30)));
   {

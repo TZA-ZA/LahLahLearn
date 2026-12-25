@@ -1,9 +1,10 @@
+import { emo } from '../art/pics';
 import { TAU, rand } from '../core/helpers.js';
 import { FAR_KINDS, farBaby } from '../far/creatures';
 import { S, earnedMax } from '../core/save.js';
 import { GARDEN } from './garden.js';
 import { zoneSpot } from './platforms.js';
-import { EMOJI_FONT, T, W, add, basic, canvasTex, glowTex, scene, shadowed, sprite, std } from '../three/core.js';
+import { T, W, add, basic, canvasTex, glowTex, scene, shadowed, sprite, std } from '../three/core.js';
 import { collider, reserve } from '../three/paths.js';
 import { N_STOPS } from '../world/stops-plan.js';
 import { CASTLE, TRANS, WSC, Y_W, ZONES, terrainH, zoneNear } from '../world/zones.js';
@@ -114,10 +115,7 @@ export function buildBabies() {
         x.beginPath();
         x.arc(64, 60, 52, 0, TAU);
         x.fill();
-        x.font = `64px ${EMOJI_FONT}`;
-        x.textAlign = 'center';
-        x.textBaseline = 'middle';
-        x.fillText('💭', 64, 64);
+        emo(x, '💭', 64, 60, 74);
       }),
       1.4,
     );

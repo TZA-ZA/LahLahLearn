@@ -1,4 +1,3 @@
-import { init as coreIcons } from './core/icons.js';
 import { init as i18nTranslate } from './i18n/translate.js';
 import { init as billingPrices } from './billing/prices.js';
 import { init as coreTheme } from './core/theme.js';
@@ -25,7 +24,6 @@ import { init as worldJourneyBridge } from './world/journey-bridge.js';
 import { init as billingLocked } from './billing/locked.js';
 import { init as signsData } from './signs/data.js';
 import { init as signsPage } from './signs/page.js';
-import { init as learnPixels } from './learn/pixels.js';
 import { init as learnLearnPage } from './learn/learn-page.js';
 import { init as learnStarRush } from './learn/star-rush.js';
 import { init as growScenes } from './grow/scenes.js';
@@ -36,11 +34,9 @@ import { init as soundMusic } from './sound/music.js';
 import { init as soundEffects } from './sound/effects.js';
 import { init as world3dExplore } from './world3d/explore.js';
 import { init as safetyWatch } from '../features/watch/start';
-import { init as worldGoalsData } from './world/goals-data.js';
 import { init as worldGoals } from './world/goals.js';
 import { init as careReports } from './care/reports.js';
 import { init as careAlerts } from './care/alerts.js';
-import { init as careAlertSettings } from './care/alert-settings.js';
 import { init as careBell } from './care/bell.js';
 import { init as careOverview } from './care/overview.js';
 import { init as billingPlans } from './billing/plans.js';
@@ -51,7 +47,6 @@ import { addRoutes } from '../features/routes';
 
 /* Each part starts in this order: later parts use what earlier ones set up. */
 for (const run of [
-  coreIcons,
   i18nTranslate,
   billingPrices,
   coreTheme,
@@ -78,7 +73,6 @@ for (const run of [
   billingLocked,
   signsData,
   signsPage,
-  learnPixels,
   learnLearnPage,
   learnStarRush,
   growScenes,
@@ -89,11 +83,9 @@ for (const run of [
   soundEffects,
   world3dExplore,
   safetyWatch,
-  worldGoalsData,
   worldGoals,
   careReports,
   careAlerts,
-  careAlertSettings,
   careBell,
   careOverview,
   billingPlans,

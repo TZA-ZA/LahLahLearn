@@ -1,71 +1,42 @@
-/* challenge scoreboard */
-#chud {
-  left: 50%;
-  top: calc(80px + env(safe-area-inset-top, 0px));
-  transform: translateX(-50%) rotate(-0.6deg);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 8px 6px 14px;
-  font-weight: 700;
-  font-size: 1.3rem;
-  white-space: nowrap;
-  border-radius: var(--r2);
-}
-#chud .e {
-  font-size: 1.7rem;
-  font-family: var(--emo);
-  display: flex;
-}
-#chud .tm {
-  color: var(--mut);
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-}
-/* speech bubble, floating score, banner, toast */
+/* Short messages: a speech bubble over the buddy, a word in the middle, a line under the card, a new sticker. */
 #bub {
   position: fixed;
   z-index: 4;
-  transform: translate(-50%, -100%);
-  border-radius: var(--r2);
-  padding: 8px 14px;
-  font-weight: 600;
-  font-size: 1.05rem;
-  pointer-events: none;
   max-width: 280px;
+  padding: 10px 16px;
+  border-radius: 22px;
+  font-size: 1.05rem;
+  font-weight: 600;
   text-align: center;
-  box-shadow: 0 4px 0 rgba(59, 44, 34, 0.9);
+  pointer-events: none;
+  box-shadow: 0 3px 0 var(--low);
+  transform: translate(-50%, -100%);
 }
 #bub::after {
   content: '';
   position: absolute;
   left: 50%;
-  bottom: -13px;
-  margin-left: -9px;
-  width: 18px;
-  height: 18px;
+  bottom: -7px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 0 0 5px;
   background: var(--paper);
-  border-right: 3px solid var(--ink);
-  border-bottom: 3px solid var(--ink);
-  transform: rotate(45deg) skew(6deg, 6deg);
+  transform: rotate(45deg);
 }
 .fl {
   position: fixed;
   z-index: 6;
-  pointer-events: none;
-  font-weight: 700;
-  font-family: var(--hand);
-  font-size: 1.6rem;
-  color: #fff;
-  -webkit-text-stroke: 1.2px var(--ink);
-  text-shadow: 0 2px 0 var(--ink);
-  transform: translate(-50%, -50%);
-  animation: flup 1s ease-out forwards;
   display: flex;
   align-items: center;
   gap: 2px;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgb(10 40 30 / 65%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: flup 1s ease-out forwards;
 }
 @keyframes flup {
   to {
@@ -77,90 +48,95 @@
   position: fixed;
   z-index: 15;
   left: 50%;
-  top: 26%;
-  transform: translate(-50%, -50%) scale(0.7) rotate(-2deg);
+  top: 34%;
+  max-width: calc(100vw - 32px);
+  padding: 14px 30px 16px;
+  border-radius: 32px;
+  background: var(--paper);
+  font-size: clamp(1.7rem, 5.4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
   opacity: 0;
   pointer-events: none;
-  text-align: center;
-  font-family: var(--hand);
-  font-size: clamp(2.4rem, 7.5vw, 4rem);
-  color: #fff;
-  -webkit-text-stroke: 2px var(--ink);
-  text-shadow: 0 4px 0 var(--ink);
+  box-shadow: 0 14px 40px -16px rgb(10 40 30 / 45%);
+  transform: translate(-50%, -50%) scale(0.92);
   transition:
-    transform 0.35s cubic-bezier(0.2, 1.5, 0.4, 1),
-    opacity 0.3s;
-  white-space: nowrap;
+    transform 0.25s ease-out,
+    opacity 0.25s;
 }
 #banner small {
   display: block;
-  font-size: 0.45em;
-  -webkit-text-stroke: 1px var(--ink);
-  text-shadow: 0 2px 0 var(--ink);
+  margin-top: 4px;
+  color: var(--mut);
+  font-size: 0.5em;
+  font-weight: 600;
 }
 #banner.on {
-  transform: translate(-50%, -50%) scale(1) rotate(-2deg);
   opacity: 1;
+  transform: translate(-50%, -50%);
 }
 #toast {
   position: fixed;
-  z-index: 16;
+  z-index: 21;
   left: 50%;
-  top: calc(84px + env(safe-area-inset-top, 0px));
-  transform: translate(-50%, -16px) rotate(-1deg);
-  opacity: 0;
-  background: #fff3a8 var(--grain);
-  padding: 12px 18px;
-  border-radius: 6px 8px 5px 9px;
-  font-weight: 600;
+  top: calc(max(14px, env(safe-area-inset-top)) + 88px);
   max-width: min(92vw, 440px);
+  padding: 12px 20px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
   text-align: center;
-  transition: 0.25s;
+  opacity: 0;
   pointer-events: none;
+  transform: translate(-50%, -12px);
+  transition: 0.25s;
 }
 #toast.on {
   opacity: 1;
-  transform: translate(-50%, 0) rotate(-1deg);
+  transform: translate(-50%, 0);
+}
+@media (max-width: 700px) {
+  #toast {
+    top: calc(max(14px, env(safe-area-inset-top)) + 148px);
+    width: max-content;
+  }
 }
 #stk {
   position: fixed;
   z-index: 17;
   right: 14px;
-  bottom: calc(var(--jh) + 30px);
+  bottom: 150px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 16px 10px 10px;
-  border-radius: var(--r2);
-  transform: translateX(130%) rotate(6deg);
-  transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+  gap: 12px;
+  padding: 10px 18px 10px 12px;
+  border-radius: 26px;
+  background: var(--paper);
   pointer-events: none;
+  box-shadow: 0 3px 0 var(--low);
+  transform: translateX(130%);
+  transition: transform 0.35s ease-out;
 }
 #stk.on {
-  transform: rotate(-2deg);
+  transform: none;
 }
 #stk span {
-  width: 58px;
-  height: 58px;
   display: grid;
   place-items: center;
+  width: 56px;
+  height: 56px;
   font-size: 2.4rem;
-  font-family: var(--emo);
-  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
-    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.3));
 }
 #stk small {
   display: block;
-  color: var(--coral);
-  font-weight: 700;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--mut);
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 #stk b {
-  font-family: var(--hand);
-  font-size: 1.2rem;
-  font-weight: 400;
+  font-size: 1.15rem;
 }
 #flash {
   position: fixed;

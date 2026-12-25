@@ -5,7 +5,6 @@ import { diff } from '../core/save.js';
 import { confettiCard } from './quiz.js';
 import { sfx, speak } from '../sound/audio.js';
 import { hideOv, showOv } from '../ui/messages.js';
-import { ZONES } from '../world/zones.js';
 
 export function runMemory(st, done) {
   const l = diff(),
@@ -17,8 +16,8 @@ export function runMemory(st, done) {
     got = 0,
     moves = 0,
     lock = false;
-  showOv(`<div class="card quiz" role="dialog" aria-modal="true" aria-label="${esc(stopName(st))}" style="--zc:${ZONES[st.zone].stone}"><button class="x" aria-label="Close">${ICON('x', 22)}</button>
-  <div class="qh"><span class="em">${st.i}</span><div><b>${esc(stopName(st))}</b><small class="w1up">Find the matching pairs!</small></div></div>
+  showOv(`<div class="card quiz" role="dialog" aria-modal="true" aria-label="${esc(stopName(st))}"><button class="x" aria-label="Close">${ICON('x', 22)}</button>
+  <div class="qh"><b>Find the matching pairs!</b></div>
   <div class="mem" style="--c:${pairs === 3 ? 3 : 4}">${cards.map((c, k) => `<button data-k="${k}" aria-label="Card ${k + 1}">${c}</button>`).join('')}</div></div>`);
   speak('Find the matching pairs!');
   $('#ov .x').onclick = () => {

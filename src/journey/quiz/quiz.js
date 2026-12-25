@@ -40,12 +40,11 @@ export function runQuiz(st, done) {
     busy = false;
     seqN = cur.pre || 0;
     const last = MODE().plan && r === R - 1 && R > 1;
-    const Z = ZONES[st.zone],
-      rd = MODE().read;
+    const rd = MODE().read;
     if (rd) cur.p = cur.p.replace(/\b([A-Z]{2,})\b/g, (m, w) => w.toLowerCase());
-    showOv(`<div class="card quiz" role="dialog" aria-modal="true" aria-label="${esc(stopName(st))}" style="--zc:${Z.stone}"><button class="x" aria-label="Close">${ICON('x', 22)}</button>
-   <div class="qh"><span class="em">${st.i}</span><div><b>${esc(stopName(st))}${last ? '<span class="last1">Last one!</span>' : ''}</b><small class="w2only">${st.label ? esc(st.label) : `${Z.icon} ${esc(Z.name)} · stop ${st.idx + 1}`}</small></div><span class="qd">${Array.from({ length: R }, (_, k) => `<i class="${k < r ? 'on' : ''}"></i>`).join('')}</span></div>
-   <div class="qp"><span>${cur.p}</span><button class="hear" aria-label="Hear it again">${ICON('speaker', 30)}</button><button class="hint" aria-label="Hint">💡</button></div>${rd ? '<div class="rl" id="rl"></div>' : ''}
+    showOv(`<div class="card quiz" role="dialog" aria-modal="true" aria-label="${esc(stopName(st))}"><button class="x" aria-label="Close">${ICON('x', 22)}</button>
+ <div class="qh"><span class="qd" role="img" aria-label="${r} / ${R}">${Array.from({ length: R }, (_, k) => `<i class="${k < r ? 'on' : ''}"></i>`).join('')}</span>${last ? '<span class="last1">Last one!</span>' : ''}<button class="hint" aria-label="Hint">💡</button></div>
+   <div class="qp"><button class="hear" aria-label="Hear it again">${ICON('speaker', 30)}</button><span>${cur.p}</span></div>${rd ? '<div class="rl" id="rl"></div>' : ''}
    <div class="qs">${cur.stage || ''}</div>
    <div class="jx" id="jx" aria-live="polite" hidden></div>
    <div class="qo" style="--c:${cur.cols || Math.min(3, cur.opts.length)}">${cur.opts
@@ -138,7 +137,7 @@ export function runQuiz(st, done) {
               sfx('wrong');
               setTimeout(() => b.classList.remove('no'), 450);
               const e = jxExplain(st.t, cur, o.v, rightT);
-              jx(`<span>🤔</span><p>${esc(e.wrong)} <b>💡 ${esc(e.hint)}</b></p>`, 'no');
+              jx(`<span>🤔</span><p>${esc(e.wrong)}<br><b>💡 ${esc(e.hint)}</b></p>`, 'no');
             }
             return;
           }
@@ -168,17 +167,17 @@ export function islandSummary(zi, done) {
     tot = D.r + D.w,
     pct = tot ? Math.round((D.r / tot) * 100) : 100;
   const stops = STOPS.filter(s => s.zone === zi)
-    .map(s => `<li><span>${s.i}</span><b>${esc(stopName(s))}</b><em>${'⭐'.repeat(S.done[s.idx] || 0)}</em></li>`)
+    .map(s => `<span title="${esc(stopName(s))}"><i>${s.i}</i><b>${'⭐'.repeat(S.done[s.idx] || 0)}</b></span>`)
     .join('');
   const tricky = D.it
     .slice(-5)
     .map(x => `<li><span class="jt-q">${esc(x.q)}</span><span class="jt-a">✅ ${esc(x.a)}</span></li>`)
     .join('');
-  showOv(`<div class="card reward isum" role="dialog" aria-modal="true" aria-label="${esc(Z.name)} summary"><i class="tape"></i><h2>${Z.icon} ${esc(Z.name)}</h2>
+  showOv(`<div class="card reward isum" role="dialog" aria-modal="true" aria-label="${esc(Z.name)} summary"><h2>${Z.icon} ${esc(Z.name)}</h2>
   <div class="is-row"><div class="is-ring" style="--p:${pct}"><b>${pct}%</b><small>first try</small></div><div class="is-n"><span class="ok">✅ ${D.r}<small>right first time</small></span><span class="no">🤔 ${D.w}<small>tried again</small></span></div></div>
-  <ul class="is-stops">${stops}</ul>
+  <div class="is-stops">${stops}</div>
   ${tricky ? `<h3>Tricky ones</h3><ul class="is-tr">${tricky}</ul>` : '<p class="mut"><b>No tricky ones. Brilliant!</b></p>'}
-  <button class="btn go pulse" data-focus id="isOk">${ICON('arrow', 24)}<span class="lb">Keep going</span></button></div>`);
+  <button class="btn go" data-focus id="isOk">${ICON('arrow', 24)}<span class="lb">Keep going</span></button></div>`);
   speak(`${Z.name} done! You got ${D.r} right first time${D.w ? ' and tried again ' + D.w + (D.w === 1 ? ' time' : ' times') : ''}.`);
   $('#isOk').onclick = () => {
     hideOv();

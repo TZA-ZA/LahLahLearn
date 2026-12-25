@@ -1,3 +1,5 @@
+import { ic } from '../../app/core/icons.js';
+import { jcard } from '../ui/stop-card.js';
 import { ICON, pic } from '../art/icons.js';
 import { endChallenge, quitChallenge } from './finish.js';
 import { CH, byTime } from './pieces.js';
@@ -32,7 +34,7 @@ export function chud() {
   const c = CH,
     h = $('#chud');
   $('#mini').style.visibility = c ? 'hidden' : '';
-  $('#goal').style.visibility = c ? 'hidden' : '';
+  jcard(false);
   if (!c) {
     h.hidden = true;
     return;
@@ -62,7 +64,7 @@ export function chud() {
   const key = main + t + c.easy;
   if (h.dataset.k === key) return;
   h.dataset.k = key;
-  h.innerHTML = `${main}${MODE().timer ? `<span class="tm">${ICON('timer', 22)} ${t}s</span>` : ''}${c.easy ? `<button class="btn sm sun" id="chEasy">Take 1 ${ICON('star', 20)}</button>` : ''}<button class="btn sm" id="chQuit" aria-label="Stop this game">${ICON('x', 20)}</button>`;
+  h.innerHTML = `${main}${MODE().timer ? `<span class="tm">${ICON('timer', 22)} ${t}s</span>` : ''}${c.easy ? `<button class="jb easy" id="chEasy">Take 1 ${ICON('star', 20)}</button>` : ''}<button class="jb stop" id="chQuit" aria-label="Stop this game">${ic('x', 20)}</button>`;
   $('#chQuit').onclick = quitChallenge;
   const ez = $('#chEasy');
   if (ez) ez.onclick = () => endChallenge(1);

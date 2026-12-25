@@ -35,7 +35,7 @@ function ppInit() {
     PP.q.frustumCulled = false;
     PP.sc.add(PP.q);
     PP.bright = new T.ShaderMaterial({
-      uniforms: { t: { value: null }, th: { value: 0.84 } },
+      uniforms: { t: { value: null }, th: { value: 0.93 } },
       vertexShader: PP_VS,
       fragmentShader:
         'uniform sampler2D t;uniform float th;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(th,1.,l),1.);}',
@@ -54,10 +54,10 @@ function ppInit() {
       uniforms: {
         t: { value: null },
         bl: { value: null },
-        k: { value: 0.3 },
-        sat: { value: 1.12 },
+        k: { value: 0.15 },
+        sat: { value: 1.05 },
         con: { value: 1.05 },
-        vig: { value: 0.22 },
+        vig: { value: 0.08 },
         uw: { value: 0 },
       },
       vertexShader: PP_VS,

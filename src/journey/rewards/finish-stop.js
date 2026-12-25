@@ -26,18 +26,14 @@ export function finishStop(i, stars) {
   const st = STOPS[i],
     first = !(i in S.done),
     prev = S.done[i] || 0;
-  let coins,
-    xp,
-    gain = 0,
-    gems = 0;
+  const gain = first ? stars : Math.max(0, stars - prev),
+    gems = first && stars === 3 ? 1 : 0;
+  let coins, xp;
   if (first) {
     coins = 10 + stars * 6;
     xp = stars * 12;
     S.done[i] = stars;
-    gain = stars;
-    if (stars === 3) gems = 1;
   } else {
-    gain = Math.max(0, stars - prev);
     coins = 3 + stars * 2 + gain * 4;
     xp = stars * 4;
     if (stars > prev) S.done[i] = stars;
@@ -51,12 +47,8 @@ export function finishStop(i, stars) {
     giveSticker('x-three');
     if (S.stats.three >= 10) giveSticker('x-ten');
   }
-  if (S.roamDay !== dayKey()) {
-    S.roamDay = dayKey();
-    setTimeout(() => {
-      toast('🗺️ You can explore anywhere today!', 3800);
-    }, 1600);
-  }
+  const roam = S.roamDay !== dayKey();
+  S.roamDay = dayKey();
   save();
   drawStopSign(i);
   if (first && i + 1 < N_STOPS) drawStopSign(i + 1);
@@ -65,10 +57,9 @@ export function finishStop(i, stars) {
     finale = zoneDone && st.zone === NZ - 1;
   enqueue(done => {
     const msg = stars === 3 ? 'Amazing!' : stars === 2 ? 'Great job!' : 'Well done!';
-    showOv(`<div class="card reward" role="dialog" aria-modal="true"><i class="tape"></i>${ART(S.equip.buddy, 84, 102, 'cheer sm')}<h2>${msg}</h2><p class="mut w1up" style="margin:0;font-weight:600">${pic(st.i, 22)} ${esc(stopName(st))}</p>
+    showOv(`<div class="card reward" role="dialog" aria-modal="true">${ART(S.equip.buddy, 84, 102, 'cheer sm')}<h2>${msg}</h2><p class="mut w1up" style="margin:0;font-weight:600">${pic(st.i, 22)} ${esc(stopName(st))}</p>
    <div class="stars3">${[0, 1, 2].map(() => `<span>${ICON('star', 64)}</span>`).join('')}</div>
-   <div class="gain"><span>${ICON('coin', 24)}+${coins}</span><span>+${xp} XP</span>${gain ? `<span>${ICON('star', 24)}+${gain}</span>` : ''}${gems ? `<span>${ICON('gem', 24)}+1</span>` : ''}</div>
-   ${stars < 3 ? `<p class="mut w2only" style="font-size:.98rem">Play again to get all 3 stars!</p>` : ''}
+   <div class="gain"><span>${ICON('coin', 28)}+${coins}</span>${gems ? `<span>${ICON('gem', 28)}+1</span>` : ''}</div>
    <div class="rowc"><button class="btn go pulse" data-focus id="rsNext">${finale ? 'Hooray!' : zoneDone ? 'Open the treasure!' : 'Next stop ' + ICON('arrow', 24)}</button><button class="btn" id="rsAgain" aria-label="Play again">${ICON('redo', 22)}<span class="lb">Play again</span></button></div></div>`);
     $$('#ov .stars3 span').forEach((s, k) => {
       if (k < stars)
@@ -123,5 +114,10 @@ export function finishStop(i, stars) {
   S.focusN = (S.focusN || 0) + 1;
   if (MODE().breaks && S.focusN % 3 === 0 && !finale) enqueue(done => wiggleBreak(done));
   checkBuddies();
+  if (roam)
+    enqueue(d => {
+      toast('You can explore anywhere today!', 3800);
+      d();
+    });
   jcard(true);
 }

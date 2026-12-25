@@ -1,3 +1,5 @@
+const cap = s => String(s || '').replace(/^./, c => c.toUpperCase());
+
 const J_LSND = {
   a: 'a, like apple',
   b: 'buh',
@@ -71,7 +73,7 @@ export function jxExplain(t, cur, pickedT, rightT) {
       why = `${m[1]} + ${m[2]} = ${rightT}. Start at ${m[1]} and count on ${m[2]} more.`;
       hint = `Start at ${m[1]}, then count on with your fingers.`;
     } else {
-      why = `There are ${rightT}. Touch each one and count.`;
+      why = num(rightT) === 1 ? 'There is just one.' : `There are ${rightT}. Touch each one and count.`;
       hint = 'Touch each one with your finger and count out loud.';
     }
     if (pickedT != null) {
@@ -94,13 +96,13 @@ export function jxExplain(t, cur, pickedT, rightT) {
     hint = 'Find the smallest number first. Then the next one.';
     wrong = pickedT != null ? `${pickedT} is not next. Which number is the smallest one left?` : '';
   } else if (t === 'shapes') {
-    const k = (/Find the (\w+)/.exec(P) || [])[1];
+    const k = cur.key;
     why = SHAPE_FACT[k] || 'Look at the sides and corners.';
     hint = SHAPE_FACT[k] || 'Count the sides and corners.';
     if (pickedT) wrong = `That one is a ${pickedT}. ${SHAPE_FACT[pickedT] || ''}`;
   } else if (t === 'colours') {
-    const k = ((/Tap the (\w+)/i.exec(P) || [])[1] || '').toLowerCase();
-    why = `${k} like ${COL_THING[k] || 'this'}.`;
+    const k = cur.key;
+    why = `${cap(k)}, like ${COL_THING[k] || 'this'}.`;
     hint = `Think of ${COL_THING[k] || 'something ' + k}.`;
     if (pickedT) wrong = `That balloon is ${pickedT}, like ${COL_THING[pickedT] || 'something else'}.`;
   } else if (t === 'shadow') {
@@ -112,7 +114,7 @@ export function jxExplain(t, cur, pickedT, rightT) {
     hint = 'Big and little letters make the same sound.';
     if (pickedT) wrong = `${pickedT} is a different letter.`;
   } else if (t === 'sounds') {
-    const w = (/^(\S+ )?(\w+) starts with/.exec(P) || [])[2] || '',
+    const w = cur.key,
       sd = J_LSND[String(rightT).toLowerCase()] || String(rightT).toLowerCase();
     why = `${w} starts with ${rightT}. ${rightT} says ${sd}. ${sd}… ${w.toLowerCase()}.`;
     hint = `Say ${w} slowly. Listen to the very first sound.`;
@@ -122,10 +124,10 @@ export function jxExplain(t, cur, pickedT, rightT) {
     hint = 'Say the word slowly and listen for each sound.';
     if (pickedT) wrong = `${pickedT} is not the next letter. Say the word again slowly.`;
   } else if (t === 'opp') {
-    const w = (/opposite of (\w+)/i.exec(P) || [])[1] || '';
-    why = `${rightT} is the opposite of ${w.toLowerCase()}.`;
+    const w = cur.key;
+    why = `${cap(rightT)} is the opposite of ${w}.`;
     hint = 'Opposites are as different as can be, like hot and cold.';
-    if (pickedT) wrong = `${pickedT} is not the opposite of ${w.toLowerCase()}.`;
+    if (pickedT) wrong = `${cap(pickedT)} is not the opposite of ${w}.`;
   } else if (t === 'odd') {
     why = 'The others belong together. This one does not.';
     hint = 'Find what the others have in common.';
@@ -135,9 +137,9 @@ export function jxExplain(t, cur, pickedT, rightT) {
     hint = 'Say the pattern out loud and keep going.';
     wrong = 'That breaks the pattern. Say it out loud from the start.';
   } else if (t === 'world') {
-    why = `${rightT} is kind to people, animals or our planet.`;
+    why = 'Yes. That is kind to people, animals and our planet.';
     hint = 'Which choice is kind and safe?';
-    if (pickedT) wrong = `${pickedT} is not a kind choice.`;
+    if (pickedT) wrong = 'That one does not help. Look again.';
   } else if (t === 'feelings') {
     why = `That face looks ${rightT}.`;
     hint = 'Look at the eyes and the mouth.';

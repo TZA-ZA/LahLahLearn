@@ -1,12 +1,12 @@
 import { CH } from '../challenges/pieces.js';
 import { $, QS } from '../core/helpers.js';
-import { S, nextStop } from '../core/save.js';
+import { S, emit, nextStop } from '../core/save.js';
 import { INPUT, PL } from './player.js';
 import { GARDEN } from '../scene/garden.js';
 import { sfx } from '../sound/audio.js';
 import { W } from '../three/core.js';
 import { nearestIdx } from '../three/paths.js';
-import { modalOpen, toast } from '../ui/messages.js';
+import { toast } from '../ui/messages.js';
 import { STOPS } from '../world/stops-plan.js';
 import { NZ, zoneAt } from '../world/zones.js';
 
@@ -100,94 +100,15 @@ function gaugeBuild() {
   sv.innerHTML = h;
 }
 
-/* Keep the speedometer clear of everything else, whatever the play style, text size, screen size or open panel.
-   It measures what is on screen, slides the dial down below anything in its way, shrinks it if space runs out,
-   moves Teleport underneath it, and steps out of sight while a panel or menu is open over it. */
-function hudLayout() {
-  const g = $('#gauge');
-  if (!g || g.hidden) {
-    const t = $('#tele');
-    if (t) {
-      t.style.removeProperty('top');
-      t.style.removeProperty('left');
-    }
-    return;
-  }
-  const vw = innerWidth,
-    vh = innerHeight,
-    land = vh <= 500 && vw > vh,
-    base = vw <= 600 || land ? 0.74 : 1,
-    x0 = Math.max(12, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sal')) || 0);
-  const vis = e => {
-    if (!e || e.hidden || !e.getClientRects().length) return false;
-    const cs = getComputedStyle(e);
-    return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05;
-  };
-  const pop = ['#setp', '#drawer', '#shop', '#panel'].some(q => vis($(q))) || (typeof modalOpen === 'function' && modalOpen());
-  const R = [...document.querySelectorAll('.hud,#setp,#drawer,#toast,#say')]
-    .filter(e => e !== g && e.id !== 'tele' && e.id !== 'top' && !g.contains(e) && vis(e))
-    .map(e => e.getBoundingClientRect())
-    .filter(r => r.width > 0 && r.height > 0 && r.width < vw * 0.9);
-  const top = $('#top');
-  if (top)
-    [...top.children].forEach(c => {
-      if (vis(c)) {
-        const r = c.getBoundingClientRect();
-        if (r.width > 0) R.push(r);
-      }
-    });
-  let sc = base,
-    y = 0,
-    ok = false;
-  for (let tries = 0; tries < 4 && !ok; tries++) {
-    const W = 176 * sc;
-    y = 70;
-    for (let k = 0; k < 10; k++) {
-      const hit = R.find(r => r.left < x0 + W + 6 && r.right > x0 - 6 && r.top < y + W + 6 && r.bottom > y - 6);
-      if (!hit) {
-        ok = true;
-        break;
-      }
-      y = hit.bottom + 8;
-      ok = false;
-    }
-    if (!ok || y + 176 * sc > vh - (land ? 20 : 150)) {
-      ok = false;
-      sc *= 0.85;
-    }
-  }
-  const pv = g._lay || {};
-  if (pv.y !== Math.round(y) || pv.sc !== sc || pv.pop !== pop) {
-    g._lay = { y: Math.round(y), sc, pop };
-    g.style.setProperty('top', Math.round(y) + 'px', 'important');
-    g.style.setProperty('transform', `scale(${sc})`, 'important');
-    g.style.transformOrigin = 'top left';
-    g.style.visibility = pop || !ok ? 'hidden' : '';
-  }
-  const t = $('#tele');
-  if (t) {
-    if (land) {
-      t.style.setProperty('top', Math.round(y + 6) + 'px', 'important');
-      t.style.setProperty('left', Math.round(x0 + 176 * sc + 12) + 'px', 'important');
-    } else {
-      t.style.removeProperty('left');
-      t.style.setProperty('top', Math.round(y + 176 * sc + 14) + 'px', 'important');
-    }
-  }
-}
+/* a window that fills the screen has its own close button; the app takes its way back off the corner meanwhile */
+const WINDOWS = ['#ov', '#mapov', '#shop', '#panel', '#drawer', '#setp'];
+let covered = false;
 
 export function updHudExtra() {
   const P = PL;
   if (!P) return;
-  if ((updHudExtra.lt = (updHudExtra.lt || 0) + 1) % 6 === 0)
-    try {
-      hudLayout();
-    } catch (e) {}
-  const rb = $('#roamb');
-  if (rb) {
-    const show = !roamOK() && !modalOpen() && !CH;
-    if (rb.hidden === show) rb.hidden = !show;
-  }
+  const now = WINDOWS.some(q => !$(q).hidden);
+  if (now !== covered) emit('cover', { on: (covered = now) });
   const sp = $('#gauge');
   if (!sp) return;
   const on = P.vk === 'car' && P.veh && !P.veh.userData.pony && !CH;

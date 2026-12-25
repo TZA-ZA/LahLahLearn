@@ -2,7 +2,6 @@ import { nfyBell } from './bell.js';
 import { CLOUD, cloudLive } from '../cloud/client.js';
 import { cthrow } from '../cloud/storage.js';
 import { lsGet, lsSet, toast } from '../core/dom.js';
-import { IC } from '../core/icons.js';
 import { save } from '../core/progress.js';
 import { G, P, UID } from '../core/state.js';
 
@@ -159,19 +158,6 @@ export function set_PC_TABS(value) {
 
 export function init() {
   /* ===== Care Circle v3: the app's own colours, a split nav, a notification bell, a progress graph and a skills ring ===== */
-  Object.assign(IC, {
-    bell: 'M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9M10.300 21a1.940 1.940 0 003.400 0',
-    chev: 'M6 9l6 6 6-6',
-    pen: 'M12 20h9M16.500 3.500a2.100 2.100 0 013 3L7 19l-4 1 1-4z',
-    undo: 'M9 14L4 9l5-5M4 9h10.500a5.500 5.500 0 010 11H11',
-    trash: 'M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14',
-    grip: 'M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01',
-    eraser: 'M7 21l-4-4 10-10 8 8-6 6zM7 21h13M9 11l6 6',
-    stamp: 'M9 4h6v6l2 3H7l2-3zM5 17h14v3H5z',
-    brain: 'M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 1V5a2 2 0 00-3-1zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 1',
-    spark: 'M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z',
-    bookmark: 'M6 3h12v18l-6-4-6 4z',
-  });
   /* a grown-up's phone or computer checks the family's children every 30 seconds while LahLahLearn is open (even in the background) */
   setInterval(async () => {
     if (!pushOn() || typeof cloudLive !== 'function' || !cloudLive() || !UID) return;

@@ -1,56 +1,34 @@
+import { ic } from '../../app/core/icons.js';
 import { ICON, TOD_IC } from '../art/icons.js';
 import { $, esc } from '../core/helpers.js';
-import { MODE, TODS } from '../core/play-styles.js';
+import { TODS } from '../core/play-styles.js';
 import { S, emit, save } from '../core/save.js';
 import { todTarget } from '../scene/day-night.js';
 import { sfx } from '../sound/audio.js';
 import { toast } from './messages.js';
 
-/* the top bar: "Buttons: Few" keeps only coins and the More menu, "Some" adds Shop and Map, "All" puts every button on screen */
-const DRAWER_IDS = ['#bquest', '#balbum', '#btod', '#badj', '#bset'];
-
-export function layoutHud() {
-  const h = MODE().k.hud,
-    tr = $('#top .tr'),
-    dr = $('#drawer'),
-    menu = $('#bmenu');
-  if (!tr || !dr || !menu) return;
-  const inline = h === 2 ? ['#btod', '#bquest', '#balbum', '#bshop', '#bmap', '#badj', '#bset'] : h === 1 ? ['#bshop', '#bmap'] : [],
-    inDrawer = h === 2 ? [] : h === 1 ? DRAWER_IDS : ['#bshop', '#bmap'].concat(DRAWER_IDS);
-  inline.forEach(s => {
-    const e = $(s);
-    e.className = 'ib panel' + (s === '#bshop' ? ' big' : '');
-    tr.insertBefore(e, menu);
-  });
-  inDrawer.forEach(s => {
-    const e = $(s);
-    e.className = 'dt';
-    dr.appendChild(e);
-  });
-  menu.hidden = h === 2;
-  closeDrawer();
-}
-
+/* The menu holds everything that is not needed all the time, so the screen keeps only the next place, the map and this button.
+   "Buttons" in the settings adds more: "Some" the car, "All" also the small map and the coins (see hud.css, .h0 to .h2). */
 export function openDrawer() {
-  const d = $('#drawer');
   $('#setp').hidden = true;
-  d.hidden = false;
+  $('#drawer').hidden = false;
   $('#bmenu').setAttribute('aria-expanded', 'true');
+  $('#bdclose').focus({ preventScroll: true });
   sfx('tick');
-}
-
-/* only one pop-up at a time: settings and the More menu close when anything else opens or you tap elsewhere */
-export function closePops() {
-  const sp = $('#setp');
-  if (sp) sp.hidden = true;
-  closeDrawer();
 }
 
 export function closeDrawer() {
   const d = $('#drawer');
-  if (d) d.hidden = true;
-  const m = $('#bmenu');
-  if (m) m.setAttribute('aria-expanded', 'false');
+  if (!d || d.hidden) return;
+  d.hidden = true;
+  $('#bmenu').setAttribute('aria-expanded', 'false');
+}
+
+/* only one pop-up at a time: settings and the menu close when anything else opens */
+export function closePops() {
+  const sp = $('#setp');
+  if (sp) sp.hidden = true;
+  closeDrawer();
 }
 
 /* time of day */
@@ -58,18 +36,16 @@ export function todBtn() {
   const t = TODS.find(t => t[0] === S.settings.tod) || TODS[0],
     w = todTarget(),
     b = $('#btod');
-  const ic = t[0] === 'auto' ? (w.night > 0.5 ? 'moon' : w.sunset > 0.5 ? 'sunset' : w.sunrise > 0.5 ? 'sunrise' : 'sun') : TOD_IC[t[0]],
-    k = ic + t[0];
+  const pic = t[0] === 'auto' ? (w.night > 0.5 ? 'moon' : w.sunset > 0.5 ? 'sunset' : w.sunrise > 0.5 ? 'sunrise' : 'sun') : TOD_IC[t[0]],
+    k = pic + t[0];
   if (b.dataset.k !== k) {
     b.dataset.k = k;
-    b.innerHTML = ICON(ic, 30) + `<span class="lb">${esc(t[1])}</span>`;
+    b.innerHTML = ICON(pic, 40) + `<span class="lb">Sky</span><b>${esc(t[1])}</b>`;
   }
-  b.title = 'Time of day: ' + t[1];
   b.setAttribute('aria-label', 'Time of day: ' + t[1]);
 }
 
 export function cycleTod() {
-  closeDrawer();
   const i = TODS.findIndex(t => t[0] === S.settings.tod);
   S.settings.tod = TODS[(i + 1) % TODS.length][0];
   save();
@@ -80,13 +56,25 @@ export function cycleTod() {
 }
 
 export function init() {
+  $('#bmap').innerHTML = ic('compass', 27);
+  $('#bmenu').innerHTML = ic('dots', 27);
+  const d = $('#drawer');
+  $('#bdclose').onclick = closeDrawer;
+  // a tap beside the menu, or on one of its tiles, closes it; the sky stays open to try the next one
+  d.addEventListener('click', e => {
+    if (e.target === d || e.target.closest('.dt:not(#btod)')) closeDrawer();
+  });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !d.hidden) {
+      closeDrawer();
+      $('#bmenu').focus({ preventScroll: true });
+    }
+  });
   document.addEventListener(
     'pointerdown',
     e => {
       const sp = $('#setp');
-      if (sp && !sp.hidden && !e.target.closest('#setp,#bset')) sp.hidden = true;
-      const d = $('#drawer');
-      if (d && !d.hidden && !e.target.closest('#drawer,#bmenu,#setp')) closeDrawer();
+      if (sp && !sp.hidden && !e.target.closest('#setp')) sp.hidden = true;
     },
     true,
   );

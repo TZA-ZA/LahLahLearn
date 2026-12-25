@@ -1,12 +1,13 @@
+import { emo } from '../art/pics';
 import { ICON } from '../art/icons.js';
-import { $, TAU, esc } from '../core/helpers.js';
+import { T_ } from '../core/language.js';
+import { $, TAU } from '../core/helpers.js';
 import { S, chapter2, nextStop, playChapter, stopOpen, zoneOpen } from '../core/save.js';
 import { PL, teleport } from '../player/player.js';
-import { MP, OP, crownArea, hasPiece, mpSlots, opGone, piecesN } from '../quests/treasure.js';
+import { MP, OP, crownArea, hasPiece, opGone, piecesN } from '../quests/treasure.js';
 import { GARDEN } from '../scene/garden.js';
-import { MAGIC } from '../scene/magic.js';
 import { sfx } from '../sound/audio.js';
-import { EMOJI_FONT, W, rr } from '../three/core.js';
+import { W, rr } from '../three/core.js';
 import { closeDrawer, closePops } from './drawer.js';
 import { flash, modalOpen, toast } from './messages.js';
 import { goToStop } from './stop-card.js';
@@ -34,13 +35,8 @@ export function openMap() {
   closeDrawer();
   const o = $('#mapov');
   o.hidden = false;
-  const nx = MAGIC[S.magic + 1];
-  o.innerHTML = `<div class="card map" role="dialog" aria-modal="true" aria-label="World map"><button class="x" aria-label="Close">${ICON('x', 22)}</button><h2>${ICON('map', 40)} The Islands</h2>${chapters()}<div class="mscroll"><canvas id="mapc"></canvas></div><div class="mhint" aria-hidden="true"><i>⬆️</i><i>⬇️</i><span class="w2only">Scroll</span> · 👆 <span class="w2only">Tap a stop</span></div>
-  <div class="mstat"><span>${ICON('star', 24)} ${S.starTotal}</span><span title="Babies home">${ICON('heart', 24)} ${S.babies.length}/${W.babies.length}</span><span title="Chests">${ICON('chest', 24)} ${S.chests.length}/${W.chests.length}</span><span title="Pearls">${ICON('pearl', 24)} ${S.pearls.length}/${W.pearls.length}</span></div>
-  <div class="mmp"><b>🗺️ Map pieces ${piecesN()}/4</b>${mpSlots()}<small class="w2only">${piecesN() >= 4 ? 'Search inside the red circle!' : piecesN() ? 'More pieces make the circle smaller' : 'Look for 📜 on the islands'}</small></div>
-  <div class="mmag"><b>${ICON('sparkle', 22)} World Magic ${S.magic}/${MAGIC.length - 1}</b><div class="mbar">${MAGIC.slice(1)
-    .map((_, k) => `<i class="${k < S.magic ? 'on' : ''}"></i>`)
-    .join('')}</div><small class="w2only">${nx ? 'Next: ' + esc(nx[2]) + ' ' + nx[1] : 'The world is full of magic!'}</small></div></div>`;
+  o.innerHTML = `<div class="card map" role="dialog" aria-modal="true" aria-label="World map"><button class="x" aria-label="Close">${ICON('x', 22)}</button><h2>${ICON('map', 40)} The Islands</h2>${chapters()}<div class="mscroll"><canvas id="mapc"></canvas></div>
+  <div class="mstat"><span>${ICON('star', 28)} ${S.starTotal}</span><span title="Babies home">${ICON('heart', 28)} ${S.babies.length}/${W.babies.length}</span><span title="Chests">${ICON('chest', 28)} ${S.chests.length}/${W.chests.length}</span><span title="Pearls">${ICON('pearl', 28)} ${S.pearls.length}/${W.pearls.length}</span><span title="Map pieces">🗺️ ${piecesN()}/4</span></div></div>`;
   $('#mapov .x').onclick = closeMap;
   o.querySelectorAll('[data-ch]').forEach(
     b =>
@@ -103,21 +99,21 @@ export function openMap() {
       x.beginPath();
       x.arc(X(z.c[0]), Z(z.c[1]), z.r * k, 0, TAU);
       x.fill();
-      x.font = `${Math.round(z.r * k * 0.9)}px ${EMOJI_FONT}`;
       x.textAlign = 'center';
       x.textBaseline = 'middle';
       x.globalAlpha = op ? 0.55 : 0.25;
-      x.fillText(z.icon, X(z.c[0]), Z(z.c[1]));
+      emo(x, z.icon, X(z.c[0]), Z(z.c[1]), z.r * k * 1.1);
       x.globalAlpha = 1;
       const fs = Math.max(15, Math.round(k * 3.2));
-      x.font = `700 ${fs}px Fredoka,OpenMojiColor,system-ui,sans-serif`;
-      const tw = x.measureText(z.name).width,
+      x.font = `700 ${fs}px Fredoka,system-ui,sans-serif`;
+      const name = T_(z.name),
+        tw = x.measureText(name).width,
         ly = Z(z.c[1]) + (z.r + 5) * k + fs * 0.9;
       x.fillStyle = 'rgba(255,255,255,.92)';
       rr(x, X(z.c[0]) - tw / 2 - 10, ly - fs * 0.75, tw + 20, fs * 1.5, fs * 0.75);
       x.fill();
       x.fillStyle = '#1d3a2a';
-      x.fillText(z.name, X(z.c[0]), ly);
+      x.fillText(name, X(z.c[0]), ly);
     });
     TRANS.forEach(b => {
       x.strokeStyle = b.k < S.bridges ? (b.type === 'swim' ? '#ff7a7a' : '#b57a44') : 'rgba(255,255,255,.7)';
@@ -153,22 +149,22 @@ export function openMap() {
       x.stroke();
       if (r > 8) {
         x.fillStyle = i in S.done || i === n ? '#fff' : '#8a948e';
-        x.font = `700 ${Math.round(r)}px Fredoka,OpenMojiColor,system-ui,sans-serif`;
+        x.font = `700 ${Math.round(r)}px Fredoka,system-ui,sans-serif`;
         x.fillText(String(i + 1), cx, cz + 1);
       }
     });
-    x.font = Math.max(26, Math.round(k * 6)) + 'px ' + EMOJI_FONT;
-    x.fillText('🏰', X(CASTLE_POS[0]), Z(CASTLE_POS[1]));
-    x.fillText('🚀', X(ROCKET_POS[0]), Z(ROCKET_POS[1]));
-    x.fillText('🏡', X(GARDEN.c[0]), Z(GARDEN.c[1]));
-    x.fillText('🗼', X(62 * WSC), Z(-100 * WSC));
+    const big = Math.max(30, k * 7.2);
+    emo(x, '🏰', X(CASTLE_POS[0]), Z(CASTLE_POS[1]), big);
+    emo(x, '🚀', X(ROCKET_POS[0]), Z(ROCKET_POS[1]), big);
+    emo(x, '🏡', X(GARDEN.c[0]), Z(GARDEN.c[1]), big);
+    emo(x, '🗼', X(62 * WSC), Z(-100 * WSC), big);
     MP.list.forEach(m => {
       if (!hasPiece(m.k) && zoneOpen(m.zi)) {
-        x.fillText('📜', X(m.x), Z(m.z));
+        emo(x, '📜', X(m.x), Z(m.z), big);
       }
     });
     if (OP.m && !opGone()) {
-      if (S.treasure && S.treasure.won) x.fillText('👑', X(OP.x), Z(OP.z));
+      if (S.treasure && S.treasure.won) emo(x, '👑', X(OP.x), Z(OP.z), big);
       else {
         const A = crownArea();
         if (A) {

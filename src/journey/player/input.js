@@ -152,7 +152,6 @@ export function setupInput() {
   if (TOUCH) {
     $('#joy').hidden = false;
     $('#jump').hidden = false;
-    $('#hint').hidden = true;
     document.body.classList.add('touch');
   }
   const jy = $('#joy'),
@@ -217,11 +216,6 @@ export function setupInput() {
   $('#tele').onclick = () => {
     auInit();
     openTeleport();
-  };
-  $('#roamGo').onclick = () => {
-    auInit();
-    const n = nextStop();
-    if (stopOpen(n)) walkToStop(n);
   };
   const dv = $('#drift');
   dv.addEventListener('pointerdown', e => {

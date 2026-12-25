@@ -26,12 +26,13 @@ export function openSettings() {
     row = (k, ic, l) => `<button data-s="${k}">${I(ic)} ${l}<b>${S.settings[k] ? 'On' : 'Off'}</b></button>`,
     td = TODS.find(t => t[0] === S.settings.tod) || TODS[0];
   p.innerHTML =
-    `<button id="sMode">${I(MODE_ART[modeKey()][1])} Play style<b>${MODE().name}${Object.keys(S.settings.adj || {}).length ? ' *' : ''}</b></button><button id="sAdj">${I('sliders')} Change things<b>…</b></button><button id="sTod">${I(TOD_IC[td[0]])} Time of day<b>${td[1]}</b></button>` +
+    `<h2>Settings</h2><button class="x" id="sX" aria-label="Close">${ICON('x', 24)}</button><button id="sMode">${I(MODE_ART[modeKey()][1])} Play style<b>${MODE().name}${Object.keys(S.settings.adj || {}).length ? ' *' : ''}</b></button><button id="sAdj">${I('sliders')} Change things<b>…</b></button><button id="sTod">${I(TOD_IC[td[0]])} Time of day<b>${td[1]}</b></button>` +
     row('music', 'note', 'Music') +
     row('sfx', 'speaker', 'Sounds') +
     row('voice', 'talk', 'Read aloud') +
     `<button id="sGfx">${I('picture')} Graphics<b>${GFX_N[S.settings.gfx] || 'Auto'}</b></button><button id="sGrass">${I('leaf')} Grass<b>${modeKey() === 'simple' ? 'Off' : { full: 'Full', light: 'Light', off: 'Off' }[S.settings.grass || 'off']}</b></button><button id="sReset">${I('redo')} Start over<b>…</b></button>`;
   p.hidden = false;
+  $('#sX').onclick = () => (p.hidden = true);
   $$('#setp [data-s]').forEach(
     b =>
       (b.onclick = () => {
@@ -99,7 +100,7 @@ export function pickMode(done) {
   <div class="mgrid">${Object.keys(MODES)
     .map(k => {
       const m = MODES[k];
-      return `<button class="mcard${S.settings.mode === k ? ' on' : ''}" data-m="${k}" aria-label="${esc(m.name + '. ' + m.kid + '. Good if: ' + m.good.join(', ') + '. ' + m.desc)}"><span class="mi">${ART(MODE_ART[k][0], 74, 90)}${ICON(MODE_ART[k][1], 40)}</span><b>${m.name}</b><span class="mk w1up">${esc(m.kid)}</span></button>`;
+      return `<button class="mcard${S.settings.mode === k ? ' on' : ''}" data-m="${k}" aria-label="${esc(m.name + '. ' + m.kid)}"><span class="mi">${ART(MODE_ART[k][0], 74, 90)}${ICON(MODE_ART[k][1], 40)}</span><b>${m.name}</b><span class="mk w1up">${esc(m.kid)}</span></button>`;
     })
     .join('')}</div>
   <div class="rowc"><button class="btn sm" id="mAdj">${ICON('sliders', 24)} Change things</button></div></div>`);

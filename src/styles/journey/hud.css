@@ -1,20 +1,13 @@
-/* paper + ink: every panel looks like a cut-out card */
-.panel,
+/* What lies on the Journey while the child walks around: the next place in the middle of the top, a map and a menu on the right,
+   and big round buttons for fingers below. The way back to the app sits top left (it belongs to the app, see .jr-back). */
 .card,
 #shop,
 #panel,
 #setp,
-#toast,
 #bub,
 .sticky {
-  background: var(--paper) var(--grain);
-  border: 3px solid var(--ink);
-  box-shadow:
-    0 5px 0 rgba(59, 44, 34, 0.9),
-    0 12px 26px -12px rgba(30, 20, 10, 0.45);
-}
-.panel {
-  border-radius: var(--r2);
+  background: var(--paper);
+  box-shadow: 0 14px 40px -16px rgb(10 40 30 / 45%);
 }
 .mut {
   color: var(--mut);
@@ -23,223 +16,302 @@ h2,
 h3,
 .hand {
   font-family: var(--hand);
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-weight: 700;
 }
-/* top bar */
+
+/* round buttons at the top */
 #top {
-  left: 10px;
-  right: 10px;
-  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: max(14px, env(safe-area-inset-right));
+  top: max(14px, env(safe-area-inset-top));
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  gap: 10px;
+}
+.ib {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--low);
+}
+.ib:active {
+  translate: 0 2px;
+  box-shadow: none;
+}
+.has::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: #f2a51f;
+}
+
+/* the next place */
+#jcard,
+#chud {
+  left: 50%;
+  top: max(14px, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  max-width: min(580px, calc(100vw - 260px));
+  padding: 8px 10px 8px 8px;
+  border-radius: 36px;
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--low);
+  translate: -50% 0;
+}
+.jem {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--sun) 42%, var(--paper));
+  font-size: 2.3rem;
+  line-height: 1;
+}
+.jem .pix {
+  vertical-align: 0;
+}
+.jtx {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.jtx small {
+  display: flex;
+  align-items: center;
+  min-height: 13px;
+  color: var(--mut);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+.jtx b {
+  font-size: 1.22rem;
+  line-height: 1.15;
+}
+.jd {
+  display: inline-flex;
+  gap: 7px;
+}
+.jd i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 14%, var(--paper));
+}
+.jd .now {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 3.5px var(--brand);
+}
+.jd .on {
+  background: #f2b632;
+}
+.jb {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
   gap: 8px;
+  min-height: 54px;
+  margin-left: 6px;
+  padding: 0 22px;
+  border-radius: 99px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.jb.stop {
+  background: color-mix(in srgb, var(--ink) 9%, var(--paper));
+  color: var(--ink);
+}
+.jb.easy {
+  background: var(--sun);
+  color: var(--ink);
+}
+/* what comes after that, for children who like to know */
+.jthen {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--mut);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.jthen em {
+  font-size: 1.3rem;
+  font-style: normal;
+}
+#jcard:focus-within .jthen,
+#jcard .jthen {
   pointer-events: none;
 }
-#top > div {
+
+/* the score during a game takes the same place */
+#chud {
+  padding: 8px 10px 8px 20px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#chud .e {
   display: flex;
-  gap: 8px;
+  font-size: 1.9rem;
+}
+#chud .tm {
+  display: flex;
   align-items: center;
+  gap: 3px;
+  color: var(--mut);
+  font-size: 1rem;
+}
+#chud .jb.stop {
+  width: 54px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* the menu */
+#drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: rgb(10 40 30 / 42%);
+  overflow: auto;
+}
+.dw {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: min(600px, 100%);
+  padding: 24px;
+  border-radius: 32px;
+  background: var(--paper);
+  animation: pop 0.22s ease-out;
+}
+.dw h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.dwallet {
+  display: flex;
   flex-wrap: wrap;
-}
-#top .tr {
-  justify-content: flex-end;
-}
-#top .panel,
-#top button {
-  pointer-events: auto;
+  align-items: center;
+  gap: 8px 18px;
 }
 .pill {
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 46px;
-  padding: 0 14px 0 7px;
+  font-size: 1.2rem;
   font-weight: 700;
-  font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
 }
-.wallet {
-  display: flex;
-  align-items: center;
-  height: 52px;
-  padding: 0 4px;
-  border-radius: var(--r2);
-}
-.wallet .pill {
-  height: 46px;
-  padding: 0 10px 0 4px;
-}
-.wallet .pill + .pill {
-  border-left: 2px dashed rgba(59, 44, 34, 0.22);
-}
-/* the More drawer: the less-used buttons live here so the screen stays clear */
-#drawer {
-  position: fixed;
-  z-index: 13;
-  right: 12px;
-  top: calc(78px + env(safe-area-inset-top, 0px));
-  padding: 10px;
-  display: grid;
-  grid-template-columns: repeat(3, 86px);
-  gap: 9px;
-  border-radius: var(--r1);
-  animation: pop 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
-}
-.dt {
-  height: 86px;
-  border-radius: var(--r2);
-  border: 2.5px solid var(--ink);
-  background: #fff;
-  box-shadow: 0 3px 0 var(--ink);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  position: relative;
-}
-.dt:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--ink);
-}
-.dt .lb {
-  font-family: var(--hand);
-  font-size: 1.05rem;
-  line-height: 1;
-}
-.dt b {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  font-size: 0.7rem;
-  background: var(--mintd);
-  color: #fff;
-  border-radius: 10px;
-  padding: 1px 6px;
-  border: 2px solid var(--ink);
-}
-#bmenu[aria-expanded='true'] {
-  background: #fff0bf var(--grain);
-  transform: translateY(2px);
-}
 .pill.sm {
-  height: 36px;
-  font-size: 1rem;
-  border: 2.5px solid var(--ink);
-  border-radius: var(--r3);
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 99px;
   background: var(--paper2);
-  box-shadow: 0 3px 0 var(--ink);
+  font-size: 1rem;
 }
 .lvl {
-  width: 58px;
-  height: 58px;
-  border-radius: 50% !important;
   display: grid;
   place-items: center;
-  position: relative;
-  padding: 0;
-  background: conic-gradient(var(--sun) calc(var(--p, 0) * 1%), #efe4cf 0) !important;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(var(--sun) calc(var(--p, 0) * 1%), color-mix(in srgb, var(--ink) 10%, var(--paper)) 0);
 }
 .lvl span {
-  width: 42px;
-  height: 42px;
+  display: grid;
+  place-content: center;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: var(--paper);
-  border: 2.5px solid var(--ink);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 0.9;
+  line-height: 1;
 }
 .lvl small {
+  color: var(--mut);
   font-size: 0.55rem;
   font-weight: 700;
-  color: var(--mut);
-  letter-spacing: 0.05em;
 }
 .lvl b {
   font-size: 1.25rem;
-  font-family: var(--hand);
 }
-.ib {
-  min-width: 54px;
-  height: 56px;
-  padding: 3px 6px 2px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
+.dts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.dt {
   position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 7px;
+  min-height: 106px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--brand) 9%, var(--paper));
 }
-.ib .lb {
-  font-family: var(--hand);
-  font-size: 0.9rem;
+.dt .lb {
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.dt .tp-ic {
+  font-size: 2.2rem;
   line-height: 1;
-  margin-top: 1px;
 }
-.ib .ico {
-  width: 30px;
-  height: 30px;
-}
-.dt .ico {
-  width: 40px;
-  height: 40px;
-}
-.ib.big {
-  background: #fff0bf var(--grain);
-}
-.ib b {
+.dt > b {
   position: absolute;
-  top: -8px;
-  right: -8px;
-  font-size: 0.7rem;
-  background: var(--mintd);
-  color: #fff;
-  border-radius: 10px;
-  padding: 1px 6px;
-  border: 2px solid var(--ink);
+  right: 10px;
+  top: 8px;
+  color: var(--mut);
+  font-size: 0.86rem;
 }
-.has::after {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: -6px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #ff5a6a;
-  border: 2.5px solid var(--ink);
+.dt.has::after {
+  left: 8px;
+  right: auto;
+  top: 8px;
 }
-.bump {
-  animation: bump 0.55s;
-}
-@keyframes bump {
-  30% {
-    transform: scale(1.18) rotate(-3deg);
-  }
-}
+/* what the child is saving for */
 #goal {
-  left: 10px;
-  top: calc(76px + env(safe-area-inset-top, 0px));
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 10px 5px 6px;
-  font-weight: 700;
-  cursor: pointer;
-  max-width: 290px;
-  pointer-events: auto;
-  transform: rotate(-0.8deg);
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: var(--paper2);
+  text-align: left;
 }
 #goal .gp {
-  width: 42px;
-  height: 42px;
   display: grid;
+  flex: none;
   place-items: center;
+  width: 46px;
+  height: 46px;
 }
 #goal div {
   flex: 1;
@@ -247,145 +319,416 @@ h3,
 }
 #goal small {
   display: block;
-  font-family: var(--hand);
-  font-size: 0.95rem;
-  color: var(--ink2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 1rem;
+  font-weight: 600;
 }
 #goal i {
   display: block;
-  height: 11px;
-  border-radius: 9px;
-  border: 2px solid var(--ink);
-  background: #efe4cf;
+  height: 10px;
+  margin-top: 5px;
   overflow: hidden;
-  margin-top: 2px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 11%, var(--paper));
 }
 #goal i em {
   display: block;
   height: 100%;
-  background: repeating-linear-gradient(-45deg, #ffd15c 0 6px, #ffc23c 6px 12px);
+  border-radius: 9px;
+  background: #f2b632;
 }
 #goal b {
-  font-size: 0.85rem;
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-#mini {
-  right: 12px;
-  top: calc(82px + env(safe-area-inset-top, 0px));
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  border: 3px solid var(--ink);
-  box-shadow:
-    0 5px 0 rgba(59, 44, 34, 0.9),
-    0 0 0 6px var(--paper);
-  cursor: pointer;
-}
-/* journey ticket at the bottom */
-#jcard {
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  width: min(520px, calc(100% - 20px));
-  padding: 10px 12px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border-radius: var(--r1);
-}
-.jtop {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--ink2);
-}
-.jn {
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--hand);
-  font-size: 1.05rem;
-}
-.segs {
-  flex: 1;
-  display: flex;
-  gap: 4px;
-}
-.sg {
-  flex: 1;
-  height: 20px;
-  border-radius: 7px 8px 6px 9px;
-  border: 2px solid var(--ink);
-  background: #efe4cf;
-  position: relative;
-  overflow: hidden;
-}
-.sg i {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  background: repeating-linear-gradient(-45deg, #ffd15c 0 5px, #ffc23c 5px 10px);
-  transition: width 0.7s;
-}
-.sg em {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-style: normal;
-  font-size: 0.8rem;
-  font-family: var(--emo);
-}
-.sg.cur {
-  outline: 3px solid var(--mintd);
-  outline-offset: 1px;
-}
-.sg.full i {
-  background: repeating-linear-gradient(-45deg, #8fd6a9 0 5px, #6cc58c 5px 10px);
-}
-.jmain {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.jem {
-  flex: none;
-  width: 62px;
-  height: 62px;
-  border-radius: var(--r2);
-  border: 3px solid var(--ink);
-  background: #fff0bf var(--grain);
-  display: grid;
-  place-items: center;
-  font-size: 2.3rem;
-  font-family: var(--emo);
-  transform: rotate(-3deg);
-}
-.jtx {
-  flex: 1;
-  min-width: 0;
-  line-height: 1.15;
-}
-.jtx b {
-  display: block;
-  font-size: 1.15rem;
-}
-.jtx small {
-  color: var(--mut);
-  font-weight: 600;
-  font-size: 0.9rem;
   display: flex;
   align-items: center;
   gap: 3px;
-  flex-wrap: wrap;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+#hint {
+  margin: 0;
+  color: var(--mut);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.touch #hint {
+  display: none;
+}
+
+/* more buttons, for children who want them: "Buttons" in Change things */
+.purse,
+#mini {
+  display: none;
+}
+.h2 .purse {
+  left: max(14px, env(safe-area-inset-left));
+  top: calc(max(14px, env(safe-area-inset-top)) + 68px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 99px;
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--low);
+  font-size: 1.05rem;
+}
+.purse b + .ico {
+  margin-left: 8px;
+}
+.h2 #mini {
+  right: max(16px, env(safe-area-inset-right));
+  top: calc(max(14px, env(safe-area-inset-top)) + 72px);
+  display: block;
+  width: 122px;
+  height: 122px;
+  border: 5px solid var(--paper);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 var(--low);
+  cursor: pointer;
+}
+.h0 #ride:not(.on) {
+  display: none;
+}
+
+/* fingers */
+#joy {
+  left: max(22px, env(safe-area-inset-left));
+  bottom: max(26px, calc(env(safe-area-inset-bottom) + 14px));
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 46%);
+  touch-action: none;
+}
+#joy i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62px;
+  height: 62px;
+  margin: -31px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.rbtn {
+  position: fixed;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 4px 0 var(--low);
+  touch-action: none;
+}
+.rbtn span {
+  font-size: 0.98rem;
+}
+.rbtn b {
+  display: grid;
+}
+.rbtn.dn {
+  translate: 0 3px;
+  box-shadow: none;
+}
+.rbtn .key {
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.touch .key {
+  display: none;
+}
+#ride,
+#jump,
+#drift {
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(30px, calc(env(safe-area-inset-bottom) + 18px));
+}
+#jump,
+#drift {
+  width: 100px;
+  height: 100px;
+}
+/* on foot with fingers: jump in the corner, the car above it. In the car: the brake in the corner. */
+.touch #ride,
+.riding #ride {
+  bottom: calc(max(30px, calc(env(safe-area-inset-bottom) + 18px)) + 118px);
+}
+#dive {
+  right: calc(max(22px, env(safe-area-inset-right)) + 112px);
+  bottom: max(34px, calc(env(safe-area-inset-bottom) + 22px));
+}
+
+/* speed, on the left where the stick would be; with fingers there is no room for it */
+.spd {
+  left: max(16px, env(safe-area-inset-left));
+  bottom: 18px;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  scale: 0.8;
+  transform-origin: left bottom;
+}
+.touch .spd,
+.h0 .spd {
+  display: none;
+}
+.sp2 svg {
+  display: block;
+  width: 176px;
+  height: 176px;
+}
+.sp2 #spdGr {
+  position: absolute;
+  left: calc(50% - 28px);
+  top: calc(50% - 28px);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: #fff;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+.sp2 #spdGr.r {
+  color: #ff8a8d;
+}
+.sp2 #spdGr.n {
+  color: #7bd389;
+}
+.sp2 .sp2-d {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 124px;
+  display: grid;
+  justify-items: center;
+  color: #fff;
+  line-height: 1;
+}
+.sp2 .sp2-d b {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+.sp2 .sp2-d small {
+  color: #a9b5c1;
+  font-size: 0.62rem;
+}
+.sp2 i#spdHB {
+  position: absolute;
+  left: calc(50% - 56px);
+  top: 128px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #37424f;
+  color: #7d8996;
+  font: 700 10px/1 var(--f);
+}
+.sp2 i#spdHB.on {
+  background: #d93a3f;
+  color: #fff;
+}
+
+/* air while diving */
+#breath {
+  left: 50%;
+  top: calc(max(14px, env(safe-area-inset-top)) + 92px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: var(--paper);
+  font-weight: 700;
+  translate: -50% 0;
+}
+#breath .ab {
+  width: 120px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #d9eef8;
+}
+#breath .ab i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: #46aee0;
+}
+#breath .ab-n {
+  display: none;
+}
+#breath.low .ab i {
+  background: #f08a3c;
+}
+#breath.refill .ab i {
+  background: #43b77a;
+}
+
+/* a phone held upright: the card gets its own row */
+@media (max-width: 700px) {
+  .ib {
+    width: 52px;
+    height: 52px;
+  }
+  #jcard,
+  #chud {
+    left: 12px;
+    right: 12px;
+    top: calc(max(14px, env(safe-area-inset-top)) + 64px);
+    max-width: none;
+    translate: none;
+  }
+  .jtx {
+    flex: 1;
+  }
+  .jb {
+    padding: 0 18px;
+  }
+  #chud {
+    justify-content: space-between;
+  }
+  .h2 .purse {
+    left: 78px;
+    top: max(20px, calc(env(safe-area-inset-top) + 6px));
+    padding: 5px 12px 5px 8px;
+  }
+  .h2 #mini {
+    top: calc(max(14px, env(safe-area-inset-top)) + 150px);
+    width: 96px;
+    height: 96px;
+  }
+  .dts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dw {
+    padding: 20px 16px;
+  }
+  .dt {
+    min-height: 96px;
+  }
+  #breath {
+    top: calc(max(14px, env(safe-area-inset-top)) + 150px);
+  }
+}
+@media (max-width: 380px) {
+  /* the cross alone says stop */
+  #jstop {
+    width: 54px;
+    padding: 0;
+    justify-content: center;
+  }
+  #jstop span {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .jem {
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+  }
+  .jtx b {
+    font-size: 1.05rem;
+  }
+  #joy {
+    width: 112px;
+    height: 112px;
+  }
+}
+/* a phone held sideways */
+@media (max-height: 480px) {
+  #jcard,
+  #chud {
+    min-height: 56px;
+    padding-block: 5px;
+  }
+  .jem {
+    width: 46px;
+    height: 46px;
+    border-radius: 20px;
+    font-size: 1.8rem;
+  }
+  .jb {
+    min-height: 46px;
+  }
+  #joy {
+    bottom: 14px;
+    width: 112px;
+    height: 112px;
+  }
+  #joy i {
+    width: 54px;
+    height: 54px;
+    margin: -27px;
+  }
+  #jump,
+  #drift {
+    bottom: 20px;
+    width: 86px;
+    height: 86px;
+  }
+  #ride {
+    bottom: 20px;
+    width: 72px;
+    height: 72px;
+  }
+  .touch #ride,
+  .riding #ride {
+    right: calc(max(22px, env(safe-area-inset-right)) + 100px);
+    bottom: 26px;
+  }
+  #dive {
+    right: calc(max(22px, env(safe-area-inset-right)) + 184px);
+    bottom: 26px;
+    width: 72px;
+    height: 72px;
+  }
+  .spd {
+    scale: 0.6;
+  }
+  .h2 #mini {
+    width: 84px;
+    height: 84px;
+  }
+  .dts {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 7px;
+  }
+  .dw {
+    gap: 10px;
+    width: min(720px, 100%);
+    padding: 14px 16px;
+  }
+  .dt {
+    min-height: 80px;
+  }
+  .dt .lb {
+    font-size: 0.86rem;
+  }
+  #breath {
+    top: calc(max(14px, env(safe-area-inset-top)) + 70px);
+  }
+  #setp {
+    top: 12px;
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+  }
+  #ov > * {
+    max-height: calc(100dvh - 16px);
+    overflow: auto;
+  }
 }

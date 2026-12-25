@@ -61,7 +61,7 @@ export function revealItem(id, title, then) {
   const x = ITEM[id];
   enqueue(done => {
     const can = x.cat !== 'decor';
-    showOv(`<div class="card reward" role="dialog" aria-modal="true"><i class="tape"></i><h2>${esc(title || 'You found a treasure!')}</h2><div class="burst">${itemIcon(x, 72)}</div>
+    showOv(`<div class="card reward" role="dialog" aria-modal="true"><h2>${esc(title || 'You found a treasure!')}</h2><div class="burst">${itemIcon(x, 72)}</div>
    <p><b class="big">${esc(x.name)}</b><br><span class="mut w2only">${x.cat === 'decor' ? 'It is in your garden now!' : x.cat === 'buddy' ? 'A new friend to play as!' : x.cat === 'gear' ? esc(x.desc || 'New gear!') : x.cat === 'home' ? 'A new home for your garden!' : 'Put it on in the Shop any time.'}</span></p>
    <div class="rowc">${can ? `<button class="btn go" data-focus id="rvUse">${x.cat === 'buddy' ? 'Play as ' + esc(x.name) : x.cat === 'gear' ? 'Great!' : x.cat === 'home' ? 'Move in!' : 'Wear it!'}</button>` : ''}<button class="btn" id="rvOk" ${can ? '' : 'data-focus'}>Yay!</button></div></div>`);
     sfx('chest');
@@ -84,7 +84,7 @@ export function revealItem(id, title, then) {
 export function revealCoins(n, title, sub, gems) {
   enqueue(done => {
     showOv(
-      `<div class="card reward"><i class="tape"></i><h2>${esc(title)}</h2><div class="burst">${ICON(gems ? 'gem' : 'coin', 88)}</div><p><b class="big">+${n} ${gems ? 'gems' : 'coins'}</b><br><span class="mut w2only">${esc(sub || 'Spend them in the Shop!')}</span></p><div class="rowc"><button class="btn go" data-focus id="rcOk">Yay!</button></div></div>`,
+      `<div class="card reward"><h2>${esc(title)}</h2><div class="burst">${ICON(gems ? 'gem' : 'coin', 88)}</div><p><b class="big">+${n} ${gems ? 'gems' : 'coins'}</b><br><span class="mut w2only">${esc(sub || 'Spend them in the Shop!')}</span></p><div class="rowc"><button class="btn go" data-focus id="rcOk">Yay!</button></div></div>`,
     );
     sfx('chest');
     $('#rcOk').onclick = () => {

@@ -6,8 +6,14 @@
   src: url(/assets/fonts/fredoka.woff2) format('woff2');
 }
 @font-face {
-  font-family: 'Patrick Hand';
+  font-family: 'Lexend';
   font-weight: 400;
   font-display: swap;
-  src: url(/assets/fonts/patrick-hand-latin-400-normal.woff2) format('woff2');
+  src: url(/assets/fonts/lexend-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Lexend';
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/lexend-latin-600-normal.woff2) format('woff2');
 }

@@ -1,5 +1,7 @@
 import dictionary from './dictionary.json';
 import journeyFar from './journey-far.json';
+import journey from './journey.json';
+import { JOURNEY_PATTERNS } from './journey-patterns.js';
 import more from './more.json';
 
 export const LANGS = [
@@ -9,7 +11,7 @@ export const LANGS = [
 ];
 
 /* English text -> [Bahasa Melayu, Chinese] */
-export const LD = { ...journeyFar, ...dictionary, ...more };
+export const LD = { ...journeyFar, ...journey, ...dictionary, ...more };
 
 /* Sentences with a number or a name inside: a pattern and its two translations */
 export const LP = [
@@ -312,4 +314,5 @@ export const LP = [
   [/^(.+?): (Seed|Sprout|Leaf|Bloom|Tree)\. Visit (.+?) on the island\.$/, '@1: @2. Kunjungi @3 di pulau.', '@1：@2。去岛上的@3看看。'],
   [/^(.+) · (Free plan) · (\d+) stars$/, '$1 · Pelan Percuma · $3 bintang', '$1 · 免费版 · $3颗星'],
   [/^(.+): #(\d+) · (\d+) ★$/, '$1: #$2 · $3 ★', '$1：第$2名 · $3 ★'],
+  ...JOURNEY_PATTERNS,
 ];

@@ -16,6 +16,7 @@ import {
   updSort,
 } from './play.js';
 import { TAU, rand } from '../core/helpers.js';
+import { T_ } from '../core/language.js';
 import { startFar } from '../far/games';
 import { MODE } from '../core/play-styles.js';
 import { diff } from '../core/save.js';
@@ -329,10 +330,10 @@ export function startChallenge(st) {
           rr(q, 4, 4, 120, 56, 20);
           q.fill();
           q.fillStyle = '#fff';
-          q.font = '700 30px Fredoka,OpenMojiColor,system-ui,sans-serif';
+          q.font = '700 30px Fredoka,system-ui,sans-serif';
           q.textAlign = 'center';
           q.textBaseline = 'middle';
-          q.fillText(cl[0].toUpperCase(), 64, 34);
+          q.fillText(T_(cl[0]).toUpperCase(), 64, 34, 112);
         }),
         1.6,
       );

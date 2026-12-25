@@ -1,5 +1,6 @@
 /* The new 3D games of the second chapter: fly a wau through rings, plant rice, dig for a skeleton, join the stars and
    fly the rocket. Each one fills in the shared game object `c` (see challenges/start.js) and gives it an `upd`. */
+import { emo } from '../art/pics';
 import type { Group, Material, Mesh, MeshStandardMaterial, Object3D, Sprite } from 'three';
 import { pic as emoji } from '../art/icons.js';
 import { endChallenge } from '../challenges/finish.js';
@@ -11,7 +12,7 @@ import { confetti, particle, trailTex } from '../effects/particles.js';
 import { floatScreen } from '../player/input.js';
 import { CAM, INPUT, PL } from '../player/player.js';
 import { sfx, speak } from '../sound/audio.js';
-import { EMOJI_FONT, STAR_GEO, T, W, basic, canvasTex, glowTex, scene, sprite, std } from '../three/core.js';
+import { STAR_GEO, T, W, basic, canvasTex, glowTex, scene, sprite, std } from '../three/core.js';
 import { TIME } from '../three/loop.js';
 import { flash, say } from '../ui/messages.js';
 import { ROCKET_POS, terrainH } from '../world/zones.js';
@@ -519,10 +520,7 @@ function stars(c: Game, keep: Keep): void {
     const big = keep(
       sprite(
         canvasTex(256, 256, (q: CanvasRenderingContext2D) => {
-          q.font = `190px ${EMOJI_FONT}`;
-          q.textAlign = 'center';
-          q.textBaseline = 'middle';
-          q.fillText(icon, 128, 140);
+          emo(q, icon, 128, 128, 236);
         }),
         5,
       ),

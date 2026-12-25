@@ -232,11 +232,9 @@ export function rideBtn() {
   const dn = $('#dance');
   if (dn && dn.dataset.v !== String(inV)) {
     dn.dataset.v = String(inV);
-    dn.innerHTML = ICON(inV ? 'horn' : 'note', 32) + '<span>' + T_(inV ? 'Horn' : 'Dance') + '</span><span class="key">F</span>';
+    dn.innerHTML = ICON(inV ? 'horn' : 'note', 40) + '<span class="lb">' + T_(inV ? 'Horn' : 'Dance') + '</span>';
     dn.setAttribute('aria-label', inV ? 'Honk' : 'Dance');
   }
-  const sp = $('#speedo');
-  if (sp) sp.hidden = !inV || MODE().k.hud === 0;
   document.body.classList.toggle('riding', inV);
 }
 

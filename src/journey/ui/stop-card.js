@@ -1,3 +1,4 @@
+import { ic } from '../../app/core/icons.js';
 import { ICON } from '../art/icons.js';
 import { playStop } from '../challenges/how-to.js';
 import { CH } from '../challenges/pieces.js';
@@ -34,63 +35,46 @@ export function jcard(force) {
     near = nearStop,
     done = Object.keys(S.done).length,
     walking = !!(PL && PL.walk);
-  const key = [n, near, done, walking, !!CH, S.round, S.bridges].join('|');
+  const key = [n, near, done, walking, !!CH, S.round, S.bridges, MODE().nowNext].join('|');
   if (!force && key === jKey) return;
   jKey = key;
-  /* the bar shows the islands of the chapter that is being played */
-  const far = STOPS[n].zone > CASTLE;
-  const segs = ZONES.map((Z, k) => {
-    if (k > CASTLE !== far) return '';
-    const ss = STOPS.filter(s => s.zone === k),
-      d = ss.filter(s => s.idx in S.done).length;
-    return `<span class="sg${d === ss.length ? ' full' : ''}${STOPS[n].zone === k ? ' cur' : ''}" title="${esc(Z.name)}"><i style="width:${(d / ss.length) * 100}%"></i><em>${Z.icon}</em></span>`;
-  }).join('');
-  let em,
-    title,
-    sub,
-    btns = '';
-  if (CH) {
-    const st = CH.st;
-    em = st.i;
-    title = stopName(st);
-    sub = 'Playing now!';
-  } else if (near >= 0 && stopOpen(near)) {
-    const st = STOPS[near],
-      dn = near in S.done;
-    em = st.i;
-    title = stopName(st);
-    sub = dn ? ICON('star', 18).repeat(S.done[near]) : '';
-    btns = `<button class="btn go pulse" id="jplay" aria-label="Play">${ICON('play', 30)}<span class="lb">Play!</span></button>`;
-  } else {
-    const st = STOPS[n];
-    em = st.i;
-    title = walking ? 'On the way…' : n === CH2 - 1 ? '🏰' : n === N_STOPS - 1 ? '🚀' : n + 1 + ' / ' + N_STOPS;
-    sub = esc(stopName(st) + ' · ' + ZONES[st.zone].name);
-    btns = walking
-      ? `<button class="btn" id="jstop" aria-label="Stop">${ICON('hand', 26)}<span class="lb">Stop</span></button>`
-      : `<button class="btn sun pulse" id="jgo" aria-label="Go there">${ICON('feet', 30)}<span class="lb">Go</span></button>`;
-  }
-  const ns = STOPS[n],
-    nn =
-      MODE().nowNext && !CH
-        ? `<div class="nn"><span class="tg">Now</span><span>${ns.i} ${esc(stopName(ns))}</span><span class="tg nx">Next</span><span>${n + 1 < N_STOPS ? STOPS[n + 1].i : '🏆'}</span></div>`
-        : '';
-  el.innerHTML = `<div class="jtop"><span class="jn">${ICON('map', 22)}</span><div class="segs">${segs}</div></div><div class="jmain"><div class="jem">${em}</div><div class="jtx"><b class="w1up">${esc(title)}</b><small class="w2only">${sub}</small></div>${btns}</div>${nn}`;
-  const pb = $('#jplay');
-  if (pb) pb.onclick = () => playStop(near);
-  const gb = $('#jgo');
-  if (gb)
-    gb.onclick = () => {
-      auInit();
-      goToStop(n);
-    };
-  const sb = $('#jstop');
-  if (sb)
-    sb.onclick = () => {
-      stopWalking();
-      jcard(true);
-    };
-  requestAnimationFrame(() => document.documentElement.style.setProperty('--jh', el.offsetHeight + 'px'));
+  // during a game the scoreboard takes this place
+  el.hidden = !!CH;
+  if (CH) return;
+  const here = near >= 0 && stopOpen(near),
+    st = STOPS[here ? near : n],
+    /* the five stops of this island */
+    dots = STOPS.filter(s => s.zone === st.zone)
+      .map(s => `<i class="${s.idx in S.done ? 'on' : s.idx === n ? 'now' : ''}"></i>`)
+      .join('');
+  const small = walking
+    ? '<span>On the way to</span>'
+    : here && near in S.done
+      ? ICON('star', 17).repeat(S.done[near])
+      : `<span class="jd" role="img" aria-label="Stop ${st.idx + 1} of ${N_STOPS}">${dots}</span>`;
+  const btn = walking
+    ? `<button class="jb stop" id="jstop" aria-label="Stop">${ic('x', 20)}<span>Stop</span></button>`
+    : here
+      ? `<button class="jb" id="jplay"><span>Play</span>${ic('arrow', 22)}</button>`
+      : `<button class="jb" id="jgo"><span>Go</span>${ic('arrow', 22)}</button>`;
+  const then =
+    MODE().nowNext && !here && n + 1 < N_STOPS
+      ? `<div class="jthen"><span>Then</span> <em>${STOPS[n + 1].i}</em> <span>${esc(stopName(STOPS[n + 1]))}</span></div>`
+      : '';
+  el.innerHTML = `<div class="jem">${st.i}</div><div class="jtx"><small>${small}</small><b>${esc(stopName(st))}</b></div>${btn}${then}`;
+  const on = (id, f) => {
+    const b = $(id);
+    if (b) b.onclick = f;
+  };
+  on('#jplay', () => playStop(near));
+  on('#jgo', () => {
+    auInit();
+    goToStop(n);
+  });
+  on('#jstop', () => {
+    stopWalking();
+    jcard(true);
+  });
 }
 
 /* far away? fly there in a puff of magic instead of a long walk */
@@ -193,8 +177,8 @@ export function updStops(dt) {
   W.beam.visible = !CH;
   W.arrow.visible = !CH;
   W.arrow.scale.setScalar(MODE().minimal ? 1.5 : 1);
-  W.beam.position.set(ns.pos[0], by + 8, ns.pos[1]);
-  W.beam.material.opacity = (MODE().minimal ? 0.8 : 0.55) + Math.sin(TIME * 2) * (MODE().gentle ? 0.05 : 0.2);
+  W.beam.position.set(ns.pos[0], by + 4.5, ns.pos[1]);
+  W.beam.material.opacity = 0.6 + Math.sin(TIME * 1.6) * (MODE().gentle ? 0.03 : 0.1);
   W.arrow.position.set(ns.pos[0], by + 6.4 + Math.abs(Math.sin(TIME * 3)) * 0.8, ns.pos[1]);
   W.arrow.rotation.y += dt * 2;
   jcard(false);

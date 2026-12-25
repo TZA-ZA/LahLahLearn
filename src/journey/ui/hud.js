@@ -33,13 +33,9 @@ export function hud() {
     (S.q.list || []).some(q => q.got >= q.need && !q.claimed),
   );
   $('#balbum').classList.toggle('has', Object.keys(S.stkNew).length > 0);
-  const dr = $('#drawer'),
-    mn = $('#bmenu');
-  if (dr && mn)
-    mn.classList.toggle(
-      'has',
-      Array.from(dr.children).some(e => e.classList.contains('has')),
-    );
+  // a dot on the menu only when a reward is waiting
+  $('#bmenu').classList.toggle('has', qb.classList.contains('has'));
+  $('#purse').innerHTML = `${ICON('coin', 26)}<b>${S.coins}</b>${ICON('gem', 26)}<b>${S.gems}</b>${ICON('star', 26)}<b>${S.starTotal}</b>`;
   const g = MODE().minimal ? null : nextGoal(),
     gl = $('#goal');
   if (g) {

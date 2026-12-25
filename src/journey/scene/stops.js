@@ -1,8 +1,10 @@
+import { emo } from '../art/pics';
 import { TAU } from '../core/helpers.js';
+import { T_ } from '../core/language.js';
 import { S, nextStop, stopOpen } from '../core/save.js';
 import { PL } from '../player/player.js';
 import { woodMat } from './path.js';
-import { EMOJI_FONT, T, W, add, basic, camera, canvasTex, rr, scene, shadowed, starPath, std } from '../three/core.js';
+import { T, W, add, basic, camera, canvasTex, rr, scene, shadowed, starPath, std } from '../three/core.js';
 import { collider, reserve } from '../three/paths.js';
 import { STOPS } from '../world/stops-plan.js';
 import { CASTLE, NZ, START, TRANS, ZONES, terrainH } from '../world/zones.js';
@@ -36,10 +38,9 @@ export function drawStopSign(i) {
   x.strokeStyle = edge;
   x.stroke();
   x.globalAlpha = open ? 1 : 0.4;
-  x.font = `100px ${EMOJI_FONT}`;
   x.textAlign = 'center';
   x.textBaseline = 'middle';
-  x.fillText(st.i, 128, 104);
+  emo(x, st.i, 128, 100, 122);
   x.globalAlpha = 1;
   if (done) {
     for (let k = 0; k < 3; k++) {
@@ -51,12 +52,11 @@ export function drawStopSign(i) {
       x.stroke();
     }
   } else if (nx) {
-    x.font = '800 44px Fredoka,OpenMojiColor,system-ui,sans-serif';
+    x.font = '800 44px Fredoka,system-ui,sans-serif';
     x.fillStyle = Z.stone;
-    x.fillText('PLAY!', 128, 192);
+    x.fillText(T_('PLAY!'), 128, 192, 220);
   } else {
-    x.font = `46px ${EMOJI_FONT}`;
-    x.fillText('🔒', 128, 190);
+    emo(x, '🔒', 128, 190, 54);
   }
   x.fillStyle = Z.stone;
   x.beginPath();
@@ -66,7 +66,7 @@ export function drawStopSign(i) {
   x.strokeStyle = '#fff';
   x.stroke();
   x.fillStyle = '#fff';
-  x.font = `800 ${i >= 9 ? 32 : 38}px Fredoka,OpenMojiColor,system-ui,sans-serif`;
+  x.font = `800 ${i >= 9 ? 32 : 38}px Fredoka,system-ui,sans-serif`;
   x.fillText(st.last && (st.zone === CASTLE || st.zone === NZ - 1) ? '★' : String(i + 1), 46, 49);
   s.tex.needsUpdate = true;
   s.ring.material.color.set(done ? '#ffc21a' : nx ? '#ffffff' : '#b9c2bd');
@@ -116,7 +116,7 @@ export function buildStops() {
       c.arc(64, 64, 60, 0, TAU);
       c.fill();
       c.fillStyle = '#fff';
-      c.font = `800 ${i >= 9 ? 56 : 70}px Fredoka,OpenMojiColor,system-ui,sans-serif`;
+      c.font = `800 ${i >= 9 ? 56 : 70}px Fredoka,system-ui,sans-serif`;
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.fillText(st.last && (st.zone === CASTLE || st.zone === NZ - 1) ? '★' : String(i + 1), 64, 70);
@@ -138,16 +138,17 @@ export function buildStops() {
   });
   const bt = canvasTex(16, 128, x => {
     const g = x.createLinearGradient(0, 128, 0, 0);
-    g.addColorStop(0, 'rgba(255,240,170,.85)');
+    g.addColorStop(0, 'rgba(255,226,120,.75)');
+    g.addColorStop(0.55, 'rgba(255,232,150,.28)');
     g.addColorStop(1, 'rgba(255,240,170,0)');
     x.fillStyle = g;
     x.fillRect(0, 0, 16, 128);
   });
   W.beam = add(
-    new T.CylinderGeometry(1.7, 1.9, 16, 28, 1, true),
-    basic(0xffffff, { map: bt, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending }),
+    new T.CylinderGeometry(1.5, 1.7, 9, 32, 1, true),
+    basic(0xffffff, { map: bt, transparent: true, depthWrite: false, side: T.DoubleSide }),
     0,
-    8,
+    4.5,
     0,
   );
   W.arrow = new T.Group();
@@ -170,19 +171,16 @@ function signBoard(x, z, ang, text, icon) {
   add(new T.CylinderGeometry(0.12, 0.14, 2.4, 8), wm, 0, 1.2, 0, g).castShadow = true;
   const tx = canvasTex(512, 180, c => {
     c.fillStyle = '#c48a52';
-    rr(c, 4, 4, 504, 172, 30);
-    c.fill();
+    c.fillRect(0, 0, 512, 180);
     c.fillStyle = '#fff6df';
     rr(c, 16, 16, 480, 148, 22);
     c.fill();
-    c.font = `72px ${EMOJI_FONT}`;
-    c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText(icon, 76, 94);
-    c.font = `700 ${text.length > 14 ? 44 : 52}px Fredoka,OpenMojiColor,system-ui,sans-serif`;
+    emo(c, icon, 76, 90, 84);
+    c.font = `700 ${text.length > 14 ? 44 : 52}px Fredoka,system-ui,sans-serif`;
     c.fillStyle = '#5a3d1f';
     c.textAlign = 'left';
-    c.fillText(text, 128, 96);
+    c.fillText(T_(text), 128, 96, 350);
   });
   const b = add(new T.BoxGeometry(3.6, 1.2, 0.16), [wm, wm, wm, wm, basic(0xffffff, { map: tx }), wm], 0, 2.3, 0.18, g);
   b.castShadow = true;

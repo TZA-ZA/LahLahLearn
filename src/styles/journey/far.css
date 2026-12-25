@@ -17,7 +17,7 @@
   font-family: var(--f);
   color: var(--ink);
   background: var(--paper);
-  border: 3px solid rgba(59, 44, 34, 0.28);
+  border: 2px solid var(--edge);
   border-radius: var(--r2);
   cursor: pointer;
 }
@@ -118,7 +118,7 @@
 .rule .blk i {
   width: 34px;
   height: 26px;
-  border: 2.5px solid var(--ink);
+  border: 2px solid var(--edge);
   border-radius: 6px;
   background: #ffd35c;
 }
@@ -271,7 +271,7 @@ body:has(.rk-count) #jcard {
   font: 700 1.15rem var(--f);
   color: var(--ink);
   background: var(--paper);
-  border: 3px solid var(--ink);
+  border: 2px solid var(--edge);
   border-radius: 99px;
 }
 .rk-count div {

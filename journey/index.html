@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="robots" content="noindex">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
     <title>LahLahLearn · Island Journey</title>
     <!--
       The 3D Journey (three.js). It runs inside the app in a frame and talks to it with window messages.
@@ -12,56 +12,75 @@
     <script type="module" src="/src/journey/main.js"></script>
   </head>
   <body>
-<div id="view"></div>
-<div id="uw"></div>
-<div id="vig"></div>
-<div id="loading"><div class="ld-in"><div class="ld-b" id="ldart"></div><b>Packing for the islands…</b><small id="ldmsg"></small></div></div>
-<div class="hud" id="top">
- <div class="tl">
-  <button class="lvl panel" id="lvl" aria-label="Level"><span><small>LEVEL</small><b id="lvn">1</b></span></button>
-  <div class="wallet panel">
-   <div class="pill" id="pcoin" title="Coins" data-ic="coin" data-s="30"><b id="coins">0</b></div>
-   <div class="pill" id="pgem" title="Gems" data-ic="gem" data-s="30"><b id="gems">0</b></div>
-   <div class="pill" id="pstar" title="Stars" data-ic="star" data-s="30"><b id="stars">0</b></div>
-  </div>
- </div>
- <div class="tr">
-  <button class="ib big panel" id="bshop" aria-label="Shop" data-ic="bag"><span class="lb">Shop</span></button>
-  <button class="ib panel" id="bmap" aria-label="World map" data-ic="map"><span class="lb">Map</span></button>
-  <button class="ib panel" id="bmenu" aria-label="More" aria-expanded="false" aria-controls="drawer" data-ic="menu"><span class="lb">More</span></button>
- </div>
-</div>
-<div class="hud panel" id="drawer" hidden>
- <button class="dt" id="bquest" aria-label="Daily quests" data-ic="scroll" data-s="40"><span class="lb">Quests</span><b>0/3</b></button>
- <button class="dt" id="balbum" aria-label="Sticker book" data-ic="book" data-s="40"><span class="lb">Stickers</span></button>
- <button class="dt" id="btod" aria-label="Time of day"><span class="lb">Sky</span></button>
- <button class="dt" id="badj" aria-label="Change things" data-ic="sliders" data-s="40"><span class="lb">Change</span></button>
- <button class="dt" id="bset" aria-label="Settings" data-ic="gear" data-s="40"><span class="lb">Settings</span></button>
-</div>
-<button class="hud panel" id="goal" hidden></button>
-<canvas id="mini" class="hud" aria-label="Map. Tap to open the world map."></canvas>
-<div class="hud panel" id="chud" hidden></div>
-<div class="hud" id="breath" hidden></div>
-<div class="hud panel" id="jcard" aria-live="polite"></div>
-<div class="hud" id="joy" hidden aria-hidden="true"><i></i></div>
-<button class="hud rbtn" id="jump" hidden aria-label="Jump" data-ic="up" data-s="40"><span>Jump</span></button>
-<button class="hud rbtn" id="dive" hidden aria-label="Dive" data-ic="dive" data-s="34"><span>Dive</span></button>
-<button class="hud rbtn" id="dance" aria-label="Dance" data-ic="note" data-s="32"><span>Dance</span></button>
-<button class="hud rbtn" id="tele" aria-label="Teleport"><b>✨</b><span>Teleport</span><span class="key">T</span></button>
-<button class="hud rbtn" id="ride" aria-label="Ride a car or a boat"><b></b><span>Car</span><span class="key">R</span></button>
-<button class="hud rbtn" id="drift" hidden aria-label="Handbrake: hold to stop, steer to drift" data-ic="drift" data-s="42"><span>Brake</span><span class="key">Space</span></button>
-<div class="hud spd sp2" id="gauge" hidden aria-hidden="true"><svg id="spdSvg" viewBox="0 0 200 200"></svg><span id="spdGr" aria-label="Gear">N</span><div class="sp2-d"><b id="spdV">0</b><small>km/h</small></div><i id="spdHB">P</i></div>
-<div class="hud roamb" id="roamb" hidden><span>🔒</span><b>Play 1 game</b><button class="btn go" id="roamGo" aria-label="Go to the next game">🎮</button></div>
-<div class="hud" id="hint">Arrows or WASD to move · In a ride: W go, S back, A D steer, Space handbrake (steer to drift) · Q dive · R car or boat · E play</div>
-<div id="bub" hidden></div>
-<div id="banner"></div>
-<div id="toast" role="status"></div>
-<div id="stk" class="panel" aria-live="polite"></div>
-<div id="flash"></div>
-<div class="ov" id="ov" hidden></div>
-<div class="ov" id="mapov" hidden></div>
-<div id="panel" hidden></div>
-<div id="shop" hidden role="dialog" aria-label="Shop"></div>
-<div id="setp" hidden></div>
+    <div id="view"></div>
+    <div id="uw"></div>
+    <div id="vig"></div>
+    <div id="loading">
+      <div class="ld-in">
+        <div class="ld-b" id="ldart"></div>
+        <b>Packing for the islands…</b><small id="ldmsg"></small>
+      </div>
+    </div>
+    <div class="hud" id="jcard" aria-live="polite"></div>
+    <div class="hud" id="top">
+      <button class="ib" id="bmap" aria-label="World map"></button>
+      <button class="ib" id="bmenu" aria-label="Menu" aria-expanded="false" aria-controls="drawer"></button>
+    </div>
+    <div class="hud purse" id="purse" aria-hidden="true"></div>
+    <div id="drawer" hidden role="dialog" aria-label="Menu">
+      <div class="dw">
+        <h2>Menu</h2>
+        <button class="x" id="bdclose" aria-label="Close" data-ic="x" data-s="24"></button>
+        <div class="dwallet">
+          <button class="lvl" id="lvl" aria-label="Level">
+            <span><small>LEVEL</small><b id="lvn">1</b></span>
+          </button>
+          <div class="pill" id="pcoin" title="Coins" data-ic="coin" data-s="30"><b id="coins">0</b></div>
+          <div class="pill" id="pgem" title="Gems" data-ic="gem" data-s="30"><b id="gems">0</b></div>
+          <div class="pill" id="pstar" title="Stars" data-ic="star" data-s="30"><b id="stars">0</b></div>
+        </div>
+        <div class="dts">
+          <button class="dt" id="bshop" aria-label="Shop" data-ic="bag" data-s="40"><span class="lb">Shop</span></button>
+          <button class="dt" id="bquest" aria-label="Daily quests" data-ic="scroll" data-s="40">
+            <span class="lb">Quests</span><b>0/3</b>
+          </button>
+          <button class="dt" id="balbum" aria-label="Sticker book" data-ic="book" data-s="40"><span class="lb">Stickers</span></button>
+          <button class="dt" id="tele" aria-label="Teleport"><span class="tp-ic">✨</span><span class="lb">Teleport</span></button>
+          <button class="dt" id="dance" aria-label="Dance" data-ic="note" data-s="40"><span class="lb">Dance</span></button>
+          <button class="dt" id="btod" aria-label="Time of day"><span class="lb">Sky</span></button>
+          <button class="dt" id="badj" aria-label="Change things" data-ic="sliders" data-s="40"><span class="lb">Change</span></button>
+          <button class="dt" id="bset" aria-label="Settings" data-ic="gear" data-s="40"><span class="lb">Settings</span></button>
+        </div>
+        <button id="goal" hidden></button>
+        <p id="hint">
+          Arrows or WASD to move · In a ride: W go, S back, A D steer, Space handbrake (steer to drift) · Q dive · R car or boat · E play
+        </p>
+      </div>
+    </div>
+    <canvas id="mini" class="hud" aria-label="Map. Tap to open the world map."></canvas>
+    <div class="hud" id="chud" hidden></div>
+    <div class="hud" id="breath" hidden></div>
+    <div class="hud" id="joy" hidden aria-hidden="true"><i></i></div>
+    <button class="hud rbtn" id="jump" hidden aria-label="Jump" data-ic="up" data-s="40"><span>Jump</span></button>
+    <button class="hud rbtn" id="dive" hidden aria-label="Dive" data-ic="dive" data-s="34"><span>Dive</span></button>
+    <button class="hud rbtn" id="ride" aria-label="Ride a car or a boat"><b></b><span>Car</span><span class="key">R</span></button>
+    <button class="hud rbtn" id="drift" hidden aria-label="Handbrake: hold to stop, steer to drift" data-ic="drift" data-s="42">
+      <span>Brake</span><span class="key">Space</span>
+    </button>
+    <div class="hud spd sp2" id="gauge" hidden aria-hidden="true">
+      <svg id="spdSvg" viewBox="0 0 200 200"></svg><span id="spdGr" aria-label="Gear">N</span>
+      <div class="sp2-d"><b id="spdV">0</b><small>km/h</small></div>
+      <i id="spdHB">P</i>
+    </div>
+    <div id="bub" hidden></div>
+    <div id="banner"></div>
+    <div id="toast" role="status"></div>
+    <div id="stk" class="panel" aria-live="polite"></div>
+    <div id="flash"></div>
+    <div class="ov" id="ov" hidden></div>
+    <div class="ov" id="mapov" hidden></div>
+    <div id="panel" hidden></div>
+    <div id="shop" hidden role="dialog" aria-label="Shop"></div>
+    <div id="setp" hidden></div>
   </body>
 </html>

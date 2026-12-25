@@ -48,7 +48,7 @@ export function calendar() {
     return;
   }
   enqueue(done => {
-    showOv(`<div class="card reward"><i class="tape"></i><h2>${ICON('gift', 44)} Day ${k + 1} gift!</h2><div class="cal big">${Array.from({ length: 7 }, (_, q) => `<span class="${q < k ? 'on' : q === k ? 'now' : ''}">${ICON(CAL_IC[q], 30)}<small>Day ${q + 1}</small></span>`).join('')}</div>
+    showOv(`<div class="card reward"><h2>${ICON('gift', 44)} Day ${k + 1} gift!</h2><div class="cal big">${Array.from({ length: 7 }, (_, q) => `<span class="${q < k ? 'on' : q === k ? 'now' : ''}">${ICON(CAL_IC[q], 30)}<small>Day ${q + 1}</small></span>`).join('')}</div>
   <p class="mut">Come back tomorrow for the next gift.</p><div class="rowc"><button class="btn go pulse" data-focus id="calOk">Open!</button></div></div>`);
     $('#calOk').onclick = () => {
       hideOv();

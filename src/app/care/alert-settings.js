@@ -1,7 +1,7 @@
 import { NFG, nfyOffGet, nfyPush, pushEnable, pushOn } from './alerts.js';
 import { careDraw } from './overview.js';
 import { $, $$, esc, lsDel, lsSet, toast } from '../core/dom.js';
-import { IC, ic } from '../core/icons.js';
+import { ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
 import { cur } from '../core/routes.js';
 import { P } from '../core/state.js';
@@ -311,11 +311,4 @@ export function alertSetBind(sec, redo) {
         } catch (e) {}
       }, 900);
     };
-}
-
-export function init() {
-  Object.assign(IC, {
-    eye: 'M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',
-    cam: 'M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 100-8 4 4 0 000 8z',
-  });
 }

@@ -1,4 +1,6 @@
+import { emo } from '../art/pics';
 import { SR, TAU, angDiff } from '../core/helpers.js';
+import { T_ } from '../core/language.js';
 import { S } from '../core/save.js';
 import { DECOR_SLOT } from '../shop/items.js';
 import { STAR_GEO, T, W, add, canvasTex, lam, rr, scene, shadowed, sprite, std } from '../three/core.js';
@@ -253,10 +255,11 @@ export function buildGarden() {
     rr(c, 4, 4, 504, 152, 30);
     c.fill();
     c.fillStyle = '#fff';
-    c.font = '700 60px Fredoka,OpenMojiColor,system-ui,sans-serif';
+    c.font = '700 60px Fredoka,system-ui,sans-serif';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText('🏡 My Garden', 256, 84);
+    emo(c, '🏡', 78, 80, 92);
+    c.fillText(T_('My Garden'), 300, 84, 300);
   });
   const a = GARDEN.open,
     sg = sprite(hs, 3.4);

@@ -53,8 +53,6 @@ export const W = {
   blobs: [],
 };
 
-export const EMOJI_FONT = '"OpenMojiColor","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-
 export function std(c, o) {
   return new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.62, metalness: 0 }, o || {}));
 }
@@ -94,6 +92,7 @@ export function canvasTex(w, h, draw) {
   t.anisotropy = 4;
   t.encoding = T.sRGBEncoding;
   t.userData = { cv: c, x };
+  c.tex = t;
   return t;
 }
 

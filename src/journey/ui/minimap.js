@@ -1,10 +1,11 @@
+import { emo } from '../art/pics';
 import { friendPlaces } from '../player/friends.js';
 import { CH } from '../challenges/pieces.js';
 import { $, TAU, clamp } from '../core/helpers.js';
 import { S, nextStop } from '../core/save.js';
 import { trailTex } from '../effects/particles.js';
 import { CAM, PL } from '../player/player.js';
-import { EMOJI_FONT, T, W, scene, sprite } from '../three/core.js';
+import { T, W, scene, sprite } from '../three/core.js';
 import { TIME } from '../three/loop.js';
 import { nearestIdx } from '../three/paths.js';
 import { STOPS } from '../world/stops-plan.js';
@@ -145,17 +146,14 @@ export function drawMini() {
     x.fill();
     x.stroke();
   });
-  x.font = '13px ' + EMOJI_FONT;
-  x.textAlign = 'center';
-  x.textBaseline = 'middle';
   if (W.gift && W.gift.visible) {
     const [a, b] = tr(W.gift.position.x, W.gift.position.z);
-    x.fillText('🎁', a, b);
+    emo(x, '🎁', a, b, 17, true);
   }
   W.parents.forEach(p => {
     if (!p.bub.visible) return;
     const [a, b] = tr(p.x, p.z);
-    if (a > 0 && a < s && b > 0 && b < s) x.fillText('💞', a, b);
+    if (a > 0 && a < s && b > 0 && b < s) emo(x, '💞', a, b, 17, true);
   });
   if (CH)
     CH.items.forEach(it => {

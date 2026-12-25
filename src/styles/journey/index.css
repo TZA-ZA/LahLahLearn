@@ -1,8 +1,7 @@
 /* The order matters: later files refine earlier ones. */
 @import './fonts.css';
 @import './base.css';
-@import './hud.css';
-@import './buttons-touch.css';
+@import './buttons.css';
 @import './messages.css';
 @import './dialogs-quiz.css';
 @import './panels-shop.css';
@@ -10,7 +9,6 @@
 @import './reading-modes.css';
 @import './intro-film.css';
 @import './intro-pages.css';
-@import './hud-clean.css';
 @import './film-polish.css';
 @import './far.css';
-@import './phone-sideways.css';
+@import './hud.css';

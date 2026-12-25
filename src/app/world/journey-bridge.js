@@ -6,11 +6,11 @@ import { nfyAdd } from '../care/alerts.js';
 import { CLOUD, cloudLive } from '../cloud/client.js';
 import { $, toast } from '../core/dom.js';
 import { flush, save, saveT, today } from '../core/progress.js';
+import { ic } from '../core/icons.js';
 import { R, teardowns } from '../core/routes.js';
 import { G, P, session } from '../core/state.js';
 import { award, touchDay } from '../family/stars.js';
 import { tr } from '../i18n/translate.js';
-import { BACK_SVG } from '../learn/learn-page.js';
 import { playGate, playLocked } from './my-world.js';
 
 /* The 3D Journey is its own page (journey/index.html) shown full screen inside the app, so calm breaks, time limits and the grown-up lock still work.
@@ -163,7 +163,7 @@ function pageJourney() {
   document.body.classList.add('jr-full');
   $('#page').innerHTML =
     `<div class="jr-wrap"><iframe id="jrF" aria-label="3D Journey" src="journey/index.html" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
-   <button class="lpx-back jr-back" data-go="room-play" aria-label="Back">${BACK_SVG}</button></div>`;
+   <button class="jr-back" data-go="room-play" aria-label="Back">${ic('arrow', 26)}</button></div>`;
   teardowns.push(relay($('#jrF')));
   setTimeout(() => {
     try {
@@ -212,10 +212,8 @@ export function init() {
       } else if (d.type === 'sticker') {
         toast('New sticker: ' + (d.name || ''));
       } else if (d.type === 'treasure-ask' || d.type === 'treasure-found') jrTreasure(d.type);
-      else if (d.type === 'intro') {
-        const w = $('.jr-wrap');
-        if (w) w.classList.toggle('intro', !!d.on);
-      } else if (d.type === 'map-piece') {
+      else if (d.type === 'intro' || d.type === 'cover') $('.jr-wrap')?.classList.toggle(d.type, !!d.on);
+      else if (d.type === 'map-piece') {
         nfyAdd('game', `${P.name} found map piece ${d.piece} of 4 in the 3D Journey.`);
       }
     } catch (x) {}

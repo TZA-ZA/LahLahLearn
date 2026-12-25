@@ -13,12 +13,17 @@ export function tr(s, l) {
   if (!t) return s;
   const i = l === 'ms' ? 0 : 1;
   let r = null;
+  const dot = /^(.*[^.!?])\.$/.exec(t);
   if (LD[t]) r = LD[t][i];
+  /* a word or name that ends a spoken sentence */ else if (dot && LD[dot[1]]) r = LD[dot[1]][i] + (l === 'zh' ? '。' : '.');
   else {
     for (const p of LP) {
       const q = t.match(p[0]);
       if (q) {
-        r = p[i + 1].replace(/@(\d)/g, (_, n) => tr(q[n], l)).replace(/\$(\d)/g, (_, n) => q[n]);
+        r = p[i + 1]
+          .replace(/~(\d)/g, (_, n) => tr(q[n].toLowerCase(), l).replace(/^./, c => c.toUpperCase()))
+          .replace(/@(\d)/g, (_, n) => tr(q[n], l))
+          .replace(/\$(\d)/g, (_, n) => q[n]);
         break;
       }
     }
@@ -104,8 +109,11 @@ function trAll() {
 
 export function trQueue() {
   if (LANG === 'en' && !trObs.had) return;
-  clearTimeout(trTimer);
-  trTimer = setTimeout(trAll, 25);
+  /* never put off by the next change: on a busy page something changes all the time */
+  trTimer ||= setTimeout(() => {
+    trTimer = 0;
+    trAll();
+  }, 25);
 }
 
 export function trStart() {

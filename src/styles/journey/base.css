@@ -1,33 +1,28 @@
-@font-face {
-  font-family: 'OpenMojiColor';
-  font-display: swap;
-  src: url(https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.0.0/font/OpenMoji-color-glyf_colr_0/OpenMoji-color-glyf_colr_0.woff2)
-    format('woff2');
-  unicode-range:
-    U+00A9, U+00AE, U+203C, U+2049, U+2122, U+2139, U+2194-21AA, U+231A-23FF, U+24C2, U+25AA-25FE, U+2600-27BF, U+2934-2935, U+2B05-2B55,
-    U+3030, U+303D, U+3297, U+3299, U+FE0F, U+200D, U+1F000-1FAFF;
-}
 :root {
-  --ink: #3b2c22;
-  --ink2: #6b5546;
-  --paper: #fffaf0;
-  --paper2: #fff1d6;
-  --mint: #8fd6a9;
-  --mintd: #3fae74;
-  --sun: #ffd15c;
+  /* the same colours and shapes as the rest of the app */
+  --ink: #22312a;
+  --ink2: #3d5047;
+  --mut: #5a6b62;
+  --edge: rgb(31 51 40 / 11%);
+  --low: rgb(30 60 50 / 16%);
+  --paper: #ffffff;
+  --paper2: #eef6f0;
+  --brand: #1a9152;
+  --mint: #cdebd8;
+  --mintd: #1a9152;
+  --sun: #ffd95a;
   --sund: #e9a92a;
-  --coral: #ff8a76;
-  --sky: #8fd0f0;
-  --lilac: #c9b3ff;
-  --mut: #7a6656;
-  --f: 'Fredoka', 'OpenMojiColor', ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --hand: 'Patrick Hand', 'Fredoka', 'Comic Sans MS', cursive;
-  --emo: 'OpenMojiColor', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
-  --jh: 120px;
-  --r1: 22px 26px 20px 28px / 26px 20px 28px 22px;
-  --r2: 16px 19px 15px 18px / 18px 15px 19px 16px;
-  --r3: 13px 15px 12px 16px / 15px 12px 16px 13px;
-  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .23 0 0 0 0 .17 0 0 0 0 .13 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --coral: #ffb3a6;
+  --sky: #cfe8f8;
+  --lilac: #e4dcff;
+  --f: 'Fredoka', ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --hand: var(--f);
+  --emo: var(--f);
+  --jh: 0px;
+  --r1: 30px;
+  --r2: 20px;
+  --r3: 15px;
+  --grain: none;
 }
 * {
   box-sizing: border-box;
@@ -55,7 +50,7 @@ button {
   padding: 0;
 }
 button:focus-visible {
-  outline: 3px dashed #2b7de9;
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 .ico {
@@ -85,7 +80,6 @@ button:focus-visible {
 .ipic {
   display: block;
   object-fit: contain;
-  filter: drop-shadow(0 3px 0 rgba(59, 44, 34, 0.25));
 }
 #view {
   position: fixed;
@@ -100,4 +94,12 @@ button:focus-visible {
 .hud {
   position: fixed;
   z-index: 5;
+}
+
+/* emoji are shown as the app's own soft pictures */
+.pix {
+  width: 1.18em;
+  height: 1.18em;
+  vertical-align: -0.22em;
+  object-fit: contain;
 }

@@ -1,4 +1,5 @@
 import { esc, pick, ri, shuffle } from '../core/helpers.js';
+import { L, T_ } from '../core/language.js';
 import { MODE } from '../core/play-styles.js';
 import { FAR_LESSONS } from '../far/lessons';
 
@@ -356,6 +357,7 @@ export const QZ = {
       );
     return {
       p: `Find the ${k}`,
+      key: k,
       say: `Can you find the ${k}?`,
       cols: n === 4 ? 2 : 3,
       opts: opts.map((s, i) => ({
@@ -372,7 +374,8 @@ export const QZ = {
     const ball = col =>
       `<svg viewBox="0 0 60 92" width="58" height="88"><path d="M30 4C14 4 6 17 6 30c0 17 14 30 24 34 10-4 24-17 24-34C54 17 46 4 30 4z" fill="${col}"/><path d="M26 64l4 6 4-6z" fill="${col}"/><path d="M30 70c-4 6 4 10 0 18" stroke="#8a8f8a" stroke-width="2" fill="none"/><ellipse cx="21" cy="22" rx="5" ry="8" fill="#fff" opacity=".45"/></svg>`;
     return {
-      p: `Tap the <b style="color:${c}">${nm.toUpperCase()}</b> balloon`,
+      p: L('Tap the {c} balloon', { c: `<b style="color:${c}">${T_(nm).toUpperCase()}</b>` }),
+      key: nm,
       say: `Tap the ${nm} balloon!`,
       cols: n === 4 ? 2 : 3,
       opts: opts.map(o => ({ h: ball(o[1]), ok: o[0] === nm, t: o[0] })),
@@ -383,7 +386,7 @@ export const QZ = {
       set = shuffle(SHADOW_E).slice(0, n),
       k = set[0];
     return {
-      p: `Which shadow belongs to <span class="bigemo">${k}</span>?`,
+      p: L('Which shadow belongs to {x}?', { x: `<span class="bigemo">${k}</span>` }),
       say: 'Which shadow matches?',
       cols: n === 4 ? 2 : 3,
       opts: shuffle(set).map(e => ({ h: `<span class="shadow">${e}</span>`, ok: e === k })),
@@ -401,7 +404,7 @@ export const QZ = {
         opts: opts.map(v => ({ h: numBtn(v), ok: v === k })),
       };
     return {
-      p: `Which little letter goes with <span class="lt">${k}</span>?`,
+      p: L('Which little letter goes with {x}?', { x: `<span class="lt">${k}</span>` }),
       say: `Find the little ${k}`,
       cols: n === 4 ? 2 : 3,
       opts: opts.map(v => ({ h: numBtn(v.toLowerCase()), ok: v === k })),
@@ -417,6 +420,7 @@ export const QZ = {
       opts = shuffle([k, ...shuffle(L).slice(0, n - 1)]);
     return {
       p: `<span class="bigemo">${e}</span> ${w} starts with…`,
+      key: w,
       say: `${w}. What letter does ${w} start with?`,
       opts: opts.map(v => ({ h: numBtn(v), ok: v === k })),
     };
@@ -456,7 +460,8 @@ export const QZ = {
         .slice(0, l === 1 ? 1 : 2)
         .map(x => (Math.random() < 0.5 ? [x[0], x[1]] : [x[2], x[3]]));
     return {
-      p: `What is the opposite of <b>${aw.toUpperCase()}</b> <span class="bigemo">${ae}</span>?`,
+      p: L('What is the opposite of {x}?', { x: `<b>${T_(aw).toUpperCase()}</b> <span class="bigemo">${ae}</span>` }),
+      key: aw,
       say: `What is the opposite of ${aw}?`,
       opts: shuffle([[be, bw], ...others]).map(o => ({ h: labBtn(o[0], o[1]), ok: o[1] === bw })),
     };
@@ -490,7 +495,7 @@ export const QZ = {
     return {
       p: 'What comes next?',
       say: 'What comes next in the pattern?',
-      stage: `<div class="grp">${seq.map(s => `<span>${s}</span>`).join('')}<span>❓</span></div>`,
+      stage: `<div class="grp">${seq.map(s => `<span>${s}</span>`).join('')}<span class="what">?</span></div>`,
       opts: opts.map(v => ({ h: v, ok: v === ans })),
     };
   },
@@ -512,7 +517,7 @@ export const QZ = {
         set = shuffle(FACES).slice(0, n),
         k = set[0];
       return {
-        p: `Find the <b>${k[1].toUpperCase()}</b> face`,
+        p: L('Find the {x} face', { x: `<b>${T_(k[1]).toUpperCase()}</b>` }),
         say: `Find the ${k[1]} face!`,
         cols: n === 4 ? 2 : 3,
         opts: shuffle(set).map(f => ({ h: `<span class="bigemo">${f[0]}</span>`, ok: f === k, t: f[1] })),

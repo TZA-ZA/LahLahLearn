@@ -16,6 +16,9 @@ export const T_ = x => {
   }
 };
 
+/* a sentence with something in the middle: L('Tap the {c} balloon', { c: '<b>GREEN</b>' }) */
+export const L = (t, v) => String(T_(t)).replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+
 export function init() {
   /* ================= language: use the app's dictionary (Bahasa Melayu or Chinese) when the journey runs inside LahLahLearn ================= */
   /* opened on its own on the live site: go through the app so the 'one lesson first' rule applies */
@@ -69,9 +72,12 @@ export function init() {
         busy = false;
       }
     };
+    /* soon after a change, but never put off by the next one: in a moving world something changes all the time */
     const go = () => {
-      clearTimeout(tm);
-      tm = setTimeout(() => walk(document.body), 20);
+      tm ||= setTimeout(() => {
+        tm = 0;
+        walk(document.body);
+      }, 20);
     };
     const start = () => {
       walk(document.body);

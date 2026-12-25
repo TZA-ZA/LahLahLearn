@@ -1029,20 +1029,37 @@ body.jr-full #ptBadge {
 }
 .jr-back {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
+  left: max(14px, env(safe-area-inset-left));
+  top: max(14px, env(safe-area-inset-top));
   z-index: 2;
-  width: 64px;
-  height: 64px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #22312a;
+  box-shadow: 0 3px 0 rgb(30 60 50 / 16%);
+  cursor: pointer;
   transition: opacity 480ms;
 }
-.jr-wrap.intro .jr-back {
+.jr-back svg {
+  rotate: 180deg;
+}
+.jr-wrap:is(.intro, .cover) .jr-back {
   opacity: 0;
   pointer-events: none;
 }
-.jr-back svg {
-  width: 32px;
-  height: 32px;
+.jr-wrap.cover .jr-back {
+  transition: none;
+}
+@media (max-width: 700px) {
+  .jr-back {
+    width: 52px;
+    height: 52px;
+  }
 }
 .fu-l {
   display: flex !important;
