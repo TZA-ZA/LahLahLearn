@@ -188,3 +188,6 @@
     min-height: 58px;
   }
 }
+.se-row + .se-old {
+  margin-top: 18px;
+}

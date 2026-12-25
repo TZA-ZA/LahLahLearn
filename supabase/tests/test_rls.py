@@ -167,9 +167,18 @@ check("therapist can cancel own check-up", conn.execute("update public.appointme
 as_user("pa")
 q("insert into public.leaderboard(id, family_id, child_id, name, pts) values ('lbA', %s, 'kA1', 'Aisha', 10) returning id", (fa,))
 as_user("pb")
-check("others can read hall of fame", q("select count(*) from public.leaderboard where id='lbA'")[0][0] == 1)
+check("others see the name and the stars, and nothing that points to the family", (lambda b: [x["name"] for x in b] == ["Aisha"] and b[0]["id"] is None and "family_id" not in b[0] and "child_id" not in b[0])(q("select public.fame_board()")[0][0]))
+check("others cannot read the table", q("select count(*) from public.leaderboard where id='lbA'")[0][0] == 0)
 check("others cannot change my entry", conn.execute("update public.leaderboard set pts=9999 where id='lbA'").rowcount == 0)
-check("cannot post an entry for another family", fails("insert into public.leaderboard(id, family_id, name) values ('lbX', %s, 'X')", (fa,)))
+check("cannot post an entry for another family", fails("insert into public.leaderboard(id, family_id, child_id, name) values ('lbX', %s, 'kA1', 'X')", (fa,)))
+as_user("pa")
+q("update public.leaderboard set name = 'Write to me: www.evil.com 012 345 6789', pts = 999999, mpts = 999999, streak = 5000 where id = 'lbA' returning id")
+row = q("select name, pts, mpts, streak from public.leaderboard where id = 'lbA'")[0]
+check(f"a message as a name and a million stars do not get through {row}", row[0] == "Aisha" and row[1] <= 1100 and row[2] <= 100 and row[3] <= 31)
+conn.execute("reset role")
+names = q("select public.first_name('李小明'), public.first_name('  Nur  Aisyah'), public.first_name('O''Neil'), public.first_name('Anne-Marie 7'), public.first_name('0123'), public.first_name('<b>x</b>'), public.first_name(null)")[0]
+check(f"names in every language stay, signs and numbers go {names}", names == ("李小明", "Nur", "O'Neil", "Anne-Marie", "Friend", "bxb", "Friend"))
+as_user("pb")
 
 # --- service tables are closed
 for t in ["ai_usage", "stripe_events", "email_log"]:

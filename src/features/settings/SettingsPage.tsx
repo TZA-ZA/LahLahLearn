@@ -4,6 +4,7 @@ import { OB } from '../../app/account/onboarding.js';
 import { accountPanel } from '../../app/account/profile.js';
 import { alertsPanel, kidsPanel, namesPanel, safetyPanel, timePanel } from '../../app/account/settings.js';
 import { pushOn } from '../../app/care/alerts.js';
+import { cloudSignOut } from '../../app/cloud/sign-in.js';
 import { applyA11y, applySat, isDark, satVal, setStyle, setTheme, STYLES, styleKey } from '../../app/core/theme.js';
 import { BUD_NEED, BUDDIES, budOpen, buddy, buddySVG, setBuddyPref } from '../../app/core/buddy.js';
 import { lbPush } from '../../app/family/stars.js';
@@ -15,6 +16,7 @@ import { musOn, musSync } from '../../app/sound/music.js';
 import { voxGet, voxSave } from '../../app/voice/config.js';
 import { WTIME, wtMode } from '../../app/world3d/palette.js';
 import { child, firstName, go, hear, language, lsSetPlain, progress, save } from '../kit/app';
+import { userId } from '../kit/cloud';
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
 import { Head, Icon, Tabs, Toggle } from '../kit/ui';
@@ -327,8 +329,78 @@ function Account() {
           {t('Read it')}
         </button>
       </Row>
+      <CopyRow />
+      {userId() && <EverywhereRow />}
       <Panel draw={accountPanel} />
     </>
+  );
+}
+
+function CopyRow() {
+  const [now, setNow] = useState<'' | 'busy' | 'done' | 'bad'>('');
+  return (
+    <Row
+      name={t('Copy of your data')}
+      hint={
+        now === 'done'
+          ? t('Saved. The file opens in any browser.')
+          : now === 'bad'
+            ? t('That did not work. Please try again in a moment.')
+            : t('Everything we keep about you and your children, in one file.')
+      }
+    >
+      <button
+        className="btn"
+        disabled={now === 'busy'}
+        onClick={() => {
+          setNow('busy');
+          void import('./copy')
+            .then(m => m.saveCopy())
+            .then(
+              () => setNow('done'),
+              e => {
+                console.warn(e);
+                setNow('bad');
+              },
+            );
+        }}
+      >
+        {t(now === 'busy' ? 'One moment' : 'Download')}
+      </button>
+    </Row>
+  );
+}
+
+/** For a lost phone, or a password that somebody else has seen. */
+function EverywhereRow() {
+  const [now, setNow] = useState<'' | 'sure' | 'busy' | 'bad'>('');
+  return (
+    <Row
+      name={t('Log out everywhere')}
+      hint={
+        now === 'bad'
+          ? t('That did not work. Please try again in a moment.')
+          : t('On this device and every other one. Do this when a phone is lost, then choose a new password.')
+      }
+    >
+      <button
+        className="btn"
+        disabled={now === 'busy'}
+        onClick={() => {
+          if (now !== 'sure') return setNow('sure');
+          setNow('busy');
+          (cloudSignOut(true) as Promise<void>).then(
+            () => {
+              applyA11y();
+              go('auth-login');
+            },
+            () => setNow('bad'),
+          );
+        }}
+      >
+        {t(now === 'sure' ? 'Yes, everywhere' : now === 'busy' ? 'One moment' : 'Log out')}
+      </button>
+    </Row>
   );
 }
 

@@ -82,7 +82,8 @@ export async function cloudAfterLogin(o = {}) {
   OB.start(null);
 }
 
-export async function cloudSignOut() {
+/** everywhere = true also logs out every other phone, tablet and computer with this account */
+export async function cloudSignOut(everywhere = false) {
   try {
     await flush();
   } catch (e) {}
@@ -90,8 +91,16 @@ export async function cloudSignOut() {
   CLOUD.user = null;
   try {
     /* this device only: a tablet at school that is logged out must not log out the phone at home */
-    await Promise.race([CLOUD.sb.auth.signOut({ scope: 'local' }), new Promise(r => setTimeout(r, 4000))]);
+    const out = CLOUD.sb.auth.signOut({ scope: everywhere ? 'global' : 'local' });
+    if (everywhere) {
+      const { error } = await out;
+      if (error) throw error;
+    } else await Promise.race([out, new Promise(r => setTimeout(r, 4000))]);
   } catch (e) {
+    if (everywhere) {
+      CLOUD.user = user;
+      throw e;
+    }
     console.warn('Logged out on this device only', user && user.id, e);
   }
   lsDel('lll.auth');

@@ -129,4 +129,18 @@ addWords({
   Privacy: ['Privasi', '隐私'],
   'What we keep, and why.': ['Apa yang kami simpan dan sebabnya.', '我们保存什么，以及原因。'],
   'Read it': ['Baca', '阅读'],
+  'Copy of your data': ['Salinan data anda', '您的数据副本'],
+  'Everything we keep about you and your children, in one file.': [
+    'Semua yang kami simpan tentang anda dan anak-anak anda, dalam satu fail.',
+    '我们保存的关于您和孩子的一切，都在一个文件里。',
+  ],
+  'Saved. The file opens in any browser.': ['Disimpan. Fail ini boleh dibuka dalam mana-mana pelayar.', '已保存。用任何浏览器都能打开。'],
+  Download: ['Muat turun', '下载'],
+  'Log out everywhere': ['Log keluar di semua peranti', '在所有设备上退出'],
+  'On this device and every other one. Do this when a phone is lost, then choose a new password.': [
+    'Pada peranti ini dan semua yang lain. Lakukan ini apabila telefon hilang, kemudian pilih kata laluan baharu.',
+    '包括这台和其他所有设备。手机丢失时请这样做，然后设置新密码。',
+  ],
+  'Yes, everywhere': ['Ya, semua peranti', '是的，全部退出'],
+  'Log out': ['Log keluar', '退出登录'],
 });

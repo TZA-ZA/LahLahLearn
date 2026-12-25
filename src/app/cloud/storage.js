@@ -330,8 +330,9 @@ export function cloudDB() {
           let dead = false;
           const pull = async () => {
             try {
-              const r = await CLOUD.sb.from('leaderboard').select('*').order('pts', { ascending: false }).limit(n);
-              if (!dead && !r.error) cb({ docs: (r.data || []).map(x => ({ id: x.id, data: () => x })) });
+              // names and stars; only the entries of this family come with an id
+              const r = await CLOUD.sb.rpc('fame_board');
+              if (!dead && !r.error) cb({ docs: (r.data || []).slice(0, n).map(x => ({ id: x.id, data: () => x })) });
             } catch (e) {}
           };
           pull();

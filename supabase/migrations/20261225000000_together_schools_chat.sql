@@ -92,12 +92,18 @@ end $$;
 
 -- ================================================================ friends
 
+-- A name that other families see is one first name: no numbers, no signs, never long. So it cannot carry a message, a link or a phone number.
+create or replace function public.first_name(p text) returns text
+language sql immutable set search_path = public as $$
+  select coalesce(nullif(left(regexp_replace(split_part(btrim(regexp_replace(coalesce(p, ''), '[[:space:]]+', ' ', 'g')), ' ', 1), '[^[:alpha:]''-]', '', 'g'), 20), ''), 'Friend')
+$$;
+
 -- What another family may see about a child.
 create or replace function public.child_card(cid text) returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'id', c.id,
-    'name', left(split_part(btrim(coalesce(nullif(c.profile->>'firstName', ''), nullif(c.display_name, ''), 'Friend')), ' ', 1), 20),
+    'name', public.first_name(coalesce(nullif(c.profile->>'firstName', ''), c.display_name)),
     'buddy', case when c.profile->>'buddy' in ('pip', 'cloud', 'fox') then c.profile->>'buddy' else 'pip' end,
     'wear', coalesce((select p.data->'wear'->'on' from public.progress p where p.child_id = c.id), '{}'::jsonb))
   from public.children c where c.id = cid
@@ -1018,6 +1024,48 @@ grant select (id, board, author_id, author_name, avatar, sticker, body, rating, 
 update public.community_posts set body = coalesce(public.kids_picture(sticker), 'I learned something new'), sticker = case when public.kids_picture(sticker) is null then 'spark' else sticker end,
   author_name = 'A friend with Pip', rating = null where board = 'kids';
 
+-- ================================================================ the Hall of Fame
+
+-- The app sends stars, but the name comes from the child's own record, and nobody gets more stars than a child can collect.
+create or replace function public.leaderboard_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare c public.children; d integer;
+begin
+  select * into c from public.children where id = new.child_id;
+  if c.id is null then return null; end if; -- the child is not saved yet: the app sends the entry again later
+  if c.family_id <> new.family_id then raise exception 'This child is not on your account.'; end if;
+  d := 1 + greatest(0, current_date - c.created_at::date);
+  new.name := public.first_name(coalesce(nullif(c.profile->>'firstName', ''), c.display_name));
+  new.pts := least(greatest(new.pts, 0), 1000 + 100 * d);
+  new.mpts := least(greatest(new.mpts, 0), new.pts, 100 * least(d, 31));
+  new.gmpts := least(greatest(new.gmpts, 0), 500 * least(d, 31));
+  new.streak := least(greatest(new.streak, 0), d + 30);
+  new.best := least(greatest(new.best, 0), d + 30);
+  new.last := left(new.last, 10);
+  new.mkey := left(new.mkey, 7);
+  return new;
+end $$;
+create trigger leaderboard_guard before insert or update on public.leaderboard for each row execute function public.leaderboard_guard();
+
+-- the same for the child who finds the treasure of the 3D Journey, whose name everybody can read
+create or replace function public.treasure_name() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  if new.winner_name is not null and new.winner_name <> 'A young explorer' then new.winner_name := public.first_name(new.winner_name); end if;
+  return new;
+end $$;
+create trigger treasure_name before insert or update on public.journey_treasure for each row execute function public.treasure_name();
+
+-- Families read their own entries in the table. The list for everybody has names and stars and nothing that points to a family.
+drop policy "hall of fame is visible to signed-in users" on public.leaderboard;
+create policy "families see their own entry" on public.leaderboard for select to authenticated using (public.is_member(family_id));
+create or replace function public.fame_board() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) from (
+    select case when public.is_member(l.family_id) then l.id end as id, l.name, l.streak, l.best, l.last, l.pts, l.mpts, l.gmpts, l.mkey
+    from public.leaderboard l where auth.uid() is not null order by l.pts desc limit 200) x
+$$;
+
 -- ================================================================ while everything is free
 
 -- A new family starts with everything switched on (START_PLAN in src/app/billing/prices.js says the same).
@@ -1044,7 +1092,7 @@ grant execute on function
   public.in_thread(uuid), public.care_open(uuid, uuid), public.care_read(uuid), public.care_inbox(),
   public.is_admin(), public.therapist_save(jsonb), public.therapists_find(), public.therapist_ask(uuid, uuid, text), public.care_request_answer(uuid, boolean), public.care_requests_open(),
   public.therapists_waiting(), public.therapist_check(uuid, boolean), public.my_context(),
-  public.team_desk(), public.feedback_done(bigint), public.post_check(uuid, boolean)
+  public.team_desk(), public.feedback_done(bigint), public.post_check(uuid, boolean), public.fame_board()
 to authenticated;
 -- visitors can see the world challenge and its board, and the treasure and launch list as before
 grant execute on function public.challenge_now(), public.challenge_board(uuid) to anon;

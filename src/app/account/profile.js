@@ -5,7 +5,7 @@ import { cloudInvoke } from '../cloud/care.js';
 import { CLOUD } from '../cloud/client.js';
 import { cloudSignOut } from '../cloud/sign-in.js';
 import { buddySVG, sp } from '../core/buddy.js';
-import { $, $$, esc, toast } from '../core/dom.js';
+import { $, $$, esc, esc as safe, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { newG, save, wipe } from '../core/progress.js';
 import { go } from '../core/router.js';
@@ -100,7 +100,7 @@ function confirmDelete(done) {
     les = (G && G.lessons) || 0,
     kids = (KIDS && KIDS.list && KIDS.list.length) || 1;
   function esc2(s) {
-    return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    return safe(s);
   }
   const keep = () => {
     shut();
@@ -134,13 +134,13 @@ function confirmDelete(done) {
         '?subject=' +
         encodeURIComponent('Before I delete my LahLahLearn account');
     };
-    $('#dlNext').onclick = cloud ? stepMail : () => stepType();
+    $('#dlNext').onclick = cloud ? stepMail : stepType;
     $('#dlNo').focus();
   };
   const WHAT =
     'This permanently removes the parent account, every child profile, all progress, the Care Circle and your parent PIN. It cannot be undone.';
   /* this device only: type the word */
-  const stepType = old => {
+  const stepType = () => {
     ov.innerHTML = `<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dlT2" aria-describedby="dlD2"><div class="card dl-card">
      <h3 id="dlT2">Delete the account for good?</h3>
      <p id="dlD2" class="muted">${WHAT}</p>
@@ -154,16 +154,6 @@ function confirmDelete(done) {
     $('#dlBack').onclick = keep;
     yes.onclick = async () => {
       if (yes.disabled) return;
-      if (old === true) {
-        yes.disabled = true;
-        try {
-          await cloudInvoke('delete-account', { confirm: 'DELETE' });
-        } catch (e) {
-          yes.disabled = false;
-          toast(e.message);
-          return;
-        }
-      }
       shut();
       done();
     };
@@ -189,11 +179,6 @@ function confirmDelete(done) {
         const r = await cloudInvoke('delete-account', { action: 'request' });
         stepCode((r && r.sent_to) || em, (r && r.minutes) || 15);
       } catch (e) {
-        /* a server that has not been updated to email codes yet answers like this: use the typed confirmation with it */
-        if (/confirm the deletion/i.test(e.message || '')) {
-          stepType(true);
-          return;
-        }
         b.disabled = false;
         b.textContent = tr('Email me the code');
         er.hidden = false;

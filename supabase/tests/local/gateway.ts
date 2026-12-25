@@ -199,6 +199,17 @@ async function authRoute(req: Request, path: string): Promise<Response> {
     return J(userObj(u));
   }
   if (path === '/logout') return new Response(null, { status: 204, headers: cors });
+  // which other ways to log in are switched on; LOGIN_WAYS=google,apple turns them on
+  if (path === '/settings')
+    return J({
+      external: Object.fromEntries(
+        (Deno.env.get('LOGIN_WAYS') ?? '')
+          .split(',')
+          .filter(Boolean)
+          .map(x => [x, true]),
+      ),
+    });
+  if (path === '/health') return J({ ok: true });
   const m = path.match(/^\/admin\/users\/([0-9a-f-]{36})$/);
   if (m && req.method === 'DELETE') {
     if (claims?.role !== 'service_role') return J({ msg: 'forbidden' }, 403);
