@@ -22,6 +22,7 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: 50% 8%;
   display: block;
 }
 .rm-door b {
@@ -286,6 +287,38 @@
   }
   .rm-door b {
     font-size: 1.08rem;
+  }
+}
+/* laptops and tablets held sideways: everything to choose from stays above the bar */
+@media (min-width: 761px) and (min-height: 501px) and (max-height: 819px) {
+  .hm .rm-door img {
+    aspect-ratio: 16 / 10.4;
+  }
+}
+@media (min-width: 761px) and (min-height: 501px) and (max-height: 759px) {
+  .hm-two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  }
+  .rm-doors.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rm-doors.three > :first-child {
+    grid-column: auto;
+    grid-template-columns: none;
+    align-items: start;
+    padding: 0 0 14px;
+  }
+  .rm-doors.three > :first-child b {
+    padding: 12px 10px 0;
+    font-size: 1.18rem;
+  }
+  .hm .rm-door img {
+    aspect-ratio: 4 / 3.4;
+  }
+}
+@media (min-width: 761px) and (min-height: 501px) and (max-height: 735px) {
+  .rm-doors:not(.three) .rm-door img {
+    aspect-ratio: 16 / 9.8;
   }
 }
 /* a phone held sideways: four doors in a row, and on the home page the lesson beside the choice */
