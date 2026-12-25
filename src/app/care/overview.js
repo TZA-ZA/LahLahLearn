@@ -3,7 +3,8 @@ import { feat } from '../billing/prices.js';
 import { alertSetBind, alertSetHTML, safetyHTML } from './alert-settings.js';
 import { PC_ALL, PC_NOTE, PC_ROLE, PC_TABS, set_PC_TABS } from './alerts.js';
 import { nfyBell, nfyClose, nfyToggle } from './bell.js';
-import { PGH, PGW, PG_P, pgData, pgPath, pgVal, pgY, splitNav } from './charts.js';
+import { PGH, PGW, PG_P, pgData, pgPath, pgVal, pgY } from './charts.js';
+import { careMenu } from './menu.js';
 import { ROLES, careGate, careLock, careTab, careUser, setCareTab } from './portal.js';
 import { bindSettings, settingsHTML } from './settings.js';
 import { bindReport, reportHTML, strengthsHTML } from './strengths.js';
@@ -344,8 +345,7 @@ export function careFrame(active, { title, sub, acts = '' }) {
     <div class="pc-acts">${acts}
      <div class="pc-bw"><button class="pc-bell" id="pcBell" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications">${ic('bell', 20)}<i class="pc-dot tn" hidden></i></button></div><button class="btn sm pc-lock" id="pcLock" aria-label="Lock Care Circle">${ic('lock', 15)}<span>Lock</span></button></div></header>
     <div id="pcNav"></div><main class="pc-body" id="pcBody"></main></div></div>`;
-  const all = PC_TABS.concat(PC_LINKS.map(l => l.slice(0, 2)));
-  $('#pcNav').replaceWith(splitNav(all, active, pick));
+  $('#pcNav').replaceWith(careMenu([...PC_TABS.map(t => [...t, PC_ICON[t[0]]]), ...PC_LINKS], active, pick));
   const lock = () => {
     careLock();
     if (!here) go(CLOUD.readonly ? 'helping' : 'dashboard');

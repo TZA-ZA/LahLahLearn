@@ -32,7 +32,11 @@ export function Chart({ days }: { days: Stats['daily'] }) {
         </div>
       </div>
       <p className="t-now" aria-live="polite">
-        {seen ? `${short(seen.day)}: ${num(seen[k])}` : `${num(days.reduce((s, d) => s + d[k], 0))} in 30 days`}
+        {seen
+          ? `${short(seen.day)}: ${num(seen[k])}`
+          : k === 'active_children'
+            ? `Most on one day: ${num(Math.max(0, ...days.map(d => d[k])))}`
+            : `Together: ${num(days.reduce((s, d) => s + d[k], 0))}`}
       </p>
       <div className="t-chart" onPointerLeave={() => setAt(null)}>
         <span className="t-top">{num(top)}</span>

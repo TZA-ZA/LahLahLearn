@@ -131,7 +131,7 @@
 .pc2 .pc-id h1 {
   margin: 0 0 4px;
 }
-.pc2 .sn {
+.care-menu {
   display: none;
 }
 .pc2 .pc-lock {
@@ -684,8 +684,8 @@
   .pc-side {
     display: none;
   }
-  .pc2 .sn {
-    display: flex;
+  .care-menu {
+    display: block;
   }
   .pc2 .pc-lock {
     display: inline-flex;

@@ -931,7 +931,7 @@ begin
   return jsonb_build_object(
     'feedback', coalesce((select jsonb_agg(to_jsonb(x)) from (select id, kind, name, email, message, page, created_at from public.feedback where not done order by created_at desc limit 60) x), '[]'::jsonb),
     'posts', coalesce((select jsonb_agg(to_jsonb(x)) from (select id, board, author_name, body, rating, reports, hidden, created_at from public.community_posts where reports > 0 or hidden order by hidden desc, created_at desc limit 60) x), '[]'::jsonb),
-    'stopped', coalesce((select jsonb_agg(to_jsonb(x)) from (select kind, coalesce(detail->>'bucket', '') as what, count(*) as n, max(created_at) as last from public.security_events where created_at > now() - interval '7 days' group by 1, 2 order by 3 desc limit 40) x), '[]'::jsonb));
+    'stopped', coalesce((select jsonb_agg(to_jsonb(x)) from (select kind, coalesce(detail->>'bucket', '') as what, count(*) as n, max(created_at) as last from public.security_events where created_at > now() - interval '7 days' and kind not in ('post_check', 'therapist_check') group by 1, 2 order by 3 desc limit 40) x), '[]'::jsonb));
 end $$;
 create or replace function public.feedback_done(p_id bigint) returns void
 language plpgsql security definer set search_path = public as $$

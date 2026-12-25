@@ -130,153 +130,69 @@ body.carepro #bgfx {
   align-items: center;
   gap: 6px;
 }
-/* split nav */
-.sn {
-  position: sticky;
-  top: 64px;
-  z-index: 20;
-  display: flex;
-  justify-content: flex-start;
-}
-.sn-row {
-  display: flex;
-  align-items: center;
-  padding: 6px 0;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.sn-a {
+/* the sections on phones and tablets */
+.care-menu {
   position: relative;
+  z-index: 20;
+}
+.care-menu summary,
+.care-menu a {
   display: flex;
   align-items: center;
-  height: 42px;
-  padding: 0 18px;
-  background: var(--brand);
-  color: color-mix(in srgb, var(--on-brand) 72%, transparent);
-  font: 600 0.93rem var(--f-b);
-  text-decoration: none;
-  white-space: nowrap;
-  border-radius: 0;
-  transition:
-    margin 512ms cubic-bezier(0.3, 1.25, 0.5, 1),
-    border-radius 512ms cubic-bezier(0.3, 1.25, 0.5, 1),
-    color 240ms;
-}
-.sn-a.l {
-  border-top-left-radius: 14px;
-  border-bottom-left-radius: 14px;
-}
-.sn-a.r {
-  border-top-right-radius: 14px;
-  border-bottom-right-radius: 14px;
-}
-.sn-a.on {
-  color: var(--on-brand);
-  margin: 0 8px;
-}
-.sn-a:first-child.on {
-  margin-left: 0;
-}
-.sn-a:last-child.on {
-  margin-right: 0;
-}
-.sn-a.hv {
-  margin: 0 2px;
-  border-radius: 12px;
-  color: var(--on-brand);
-}
-.sn-a:hover {
-  color: var(--on-brand);
-}
-.sn-a i {
-  position: absolute;
-  left: 50%;
-  bottom: 6px;
-  width: 14px;
-  height: 3px;
-  margin-left: -7px;
-  border-radius: 3px;
-  background: var(--sun);
-  transform: scaleX(0);
-  transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-.sn-a.on i {
-  transform: scaleX(1);
-}
-.sn-a:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--sun);
-}
-.sn-row.scrub .sn-a {
-  cursor: grabbing;
-}
-.sn-fold {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 16px 0 20px;
-  border: 0;
+  gap: 10px;
+  min-height: 48px;
   border-radius: 14px;
-  background: var(--brand);
-  color: var(--on-brand);
-  font: 600 0.95rem var(--f-b);
+  font: 600 1rem var(--f-b);
   cursor: pointer;
 }
-.sn-fold svg {
-  transition: transform 320ms;
+.care-menu summary {
+  width: fit-content;
+  padding: 0 16px;
+  background: var(--brand);
+  color: var(--on-brand);
+  list-style: none;
 }
-@media (max-width: 760px) {
-  .sn {
-    top: 58px;
-  }
-  .sn-fold {
-    display: inline-flex;
-  }
-  .sn-row {
-    display: none;
-    position: absolute;
-    top: 50px;
-    left: 0;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 6px;
-    border-radius: 18px;
-    background: var(--brand);
-    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
-    min-width: 220px;
-  }
-  .sn.open .sn-row {
-    display: flex;
-    animation: snIn 288ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .sn.open .sn-fold svg {
-    transform: rotate(180deg);
-  }
-  .sn-a,
-  .sn-a.on,
-  .sn-a.hv {
-    margin: 0;
-    border-radius: 12px;
-    height: 44px;
-  }
-  .sn-a.on {
-    background: color-mix(in srgb, var(--on-brand) 16%, var(--brand));
-  }
-  .sn-a i {
-    left: auto;
-    right: 14px;
-    bottom: auto;
-    top: 50%;
-    margin: -1.5px 0 0;
-  }
+.care-menu summary::-webkit-details-marker {
+  display: none;
 }
-@keyframes snIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.98);
-  }
+.care-menu summary svg:last-child {
+  transition: transform 200ms;
+}
+.care-menu[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.care-menu nav {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surf);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.4);
+}
+.care-menu a {
+  padding: 0 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.care-menu a svg {
+  flex: none;
+  color: var(--brand);
+}
+.care-menu a:hover {
+  background: var(--surf2);
+}
+.care-menu a[aria-current] {
+  background: color-mix(in srgb, var(--brand) 16%, var(--surf));
+}
+.care-menu :focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
 }
 /* cards and grid */
 .pc-body {
@@ -571,7 +487,6 @@ html[data-theme='dark'] .nf-c {
 @media (prefers-reduced-motion: reduce) {
   .nf-li,
   .nf-st,
-  .sn-a,
   .pg-pill {
     transition: none !important;
   }

@@ -1,12 +1,12 @@
 @font-face {
   font-family: Lexend;
-  src: url('/assets/fonts/lexend-latin-400.woff2') format('woff2');
+  src: url('/assets/fonts/lexend-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Lexend;
-  src: url('/assets/fonts/lexend-latin-600.woff2') format('woff2');
+  src: url('/assets/fonts/lexend-latin-600-normal.woff2') format('woff2');
   font-weight: 600;
   font-display: swap;
 }
@@ -187,13 +187,18 @@ h2 {
 }
 .t-kpi {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 1px;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--line);
+}
+@media (min-width: 720px) {
+  .t-kpi {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 .t-kpi div {
   padding: 16px 20px;
@@ -272,7 +277,8 @@ th {
 }
 th,
 td {
-  padding: 10px 12px 10px 0;
+  padding: 10px 16px 10px 0;
+  white-space: nowrap;
   border-bottom: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }

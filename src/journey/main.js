@@ -1,3 +1,4 @@
+import '../app/frame-guard.ts';
 import '../styles/journey/index.css';
 import { init as coreLanguage } from './core/language.js';
 import { init as coreHelpers } from './core/helpers.js';

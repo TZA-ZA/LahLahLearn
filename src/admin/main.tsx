@@ -1,4 +1,5 @@
 /* The page for the LahLahLearn team: what waits for an answer first, then the numbers, then the settings of Pip's AI. */
+import '../app/frame-guard';
 import './admin.css';
 import type { Session } from '@supabase/supabase-js';
 import { type FormEvent, type ReactNode, StrictMode, useCallback, useEffect, useState } from 'react';
@@ -425,7 +426,13 @@ function Team() {
               ))}
             </nav>
             <span className="t-dim">{who.user.email}</span>
-            <button type="button" onClick={() => void sb?.auth.signOut({ scope: 'local' })}>
+            <button
+              type="button"
+              onClick={() => {
+                setTab('desk');
+                void sb?.auth.signOut({ scope: 'local' });
+              }}
+            >
               Log out
             </button>
           </>
