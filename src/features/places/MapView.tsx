@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { icon, REDUCED } from '../kit/app';
 import { t } from '../kit/i18n';
 import type { Found, Spot } from './data';
+import { joinClose, type Dot } from './group';
 
 const HOME: L.LatLngBoundsLiteral = [
   [0.9, 99.6],
@@ -39,7 +40,7 @@ export function MapView({ found, from, open, onOpen }: { found: Found[]; from: S
       const { found, open, onOpen } = now.current;
       const z = m.getZoom(),
         cell = z >= 13 ? 1 : 52;
-      const groups = new Map<string, { x: number; y: number; list: Found[] }>();
+      const groups = new Map<string, Dot<Found>>();
       const same = new Map<string, number>();
       // only what is on the screen, so that a thousand clinics stay quick
       const seen = m.getBounds().pad(0.4);
@@ -64,9 +65,21 @@ export function MapView({ found, from, open, onOpen }: { found: Found[]; from: S
         } else groups.set(key, { x: p.x, y: p.y, list: [f] });
       }
       pins.current!.clearLayers();
-      for (const g of groups.values()) {
+      const dots = [...groups].map(([key, g]) => ({ key, x: g.x / g.list.length, y: g.y / g.list.length, list: g.list }));
+      // the place that is open always keeps its own pin
+      const drawn =
+        z >= 13
+          ? dots
+          : [
+              ...dots.filter(d => d.key === 'open'),
+              ...joinClose<Found>(
+                dots.filter(d => d.key !== 'open'),
+                46,
+              ),
+            ];
+      for (const g of drawn) {
         const n = g.list.length,
-          at = m.unproject([g.x / n, g.y / n], z),
+          at = m.unproject([g.x, g.y], z),
           one = g.list[0]!.place;
         const mark =
           n > 1

@@ -100,7 +100,7 @@ body.carepro #bgfx {
   border-radius: 999px;
   background: var(--coral);
   color: #fff;
-  font: 700 0.84rem/19px var(--f-b);
+  font: 700 calc(0.84rem * var(--tx, 1))/19px var(--f-b);
   font-style: normal;
   text-align: center;
   box-shadow: 0 0 0 2px var(--bg);
@@ -220,7 +220,7 @@ body.carepro #bgfx {
   place-items: center;
   background: color-mix(in srgb, var(--brand) 16%, var(--surf));
   color: var(--brand);
-  font: 700 0.8rem var(--f-b);
+  font: 700 calc(0.8rem * var(--tx, 1)) var(--f-b);
   flex: none;
 }
 /* progress graph */
@@ -272,7 +272,7 @@ html[data-theme='dark'] .nf-pop {
   border: 0;
   background: none;
   color: var(--muted);
-  font: 600 0.82rem var(--f-b);
+  font: 600 calc(0.82rem * var(--tx, 1)) var(--f-b);
   padding: 4px 8px;
   border-radius: 8px;
   cursor: pointer;
@@ -377,12 +377,12 @@ html[data-theme='dark'] .nf-c {
 }
 .nf-r time {
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--tx, 1));
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .nf-m {
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--tx, 1));
   color: var(--muted);
   line-height: 1.35;
 }

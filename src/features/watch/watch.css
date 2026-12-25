@@ -144,7 +144,7 @@ html[data-theme='dark'] .wa-say[data-tone='warn'] h3 {
   grid-template-columns: 8.4rem minmax(0, 1fr);
   align-items: center;
   gap: 10px;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--tx, 1));
 }
 .wa-minute > div > span {
   color: var(--muted);
@@ -152,7 +152,7 @@ html[data-theme='dark'] .wa-say[data-tone='warn'] h3 {
 .wa-minute > p {
   grid-template-columns: 8.4rem minmax(0, 1fr) auto;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--tx, 1));
 }
 .wa-minute svg {
   width: 100%;
@@ -312,7 +312,7 @@ html[data-theme='dark'] .wa-say[data-tone='warn'] h3 {
   color: #fff;
 }
 .wa-screen span {
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--tx, 1));
   opacity: 0.85;
 }
 .wa-check ul {

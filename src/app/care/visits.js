@@ -146,7 +146,7 @@ export function bindVisits(user) {
     const v = who.value,
       box = $('#vsl');
     if (v === 'x') {
-      box.innerHTML = `<div class="row" style="gap:10px"><label class="stack" style="gap:4px;flex:1"><b class="small">Therapist name</b><input class="in" id="vxn"></label><label class="stack" style="gap:4px"><b class="small">Date and time</b><input class="in" id="vxt" type="datetime-local"></label></div>`;
+      box.innerHTML = `<div class="row" style="gap:10px"><label class="stack" style="gap:4px;flex:1"><b class="small">Therapist name</b><input class="in" id="vxn"></label><label class="stack" style="gap:4px;min-width:0"><b class="small">Date and time</b><input class="in" id="vxt" type="datetime-local"></label></div>`;
     } else {
       const acc = pt.acc.find(a => 'a:' + a.id === v),
         sl = nextSlots(acc);

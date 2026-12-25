@@ -431,7 +431,8 @@
   }
 }
 .ca-last {
-  margin: 22px 0 8px;
+  margin: 0 0 8px;
+  padding-top: 20px;
 }
 .ca-notes {
   display: grid;
@@ -527,7 +528,7 @@
     height: 50px;
   }
   .ca-more b {
-    font-size: 0.86rem;
+    font-size: calc(0.86rem * var(--tx, 1));
   }
   .ca-ok {
     padding: 8px 18px;

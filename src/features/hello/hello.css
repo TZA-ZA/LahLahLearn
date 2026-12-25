@@ -331,7 +331,7 @@
   font: 700 1.35rem/1.05 var(--f-d);
 }
 .ny-keys small {
-  font: 600 0.84rem/1.1 var(--f-b);
+  font: 600 calc(0.84rem * var(--tx, 1))/1.1 var(--f-b);
 }
 .ny-dots {
   display: flex;

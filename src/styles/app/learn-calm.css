@@ -89,7 +89,7 @@ input[type='checkbox']:focus-visible {
   padding: 4px 10px;
   background: var(--brand);
   color: var(--on-brand);
-  font: 600 0.85rem var(--f-d);
+  font: 600 calc(0.85rem * var(--tx, 1)) var(--f-d);
   cursor: pointer;
 }
 input[aria-invalid='true'] {
@@ -143,7 +143,7 @@ h3,
 }
 .kid-row b .chip {
   margin-left: 6px;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--tx, 1));
   padding: 2px 9px;
   vertical-align: middle;
 }

@@ -129,7 +129,7 @@ function Wardrobe({ T }: { T: typeof Three }) {
               const open = budOpen(k);
               return (
                 <button key={k} role="radio" aria-checked={k === kind} className={open ? '' : 'locked'} onClick={() => choose(k)}>
-                  {n}
+                  {t(n)}
                   {!open && (
                     <i>
                       <Icon name="star" size={13} /> {(BUD_NEED as Record<Kind, number>)[k]}

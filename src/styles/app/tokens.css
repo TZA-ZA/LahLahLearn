@@ -115,11 +115,14 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   --z: 1;
+  /* small print grows a little where the whole page is drawn smaller */
+  --tx: 1;
 }
 @media (min-width: 900px) {
   html:not(.nz) {
     zoom: 0.9;
     --z: 0.9;
+    --tx: 1.1;
   }
 }
 body {
@@ -137,6 +140,9 @@ body {
 }
 body.big {
   font-size: 19px;
+}
+small {
+  font-size: calc(0.86em * var(--tx, 1));
 }
 body.dys {
   --f-b: 'Lexend', 'Trebuchet MS', Verdana, sans-serif;
@@ -556,7 +562,7 @@ main {
   background: var(--mint);
   color: var(--brand);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--tx, 1));
 }
 .chip.sun {
   background: var(--sun);
@@ -593,7 +599,7 @@ main {
   padding: 0 6px;
   background: var(--sun);
   color: var(--on-sun);
-  font: 600 0.85rem var(--f-d);
+  font: 600 calc(0.85rem * var(--tx, 1)) var(--f-d);
 }
 .seg {
   display: inline-flex;
@@ -681,6 +687,15 @@ main {
   border-color: var(--brand2);
   box-shadow: 0 0 0 4px var(--mint);
 }
+/* iPhones make date fields wider than their row */
+input[type='date'],
+input[type='time'],
+input[type='datetime-local'] {
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
 textarea.in {
   min-height: 120px;
   resize: vertical;
@@ -746,7 +761,7 @@ tr:last-child td {
   border: 0;
 }
 th {
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--tx, 1));
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--muted);
@@ -843,7 +858,7 @@ html body .foot {
 }
 .ft-h {
   margin: 2px 0 4px;
-  font: 800 0.84rem/1 var(--f-b);
+  font: 800 calc(0.84rem * var(--tx, 1))/1 var(--f-b);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--brand);
@@ -933,7 +948,7 @@ html body .foot {
   margin-top: 6px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--tx, 1));
   color: var(--muted);
 }
 .ft-love {
@@ -1096,7 +1111,7 @@ html body .foot {
   border: 1px solid var(--line);
   display: grid;
   place-items: center;
-  font: 700 0.84rem var(--f-b);
+  font: 700 calc(0.84rem * var(--tx, 1)) var(--f-b);
   color: var(--muted);
   font-style: normal;
 }
@@ -1120,7 +1135,7 @@ html body .foot {
   text-align: left;
 }
 .step .lab {
-  font: 600 0.84rem var(--f-b);
+  font: 600 calc(0.84rem * var(--tx, 1)) var(--f-b);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--muted);
@@ -1325,7 +1340,7 @@ html body .foot {
   border-radius: 999px;
   background: var(--surf2);
   border: 1px solid var(--line);
-  font: 700 0.85rem var(--f-b);
+  font: 700 calc(0.85rem * var(--tx, 1)) var(--f-b);
   color: var(--ink);
   white-space: nowrap;
 }
@@ -1462,7 +1477,7 @@ h2 {
   font-size: 0.9rem;
 }
 .sk .lv {
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--tx, 1));
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1599,7 +1614,7 @@ button.clockchip {
 @media (max-width: 480px) {
   .seg button {
     padding: 6px 10px;
-    font-size: 0.85rem;
+    font-size: calc(0.85rem * var(--tx, 1));
   }
 }
 @media (prefers-reduced-motion: reduce) {

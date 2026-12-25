@@ -55,7 +55,7 @@
   display: grid;
   justify-items: center;
   gap: 2px;
-  font: 600 0.86rem/1.05 var(--f-d);
+  font: 600 calc(0.86rem * var(--tx, 1))/1.05 var(--f-d);
   text-align: center;
 }
 .tk-row img {
@@ -198,7 +198,7 @@
     padding: 3px 4px;
   }
   .tk-grid.whole b {
-    font-size: 0.86rem;
+    font-size: calc(0.86rem * var(--tx, 1));
     line-height: 1.02;
   }
 }

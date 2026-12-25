@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { directions, findSpot, km, loadClinics, loadPlaces, NO_FILTER, offers, type Place, search, tel } from '../src/features/places/data';
+import { joinClose } from '../src/features/places/group';
 import { query, toPlaces } from '../src/features/places/live';
 
 let places: Place[] = [],
@@ -56,6 +57,13 @@ describe('finding help', () => {
   it('makes links that phones understand', () => {
     expect(tel('03-7832 1928')).toBe('tel:+60378321928');
     expect(directions(places[0]!)).toContain(encodeURIComponent(places[0]!.name));
+  });
+  it('never draws two round numbers on top of each other', () => {
+    const dots = Array.from({ length: 60 }, (_, i) => ({ x: (i * 37) % 260, y: (i * 53) % 190, list: [i] }));
+    const got = joinClose(dots, 46);
+    for (const a of got) for (const b of got) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(46);
+    expect(got.flatMap(g => g.list).sort((a, b) => a - b)).toEqual(dots.map((_, i) => i));
+    expect(joinClose([{ x: 0, y: 0, list: ['a'] }], 46)).toEqual([{ x: 0, y: 0, list: ['a'] }]);
   });
   it('asks the live map with a rough position and leaves out spas', () => {
     expect(query(3.07391, 101.60711, 12000)).toContain('(around:12000,3.07,101.61)');

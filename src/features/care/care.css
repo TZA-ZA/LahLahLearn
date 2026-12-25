@@ -199,7 +199,7 @@
   top: 0;
   left: 0;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--tx, 1));
   line-height: 1.2;
 }
 .cn-bars {

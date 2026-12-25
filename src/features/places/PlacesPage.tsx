@@ -471,7 +471,7 @@ function Row(props: {
           <small>
             {nameOf(KINDS, p.kind)}
             {p.runs && ', ' + nameOf(RUNS, p.runs).toLowerCase()}
-            {p.state && ' · ' + p.state}
+            {p.state && ' · ' + t(p.state)}
           </small>
         </span>
         {x.km !== null && <em>{far(x.km, p.rough)}</em>}

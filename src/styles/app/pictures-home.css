@@ -88,7 +88,7 @@ body.pics #topnav .tl {
 .al-t small {
   display: block;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--tx, 1));
   line-height: 1.4;
 }
 .al-row .es-ic {
@@ -142,7 +142,7 @@ body.pics #topnav .tl {
   border: 0;
   background: #1f6f4a;
   color: #fff;
-  font: 700 0.84rem var(--f-b);
+  font: 700 calc(0.84rem * var(--tx, 1)) var(--f-b);
   box-shadow: var(--shadow);
   cursor: pointer;
   opacity: 0.9;
@@ -361,7 +361,7 @@ body.jr-full #ptBadge {
 .au2-f > span small {
   display: block;
   font-weight: 500;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--tx, 1));
   color: var(--muted);
   margin-top: 2px;
 }
@@ -416,7 +416,7 @@ body.jr-full #ptBadge {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--tx, 1));
   color: var(--muted);
 }
 .au2-chk li {

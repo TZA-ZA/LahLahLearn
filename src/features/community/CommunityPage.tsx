@@ -132,7 +132,7 @@ function Kids() {
                   <img src={`assets/${x.pic}.webp`} alt="" width={320} height={240} loading="lazy" draggable={false} />
                   <b>{lineOf(x.say)}</b>
                   <small>
-                    {t('A friend with {name}', { name: NAMES[p.avatar ?? ''] ?? 'Pip' })}, {ago(p.created_at)}
+                    {t('A friend with {name}', { name: t(NAMES[p.avatar ?? ''] ?? 'Pip') })}, {ago(p.created_at)}
                   </small>
                 </li>
               )

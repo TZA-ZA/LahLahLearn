@@ -324,7 +324,6 @@ export const LP = [
   [/^([A-Z]\.?) with Pip$/, '$1 bersama Pip', '$1和Pip'],
   [/^Chapter (\d+) of (\d+)$/, 'Bab $1 daripada $2', '第$1章，共$2章'],
   [/^(\d+) fireflies$/, '$1 ekor kelip-kelip', '$1只萤火虫'],
-  [/^Learning today: (.+)$/, 'Pembelajaran hari ini: $1', '今天学习：$1'],
   [/^Today.s goal · (\d+) of (\d+) min$/, 'Matlamat hari ini · $1 daripada $2 min', '今日目标 · $1/$2 分钟'],
   [/^Today.s goal (\d+) percent$/, 'Matlamat hari ini $1 peratus', '今日目标 $1%'],
   [/^(\d+) days? in a row$/, '$1 hari berturut-turut', '连续$1天'],

@@ -59,7 +59,7 @@
   font: 600 1.12rem/1.3 var(--f-d);
 }
 .sg-lang small {
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--tx, 1));
   line-height: 1.35;
   color: color-mix(in srgb, var(--ink) 78%, transparent);
 }
@@ -159,7 +159,7 @@
   font-size: 1.5rem;
 }
 .sg-card small {
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--tx, 1));
   color: var(--muted);
 }
 .sg-star {
@@ -382,7 +382,7 @@
 }
 .sl-steps em {
   font-style: normal;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--tx, 1));
   color: var(--muted);
 }
 .sl-steps .on button {
@@ -494,7 +494,7 @@
   font: 600 1.05rem/1.3 var(--f-d);
 }
 .sl-star small {
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--tx, 1));
   color: var(--muted);
 }
 .sl-nav {
@@ -535,7 +535,7 @@
     font-size: 0.98rem;
   }
   .sg-lang small {
-    font-size: 0.84rem;
+    font-size: calc(0.84rem * var(--tx, 1));
   }
   .sg-lang[aria-checked='true'] b::after {
     display: none;

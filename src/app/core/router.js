@@ -9,7 +9,7 @@ import { ic } from './icons.js';
 import { setSync } from './progress.js';
 import { R, cur, setTeardowns, set_cur, teardowns } from './routes.js';
 import { G, P, session } from './state.js';
-import { tr } from '../i18n/translate.js';
+import { LANG, tr } from '../i18n/translate.js';
 import { reveal } from './theme.js';
 import { lbStart } from '../family/stars.js';
 import { lvSimple } from '../learn/learn-page.js';
@@ -112,8 +112,9 @@ const timeTxt = sec => {
   sec = Math.floor(sec);
   const h = Math.floor(sec / 3600),
     m = Math.floor(sec / 60) % 60,
-    r = sec % 60;
-  return h ? h + 'h ' + m + 'm ' + String(r).padStart(2, '0') + 's' : m + 'm ' + String(r).padStart(2, '0') + 's';
+    r = String(sec % 60).padStart(2, '0');
+  if (LANG === 'zh') return (h ? h + '小时' : '') + m + '分' + r + '秒';
+  return (h ? h + 'h ' : '') + m + 'm ' + r + 's';
 };
 
 export function updateClock() {

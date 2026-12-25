@@ -2,6 +2,22 @@ import { addWords } from '../kit/i18n';
 import '../grownups/strings';
 
 addWords({
+  Johor: ['Johor', '柔佛'],
+  Kedah: ['Kedah', '吉打'],
+  Kelantan: ['Kelantan', '吉兰丹'],
+  'Kuala Lumpur': ['Kuala Lumpur', '吉隆坡'],
+  Labuan: ['Labuan', '纳闽'],
+  Melaka: ['Melaka', '马六甲'],
+  'Negeri Sembilan': ['Negeri Sembilan', '森美兰'],
+  Pahang: ['Pahang', '彭亨'],
+  Penang: ['Pulau Pinang', '槟城'],
+  Perak: ['Perak', '霹雳'],
+  Perlis: ['Perlis', '玻璃市'],
+  Putrajaya: ['Putrajaya', '布城'],
+  Sabah: ['Sabah', '沙巴'],
+  Sarawak: ['Sarawak', '砂拉越'],
+  Selangor: ['Selangor', '雪兰莪'],
+  Terengganu: ['Terengganu', '登嘉楼'],
   'Real hospitals, clinics and centres for check-ups, therapy and learning support.': [
     'Hospital, klinik dan pusat sebenar untuk pemeriksaan, terapi dan sokongan pembelajaran.',
     '真实的医院、诊所和中心，提供检查、治疗和学习支持。',

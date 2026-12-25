@@ -155,7 +155,7 @@ function Quest() {
       <div className="lq-in">
         <section className="mh-card lq-ask">
           <div className="mh-say">
-            <h1>{end ? t('The way home is bright!') : w ? w.ask : t('{name} is in the dark forest.', { name: NAMES[who] })}</h1>
+            <h1>{end ? t('The way home is bright!') : w ? w.ask : t('{name} is in the dark forest.', { name: t(NAMES[who]) })}</h1>
             {!w && <p>{end ? t('You lit all five lanterns.') : t('Light five lanterns to find the way home.')}</p>}
             <div aria-live="polite">{note && !told && <p>{note}</p>}</div>
           </div>

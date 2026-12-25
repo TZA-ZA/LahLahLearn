@@ -84,7 +84,7 @@
   border-radius: 9px 14px 14px 9px;
   background: linear-gradient(90deg, var(--c) calc(var(--p) * 100%), rgb(255 255 255 / 34%) 0);
   color: #20302a;
-  font: 600 0.8rem/1 var(--f-b);
+  font: 600 calc(0.8rem * var(--tx, 1))/1 var(--f-b);
   animation: off-drop 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 .off-in i.soft {

@@ -58,7 +58,7 @@ html[data-theme='dark'] .fx .m-sick {
   padding: 0 0 8px;
   border: 0;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--tx, 1));
   font-weight: 600;
 }
 .sc-who {
@@ -195,7 +195,7 @@ html[data-theme='dark'] .sc-marks [aria-checked='true'] {
 .sc-table th {
   border: 0;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--tx, 1));
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -276,7 +276,7 @@ html[data-theme='dark'] .sc-ok .fx-ic {
   border-radius: 99px;
   background: var(--brand);
   color: var(--on-brand);
-  font: 700 0.84rem/1.5 var(--f-b);
+  font: 700 calc(0.84rem * var(--tx, 1))/1.5 var(--f-b);
 }
 .sc-done {
   display: flex;
@@ -446,7 +446,7 @@ html[data-theme='dark'] .sc-ok .fx-ic {
   min-height: 0;
   background: none;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--tx, 1));
   font-weight: 600;
 }
 .sc-month .later {
@@ -457,7 +457,7 @@ html[data-theme='dark'] .sc-ok .fx-ic {
   top: 4px;
   left: 7px;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--tx, 1));
 }
 
 .sc-narrow {

@@ -1431,7 +1431,7 @@
   --here: #f8e9ef;
 }
 .cl-stone small {
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--tx, 1));
 }
 .cl-stone.shut img,
 .cl-stone.lock img {

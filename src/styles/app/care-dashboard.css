@@ -155,7 +155,7 @@ html:not(.game) body.kid #page {
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(8px);
-  font: 600 0.82rem var(--f-b);
+  font: 600 calc(0.82rem * var(--tx, 1)) var(--f-b);
   color: #17382a;
   box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.4);
 }
@@ -258,7 +258,7 @@ body.noanim .au2-fox img {
   gap: 6px;
 }
 .au2-f span {
-  font: 600 0.85rem var(--f-b);
+  font: 600 calc(0.85rem * var(--tx, 1)) var(--f-b);
   color: var(--muted);
 }
 .au2-in {
@@ -308,7 +308,7 @@ body.noanim .au2-fox img {
 .au2-note {
   margin: 0;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--tx, 1));
   color: var(--muted);
 }
 .au2-ck {
@@ -316,7 +316,7 @@ body.noanim .au2-fox img {
   gap: 10px;
   align-items: flex-start;
   text-align: left;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--tx, 1));
   line-height: 1.4;
   color: var(--ink);
   cursor: pointer;
