@@ -2,18 +2,6 @@
 .cc.ov .cc-rings {
   display: none;
 }
-.dm {
-  background: var(--surf);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-height: 138px;
-  justify-content: space-between;
-  box-shadow: 0 8px 22px -18px rgba(0, 0, 0, 0.3);
-}
 .dc {
   background: var(--surf);
   border: 1px solid var(--line);
@@ -24,27 +12,6 @@
   gap: 14px;
   min-width: 0;
   box-shadow: 0 8px 22px -18px rgba(0, 0, 0, 0.3);
-}
-.dp {
-  display: inline-flex;
-  padding: 3px 11px;
-  border-radius: 99px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  background: color-mix(in srgb, var(--muted) 16%, transparent);
-  color: var(--muted);
-}
-.dp.g {
-  background: color-mix(in srgb, var(--brand) 16%, transparent);
-  color: var(--brand);
-}
-.dp.s {
-  background: color-mix(in srgb, var(--sun) 32%, transparent);
-  color: color-mix(in srgb, var(--ink) 80%, #7a5200);
-}
-.dp.c {
-  background: color-mix(in srgb, var(--coral) 20%, transparent);
-  color: color-mix(in srgb, var(--coral) 70%, #6b1d10);
 }
 .dt {
   display: flex;
@@ -80,82 +47,23 @@ body.noanim .top .navlinks .tl::after {
   display: none;
 }
 /* swap panel */
-.panel.au {
-  animation: swapin 512ms ease-out both;
-}
-@keyframes swapin {
-  from {
-    opacity: 0;
-    transform: translateY(-30px) scale(0.97);
-    filter: blur(4px);
-  }
-}
-body.noanim .panel.au {
-  animation: none;
-}
-/* inline action + timed undo */
-.mpa {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.mpa-bar {
-  display: block;
-  position: relative;
-  width: 70%;
-  height: 6px;
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--ink) 18%, transparent);
-}
-.mpa-bar i {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 30%;
-  border-radius: 99px;
-  background: var(--ink);
-  animation: mpabar 1280ms ease-in-out infinite alternate;
-}
-@keyframes mpabar {
-  from {
-    left: 0;
-  }
-  to {
-    left: 70%;
-  }
-}
-.mpa-ok {
-  display: inline-flex;
-  animation: grin 640ms var(--ease);
-  position: relative;
-  overflow: hidden;
-  color: var(--brand);
-}
-.mpu {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: color-mix(in srgb, var(--coral) 16%, transparent) !important;
-  color: var(--coral) !important;
-  border-color: transparent !important;
-}
-.mpu-u {
+/* a button that can still be taken back */
+.undo {
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
-.mpu-n {
+.undo-n {
   display: inline-grid;
   place-items: center;
   min-width: 24px;
   height: 24px;
+  margin-left: 8px;
   border-radius: 99px;
   background: var(--coral);
   color: #fff;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  animation: grin 480ms;
 }
 /* circle gallery */
 
@@ -276,45 +184,12 @@ body.kid #foot {
   background: rgba(255, 255, 255, 0.18);
   color: #fff;
 }
-.dm {
-  position: relative;
-  overflow: hidden;
-  border-radius: 24px;
-  transition:
-    box-shadow 480ms,
-    border-color 480ms;
-}
-.dm::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: var(--ac, var(--brand));
-}
-.dm:nth-child(1) {
-  --ac: var(--brand);
-}
-.dm:nth-child(2) {
-  --ac: var(--sun);
-}
-.dm:nth-child(3) {
-  --ac: var(--coral);
-}
-.dm:nth-child(4) {
-  --ac: var(--sky);
-}
-.dm:hover {
-  box-shadow: 0 20px 36px -26px rgba(0, 0, 0, 0.5);
-  border-color: color-mix(in srgb, var(--ac) 50%, var(--line));
-}
 .dc {
   border-radius: 26px;
   box-shadow: 0 14px 34px -26px rgba(0, 0, 0, 0.45);
 }
 .dc table th {
-  font-size: 0.7rem;
+  font-size: 0.79rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -509,21 +384,6 @@ body.noanim .au2-fox img {
   flex-direction: column;
   gap: 10px;
 }
-.au2-or {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.au2-or i {
-  flex: 1;
-  height: 1.5px;
-  background: var(--line);
-}
-.au2-or b {
-  font: 700 0.72rem var(--f-b);
-  letter-spacing: 0.14em;
-  color: var(--muted);
-}
 .au2-f {
   display: flex;
   flex-direction: column;
@@ -564,6 +424,12 @@ body.noanim .au2-fox img {
   transition:
     filter 288ms,
     transform 288ms;
+}
+.au2-go.plain {
+  background: var(--surf);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
 }
 .au2-go:hover {
   filter: brightness(1.12);

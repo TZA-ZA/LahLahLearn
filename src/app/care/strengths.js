@@ -5,7 +5,6 @@ import { ic } from '../core/icons.js';
 import { flush, save } from '../core/progress.js';
 import { G, LVNAME, P, SKN, UID, lvlOf } from '../core/state.js';
 import { tr } from '../i18n/translate.js';
-import { mpAction } from '../motion/primitives.js';
 import { focusPct, restOffers } from '../../features/watch/bridge';
 
 function skillRank() {
@@ -140,9 +139,8 @@ export function bindReport() {
     a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' }));
     a.download = 'lahlahlearn-weekly-report.txt';
     a.click();
+    $('#wrm').textContent = tr('Saved.');
   };
-  mpAction($('#wrc'));
-  mpAction($('#wrd'));
   $('#wra').onchange = e => {
     rp.auto = e.target.checked;
     save();

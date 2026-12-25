@@ -511,6 +511,14 @@ function Pay({ task, glow, over, miss, win }: Part<'pay'>) {
     need = task.sen - sum;
   const wallet = COINS_AND_NOTES.filter(v => v <= Math.max(task.sen, 100)).slice(0, 5);
   const best = need > 0 ? split(need)[0] : undefined;
+  // too much on the counter: the piece to take back lights up
+  const back =
+    need < 0
+      ? Math.max(
+          0,
+          down.findIndex(v => v <= -need),
+        )
+      : -1;
   const say = (sen: number): string => (sen % 100 && sen > 100 ? `RM${(sen / 100).toFixed(2)}` : moneyName(sen));
   return (
     <>
@@ -519,6 +527,7 @@ function Pay({ task, glow, over, miss, win }: Part<'pay'>) {
           {down.map((v, i) => (
             <button
               key={i}
+              className={glow && i === back ? 'glow' : ''}
               disabled={over}
               aria-label={t('Take back {m}', { m: moneyName(v) })}
               onClick={() => setDown(down.filter((_, k) => k !== i))}
@@ -580,7 +589,7 @@ function SetClock({ task, glow, over, miss, win }: Part<'clock'>) {
   const want = !!task.half;
   return (
     <div className="le-timer">
-      <Clock h={h} half={half} onHour={over ? undefined : setH} />
+      <Clock h={h} half={half} onHour={over ? undefined : setH} glow={glow && h !== task.h ? task.h : undefined} />
       {!over && (
         <div>
           <p className="le-tip">{t('Tap a number to move the short hand.')}</p>

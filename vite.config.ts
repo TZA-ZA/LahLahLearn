@@ -2,8 +2,10 @@ import { createHash } from 'node:crypto';
 import { cpSync, createReadStream, existsSync, globSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
+import type { AtRule, Plugin as CssPlugin, Rule } from 'postcss';
 import { build, defineConfig, type Plugin } from 'vite';
 import { type FileList, packOf } from './src/sw/files';
+import { appPolicy, headersFile } from './tools/headers';
 import { pages } from './tools/pages';
 
 /** Google's vision library needs a few files at a plain address. They are served from our own site, never from a CDN. */
@@ -25,6 +27,28 @@ function visionFiles(): Plugin {
   };
 }
 
+/** A finger does not hover: on a touch screen a button would keep its mouse colour after every tap. */
+const mouseOnly: CssPlugin = {
+  postcssPlugin: 'mouse-only',
+  Once(root, { atRule }) {
+    const rules: Rule[] = [];
+    root.walkRules(/:hover/, r => {
+      for (let p = r.parent as AtRule | undefined; p; p = p.parent as AtRule | undefined)
+        if (p.type === 'atrule' && /hover/.test(p.params)) return;
+      rules.push(r);
+    });
+    for (const r of rules) {
+      const over = r.selectors.filter(s => s.includes(':hover')),
+        rest = r.selectors.filter(s => !s.includes(':hover')),
+        box = atRule({ name: 'media', params: '(hover: hover)' });
+      box.append(r.clone({ selectors: over }));
+      r.after(box);
+      if (rest.length) r.selectors = rest;
+      else r.remove();
+    }
+  },
+};
+
 /** About, team, contact, the legal texts and the lists for search engines, made from the texts of the app. */
 function plainPages(): Plugin {
   return {
@@ -43,6 +67,28 @@ function plainPages(): Plugin {
     },
     generateBundle() {
       for (const [fileName, source] of Object.entries(pages())) this.emitFile({ type: 'asset', fileName, source });
+    },
+  };
+}
+
+/** What the browser may do on a page is written into the page itself and into the list of headers for Netlify.
+    CSP_ALSO adds an address for a test against a database on this computer. */
+function guard(): Plugin {
+  return {
+    name: 'guard',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: () => [
+        {
+          tag: 'meta',
+          attrs: { 'http-equiv': 'Content-Security-Policy', content: appPolicy({ also: process.env.CSP_ALSO?.split(' ') }) },
+          injectTo: 'head-prepend',
+        },
+      ],
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: '_headers', source: headersFile() });
     },
   };
 }
@@ -88,7 +134,8 @@ function offline(): Plugin {
 export default defineConfig({
   // relative links, so the same build works on lahlahlearn.com, Netlify previews and GitHub Pages
   base: './',
-  plugins: [react(), visionFiles(), plainPages(), offline()],
+  plugins: [react(), visionFiles(), plainPages(), guard(), offline()],
+  css: { postcss: { plugins: [mouseOnly] } },
   build: {
     target: 'es2022',
     assetsDir: 'app',

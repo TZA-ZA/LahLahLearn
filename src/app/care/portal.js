@@ -4,7 +4,7 @@ import { careNext, chrome, go, setCareNext } from '../core/router.js';
 import { R, cur } from '../core/routes.js';
 import { UID } from '../core/state.js';
 import { tr } from '../i18n/translate.js';
-import { guideSync } from '../motion/primitives.js';
+import { guideSync } from '../core/guide-button.js';
 
 /* ===== Parent portal: PIN-protected Care Circle, roles, strengths, weekly report, therapist visits ===== */
 const PORTAL_KEY = 'll.portal';

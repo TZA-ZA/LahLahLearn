@@ -28,7 +28,7 @@ import { init as careAlerts } from './care/alerts.js';
 import { init as careBell } from './care/bell.js';
 import { init as careOverview } from './care/overview.js';
 import { init as accountProfile } from './account/profile.js';
-import { init as motionPage } from './motion/page.js';
+import { init as toTop } from './core/to-top.js';
 import { init as start } from './start.js';
 import { addRoutes } from '../features/routes';
 
@@ -64,7 +64,7 @@ for (const run of [
   careBell,
   careOverview,
   accountProfile,
-  motionPage,
+  toTop,
   addRoutes,
   start,
 ])

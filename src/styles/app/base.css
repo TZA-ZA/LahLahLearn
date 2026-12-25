@@ -34,23 +34,6 @@ img {
   display: none !important;
 }
 /* pictures mode: a short word under each big picture so it is clear where it goes */
-.lv-cap {
-  position: absolute;
-  left: 50%;
-  bottom: 10px;
-  transform: translateX(-50%);
-  max-width: calc(100% - 16px);
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surf) 88%, transparent);
-  color: var(--ink);
-  font: 800 clamp(0.8rem, 1.6vw, 1.05rem)/1.2 var(--font, inherit);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-  pointer-events: none;
-}
 
 /* top bar: logo on the left, the main menu in the middle, tools on the right */
 @media (min-width: 641px) {
@@ -85,7 +68,7 @@ img {
 }
 .sf-err {
   min-height: 1em;
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   color: var(--muted);
 }
 .swp-c {
@@ -172,7 +155,7 @@ img {
   }
 }
 .dn2-tag {
-  font-size: 0.75rem;
+  font-size: 0.79rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -382,7 +365,7 @@ img {
 .brk-ticks {
   display: flex;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: 0.79rem;
   color: var(--muted);
 }
 .brk-use {
@@ -820,7 +803,7 @@ img {
   font-size: 0.92rem;
 }
 .nm-f small {
-  font-size: 0.78rem;
+  font-size: 0.79rem;
 }
 .nm-f.off {
   opacity: 0.45;
@@ -838,20 +821,4 @@ img {
   .nm-grid {
     grid-template-columns: 1fr;
   }
-}
-.ck-rate {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: flex-start;
-}
-.ck-rate b {
-  font-size: 1rem;
-}
-.ck-stars button {
-  font-size: 2.1rem;
-}
-.ck-st {
-  font-size: 1.15rem;
-  line-height: 1;
 }

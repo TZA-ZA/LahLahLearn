@@ -1,9 +1,0 @@
-/* ===== Pip AI: bar, thinking loader, voice, memory, credits ===== */
-.mm {
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surf);
-  padding: 12px;
-  min-width: 0;
-  align-self: start;
-}

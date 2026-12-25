@@ -107,7 +107,7 @@ export function bindTeamCloud(user) {
       m.textContent = tr('Add their email address so we can send the invite.');
       return;
     }
-    if (!(await emailGate($('#tme'), null, $('#tmadd')))) {
+    if (!(await emailGate($('#tme'), null))) {
       m.textContent = tr('Please check the email address.');
       return;
     }

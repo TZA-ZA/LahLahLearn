@@ -15,7 +15,7 @@ import { lbStart } from '../family/stars.js';
 import { lvSimple } from '../learn/learn-page.js';
 import { pixWatch } from '../learn/pixels.js';
 import { arcSVG } from '../learn/topic-icons.js';
-import { guideSync, mpEnhance } from '../motion/primitives.js';
+import { guideSync } from './guide-button.js';
 import { curArg, fromIsl, setCurArg, setFromIsl } from '../pip/config.js';
 import { helperChip, stopHelpers } from '../../features/watch/bridge';
 import { musSync } from '../sound/music.js';
@@ -329,7 +329,6 @@ export function render(base, arg) {
   lbStart();
   guideSync();
   trialSync();
-  mpEnhance();
 }
 
 function islBackSync() {

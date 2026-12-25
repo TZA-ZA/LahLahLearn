@@ -1,4 +1,4 @@
-import { $, toast } from '../core/dom.js';
+import { toast } from '../core/dom.js';
 import { save } from '../core/progress.js';
 import { G, P, session } from '../core/state.js';
 import { calmMotion } from '../core/theme.js';
@@ -30,17 +30,10 @@ export function confettiAt(x, y, n = 22) {
   document.body.appendChild(f);
 }
 
-function rushSync() {
-  const _o = $('#rush');
-  if (_o) _o.remove();
-  return;
-}
-
 export function comboHit(ok) {
   if (!G || !session) return;
   if (!ok) {
     combo = 0;
-    rushSync();
     return;
   }
   combo++;
@@ -64,7 +57,6 @@ export function comboHit(ok) {
     toast(tr('Star Rush!') + ' ' + starTxt());
     sfxStar(8, true);
   }
-  rushSync();
 }
 
 export function init() {

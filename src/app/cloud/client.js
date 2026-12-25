@@ -110,6 +110,7 @@ export function cloudInit() {
     } catch (e) {
       console.warn('Cloud is off:', e);
       CLOUD.on = false;
+      CLOUD.failed = true;
       return false;
     }
   })());

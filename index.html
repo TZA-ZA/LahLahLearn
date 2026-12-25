@@ -36,7 +36,7 @@
           "logo": "https://lahlahlearn.com/icon-512.png"
         },
         "url": "https://lahlahlearn.com/",
-        "description": "LahLahLearn is a calm, playful learning app for children: reading, maths, feelings and life skills, with Pip the friendly guide, stories, songs and a parent report."
+        "description": "LahLahLearn is a calm, playful learning app for children: reading, maths, feelings, hand signs and life skills, with Pip the friendly guide, moving stories and a report for parents."
       }
     </script>
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -71,46 +71,6 @@
         margin: 0 auto 6px;
         filter: drop-shadow(0 12px 18px rgba(60, 80, 60, 0.25));
       }
-      @keyframes splf {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .sp-logo {
-          animation: none;
-        }
-      }
-      .sp-w {
-        display: flex;
-        gap: 2px;
-        justify-content: center;
-        font:
-          800 clamp(2.4rem, calc(11vw / var(--z, 1)), 4.6rem)/1 ui-rounded,
-          'Baloo 2',
-          'Fredoka',
-          system-ui,
-          sans-serif;
-      }
-      .sp-w span {
-        color: var(--c);
-        display: inline-block;
-        animation: spb 1760ms ease-in-out infinite;
-        animation-delay: calc(var(--i) * 0.09s);
-        text-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
-      }
-      .sp-m {
-        margin-top: 10px;
-        font:
-          600 1.05rem ui-rounded,
-          system-ui,
-          sans-serif;
-        color: #3b4a40;
-      }
       .sp-d {
         display: flex;
         gap: 8px;
@@ -131,18 +91,6 @@
       .sp-d i:nth-child(3) {
         animation-delay: 0.4s;
       }
-      @keyframes spb {
-        0%,
-        100% {
-          transform: translateY(0) rotate(0);
-        }
-        40% {
-          transform: translateY(-16px) rotate(-6deg);
-        }
-        60% {
-          transform: translateY(0) rotate(3deg);
-        }
-      }
       @keyframes spd {
         0%,
         100% {
@@ -155,11 +103,8 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .sp-w span,
         .sp-d i {
           animation: none;
-        }
-        .sp-d i {
           opacity: 0.7;
         }
       }
@@ -172,7 +117,6 @@
     <div id="splash" aria-hidden="true">
       <div class="sp-in">
         <img class="sp-logo" src="/assets/img/logo-full.webp" alt="LahLahLearn" width="360" height="171" />
-        <div class="sp-m">Empowering a brighter future for every child</div>
         <div class="sp-d"><i></i><i></i><i></i></div>
       </div>
     </div>
@@ -326,9 +270,5 @@
     </svg>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div id="overlay"></div>
-    <form name="feedback" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
-      <input name="bot-field" /><input name="kind" /><input name="name" /><input name="email" /><textarea name="message"></textarea
-      ><input name="page" />
-    </form>
   </body>
 </html>

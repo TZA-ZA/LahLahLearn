@@ -36,15 +36,6 @@ body.carepro #page[data-r='care'] .cc-hero [class*='chip'] {
   color: var(--ink) !important;
   border: 0 !important;
 }
-body.carepro .dm::before,
-body.carepro .dm::after {
-  display: none !important;
-}
-body.carepro .dm {
-  border: 1px solid var(--line) !important;
-  box-shadow: none !important;
-  border-radius: 20px !important;
-}
 body.carepro .dc {
   box-shadow: none !important;
 }

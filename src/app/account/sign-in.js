@@ -51,8 +51,8 @@ function pageAuth(arg) {
     <div class="au2-now"><b>Step 1 of 4: your parent account</b><span>This account is for you, the grown-up. Your child never needs an email or password.</span></div>`
         : ''
     }
-    <label class="au2-f"><span>${reg ? 'Your email' : 'Email'}${reg ? '<small>We send a 6-digit code to check it. You also log in with it.</small>' : ''}</span><input class="au2-in" id="aEm" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-label="Email address" aria-describedby="aEmErr"></label><p class="em-err" id="aEmErr" role="alert" hidden></p>
-    ${reg ? `<div class="au2-agree"><b class="au2-agh">Before you start</b><label class="au2-ck"><input type="checkbox" id="aOk" aria-describedby="aOkErr"><span>${tr('I am 18 or older and the child’s parent or legal guardian.')} ${tr('I agree to the')} <a href="#terms" target="_blank" rel="noopener">${tr('terms of service')}</a> ${tr('and the')} <a href="#privacy" target="_blank" rel="noopener">${tr('privacy policy')}</a>, ${tr('and LahLahLearn may keep what I tell it about my child’s needs.')}</span></label></div><p class="em-err" id="aOkErr" role="alert" hidden></p>` : ''}
+    <label class="au2-f"><span>${reg ? 'Your email' : 'Email'}${reg ? '<small>We send a code to check it.</small>' : ''}</span><input class="au2-in" id="aEm" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-label="Email address" aria-describedby="aEmErr"></label><p class="em-err" id="aEmErr" role="alert" hidden></p>
+    ${reg ? `<div class="au2-agree"><b class="au2-agh">Before you start</b><label class="au2-ck"><input type="checkbox" id="aOk" aria-describedby="aOkErr"><span>${tr('I am 18 or older and the child’s parent or legal guardian.')} ${tr('I agree to the')} <a href="#terms" target="_blank" rel="noopener">${tr('terms of service')}</a> ${tr('and the')} <a href="#privacy" target="_blank" rel="noopener">${tr('privacy policy')}</a>${tr(', and LahLahLearn may keep what I tell it about my child’s needs.')}</span></label></div><p class="em-err" id="aOkErr" role="alert" hidden></p>` : ''}
     <button class="au2-go" id="aGo" type="button"><span>${reg ? 'Create account' : has ? 'Continue as ' + esc(P.name) : 'Log in'}</span>${ic('arrow', 18)}</button>
     <p class="au2-note">${reg ? 'Next: your child&rsquo;s name and age. You can add up to 2 more children later.' : 'Sign in with your email and password.'}</p>
     <p class="au2-sw">${reg ? 'Already have an account? ' : 'New here? '}<a href="#auth-${reg ? 'login' : 'register'}" id="aSw">${reg ? 'Log in' : 'Create account'}</a></p>
@@ -69,7 +69,7 @@ function pageAuth(arg) {
     if (reg && !consentOk()) return;
     let em = ($('#aEm').value || '').trim();
     if (m === 'email') {
-      em = await emailGate($('#aEm'), $('#aEmErr'), $('#aGo'));
+      em = await emailGate($('#aEm'), $('#aEmErr'));
       if (!em) return;
       if (!reg && has) {
         const stored = (lsGet('ll.email') || '').trim().toLowerCase();
@@ -97,7 +97,6 @@ function pageAuth(arg) {
     L.close();
   };
   $('#aGo').onclick = () => proceed('email');
-  $$('[data-am]').forEach(b => (b.onclick = () => proceed(b.dataset.am)));
   $('#aEm').addEventListener('keydown', e => {
     if (e.key === 'Enter') proceed('email');
   });
@@ -113,7 +112,15 @@ function pageAuth(arg) {
     $('#aEmErr').hidden = true;
     $('#aEm').removeAttribute('aria-invalid');
   });
-  if (CLOUD.on && CLOUD.sb) cloudAuthUI(reg);
+  if (CLOUD.sb) cloudAuthUI(reg);
+  else if (CLOUD.failed) {
+    // an account made now would only live on this device, and nobody would know
+    $('#aGo').onclick = () => location.reload();
+    $('#aGo span').textContent = tr('Try again');
+    $('#aEm').disabled = true;
+    $('#aEmErr').hidden = false;
+    $('#aEmErr').textContent = tr('We cannot reach LahLahLearn right now. Please check the internet and try again.');
+  }
 }
 
 /* email check: strict format, common typos, throwaway domains, and a live DNS lookup that the domain can receive mail */
@@ -179,62 +186,27 @@ const EM_FAKE = [
   'mail.com.my.test',
 ];
 
-const EM_CACHE = {};
-
-async function emailCheck(raw) {
+/* Only spelling is looked at here, on this device. Whether the address is real shows when the code arrives. */
+function emailCheck(raw) {
   const em = (raw || '').trim();
-  if (!em) return { ok: false, msg: 'Please type your email address.' };
+  if (!em) return { ok: false, msg: tr('Please type your email address.') };
   if (
     !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@([A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}$/.test(em) ||
     /\.\.|^\.|\.@/.test(em) ||
     em.split('@')[0].length > 64
   )
-    return { ok: false, msg: 'That does not look like an email address. Check for spaces or missing parts, like name@gmail.com.' };
+    return { ok: false, msg: tr('That does not look like an email address. Check for spaces or missing parts, like name@gmail.com.') };
   const [u, d0] = em.split('@'),
     d = d0.toLowerCase();
-  if (EM_TYPO[d]) return { ok: false, msg: 'Did you mean ' + u + '@' + EM_TYPO[d] + '?', fix: u + '@' + EM_TYPO[d] };
-  if (EM_FAKE.includes(d)) return { ok: false, msg: 'That is an example address. Please use your real email.' };
-  if (EM_TEMP.includes(d)) return { ok: false, msg: 'Please use a permanent email, not a temporary one.' };
-  if (EM_CACHE[d]) return EM_CACHE[d];
-  const q = async t => {
-    const ac = new AbortController(),
-      tm = setTimeout(() => ac.abort(), 4500);
-    try {
-      const r = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(d) + '&type=' + t, {
-        signal: ac.signal,
-        headers: { accept: 'application/dns-json' },
-      });
-      return await r.json();
-    } finally {
-      clearTimeout(tm);
-    }
-  };
-  try {
-    const mx = await q('MX');
-    if (mx.Status === 3)
-      return (EM_CACHE[d] = { ok: false, msg: 'The part after @ (' + d + ') does not exist. Please check the spelling.' });
-    const hasMx = (mx.Answer || []).some(a => a.type === 15 && !/^0 \.$/.test(a.data));
-    if (!hasMx) {
-      const a = await q('A');
-      if (!(a.Answer || []).length) return (EM_CACHE[d] = { ok: false, msg: d + ' cannot receive email. Please check the address.' });
-    }
-    return (EM_CACHE[d] = { ok: true, checked: true });
-  } catch (e) {
-    return { ok: true, checked: false };
-  }
+  if (EM_TYPO[d]) return { ok: false, msg: tr('Did you mean') + ' ' + u + '@' + EM_TYPO[d] + '?', fix: u + '@' + EM_TYPO[d] };
+  if (EM_FAKE.includes(d)) return { ok: false, msg: tr('That is an example address. Please use your real email.') };
+  if (EM_TEMP.includes(d)) return { ok: false, msg: tr('Please use an address you keep. You need it again to log in.') };
+  return { ok: true };
 }
 
-export async function emailGate(input, errEl, btn) {
-  const prev = btn ? btn.innerHTML : '';
-  if (btn) {
-    btn.disabled = true;
-    btn.innerHTML = '<span>Checking email…</span>';
-  }
-  const r = await emailCheck(input.value);
-  if (btn) {
-    btn.disabled = false;
-    btn.innerHTML = prev;
-  }
+/** the address in the field, or null and a message beside it */
+export async function emailGate(input, errEl) {
+  const r = emailCheck(input.value);
   if (r.ok) {
     if (errEl) errEl.hidden = true;
     input.removeAttribute('aria-invalid');
@@ -243,7 +215,7 @@ export async function emailGate(input, errEl, btn) {
   input.setAttribute('aria-invalid', 'true');
   if (errEl) {
     errEl.hidden = false;
-    errEl.innerHTML = esc(r.msg) + (r.fix ? ' <button type="button" class="em-fix">Use ' + esc(r.fix) + '</button>' : '');
+    errEl.innerHTML = esc(r.msg) + (r.fix ? ` <button type="button" class="em-fix">${tr('Yes, use it')}</button>` : '');
     const f = errEl.querySelector('.em-fix');
     if (f)
       f.onclick = () => {

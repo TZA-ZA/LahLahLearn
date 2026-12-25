@@ -17,9 +17,9 @@ export default ts.config(
       'no-misleading-character-class': 'off',
     },
   },
-  ...ts.configs.strict.map(c => ({ ...c, files: ['src/**/*.{ts,tsx}', 'tests/**/*.ts', 'vite.config.ts'] })),
+  ...ts.configs.strict.map(c => ({ ...c, files: ['src/**/*.{ts,tsx}', 'tests/**/*.ts', 'tools/**/*.ts', 'vite.config.ts'] })),
   {
-    files: ['src/**/*.{ts,tsx}', 'tests/**/*.ts'],
+    files: ['src/**/*.{ts,tsx}', 'tests/**/*.ts', 'tools/**/*.ts'],
     plugins: { 'react-hooks': hooks },
     rules: {
       ...hooks.configs.recommended.rules,

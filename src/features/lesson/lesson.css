@@ -321,6 +321,11 @@
   cursor: pointer;
   outline: none;
 }
+.le-hour.glow circle {
+  fill: #ffe9b0;
+  stroke: #f2a51a;
+  stroke-width: 4;
+}
 .le-hour circle {
   fill: #eef4fa;
 }

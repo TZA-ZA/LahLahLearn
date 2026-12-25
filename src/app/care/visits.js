@@ -4,11 +4,11 @@ import { upsetWeek, weekDays } from './strengths.js';
 import { careAcc, cloudCare, cloudInvoke, cloudRefreshCare } from '../cloud/care.js';
 import { CLOUD } from '../cloud/client.js';
 import { $, $$, esc, toast } from '../core/dom.js';
+import { withUndo } from '../core/undo.js';
 import { ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
 import { G, P, UID } from '../core/state.js';
 import { tr, dateLang } from '../i18n/translate.js';
-import { mpUndo } from '../motion/primitives.js';
 
 const SLOT_D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 
@@ -86,7 +86,7 @@ export function bindVisits(user) {
   );
   if (cloudCare())
     $$('[data-cx]').forEach(b =>
-      mpUndo(b, async () => {
+      withUndo(b, async () => {
         const a = (G.appts || []).find(x => x.when === +b.dataset.cx);
         if (!a || !a.id) return;
         const r = await CLOUD.sb.from('appointments').update({ status: 'canceled' }).eq('id', a.id);
@@ -100,7 +100,7 @@ export function bindVisits(user) {
     );
   else
     $$('[data-cx]').forEach(b =>
-      mpUndo(b, () => {
+      withUndo(b, () => {
         G.appts = G.appts.filter(x => x.when !== +b.dataset.cx);
         save();
         careDraw();

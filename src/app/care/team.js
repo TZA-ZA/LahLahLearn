@@ -65,7 +65,7 @@ export function bindTeam(user) {
       m.textContent = 'Add a name.';
       return;
     }
-    if ($('#tme').value.trim() && !(await emailGate($('#tme'), null, $('#tmadd')))) {
+    if ($('#tme').value.trim() && !(await emailGate($('#tme'), null))) {
       m.textContent = 'Please check the email address, or leave it empty.';
       return;
     }

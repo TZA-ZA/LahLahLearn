@@ -1,0 +1,35 @@
+/* the present a child opens: what was inside, then away with it */
+.rw-card {
+  gap: 12px;
+}
+.rw-burst {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.rw-i {
+  width: 98px;
+  height: 98px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d6 40%, #ffe08a);
+  box-shadow: 0 0 0 6px rgba(255, 214, 90, 0.3);
+  animation: rwPop 800ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.rw-i svg {
+  width: 66%;
+  height: 66%;
+  display: block;
+}
+.rw-burst .rw-i:nth-child(n + 4) {
+  width: 70px;
+  height: 70px;
+}
+@keyframes rwPop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}

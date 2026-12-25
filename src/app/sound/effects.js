@@ -403,10 +403,9 @@ export function init() {
   document.addEventListener(
     'click',
     e => {
-      const el = e.target.closest && e.target.closest('button,a[href],[data-go],[role="switch"],[role="tab"],.sopt,.bpick');
+      const el = e.target.closest && e.target.closest('button,a[href],[data-go],[role="switch"],[role="tab"],.sopt');
       if (!el || el.disabled || el.hasAttribute('data-nosnd')) return;
-      if (el.matches('.kt,.kc,.kplay,#kpSay,#kpBuddy,#islgo,.x3turn,.isljump')) return;
-      const soft = el.matches('.dk,.tl,[data-isl],.seg button,.mini-seg button,[role="tab"],.chipbar button,.sopt');
+      const soft = el.matches('.dk,.tl,[data-isl],.seg button,[role="tab"],.sopt');
       sfxPop(soft ? 'tick' : 'pop');
     },
     true,

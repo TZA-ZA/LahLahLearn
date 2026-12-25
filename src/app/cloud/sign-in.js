@@ -12,7 +12,6 @@ import { R } from '../core/routes.js';
 import { P, setMode, setSession, set_DB, set_G, set_P, set_UID } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
 import { tr } from '../i18n/translate.js';
-import { mpScramble } from '../motion/primitives.js';
 
 /* ---- sign in */
 export async function cloudAfterLogin(o = {}) {
@@ -130,21 +129,14 @@ function cloudProviders() {
   );
 }
 
-/* a short loading screen after logging in, so the app opens on a finished page */
+/* a short loading screen after logging in, so the app opens on a finished page: the logo, what is happening, three dots */
 export function loginLoad(msg) {
-  /* same look as the splash shown on refresh: logo, tagline, three dots */
   const el = document.createElement('div');
   el.id = 'lglSplash';
   el.className = 'lgl';
   el.setAttribute('role', 'status');
-  el.setAttribute('aria-live', 'polite');
-  el.setAttribute('aria-label', msg || tr('Loading'));
-  el.innerHTML = `<div class="sp-in"><img class="sp-logo" src="assets/img/logo-full.webp" alt="LahLahLearn" width="360" height="171"><div class="sp-m">${tr('Empowering a brighter future for every child')}</div><div class="sp-d" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
+  el.innerHTML = `<div class="sp-in"><img class="sp-logo" src="assets/img/logo-full.webp" alt="" width="360" height="171"><div class="sp-m">${esc(msg || tr('Loading'))}</div><div class="sp-d" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
   document.body.appendChild(el);
-  try {
-    const m = $('.sp-m', el);
-    if (m && typeof mpScramble === 'function') mpScramble(m, 900);
-  } catch (e) {}
   const t0 = performance.now();
   return {
     close() {
@@ -163,56 +155,37 @@ const EYE_ON =
 const EYE_OFF =
   '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.700 5.100A10.700 10.700 0 0112 5c6.400 0 10 7 10 7a17.600 17.600 0 01-2.700 3.600M6.600 6.600A17.400 17.400 0 002 12s3.600 7 10 7a9.700 9.700 0 005.400-1.600"/><path d="M9.900 9.900a3 3 0 004.200 4.200M2 2l20 20"/></svg>';
 
-export function cloudAuthUI(reg) {
-  const card = $('.au2-card');
-  if (!card) return;
-  if (CFG.google === false) $$('[data-am="google"]', card).forEach(b => b.remove());
-  if (CFG.apple === false) $$('[data-am="apple"]', card).forEach(b => b.remove());
-  const tidy = () => {
-    if (!$$('[data-am]', card).length) {
-      const s = $('.au2-soc', card),
-        o = $('.au2-or', card);
-      if (s) s.remove();
-      if (o) o.remove();
-    }
-  };
-  tidy();
-  const apl = $('[data-am="apple"] span', card);
-  if (apl) apl.textContent = tr('Continue with Apple (iCloud)');
-  // Google and Apple always show. Until a provider is switched on in Supabase Auth, the button explains instead of failing.
+/** Google and Apple, each only when it is switched on in Supabase: a button that cannot work is not shown. */
+async function otherWays(card, reg) {
+  const on = await cloudProviders(),
+    ways = [
+      ['google', tr('Continue with Google')],
+      ['apple', tr('Continue with Apple')],
+    ].filter(([k]) => CFG[k] !== false && on[k]);
+  if (!ways.length || !card.isConnected || !$('#aGo', card)) return;
+  $('#aGo', card).insertAdjacentHTML(
+    'afterend',
+    ways.map(([k, name]) => `<button class="au2-go plain" type="button" data-am="${k}"><span>${name}</span></button>`).join(''),
+  );
   $$('[data-am]', card).forEach(
     b =>
       (b.onclick = async () => {
         if (reg && !consentOk()) return;
-        const pv = b.dataset.am,
-          on = (await cloudProviders())[pv];
-        if (!on) {
-          let n = $('#aSocNote', card);
-          if (!n) {
-            n = document.createElement('p');
-            n.id = 'aSocNote';
-            n.className = 'em-err';
-            n.setAttribute('role', 'status');
-            $('.au2-soc', card).after(n);
-          }
-          n.hidden = false;
-          n.textContent =
-            (pv === 'google' ? 'Google' : 'Apple') +
-            ' ' +
-            tr('sign-in is almost ready. For now, please use your email below. It only takes a moment.');
-          return;
-        }
         b.disabled = true;
         const { error } = await CLOUD.sb.auth.signInWithOAuth({
-          provider: pv,
+          provider: b.dataset.am,
           options: { redirectTo: location.origin + location.pathname },
         });
-        if (error) {
-          b.disabled = false;
-          toast(tr('Could not open sign-in. Please try again.'));
-        }
+        if (!error) return;
+        b.disabled = false;
+        toast(tr('Could not open sign-in. Please try again.'));
       }),
   );
+}
+
+export function cloudAuthUI(reg) {
+  const card = $('.au2-card');
+  if (!card) return;
   // ---- Email + password. Passwords are stored by Supabase Auth (bcrypt-hashed), never in the app.
   const emErr = $('#aEmErr');
   emErr.insertAdjacentHTML(
@@ -275,7 +248,7 @@ export function cloudAuthUI(reg) {
   const send = async () => {
     say(pwErr, '');
     if (reg && !consentOk()) return;
-    const em = await emailGate($('#aEm'), emErr, $('#aGo'));
+    const em = await emailGate($('#aEm'), emErr);
     if (!em) return;
     const p = pw.value;
     if (reg) {
@@ -288,15 +261,13 @@ export function cloudAuthUI(reg) {
       if (reg) {
         const { data, error } = await CLOUD.sb.auth.signUp({ email: em, password: p, options: { emailRedirectTo: redirect } });
         if (error) {
-          if (/already|registered|exists/i.test(error.message))
-            return say(emErr, tr('There is already an account with this email. Choose Log in instead.'));
+          // who has an account is nobody else's business: the next page looks the same either way and says what to do
+          if (/already|registered|exists/i.test(error.message)) return codeStep(em, 'signup');
           if (/weak|password/i.test(error.message))
             return say(pwErr, tr('Please choose a stronger password: at least 8 characters with letters and numbers.'));
           if (/rate|seconds/i.test(error.message)) return say(emErr, tr('Please wait a minute and try again.'));
           return say(emErr, tr('We could not create the account. Please check your connection and try again.'));
         }
-        if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length)
-          return say(emErr, tr('There is already an account with this email. Choose Log in instead.'));
         if (data.session) return done(em);
         return codeStep(em, 'signup');
       }
@@ -321,25 +292,22 @@ export function cloudAuthUI(reg) {
   };
   const forgot = async e => {
     e.preventDefault();
-    const em = await emailGate($('#aEm'), emErr, $('#aGo'));
+    const em = await emailGate($('#aEm'), emErr);
     if (!em) return;
     const { error } = await CLOUD.sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: false, emailRedirectTo: redirect } });
-    if (error)
-      return say(
-        emErr,
-        /signups not allowed|not found|otp_disabled/i.test(error.message + (error.code || ''))
-          ? tr('There is no account with this email yet. Choose Register to create one.')
-          : tr('Please wait a minute before asking for another code.'),
-      );
+    // an unknown address gets the same page as a known one
+    if (error && !/signups not allowed|not found|otp_disabled/i.test(error.message + (error.code || '')))
+      return say(emErr, tr('Please wait a minute before asking for another code.'));
     codeStep(em, 'reset');
   };
   if ($('#aForgot')) $('#aForgot').onclick = forgot;
   // kind: 'signup' confirms a new account, 'reset' signs in with a code and then sets a new password
   const codeStep = (em, kind) => {
-    card.innerHTML = `<div class="au2-hd"><h1>${tr('Check your email')}</h1><p>${tr('We sent a verification code to')} <b>${esc(em)}</b>. ${kind === 'signup' ? tr('Type it here to confirm your email.') : tr('Type it here, then choose a new password.')}</p></div>
-     <label class="au2-f"><span>${tr('Code')}</span><input class="au2-in" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="12345678" aria-describedby="aCodeErr"></label><p class="em-err" id="aCodeErr" role="alert" hidden></p>
+    card.innerHTML = `<div class="au2-hd"><h1>${tr('Check your email')}</h1><p>${kind === 'signup' ? tr('Type the code from our email to confirm your address:') : tr('If there is an account with this address, a code is on its way:')} <b>${esc(em)}</b></p></div>
+     <label class="au2-f"><span>${tr('Code')}</span><input class="au2-in" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" aria-describedby="aCodeErr"></label><p class="em-err" id="aCodeErr" role="alert" hidden></p>
      <button class="au2-go" id="aVerify" type="button"><span>${tr('Continue')}</span>${ic('arrow', 18)}</button>
-     <p class="au2-sw"><a href="#" id="aResend">${tr('Send a new code')}</a> · <a href="#" id="aBack">${tr('Use a different email')}</a></p>`;
+     <p class="au2-sw"><a href="#" id="aResend">${tr('Send a new code')}</a> · <a href="#" id="aBack">${tr('Use a different email')}</a></p>
+     <p class="au2-note">${kind === 'signup' ? tr('No email after two minutes? Look in the spam folder. If you have been here before, you may already have an account: use Log in, then Forgot password.') : tr('No email after two minutes? Look in the spam folder, and check that you signed up with this address.')}</p>`;
     const inp = $('#aCode'),
       err = $('#aCodeErr');
     setTimeout(() => inp.focus(), 50);
@@ -415,6 +383,7 @@ export function cloudAuthUI(reg) {
     };
   };
   $('#aGo').onclick = send;
+  otherWays(card, reg);
   const em = $('#aEm');
   [em, pw, pw2].forEach(
     x =>

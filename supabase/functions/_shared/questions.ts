@@ -168,7 +168,12 @@ function numbers(r: R, right: number, n: number, near: number): { options: Optio
 function count(r: R, l: Level): Question {
   const n = l === 1 ? int(r, 1, 5) : l === 2 ? int(r, 3, 10) : int(r, 8, 15);
   const p = pick(r, COUNTABLE);
-  return { kind: 'count', ask: 'How many can you count?', show: Array<string>(n).fill(p), ...numbers(r, n, l === 1 ? 3 : 4, l === 1 ? 2 : 3) };
+  return {
+    kind: 'count',
+    ask: 'How many can you count?',
+    show: Array<string>(n).fill(p),
+    ...numbers(r, n, l === 1 ? 3 : 4, l === 1 ? 2 : 3),
+  };
 }
 
 function more(r: R, l: Level): Question {
@@ -191,7 +196,12 @@ function next(r: R, l: Level): Question {
   const from = l === 1 ? int(r, 1, 5) : l === 2 ? int(r, 2, 12) : step * int(r, 1, 6);
   const row = [0, 1, 2, 3].map(i => from + step * i);
   const right = row[3]!;
-  return { kind: 'next', ask: 'What number comes next?', line: [row[0]!, row[1]!, row[2]!, -1], ...numbers(r, right, l === 1 ? 3 : 4, step + 1) };
+  return {
+    kind: 'next',
+    ask: 'What number comes next?',
+    line: [row[0]!, row[1]!, row[2]!, -1],
+    ...numbers(r, right, l === 1 ? 3 : 4, step + 1),
+  };
 }
 
 function sum(r: R, l: Level): Question {
@@ -219,7 +229,13 @@ function find(r: R, l: Level): Question {
     l === 1 ? 2 : 3,
   );
   const list = mixed(r, [right, ...others]);
-  return { kind: 'find', ask: 'Find the {thing}', vars: { thing: THINGS[right]!.w }, options: list.map(pic => ({ pic })), answer: list.indexOf(right) };
+  return {
+    kind: 'find',
+    ask: 'Find the {thing}',
+    vars: { thing: THINGS[right]!.w },
+    options: list.map(pic => ({ pic })),
+    answer: list.indexOf(right),
+  };
 }
 
 function read(r: R, l: Level): Question {
@@ -230,7 +246,13 @@ function read(r: R, l: Level): Question {
     l === 1 ? 1 : 2,
   );
   const list = mixed(r, [right, ...others]);
-  return { kind: 'read', ask: 'What is this?', show: [right], options: list.map(p => ({ text: THINGS[p]!.w })), answer: list.indexOf(right) };
+  return {
+    kind: 'read',
+    ask: 'What is this?',
+    show: [right],
+    options: list.map(p => ({ text: THINGS[p]!.w })),
+    answer: list.indexOf(right),
+  };
 }
 
 /** picture, what goes with it, why, and answers that would also be right */
@@ -280,7 +302,13 @@ function odd(r: R, l: Level): Question {
     of(pick(r, from)).filter(p => !(g === 'sky' && has(p, 'fly'))),
   );
   const list = mixed(r, [other, ...same]);
-  return { kind: 'odd', ask: 'Which one does not belong?', options: list.map(pic => ({ pic })), answer: list.indexOf(other), why: SORT_WHY[g]! };
+  return {
+    kind: 'odd',
+    ask: 'Which one does not belong?',
+    options: list.map(pic => ({ pic })),
+    answer: list.indexOf(other),
+    why: SORT_WHY[g]!,
+  };
 }
 
 const BEADS = ['🔴', '🔵', '🟡', '🟢', '🟣', '🟠'] as const;
@@ -291,7 +319,14 @@ function pattern(r: R, l: Level): Question {
   const len = l === 1 ? 5 : l === 2 ? 6 : 7;
   const row = Array.from({ length: len + 1 }, (_, i) => pool['ABCD'.indexOf(rule[i % rule.length]!)]!);
   const right = row.pop()!;
-  const list = mixed(r, [right, ...some(r, pool.filter(p => p !== right), l === 1 ? 1 : 2)]);
+  const list = mixed(r, [
+    right,
+    ...some(
+      r,
+      pool.filter(p => p !== right),
+      l === 1 ? 1 : 2,
+    ),
+  ]);
   return { kind: 'pattern', ask: 'What comes next?', show: [...row, ''], options: list.map(pic => ({ pic })), answer: list.indexOf(right) };
 }
 
@@ -335,48 +370,311 @@ function told(kind: string, list: readonly Told[]) {
 }
 
 export const NATURE: readonly Told[] = [
-  { ask: 'What does a plant need to grow?', show: '🌱', right: { pic: '💧', text: 'water' }, wrong: [{ pic: '🧦', text: 'socks' }, { pic: '🍪', text: 'biscuit' }], why: 'Plants need water, light and air.' },
-  { ask: 'What helps a plant make its food?', show: '🌻', right: { pic: '☀️', text: 'sun' }, wrong: [{ pic: '🌙', text: 'moon' }, { pic: '🎵', text: 'music' }], why: 'Leaves use sunlight to make food.', min: 2 },
-  { ask: 'What does a caterpillar turn into?', show: '🍃', right: { pic: '🦋', text: 'butterfly' }, wrong: [{ pic: '🐟', text: 'fish' }, { pic: '🐸', text: 'frog' }], why: 'It rests in a chrysalis and comes out as a butterfly.' },
-  { ask: 'What makes honey?', show: '🌼', right: { pic: '🐝', text: 'bee' }, wrong: [{ pic: '🐜', text: 'ant' }, { pic: '🐸', text: 'frog' }], why: 'Bees make honey from the juice of flowers.' },
-  { ask: 'Which animal comes out at night?', show: '🌙', right: { pic: '🦉', text: 'owl' }, wrong: [{ pic: '🐔', text: 'hen' }, { pic: '🦋', text: 'butterfly' }], why: 'Owls sleep in the day and hunt at night.' },
-  { ask: 'Where does a bird keep its eggs?', show: '🐦', right: { pic: '🪺', text: 'nest' }, wrong: [{ pic: '🛏️', text: 'bed' }, { pic: '👟', text: 'shoes' }], why: 'Birds build nests to keep eggs warm.' },
-  { ask: 'What falls from a dark cloud?', show: '☁️', right: { pic: '🌧️', text: 'rain' }, wrong: [{ pic: '🍎', text: 'apple' }, { pic: '⭐', text: 'star' }], why: 'Clouds are made of tiny drops of water.' },
-  { ask: 'Where does an apple grow?', show: '🍎', right: { pic: '🌳', text: 'tree' }, wrong: [{ pic: '🌊', text: 'sea' }, { pic: '☁️', text: 'cloud' }], why: 'Apples grow on apple trees.' },
+  {
+    ask: 'What does a plant need to grow?',
+    show: '🌱',
+    right: { pic: '💧', text: 'water' },
+    wrong: [
+      { pic: '🧦', text: 'socks' },
+      { pic: '🍪', text: 'biscuit' },
+    ],
+    why: 'Plants need water, light and air.',
+  },
+  {
+    ask: 'What helps a plant make its food?',
+    show: '🌻',
+    right: { pic: '☀️', text: 'sun' },
+    wrong: [
+      { pic: '🌙', text: 'moon' },
+      { pic: '🎵', text: 'music' },
+    ],
+    why: 'Leaves use sunlight to make food.',
+    min: 2,
+  },
+  {
+    ask: 'What does a caterpillar turn into?',
+    show: '🍃',
+    right: { pic: '🦋', text: 'butterfly' },
+    wrong: [
+      { pic: '🐟', text: 'fish' },
+      { pic: '🐸', text: 'frog' },
+    ],
+    why: 'It rests in a chrysalis and comes out as a butterfly.',
+  },
+  {
+    ask: 'What makes honey?',
+    show: '🌼',
+    right: { pic: '🐝', text: 'bee' },
+    wrong: [
+      { pic: '🐜', text: 'ant' },
+      { pic: '🐸', text: 'frog' },
+    ],
+    why: 'Bees make honey from the juice of flowers.',
+  },
+  {
+    ask: 'Which animal comes out at night?',
+    show: '🌙',
+    right: { pic: '🦉', text: 'owl' },
+    wrong: [
+      { pic: '🐔', text: 'hen' },
+      { pic: '🦋', text: 'butterfly' },
+    ],
+    why: 'Owls sleep in the day and hunt at night.',
+  },
+  {
+    ask: 'Where does a bird keep its eggs?',
+    show: '🐦',
+    right: { pic: '🪺', text: 'nest' },
+    wrong: [
+      { pic: '🛏️', text: 'bed' },
+      { pic: '👟', text: 'shoes' },
+    ],
+    why: 'Birds build nests to keep eggs warm.',
+  },
+  {
+    ask: 'What falls from a dark cloud?',
+    show: '☁️',
+    right: { pic: '🌧️', text: 'rain' },
+    wrong: [
+      { pic: '🍎', text: 'apple' },
+      { pic: '⭐', text: 'star' },
+    ],
+    why: 'Clouds are made of tiny drops of water.',
+  },
+  {
+    ask: 'Where does an apple grow?',
+    show: '🍎',
+    right: { pic: '🌳', text: 'tree' },
+    wrong: [
+      { pic: '🌊', text: 'sea' },
+      { pic: '☁️', text: 'cloud' },
+    ],
+    why: 'Apples grow on apple trees.',
+  },
 ];
 
 export const WORLD: readonly Told[] = [
-  { ask: 'Which one goes on water?', right: { pic: '⛵', text: 'boat' }, wrong: [{ pic: '🚌', text: 'bus' }, { pic: '🚲', text: 'bicycle' }], why: 'Boats float on water.' },
-  { ask: 'Which one flies in the sky?', right: { pic: '✈️', text: 'aeroplane' }, wrong: [{ pic: '🚂', text: 'train' }, { pic: '🚗', text: 'car' }], why: 'Wings help an aeroplane fly.' },
-  { ask: 'Which light means stop?', show: '🚦', right: { pic: '🔴', text: 'red' }, wrong: [{ pic: '🟢', text: 'green' }, { pic: '🟡', text: 'yellow' }], why: 'Red means stop. Green means go when it is safe.' },
-  { ask: 'Who helps when there is a fire?', show: '🔥', right: { pic: '🚒', text: 'fire engine' }, wrong: [{ pic: '🚜', text: 'tractor' }, { pic: '🚌', text: 'bus' }], why: 'Firefighters come in a fire engine.' },
-  { ask: 'Where do we put an empty bottle?', show: '🥫', right: { pic: '♻️', text: 'recycling' }, wrong: [{ pic: '🌊', text: 'sea' }, { pic: '🌳', text: 'tree' }], why: 'Recycling turns old things into new things.' },
-  { ask: 'Which one has wheels?', right: { pic: '🚲', text: 'bicycle' }, wrong: [{ pic: '🛏️', text: 'bed' }, { pic: '🌳', text: 'tree' }], why: 'A bicycle rolls on two wheels.' },
-  { ask: 'What tells us the time?', right: { pic: '⏰', text: 'clock' }, wrong: [{ pic: '🪑', text: 'chair' }, { pic: '🎈', text: 'balloon' }], why: 'The hands of a clock show the time.' },
-  { ask: 'Where do children learn together?', right: { pic: '🏫', text: 'school' }, wrong: [{ pic: '🌋', text: 'volcano' }, { pic: '🛁', text: 'bath' }], why: 'At school, children learn with teachers and friends.' },
-  { ask: 'Who looks after people who are ill?', right: { pic: '🧑‍⚕️', text: 'doctor' }, wrong: [{ pic: '🧑‍🍳', text: 'cook' }, { pic: '👨‍🌾', text: 'farmer' }], why: 'Doctors and nurses help us get better.' },
-  { ask: 'What is our planet called?', show: '🌍', right: { text: 'Earth' }, wrong: [{ text: 'Moon' }, { text: 'Sun' }], why: 'We all live on planet Earth.', min: 2 },
-  { ask: 'What do we wear when it is cold?', show: '⛄', right: { pic: '🧦', text: 'warm socks' }, wrong: [{ pic: '👓', text: 'glasses' }, { pic: '🎈', text: 'balloon' }], why: 'Warm clothes keep our bodies warm.' },
-  { ask: 'Which place has many books to share?', show: '📚', right: { text: 'library' }, wrong: [{ text: 'swimming pool' }, { text: 'bus stop' }], why: 'At a library you can borrow books.', min: 2 },
-  { ask: 'What saves water?', show: '🚰', right: { text: 'Turn off the tap' }, wrong: [{ text: 'Leave it running' }, { text: 'Fill the bath twice' }], why: 'Turning off the tap keeps clean water for later.', min: 2 },
+  {
+    ask: 'Which one goes on water?',
+    right: { pic: '⛵', text: 'boat' },
+    wrong: [
+      { pic: '🚌', text: 'bus' },
+      { pic: '🚲', text: 'bicycle' },
+    ],
+    why: 'Boats float on water.',
+  },
+  {
+    ask: 'Which one flies in the sky?',
+    right: { pic: '✈️', text: 'aeroplane' },
+    wrong: [
+      { pic: '🚂', text: 'train' },
+      { pic: '🚗', text: 'car' },
+    ],
+    why: 'Wings help an aeroplane fly.',
+  },
+  {
+    ask: 'Which light means stop?',
+    show: '🚦',
+    right: { pic: '🔴', text: 'red' },
+    wrong: [
+      { pic: '🟢', text: 'green' },
+      { pic: '🟡', text: 'yellow' },
+    ],
+    why: 'Red means stop. Green means go when it is safe.',
+  },
+  {
+    ask: 'Who helps when there is a fire?',
+    show: '🔥',
+    right: { pic: '🚒', text: 'fire engine' },
+    wrong: [
+      { pic: '🚜', text: 'tractor' },
+      { pic: '🚌', text: 'bus' },
+    ],
+    why: 'Firefighters come in a fire engine.',
+  },
+  {
+    ask: 'Where do we put an empty bottle?',
+    show: '🥫',
+    right: { pic: '♻️', text: 'recycling' },
+    wrong: [
+      { pic: '🌊', text: 'sea' },
+      { pic: '🌳', text: 'tree' },
+    ],
+    why: 'Recycling turns old things into new things.',
+  },
+  {
+    ask: 'Which one has wheels?',
+    right: { pic: '🚲', text: 'bicycle' },
+    wrong: [
+      { pic: '🛏️', text: 'bed' },
+      { pic: '🌳', text: 'tree' },
+    ],
+    why: 'A bicycle rolls on two wheels.',
+  },
+  {
+    ask: 'What tells us the time?',
+    right: { pic: '⏰', text: 'clock' },
+    wrong: [
+      { pic: '🪑', text: 'chair' },
+      { pic: '🎈', text: 'balloon' },
+    ],
+    why: 'The hands of a clock show the time.',
+  },
+  {
+    ask: 'Where do children learn together?',
+    right: { pic: '🏫', text: 'school' },
+    wrong: [
+      { pic: '🌋', text: 'volcano' },
+      { pic: '🛁', text: 'bath' },
+    ],
+    why: 'At school, children learn with teachers and friends.',
+  },
+  {
+    ask: 'Who looks after people who are ill?',
+    right: { pic: '🧑‍⚕️', text: 'doctor' },
+    wrong: [
+      { pic: '🧑‍🍳', text: 'cook' },
+      { pic: '👨‍🌾', text: 'farmer' },
+    ],
+    why: 'Doctors and nurses help us get better.',
+  },
+  {
+    ask: 'What is our planet called?',
+    show: '🌍',
+    right: { text: 'Earth' },
+    wrong: [{ text: 'Moon' }, { text: 'Sun' }],
+    why: 'We all live on planet Earth.',
+    min: 2,
+  },
+  {
+    ask: 'What do we wear when it is cold?',
+    show: '⛄',
+    right: { pic: '🧦', text: 'warm socks' },
+    wrong: [
+      { pic: '👓', text: 'glasses' },
+      { pic: '🎈', text: 'balloon' },
+    ],
+    why: 'Warm clothes keep our bodies warm.',
+  },
+  {
+    ask: 'Which place has many books to share?',
+    show: '📚',
+    right: { text: 'library' },
+    wrong: [{ text: 'swimming pool' }, { text: 'bus stop' }],
+    why: 'At a library you can borrow books.',
+    min: 2,
+  },
+  {
+    ask: 'What saves water?',
+    show: '🚰',
+    right: { text: 'Turn off the tap' },
+    wrong: [{ text: 'Leave it running' }, { text: 'Fill the bath twice' }],
+    why: 'Turning off the tap keeps clean water for later.',
+    min: 2,
+  },
 ];
 
 export const FEELINGS: readonly Told[] = [
   { ask: 'Who feels happy?', right: { pic: '😄' }, wrong: [{ pic: '😢' }, { pic: '😤' }], why: 'A smile and bright eyes can mean happy.' },
   { ask: 'Who feels sad?', right: { pic: '😢' }, wrong: [{ pic: '😄' }, { pic: '😴' }], why: 'Tears can mean sad.' },
-  { ask: 'Who feels scared?', right: { pic: '😨' }, wrong: [{ pic: '😊' }, { pic: '😴' }], why: 'Wide eyes and an open mouth can mean scared.' },
+  {
+    ask: 'Who feels scared?',
+    right: { pic: '😨' },
+    wrong: [{ pic: '😊' }, { pic: '😴' }],
+    why: 'Wide eyes and an open mouth can mean scared.',
+  },
   { ask: 'Who feels sleepy?', right: { pic: '😴' }, wrong: [{ pic: '🤩' }, { pic: '😮' }], why: 'Closed eyes can mean sleepy.' },
-  { ask: 'Who feels angry?', right: { pic: '😠' }, wrong: [{ pic: '😌' }, { pic: '😄' }], why: 'Low eyebrows and a tight mouth can mean angry.' },
+  {
+    ask: 'Who feels angry?',
+    right: { pic: '😠' },
+    wrong: [{ pic: '😌' }, { pic: '😄' }],
+    why: 'Low eyebrows and a tight mouth can mean angry.',
+  },
   { ask: 'Who feels surprised?', right: { pic: '😮' }, wrong: [{ pic: '😴' }, { pic: '😠' }], why: 'A round mouth can mean surprised.' },
-  { ask: 'Who feels calm?', right: { pic: '😌' }, wrong: [{ pic: '😨' }, { pic: '😤' }], why: 'Soft eyes and a small smile can mean calm.' },
-  { ask: 'Who feels excited?', right: { pic: '🤩' }, wrong: [{ pic: '😴' }, { pic: '😢' }], why: 'Shining eyes and a big smile can mean excited.' },
-  { ask: 'You feel worried. Who can you tell?', show: '😟', right: { pic: '👨‍👩‍👧', text: 'A grown-up you trust' }, wrong: [{ pic: '🤫', text: 'Nobody' }, { pic: '🙉', text: 'Do not listen' }], why: 'Telling a grown-up you trust can make a worry smaller.' },
-  { ask: 'Your friend is crying. What is kind?', show: '😢', right: { pic: '🫂', text: 'Ask if they are okay' }, wrong: [{ pic: '😁', text: 'Laugh' }, { pic: '🏃', text: 'Run away' }], why: 'Asking shows that you care.' },
-  { ask: 'You feel angry. What can help?', show: '😤', right: { pic: '🧘', text: 'Slow breaths' }, wrong: [{ pic: '💥', text: 'Hit something' }, { pic: '📢', text: 'Shout' }], why: 'Slow breaths help the body feel calm.' },
-  { ask: 'It is too loud. What can you do?', show: '🔊', right: { pic: '🎧', text: 'Wear ear covers' }, wrong: [{ pic: '📢', text: 'Shout' }, { pic: '🥁', text: 'Play a drum' }], why: 'Ear covers or a quiet place can help.' },
-  { ask: 'Someone wants a turn. What is kind?', show: '🛝', right: { pic: '🤝', text: 'Take turns' }, wrong: [{ pic: '✋', text: 'Push them' }, { pic: '🙉', text: 'Do not listen' }], why: 'When we take turns, everyone gets to play.' },
-  { ask: 'You made a mistake. What can you say?', show: '🎨', right: { pic: '🙂', text: 'I can try again' }, wrong: [{ pic: '😟', text: 'I am no good' }, { pic: '🗑️', text: 'I give up' }], why: 'Everyone makes mistakes. Trying again is how we learn.', min: 2 },
-  { ask: 'A new child is alone at playtime. What is kind?', show: '🧒', right: { pic: '👋', text: 'Ask them to play' }, wrong: [{ pic: '👀', text: 'Stare' }, { pic: '🤫', text: 'Whisper about them' }], why: 'A friendly hello helps someone feel welcome.', min: 2 },
+  {
+    ask: 'Who feels calm?',
+    right: { pic: '😌' },
+    wrong: [{ pic: '😨' }, { pic: '😤' }],
+    why: 'Soft eyes and a small smile can mean calm.',
+  },
+  {
+    ask: 'Who feels excited?',
+    right: { pic: '🤩' },
+    wrong: [{ pic: '😴' }, { pic: '😢' }],
+    why: 'Shining eyes and a big smile can mean excited.',
+  },
+  {
+    ask: 'You feel worried. Who can you tell?',
+    show: '😟',
+    right: { pic: '👨‍👩‍👧', text: 'A grown-up you trust' },
+    wrong: [
+      { pic: '🤫', text: 'Nobody' },
+      { pic: '🙉', text: 'Do not listen' },
+    ],
+    why: 'Telling a grown-up you trust can make a worry smaller.',
+  },
+  {
+    ask: 'Your friend is crying. What is kind?',
+    show: '😢',
+    right: { pic: '🫂', text: 'Ask if they are okay' },
+    wrong: [
+      { pic: '😁', text: 'Laugh' },
+      { pic: '🏃', text: 'Run away' },
+    ],
+    why: 'Asking shows that you care.',
+  },
+  {
+    ask: 'You feel angry. What can help?',
+    show: '😤',
+    right: { pic: '🧘', text: 'Slow breaths' },
+    wrong: [
+      { pic: '💥', text: 'Hit something' },
+      { pic: '📢', text: 'Shout' },
+    ],
+    why: 'Slow breaths help the body feel calm.',
+  },
+  {
+    ask: 'It is too loud. What can you do?',
+    show: '🔊',
+    right: { pic: '🎧', text: 'Wear ear covers' },
+    wrong: [
+      { pic: '📢', text: 'Shout' },
+      { pic: '🥁', text: 'Play a drum' },
+    ],
+    why: 'Ear covers or a quiet place can help.',
+  },
+  {
+    ask: 'Someone wants a turn. What is kind?',
+    show: '🛝',
+    right: { pic: '🤝', text: 'Take turns' },
+    wrong: [
+      { pic: '✋', text: 'Push them' },
+      { pic: '🙉', text: 'Do not listen' },
+    ],
+    why: 'When we take turns, everyone gets to play.',
+  },
+  {
+    ask: 'You made a mistake. What can you say?',
+    show: '🎨',
+    right: { pic: '🙂', text: 'I can try again' },
+    wrong: [
+      { pic: '😟', text: 'I am no good' },
+      { pic: '🗑️', text: 'I give up' },
+    ],
+    why: 'Everyone makes mistakes. Trying again is how we learn.',
+    min: 2,
+  },
+  {
+    ask: 'A new child is alone at playtime. What is kind?',
+    show: '🧒',
+    right: { pic: '👋', text: 'Ask them to play' },
+    wrong: [
+      { pic: '👀', text: 'Stare' },
+      { pic: '🤫', text: 'Whisper about them' },
+    ],
+    why: 'A friendly hello helps someone feel welcome.',
+    min: 2,
+  },
 ];
 
 const MAKERS: Record<Exclude<Topic, 'mix'>, ((r: R, l: Level) => Question)[]> = {
@@ -398,9 +696,18 @@ export function makeSet(seed: number, topic: Topic, level: Level, size = SET_SIZ
     const at = topic === 'mix' ? ORDER[out.length % ORDER.length]! : topic;
     const makers = MAKERS[at];
     const q = makers[topic === 'mix' ? int(r, 0, makers.length - 1) : out.length % makers.length]!(r, level);
-    const key = q.ask + JSON.stringify(q.vars ?? '') + (q.show ?? []).join('') + (q.line ?? []).join() + q.options.map(o => o.pic ?? o.text ?? o.n).sort().join();
+    const key =
+      q.ask +
+      JSON.stringify(q.vars ?? '') +
+      (q.show ?? []).join('') +
+      (q.line ?? []).join() +
+      q.options
+        .map(o => o.pic ?? o.text ?? o.n)
+        .sort()
+        .join();
     // the small lists can run out for long sets: after enough tries a repeat is allowed
-    if (seen.has(key) || (i < size * 30 && seen.has(q.ask + (q.show ?? []).join('')) && ['feelings', 'nature', 'world'].includes(q.kind))) continue;
+    if (seen.has(key) || (i < size * 30 && seen.has(q.ask + (q.show ?? []).join('')) && ['feelings', 'nature', 'world'].includes(q.kind)))
+      continue;
     seen.add(key);
     seen.add(q.ask + (q.show ?? []).join(''));
     out.push(q);
@@ -415,8 +722,42 @@ export function mark(set: Question[], answers: readonly unknown[]): number {
 
 // ---------------------------------------------------------------- safe nicknames
 
-export const NICK_A = ['Happy', 'Kind', 'Brave', 'Calm', 'Sunny', 'Clever', 'Gentle', 'Curious', 'Jolly', 'Bright', 'Merry', 'Cosy', 'Lucky', 'Swift', 'Quiet', 'Cheerful'] as const;
-export const NICK_B = ['Tiger', 'Panda', 'Owl', 'Turtle', 'Rabbit', 'Dolphin', 'Otter', 'Hornbill', 'Penguin', 'Koala', 'Fox', 'Bear', 'Whale', 'Kitten', 'Pony', 'Robin'] as const;
+export const NICK_A = [
+  'Happy',
+  'Kind',
+  'Brave',
+  'Calm',
+  'Sunny',
+  'Clever',
+  'Gentle',
+  'Curious',
+  'Jolly',
+  'Bright',
+  'Merry',
+  'Cosy',
+  'Lucky',
+  'Swift',
+  'Quiet',
+  'Cheerful',
+] as const;
+export const NICK_B = [
+  'Tiger',
+  'Panda',
+  'Owl',
+  'Turtle',
+  'Rabbit',
+  'Dolphin',
+  'Otter',
+  'Hornbill',
+  'Penguin',
+  'Koala',
+  'Fox',
+  'Bear',
+  'Whale',
+  'Kitten',
+  'Pony',
+  'Robin',
+] as const;
 export const nickname = (r: R = Math.random): string => pick(r, NICK_A) + ' ' + pick(r, NICK_B);
 export function isNickname(s: unknown): s is string {
   if (typeof s !== 'string') return false;

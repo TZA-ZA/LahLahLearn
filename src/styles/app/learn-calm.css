@@ -71,9 +71,6 @@ input[type='checkbox']:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent);
   outline-offset: 2px;
 }
-.islmap:not(.big) {
-  top: 176px;
-}
 .lkw {
   position: relative;
   display: inline-flex;
@@ -96,8 +93,7 @@ input[type='checkbox']:focus-visible {
   align-items: center;
   justify-content: center;
 }
-.pkcard.lk,
-.bpick.lk {
+.pkcard.lk {
   cursor: not-allowed;
 }
 .pkcard.lk .lkb {
@@ -166,21 +162,6 @@ h3,
 /* dark clouds: one flat opacity, no overlap */
 
 /* island HUD: back/mute/buddy left, shortcuts middle, stars right */
-.isltop {
-  left: 14px;
-  right: 14px;
-  top: 84px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-@media (max-width: 1180px) {
-  .isltop {
-    flex-wrap: wrap;
-    row-gap: 8px;
-  }
-}
 
 .pkgrid {
   display: grid;
@@ -304,7 +285,7 @@ body:not(.noanim) .pkcard.on .pkart {
 }
 .kid-row b .chip {
   margin-left: 6px;
-  font-size: 0.72rem;
+  font-size: 0.79rem;
   padding: 2px 9px;
   vertical-align: middle;
 }

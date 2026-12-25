@@ -1,56 +1,4 @@
 /* ===== Learning path (Seed, Sprout, Bloom) ===== */
-.cp {
-  --lc: #57b97a;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin: 6px 0 30px;
-}
-.cmr-st {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 18px;
-  background: var(--surf);
-  border: 1.5px solid var(--line);
-  opacity: 0.55;
-  min-width: 0;
-}
-.cmr-st span {
-  font-size: 1.6rem;
-  line-height: 1;
-}
-.cmr-st b {
-  display: block;
-  font: 700 1rem var(--f-d);
-}
-.cmr-st small {
-  display: block;
-  font-size: 0.76rem;
-  color: var(--muted);
-}
-.cmr-st.on {
-  opacity: 1;
-  border-color: var(--lc);
-  box-shadow: 0 10px 24px -16px var(--lc);
-}
-.cmr-st.ok {
-  opacity: 1;
-}
-.cmr-st.ok b::after {
-  content: ' ✓';
-  color: var(--brand);
-}
-@media (max-width: 640px) {
-  .cmr-st {
-    padding: 8px 10px;
-    gap: 6px;
-  }
-  .cmr-st span {
-    font-size: 1.3rem;
-  }
-}
 /* delete account: sad Pip */
 .dl-card {
   display: flex;
@@ -89,7 +37,7 @@
   color: var(--brand);
 }
 .dl-stats span {
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   color: var(--muted);
 }
 .dl-q {

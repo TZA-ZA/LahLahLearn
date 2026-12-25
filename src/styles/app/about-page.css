@@ -23,20 +23,6 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
-.au {
-  max-width: 440px;
-  margin-inline: auto;
-  gap: 22px;
-}
-.au .seg {
-  align-self: center;
-}
-.au h2 {
-  margin: 0;
-}
-.au p {
-  margin: 0;
-}
 .cc-hero {
   background: var(--surf);
   border: 1px solid var(--line);
@@ -358,34 +344,6 @@
   align-self: flex-end;
 }
 /* rush */
-.rush {
-  position: fixed;
-  top: 78px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 55;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: var(--surf);
-  border: 2px solid var(--sun);
-  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.35);
-  font: 600 1rem var(--f-d);
-  color: var(--ink);
-}
-.rush b {
-  font-size: 1.3rem;
-}
-.rush.bump {
-  animation: rushb 560ms var(--ease);
-}
-@keyframes rushb {
-  40% {
-    transform: translateX(-50%) scale(1.12);
-  }
-}
 .combo-pop {
   position: fixed;
   left: 50%;
@@ -508,11 +466,6 @@
 }
 
 /* create and move */
-.dr {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
 /* greeting */
 .greet {
   position: fixed;

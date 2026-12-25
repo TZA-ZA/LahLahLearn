@@ -39,7 +39,17 @@ export function Shape({ is, col = '#3f86d8' }: { is: NonNullable<Look['shape']>;
 
 const at = (turn: number, r: number): [number, number] => [100 + r * Math.sin(turn * Math.PI * 2), 100 - r * Math.cos(turn * Math.PI * 2)];
 /** A big plain clock. The hour hand is short and dark, the minute hand is long and red. */
-export function Clock({ h, half, onHour }: { h: number; half?: boolean; onHour?: (h: number) => void }) {
+export function Clock({
+  h,
+  half,
+  onHour,
+  glow,
+}: {
+  h: number;
+  half?: boolean;
+  onHour?: (h: number) => void;
+  /** light up this hour */ glow?: number;
+}) {
   const hour = at(((h % 12) + (half ? 0.5 : 0)) / 12, 44),
     minute = at(half ? 0.5 : 0, 68);
   return (
@@ -57,7 +67,7 @@ export function Clock({ h, half, onHour }: { h: number; half?: boolean; onHour?:
         return (
           <g
             key={n}
-            className="le-hour"
+            className={'le-hour' + (n === glow ? ' glow' : '')}
             role="button"
             tabIndex={0}
             aria-label={String(n)}

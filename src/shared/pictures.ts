@@ -506,7 +506,7 @@ const cut = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmen
 /** One entry for every letter or emoji that the reader sees. */
 export const signs = (text: string): string[] => (cut ? [...cut.segment(text)].map(x => x.segment) : [...text]);
 
-const SKIP = 'input,textarea,select,option,script,style,[data-noemo],.pix-skip,.fx,.lv-cap,.doo';
+const SKIP = 'input,textarea,select,option,script,style,[data-noemo],.pix-skip,.fx';
 /** Swap the emoji in all texts under `root` for their pictures. */
 export function swapPictures(root: Element | null, base = ''): void {
   if (!root || !cut) return;

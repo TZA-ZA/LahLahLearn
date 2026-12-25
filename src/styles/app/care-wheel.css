@@ -75,52 +75,6 @@ body.carepro .cc-hero [class*='chip'] {
   color: #e8efe9;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
-.ow {
-  position: relative;
-  overflow: hidden;
-  perspective: 700px;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
-  outline: none;
-  -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
-  mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
-}
-.ow.drag {
-  cursor: grabbing;
-}
-.lp-mq {
-  overflow: hidden;
-  border-block: 1px solid var(--lp-line);
-  padding-block: clamp(14px, calc(2vw / var(--z, 1)), 22px);
-  background: var(--bg);
-}
-.lp-mq .t {
-  display: flex;
-  width: max-content;
-  animation: mtMarq 73600ms linear infinite;
-}
-.lp-mq span {
-  font: 600 clamp(2rem, calc(6vw / var(--z, 1)), 4.6rem)/1 var(--f-d);
-  letter-spacing: -0.02em;
-  padding-inline: clamp(14px, calc(2.4vw / var(--z, 1)), 30px);
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--ink);
-  white-space: nowrap;
-}
-.lp-mq span:nth-child(even) {
-  color: var(--ink);
-  -webkit-text-stroke: 0;
-}
-.pp2 img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
-  display: block;
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.18));
-}
 #lpcur {
   position: fixed;
   left: 0;
@@ -141,7 +95,7 @@ body.carepro .cc-hero [class*='chip'] {
   border: 1.5px solid var(--brand);
   display: grid;
   place-items: center;
-  font: 700 0.74rem var(--f-d);
+  font: 700 0.79rem var(--f-d);
   letter-spacing: 0.06em;
   color: var(--on-brand);
   transition:
@@ -174,13 +128,5 @@ body.carepro .cc-hero [class*='chip'] {
 @media (hover: none) {
   #lpcur {
     display: none;
-  }
-}
-body.noanim .lp-mq .t {
-  animation: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .lp-mq .t {
-    animation: none !important;
   }
 }
