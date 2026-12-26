@@ -1,18 +1,14 @@
-# GitHub proposes updates once a week. Every proposal runs through the checks in workflows/site.yml first.
+# Only updates that close a security hole are proposed by GitHub. All other updates are made by hand and tested first, so
+# no proposals for them are opened (limit 0). Every push also looks for known weak spots: see workflows/site.yml.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-    groups:
-      libraries:
-        patterns: ['*']
-        update-types: [minor, patch]
-    ignore:
-      # the 3D parts are written for this version of three.js
-      - dependency-name: three
+      interval: monthly
+    open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 0
