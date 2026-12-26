@@ -1,5 +1,5 @@
 /* The legal texts are complete in three languages, their links work, and the plain pages are made from them. */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { CONTACT } from '../src/features/legal/contact';
 import { PRIVACY } from '../src/features/legal/privacy';
 import { COOKIES, REFUNDS, TERMS } from '../src/features/legal/terms';
@@ -46,9 +46,19 @@ describe('plain pages', () => {
       expect(s, f).not.toMatch(/undefined|\[object|\]\(/);
     }
   });
-  it('link only to pages that exist', () => {
-    for (const [f, s] of Object.entries(files))
-      for (const m of s.matchAll(/href="(\.\.\/|\/)([\w-]+\/)"/g)) expect(files[m[2] + 'index.html'], `${f}: ${m[2]}`).toBeTruthy();
+  it('link only to pages that exist, also on GitHub Pages, where the site lives in a folder', () => {
+    for (const root of ['/', '/LahLahLearn/']) {
+      vi.stubEnv('SITE_ROOT', root);
+      let links = 0;
+      for (const [f, s] of Object.entries(pages()))
+        for (const m of s.matchAll(/href="(\.\.\/|\/)((?:[\w-]+\/)*)"/g)) {
+          const to = (m[1] + m[2]!).replace(f === '404.html' ? root : '../', '');
+          links++;
+          if (to) expect(files[to + 'index.html'], `${f}: ${m[1]}${m[2]}`).toBeTruthy();
+        }
+      expect(links).toBeGreaterThan(30);
+    }
+    vi.unstubAllEnvs();
   });
   it('give search engines the list, and helpers a way to report a hole', () => {
     expect(files['sitemap.xml']!.match(/<loc>/g)).toHaveLength(8);

@@ -75,7 +75,7 @@ ${links(NAV)}
 <a class="go" href="${b}#auth-register">Start free</a>
 </header>
 <main id="main">
-${p.body}
+${p.anywhere ? p.body.replaceAll('href="/', 'href="' + b) : p.body}
 </main>
 <footer>
 <nav aria-label="More">
