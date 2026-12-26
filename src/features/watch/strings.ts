@@ -178,6 +178,11 @@ addWords({
     '安全守护已开启。摄像头会看看你是否安全，不会录制任何内容。',
   ],
   'The alert could not be sent. Please try again.': ['Makluman tidak dapat dihantar. Sila cuba lagi.', '提醒没有发送成功，请再试一次。'],
+  'Too dark to see': ['Terlalu gelap', '太暗了'],
+  'It is too dark to see you. Please turn on a lamp.': [
+    'Terlalu gelap untuk melihat kamu. Tolong hidupkan lampu.',
+    '太暗了，看不清你。请开一盏灯。',
+  ],
   '{what}. {name} pressed “I’m okay”.': ['{what}. {name} menekan “Saya okey”.', '{what}。{name}按了“我没事”。'],
   '{what}, and is back now.': ['{what}, dan kini sudah kembali.', '{what}，现在回来了。'],
   '{what}, then got up and moved about again.': ['{what}, kemudian bangun dan bergerak semula.', '{what}，之后自己起来活动了。'],

@@ -19,22 +19,138 @@ export function spotOf(dots: Dot[]): Spot | null {
     d = Math.max(...y);
   return { x: (a + b) / 2, y: (c + d) / 2, w: b - a, h: d - c };
 }
-/** The body we were following, or the biggest one when we were not following anybody. */
-export function pickBody(all: Dot[][], last: Spot | null): number {
-  let best = -1,
-    top = 0;
-  all.forEach((dots, i) => {
-    const s = spotOf(dots);
-    if (!s) return;
-    const size = Math.sqrt(s.w * s.h),
-      far = last ? Math.hypot(s.x - last.x, s.y - last.y) / Math.max(0.15, last.w, last.h) : 0,
-      score = size / (0.3 + far);
-    if (score > top) {
-      top = score;
-      best = i;
-    }
+/** How big this body is in the picture, measured on the trunk and the head, so that it hardly changes when the child sits or bends. */
+function sizeOf(d: Dot[]): number {
+  const far = (a: number, b: number): number => {
+      const p = d[a],
+        q = d[b];
+      return p && q && seen(p) && seen(q) ? Math.hypot((p.x - q.x) * 1.4, p.y - q.y) : 0;
+    },
+    trunk = Math.max(far(11, 23), far(12, 24)),
+    wide = far(11, 12),
+    face = far(7, 8);
+  return Math.max(trunk, wide * 1.15, face * 1.9, 0.04);
+}
+
+interface Found {
+  spot: Spot | null;
+  size: number;
+  points: number;
+}
+/** The reader sometimes draws two bodies on one person. Only the better one stays. */
+function twins(list: Found[]): Found[] {
+  return list.map((a, i) => {
+    const s = a.spot;
+    if (!s) return a;
+    const better = list.some((b, k) => {
+      const o = b.spot;
+      if (k === i || !o || b.points < a.points || (b.points === a.points && k > i)) return false;
+      const wide = Math.min(s.x + s.w / 2, o.x + o.w / 2) - Math.max(s.x - s.w / 2, o.x - o.w / 2),
+        high = Math.min(s.y + s.h / 2, o.y + o.h / 2) - Math.max(s.y - s.h / 2, o.y - o.h / 2);
+      return wide > 0 && high > 0 && (wide * high) / Math.max(1e-6, Math.min(s.w * s.h, o.w * o.h)) > 0.6;
+    });
+    return better ? { ...a, spot: null } : a;
   });
-  return best;
+}
+
+interface Track {
+  spot: Spot;
+  size: number;
+  /** last seen, and since when */
+  t: number;
+  since: number;
+  vx: number;
+  vy: number;
+  /** how long this one was in the picture next to the child, in milliseconds. That makes it somebody else for sure */
+  beside: number;
+}
+/** Everybody in the picture gets a track of their own, so that a grown-up who walks past in front is never taken for the child. */
+export class Follow {
+  private tracks: Track[] = [];
+  private child: Track | null = null;
+  /** since when somebody much smaller than the one we follow has been in the picture */
+  private smaller = 0;
+  private at = 0;
+
+  /** `i` is the child's body in `all`, or -1. `other` is true when it is somebody else than in the picture before. */
+  next(all: Dot[][], t: number): { i: number; other: boolean } {
+    const now = twins(all.map(d => ({ spot: spotOf(d), size: sizeOf(d), points: d.filter(seen).length }))),
+      owner: (Track | null)[] = now.map(() => null),
+      pairs: { i: number; k: Track; cost: number }[] = [];
+    this.tracks = this.tracks.filter(k => t - k.t < 4000);
+    now.forEach(({ spot, size }, i) => {
+      if (!spot) return;
+      for (const k of this.tracks) {
+        const dt = Math.min(0.7, (t - k.t) / 1000),
+          far = Math.hypot(spot.x - k.spot.x - k.vx * dt, spot.y - k.spot.y - k.vy * dt) / Math.max(0.15, k.spot.w, k.spot.h);
+        pairs.push({ i, k, cost: far + Math.abs(Math.log(size / k.size)) * 0.8 });
+      }
+    });
+    pairs.sort((a, b) => a.cost - b.cost);
+    for (const { i, k, cost } of pairs) {
+      if (owner[i] || owner.includes(k)) continue;
+      // when only one person was there and only one is there now, it is the same one, however far they went
+      const others = this.tracks.some(q => q !== k && t - q.t < 2500 && q.t - q.since > 500) || now.filter(n => n.spot).length > 1;
+      if (cost > 1.5 && others) continue;
+      owner[i] = k;
+    }
+    now.forEach(({ spot, size }, i) => {
+      if (!spot) return;
+      const k = owner[i];
+      if (!k) {
+        owner[i] = { spot, size, t, since: t, vx: 0, vy: 0, beside: 0 };
+        this.tracks.push(owner[i]!);
+        return;
+      }
+      const dt = (t - k.t) / 1000;
+      if (dt > 0.02) {
+        k.vx = k.vx * 0.6 + (Math.max(-1.5, Math.min(1.5, (spot.x - k.spot.x) / dt)) || 0) * 0.4;
+        k.vy = k.vy * 0.6 + (Math.max(-1.5, Math.min(1.5, (spot.y - k.spot.y) / dt)) || 0) * 0.4;
+      }
+      k.size += (size - k.size) * 0.15;
+      k.spot = spot;
+      k.t = t;
+    });
+    const here = owner.filter((k): k is Track => !!k),
+      before = this.child,
+      step = Math.min(400, t - this.at);
+    this.at = t;
+    let other = false;
+    if (!this.child) this.child = this.choose(here);
+    else if (!here.includes(this.child)) {
+      // The points of somebody who falls or lies are often lost and found again. So a body that turns up now is the child,
+      // unless it was in the picture together with the child before
+      const again = here.filter(k => k.beside < 800);
+      if (again.length) this.child = this.choose(again);
+      else if (here.length && t - this.child.t > 2500) {
+        // the child is hidden behind somebody, or gone. Only after a while is it somebody else's turn
+        this.child = this.choose(here);
+        other = true;
+      }
+      if (before !== this.child && t - before!.t > 2500) other = true;
+    } else if (here.length > 1) {
+      // a parent often sits down next to the child or puts up the tablet first. The much smaller one is the child
+      const small = this.choose(here);
+      if (small !== this.child && small && small.size < this.child.size * 0.72) {
+        this.smaller ||= t;
+        if (t - this.smaller > 900) {
+          this.child = small;
+          other = true;
+        }
+      } else this.smaller = 0;
+    } else this.smaller = 0;
+    if (this.child !== before) this.smaller = 0;
+    if (this.child && here.includes(this.child)) for (const k of here) if (k !== this.child) k.beside += step;
+    return { i: this.child ? owner.indexOf(this.child) : -1, other };
+  }
+
+  /** The biggest body, because that one is the nearest. But next to a grown-up it is the smaller one. */
+  private choose(here: Track[]): Track | null {
+    const list = [...here].sort((a, b) => b.size - a.size),
+      big = list[0];
+    if (!big) return null;
+    return list.find(k => k !== big && k.size < big.size * 0.72 && k.size > big.size * 0.38) ?? big;
+  }
 }
 
 export const BONES: [number, number][] = [

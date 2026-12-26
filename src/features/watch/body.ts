@@ -17,6 +17,8 @@ export interface BodyFrame {
   aspect: number;
   /** the camera itself was moved or bumped, so everything in the picture jumped */
   bumped?: boolean;
+  /** this is somebody else than in the picture before */
+  other?: boolean;
   /** how much of the picture is changing, 0 to 1. An empty room and a child who does not move are both close to 0 */
   stir?: number;
 }
@@ -70,9 +72,12 @@ interface P {
 type V3 = [number, number, number];
 interface Past {
   t: number;
-  /** height of the head and of the chest in the picture, growing downwards, in child sizes */
+  /** height of the head, the chest and the hips in the picture, growing downwards, in child sizes */
   head: number | null;
   chest: number | null;
+  hip: number | null;
+  /** how high the hips are over the feet: about 1.7 when standing, 1 on a chair, 0 on the floor */
+  legs: number | null;
   /** how far the back is from upright, in degrees */
   tilt: number | null;
   lie: number;
@@ -108,19 +113,30 @@ export class BodyWatch {
   private drop: ({ t: number } & Tumble) | null = null;
   private lying = false;
   private downAt = 0;
+  /** what they landed on is high: a bed or a sofa. This is how high the hips lie on it, or null on the floor */
+  private cushion: number | null = null;
+  /** where the feet and the hips were while the child was upright. The feet show the floor. In picture heights */
+  private stood: { t: number; feet: number; hip: number }[] = [];
   private stillAt = 0;
   /** seconds of moving about, going down again while they rest */
   private busy = 0;
   private lostAt = 0;
   /** they went down fast and then could not be seen any more */
   private sank = false;
+  /** they stayed at one place and were gone from one moment to the next */
+  private vanished = false;
   /** they were bent over when the reader lost them, and since when nothing has moved in the picture */
   private bent = false;
   private calmAt = 0;
-  private last: { bent: boolean; x: number } | null = null;
+  /** since when they have been bent over, 0 when they are not */
+  private bentAt = 0;
+  private bentEnd = 0;
+  private last: { bent: boolean; x: number; low?: boolean } | null = null;
   private restUntil = 0;
   /** after "I'm okay" it waits longer before it asks about lying still again */
   private patience = 1;
+  /** when a fall turned out to be play */
+  private fun: number[] = [];
   private everSeen = false;
   /** seconds between two pictures. An old tablet may only manage one or two a second */
   private gaps: number[] = [];
@@ -135,15 +151,18 @@ export class BodyWatch {
   }
 
   /** The child answered that everything is fine. */
-  okay(kind: Danger | null): void {
+  okay(kind: Danger | null, t = this.before): void {
     if (kind === 'still' || kind === 'slump') this.patience = Math.min(6, this.patience * 2);
+    // some children love to fall down for fun. They get a little longer to stand up again
+    if (kind === 'fall') this.fun = [...this.fun, t].slice(-2);
     this.drop = null;
     this.downAt = this.stillAt = 0;
   }
 
   step(f: BodyFrame): BodyReading {
     const { t } = f,
-      K = CARE[this.care];
+      base = CARE[this.care],
+      K = { ...base, hold: base.hold * (1 + 0.4 * this.fun.filter(x => t - x < 15 * 60_000).length) };
     if (this.before && t > this.before) {
       this.gaps.push(Math.min(3, (t - this.before) / 1000));
       if (this.gaps.length > 9) this.gaps.shift();
@@ -159,12 +178,22 @@ export class BodyWatch {
       return { danger, why, pose: 'none', view: 'none', points: 0, score: 0, still: 0, tilt: 0, ...r };
     };
     const quiet = t < this.restUntil;
+    if (f.other) {
+      // a parent stood here and now it is the child who lies there: nobody fell
+      this.past = [];
+      this.sizes = [];
+      this.stood = [];
+      this.size = this.stillAt = this.downAt = this.busy = this.bentAt = 0;
+      this.drop = null;
+      this.lying = false;
+    }
     if (f.bumped) {
       // a tablet that is picked up or tilted looks like a fall of the whole room
       this.past = [];
       this.sizes = [];
       this.drop = this.upright = null;
-      this.sank = this.bent = false;
+      this.stood = [];
+      this.sank = this.bent = this.vanished = false;
       this.stillAt = this.downAt = 0;
     }
 
@@ -240,8 +269,15 @@ export class BodyWatch {
       clues.push([1.2, ramp(50, 85, neck)], [1, ramp(35, 65, slope)]);
     }
     const sum = clues.reduce((n, c) => n + c[0], 0),
-      // the head lower than the hips: that is bending down, nobody lies like that
-      held = Math.max(this.held(f.world, pts, S), up3 == null ? 0 : ramp(106, 124, up3)),
+      // The head lower than the hips, and the hips high over the feet: that is bending down. Without the feet under them it is
+      // somebody who lies with the head towards a camera that looks down
+      under = ankles && hips ? (ankles.y - hips.y) / S : knees && hips ? ((knees.y - hips.y) / S) * 2 : 0.6,
+      // legs that point at the camera seem to stand. But hips that are down on the floor are not held up by anything, except when crawling
+      sat = hips && this.stood.length ? ramp(0.7, 1.1, (hips.y - middle(this.stood.map(p => p.hip))) / S) : 0,
+      held = Math.max(
+        this.arms(f.world),
+        (1 - sat) * Math.max(this.held(f.world, pts, S), up3 == null ? 0 : ramp(106, 124, up3) * ramp(0.3, 0.9, under)),
+      ),
       flat = sum ? clues.reduce((n, c) => n + c[0] * c[1], 0) / sum : 0,
       // bending over and crawling are flat too, but there the legs hold the body up
       lie = flat * (1 - 0.7 * held);
@@ -254,14 +290,38 @@ export class BodyWatch {
       bent: tilt >= 28 || lowHead || (!hips && this.slumped(head, shoulders, S)),
       x: (head ?? shoulders ?? hips)!.x / f.aspect,
     };
+    if (this.last.bent) {
+      this.bentAt ||= t;
+      this.bentEnd = t;
+    } else if (t - this.bentEnd > 600 + this.gap * 1000) this.bentAt = 0;
     const pose: Pose = this.lying ? 'down' : lowHead || tilt > 45 ? 'bend' : seated ? 'sit' : 'up';
 
     /* ---------- a quick drop ---------- */
     const chest = shoulders ?? head;
-    this.past.push({ t, head: head ? head.y / S : null, chest: chest ? chest.y / S : null, tilt: back, lie, pts });
-    while (this.past.length && t - this.past[0]!.t > Math.max(3500, this.gap * 4500)) this.past.shift();
-    const fell = this.falling(t);
-    if (fell.sure > K.sure && (!this.drop || fell.sure > this.drop.sure)) this.drop = { t, ...fell };
+    this.past.push({
+      t,
+      head: head ? head.y / S : null,
+      chest: chest ? chest.y / S : null,
+      hip: hips ? hips.y / S : null,
+      legs: hips && ankles ? (ankles.y - hips.y) / S : null,
+      tilt: back,
+      lie,
+      pts,
+    });
+    while (this.past.length && t - this.past[0]!.t > Math.max(5000, this.gap * 6000)) this.past.shift();
+    if (tilt < 35 && lie < 0.35) {
+      const low = [27, 28, 29, 30, 31, 32].map(i => pts[i]).filter((q): q is P => !!q);
+      if (low.length > 1 && hips) this.stood.push({ t, feet: Math.max(...low.map(q => q.y)), hip: hips.y });
+    }
+    while (this.stood.length && t - this.stood[0]!.t > 8000) this.stood.shift();
+    const fell = this.falling(t),
+      sunk = this.downAt && t - this.downAt < 3500 ? this.wentDown(t) : 0,
+      off = this.downAt ? this.rolledOff(t) : 0;
+    fell.sure = Math.max(fell.sure, sunk, off);
+    if (fell.sure > K.sure && (!this.drop || fell.sure > this.drop.sure)) {
+      if (off > K.sure && !this.drop) this.downAt = t;
+      this.drop = { t, ...fell };
+    }
     if (this.drop && t - this.drop.t > 7000) this.drop = null;
 
     /* ---------- moving or still ---------- */
@@ -291,9 +351,18 @@ export class BodyWatch {
     const score =
       (this.drop ? 0.2 + 0.3 * this.drop.sure : 0) + 0.3 * ramp(0, K.hold, down) + (lowHead && low ? 0.08 : 0) + 0.12 * ramp(1, 4, still);
     const info: Partial<BodyReading> = { pose, view, points, tilt, still, score: clamp(score) };
+    // the picture of how they stood is needed for this, and that is only kept for a few seconds
+    if (!low) this.cushion = null;
+    else if (t - this.downAt < 2000) this.cushion = this.soft(t, S);
+    // they rolled off it
+    else if (this.cushion != null) {
+      const v = this.past.filter(p => t - p.t < Math.max(500, this.gap * 2500) && p.hip != null).map(p => p.hip!);
+      if (v.length > 1 && middle(v) - this.cushion > 0.45) this.cushion = null;
+    }
+    this.last.low = low && this.cushion == null;
     if (quiet) return say(null, 'resting', info);
 
-    if (this.drop && this.downAt && this.downAt - this.drop.t < 1600 + this.gap * 1000) {
+    if (this.drop && this.downAt && this.downAt - this.drop.t < 1600 + this.gap * 1000 && this.cushion == null && this.flat(t)) {
       // rolling about and playing on the floor gets more time than lying where they landed
       const busy = motion != null && motion > 0.3;
       if (down >= K.hold * (busy ? 2.6 : 1)) return say('fall', 'a quick drop, then lying down', info);
@@ -316,7 +385,9 @@ export class BodyWatch {
     if (!this.lostAt) {
       this.lostAt = t;
       this.sank = this.sinking(t);
-      this.bent = !!this.last?.bent && this.last.x > 0.14 && this.last.x < 0.86;
+      this.bent = !!this.bentAt && !!this.last && this.last.x > 0.14 && this.last.x < 0.86;
+      // folding over slowly is something else
+      this.vanished = !(this.bentAt && t - this.bentAt > 450 + this.gap * 1000) && this.gone(t);
       this.calmAt = t;
     }
     if (stir > 0.03) this.calmAt = t;
@@ -324,10 +395,18 @@ export class BodyWatch {
     // one missed frame is not somebody leaving
     if (gone > 0.8 + this.gap * 2) this.stillAt = 0;
     if (quiet) return say(null, 'resting', { points });
+    // somebody on the floor is hard to read, the points come and go. They went down and have not been seen upright since
+    if (this.drop && this.downAt && this.last?.low && (t - this.downAt) / 1000 >= K.hold * 1.6)
+      return say('fall', 'a quick drop, then hard to see on the floor', { points, score: 0.8 });
     // a fast drop and then nobody: they may be on the floor below the picture
     if (this.sank && gone >= K.hold * 1.7) {
       this.sank = false;
       return say('fall', 'dropped out of the picture', { points, score: 0.8 });
+    }
+    // Nobody walks away without being seen on the way. They sat or stood there, were gone, and nothing has moved since
+    if (this.vanished && t - this.calmAt > Math.max(5000, K.hold * 2300)) {
+      this.vanished = false;
+      return say('fall', 'gone from one moment to the next', { points, score: 0.6 });
     }
     // folded over a table or their knees, a child is hard to read. They bent down, did not walk out, and nothing moves
     if (this.bent && t - this.calmAt > K.slump * this.patience * 1000) {
@@ -339,6 +418,24 @@ export class BodyWatch {
       return say('away', 'left the picture', { points, score: 0.5 });
     }
     return say(null, '', { points });
+  }
+
+  /** Did they stay at one place, well inside the picture, until they could not be seen any more? Whoever walks away moves to the
+      side with the head as high as before; whoever falls to the side goes down on the way. */
+  private gone(t: number): boolean {
+    const list = this.past
+        .filter(p => p.head != null)
+        .map(p => {
+          const v = p.pts.slice(0, 13).filter((q): q is P => !!q);
+          return { t: p.t, y: p.head!, x: v.length > 2 ? middle(v.map(q => q.x)) / this.size : NaN };
+        })
+        .filter(p => !Number.isNaN(p.x)),
+      long = list.filter(p => t - p.t > 1300 && t - p.t < 2800),
+      end = list[list.length - 1];
+    if (!end || t - end.t > 400 + this.gap * 1500 || long.length < 2) return false;
+    const side = Math.abs(middle(long.map(p => p.x)) - end.x),
+      down = end.y - middle(long.map(p => p.y));
+    return (side < 0.35 && !!this.last && Math.abs(this.last.x - 0.5) < 0.35) || (side < 3 && down > 0.42 && down > side * 0.3);
   }
 
   /** Were they on the way down, and not out of the side, when they were last seen? */
@@ -359,6 +456,10 @@ export class BodyWatch {
       down = end.head! - top.head!,
       tipped = (end.tilt ?? 0) - (top.tilt ?? 0);
     if (dt < 0.05) return false;
+    // somebody who runs or skips out of the picture goes up and down as well
+    const from = this.past.find(p => t - p.t < 1200 && p.head != null)!,
+      run = Math.abs(side(end) - side(from)) / Math.max(0.3, (end.t - from.t) / 1000) > 2.2 && Math.abs(side(top) - side(from)) > 0.5;
+    if (run && down < 0.7) return false;
     return (down > 0.28 && down / dt > 1.9 && Math.abs(side(end) - side(top)) < down * 2.6) || (tipped > 26 && down > 0.1);
   }
 
@@ -408,6 +509,81 @@ export class BodyWatch {
       best = Math.max(best, ramp(62, 32, lean) * ramp(0.25, 0.55, (q.y - p.y) / S / long));
     }
     return best;
+  }
+
+  /** Where the head and the hips are now, and 0 to 1 how flat the back is. One picture that was read wrongly does not count. */
+  private place(t: number): { head: number; hip: number; flat: number } | null {
+    const last = this.past.filter(p => t - p.t < Math.max(400, this.gap * 2200)),
+      y = (k: 'head' | 'hip' | 'tilt'): number | null => {
+        const v = last.map(p => p[k]).filter((q): q is number => q != null);
+        return v.length ? middle(v) : null;
+      },
+      head = y('head'),
+      hip = y('hip'),
+      tilt = y('tilt');
+    // somebody who sits on the floor and bends over a drawing leans a lot, but is not flat
+    return head == null || hip == null || tilt == null ? null : { head, hip, flat: ramp(62, 76, tilt) };
+  }
+
+  /** 0 to 1: they went from upright to flat on the floor in one go. People brace themselves, so a real fall is often slower
+      than one thinks, but the hips always end near the floor. Whoever lies down on purpose sits first, and on a bed the hips stay up. */
+  private wentDown(t: number): number {
+    const at = this.place(t);
+    if (!at?.flat) return 0;
+    const all = this.past.filter(p => p.head != null && p.hip != null),
+      // whoever sat on the floor already did not fall down. When the feet are out of the picture nobody can tell
+      feet = all.filter(p => p.legs != null).length > 3,
+      old = all.filter(p => (p.tilt ?? 90) < 50 && p.lie < 0.5 && (p.legs ?? (feet ? 0 : 1)) > 0.6),
+      far = Math.max(0, ...old.map(p => at.head - p.head!)),
+      deep = Math.max(0, ...old.map(p => at.hip - p.hip!));
+    if (far < 1.1 || deep < 0.3) return 0;
+    // from the last moment the hips were still half way up until everything is down
+    const up = all.filter(p => at.hip - p.hip! > deep * 0.5).pop()!,
+      land = all.find(p => p.t > up.t && p.lie > 0.45 && at.head - p.head! < far * 0.25) ?? all[all.length - 1]!;
+    return ramp(1.1, 1.8, far) * ramp(0.3, 0.6, deep) * ramp(2.4, 1.2, (land.t - up.t) / 1000) * at.flat;
+  }
+
+  /** 0 to 1: out of the bed or off the sofa. They were flat before and are flat now, and all of the body went down together. */
+  private rolledOff(t: number): number {
+    const at = this.place(t);
+    if (!at?.flat) return 0;
+    const lay = this.past.filter(p => p.lie > 0.5 && p.head != null && p.hip != null && t - p.t > 300 && t - p.t < 1100 + this.gap * 2000);
+    // more than one picture has to show them up there
+    const by = lay.map(p => Math.min(at.head - p.head!, at.hip - p.hip!)).sort((x, y) => y - x);
+    return by.length < 2 ? 0 : ramp(0.5, 0.85, by[Math.min(by.length - 1, this.slow ? 1 : 2)]!) * at.flat;
+  }
+
+  /** Really flat, and not somebody who sits on the floor and leans over a drawing. */
+  private flat(t: number): boolean {
+    const v = this.past.filter(p => t - p.t < Math.max(1200, this.gap * 3500) && p.tilt != null).map(p => p.tilt!);
+    return !v.length || middle(v) > 70;
+  }
+
+  /** They landed on something high, like a bed or a sofa: the hips hardly went down and are far above the place where the feet stood. */
+  private soft(t: number, S: number): number | null {
+    if (!this.stood.length) return null;
+    const hip = this.past.filter(p => t - p.t < 1200 && p.hip != null).map(p => p.hip!),
+      before = this.past.filter(p => p.hip != null && (p.tilt ?? 90) < 40).map(p => p.hip!);
+    if (!hip.length || !before.length) return null;
+    const now = middle(hip),
+      high = middle(this.stood.map(p => p.feet)) / S - now;
+    return high > 1.05 || (high > 0.8 && now - Math.min(...before) < 0.6) ? now : null;
+  }
+
+  /** 0 to 1: the hands carry the chest, as in crawling and push-ups. Somebody who lies has the shoulders close to the floor. */
+  private arms(w: Dot[] | null | undefined): number {
+    if (!w) return 0;
+    const up = this.upright ?? [0, -1, 0],
+      over = (a: Dot, b: Dot): number => (a.x - b.x) * up[0] + (a.y - b.y) * up[1] + ((a.z ?? 0) - (b.z ?? 0)) * up[2],
+      ok = (i: number): boolean => !!w[i] && (w[i]!.visibility ?? 1) > 0.5;
+    if (![L_SH!, R_SH!, L_HIP!, R_HIP!].every(ok)) return 0;
+    const back = Math.hypot(
+      (w[L_SH!]!.x + w[R_SH!]!.x - w[L_HIP!]!.x - w[R_HIP!]!.x) / 2,
+      (w[L_SH!]!.y + w[R_SH!]!.y - w[L_HIP!]!.y - w[R_HIP!]!.y) / 2,
+      ((w[L_SH!]!.z ?? 0) + (w[R_SH!]!.z ?? 0) - (w[L_HIP!]!.z ?? 0) - (w[R_HIP!]!.z ?? 0)) / 2,
+    );
+    const high = Math.max(...[[L_SH!, 15] as const, [R_SH!, 16] as const].map(([s, h]) => (ok(h) ? over(w[s]!, w[h]!) : 0)));
+    return ramp(0.66, 0.85, high / (back || 1));
   }
 
   /** The quickest drop of the head and chest in the last second or so. */

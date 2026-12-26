@@ -6,17 +6,23 @@ export interface BodySigns {
   ears: boolean;
   rocking: boolean;
   hitting: boolean;
+  /** how often a hand hit the head in the last twelve seconds */
+  hits: number;
   /** 0 to 1 */
   amount: number;
 }
-const NOTHING: BodySigns = { ears: false, rocking: false, hitting: false, amount: 0 };
+const NOTHING: BodySigns = { ears: false, rocking: false, hitting: false, hits: 0, amount: 0 };
 const seen = (d: Dot | undefined): d is Dot => !!d && (d.visibility ?? 1) > 0.5;
 
 export class Overload {
   private covered = 0;
   private lastT = 0;
   private sway: { t: number; x: number; y: number }[] = [];
-  private near: { t: number; d: number }[][] = [[], []];
+  /** for each hand: how long it has been away from the head, and in how many pictures */
+  private arm = [
+    { away: 0, seen: 0 },
+    { away: 0, seen: 0 },
+  ];
   private hits: number[] = [];
 
   step(t: number, dots: Dot[] | null, aspect: number): BodySigns {
@@ -52,25 +58,26 @@ export class Overload {
     while (this.sway.length && t - this.sway[0]!.t > 9000) this.sway.shift();
     const rocking = this.rocks();
 
-    // hitting: a hand goes quickly to the head, three times in five seconds
+    // Hitting: a hand goes to the head and back again and again, four times in five seconds. A spoon or a cup comes every few
+    // seconds, a comb or a toothbrush stays at the head, and a hand with a phone only trembles
     [left, right].forEach((h, i) => {
-      const list = this.near[i]!;
+      const arm = this.arm[i]!;
       if (!h) {
-        list.length = 0;
+        arm.away = arm.seen = 0;
         return;
       }
       const d = Math.min(far(h, nose), far(h, ear(7)), far(h, ear(8)));
-      list.push({ t, d });
-      while (list.length && t - list[0]!.t > 420) list.shift();
-      const from = Math.max(...list.map(x => x.d));
-      if (d < 0.38 && from > 1.02 && (!this.hits.length || t - this.hits[this.hits.length - 1]! > 240)) {
-        this.hits.push(t);
-        list.length = 0;
+      if (d > 0.6) {
+        arm.away += dt;
+        arm.seen++;
+      } else if (d < 0.43) {
+        if (arm.away >= 0.12 && arm.away < 1.6 && (arm.seen > 1 || dt > 0.12)) this.hits.push(t);
+        arm.away = arm.seen = 0;
       }
     });
-    this.hits = this.hits.filter(x => t - x < 5000);
-    const hitting = this.hits.length >= 3;
-    return { ears, rocking, hitting, amount: Math.max(hitting ? 1 : 0, ears ? 0.92 : 0, rocking ? 0.62 : 0) };
+    this.hits = this.hits.filter(x => t - x < 12_000);
+    const hitting = this.hits.filter(x => t - x < 5000).length >= 4;
+    return { ears, rocking, hitting, hits: this.hits.length, amount: Math.max(hitting ? 1 : 0, ears ? 0.92 : 0, rocking ? 0.62 : 0) };
   }
 
   private rocks(): boolean {

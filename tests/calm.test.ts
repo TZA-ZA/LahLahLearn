@@ -187,6 +187,41 @@ describe('what the body says', () => {
   it('sees a hand that hits the head again and again', () => {
     expect(watch(t => body({ r: [0.44, 0.4 + 0.4 * Math.abs(Math.sin((t / 1000) * Math.PI * 1.3))] })).hitting).toBe(true);
   });
+  it('sees small and quick hits too, also with few pictures a second', () => {
+    // far is how far the hand goes back, in widths of the shoulders
+    for (const far of [0.7, 0.9, 1.2])
+      for (const often of [1, 1.6, 2.3])
+        for (const step of often > 2 ? [66, 100] : [66, 100, 150]) {
+          const hand = (t: number): number => 0.42 + far * 0.24 * (4 / 3) * (0.5 - 0.5 * Math.cos((t / 1000) * 2 * Math.PI * often)) ** 0.7;
+          expect(watch(t => body({ r: [0.42, hand(t)] }), 14, step).hitting, `${far} ${often}/s every ${step} ms`).toBe(true);
+        }
+  });
+  it('knows eating, brushing teeth, combing and clapping from hitting', () => {
+    const slow = (t: number, every: number): number => Math.min(1, Math.abs(((t / 1000) % every) - every / 2) / 0.6);
+    // a spoon every four seconds, a toothbrush, a comb, clapping hands
+    expect(watch(t => body({ r: [0.49, 0.45 + 0.35 * slow(t, 4)] }), 30).hitting).toBe(false);
+    expect(watch(t => body({ r: [0.47 + 0.02 * Math.sin(t / 60), 0.46] }), 20).hitting).toBe(false);
+    expect(watch(t => body({ r: [0.42, 0.34 + 0.06 * Math.sin(t / 250)] }), 20).hitting).toBe(false);
+    expect(
+      watch(t => {
+        const q = 0.02 + 0.12 * Math.abs(Math.sin(t / 220));
+        return body({ l: [0.5 + q, 0.68], r: [0.5 - q, 0.68] });
+      }, 20).hitting,
+    ).toBe(false);
+  });
+  it('counts the hits, so that the parents are told when it goes on', () => {
+    const w = new Overload(),
+      hit = (t: number): Dot[] => body({ r: [0.44, 0.42 + 0.25 * Math.abs(Math.sin((t / 1000) * Math.PI * 1.5))] });
+    let few = 0,
+      many = 0;
+    for (let t = 0; t < 3000; t += 80) few = Math.max(few, w.step(t, hit(t), 4 / 3).hits);
+    for (let t = 3000; t < 14_000; t += 80) many = Math.max(many, w.step(t, hit(t), 4 / 3).hits);
+    expect(few).toBeGreaterThan(1);
+    expect(few).toBeLessThan(7);
+    expect(many).toBeGreaterThan(10);
+    for (let t = 14_000; t < 30_000; t += 80) many = w.step(t, body(), 4 / 3).hits;
+    expect(many).toBe(0);
+  });
 });
 
 describe('breathing together', () => {

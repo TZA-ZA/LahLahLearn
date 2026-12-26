@@ -37,7 +37,7 @@ Without a backend everything stays on the device, which is enough to try nearly 
 | `src/sw` | The service worker for offline use |
 | `src/admin` | The team page |
 | `supabase` | Database, server functions and their tests |
-| `tests` | Tests for the app, run by Vitest |
+| `tests` | Tests for the app, run by Vitest. `tests/real` has body points of recorded falls for Safety watch |
 | `tools` | What the build uses: plain pages, security headers, offline list, recorded voice |
 | `public` | Pictures, films, sounds and camera models |
 

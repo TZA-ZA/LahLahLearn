@@ -1,16 +1,18 @@
 /* Safety watch: while a child plays, the camera looks for a fall, lying very still, slumping over, and (if a grown-up wants it) an empty picture.
-   It asks "Are you okay?" first. Without an answer the family is told. No picture is ever kept or sent. */
+   It asks "Are you okay?" first. Without an answer the family is told. When a child keeps hitting the own head, the calm corner opens
+   (see ../calm/watcher.ts) and the parents are told at once. No picture is ever kept or sent. */
 import type { PoseLandmarker, PoseLandmarkerResult } from '@mediapipe/tasks-vision';
+import { watchLetter } from '../../../supabase/functions/safety-alert/text';
 import { nfyAdd } from '../../app/care/alerts.js';
 import { cloudInvoke } from '../../app/cloud/care.js';
 import { cloudLive } from '../../app/cloud/client.js';
 import * as state from '../../app/core/state.js';
-import { child, icon, kidMode, store, toast } from '../kit/app';
+import { child, icon, kidMode, language, store, toast } from '../kit/app';
 import { t } from '../kit/i18n';
 import { mountIn } from '../kit/mount';
 import { type CameraProblem, closeCamera, openCamera, poseModel } from '../kit/vision';
 import { AskOkay, HelpNow } from './Ask';
-import { type Spot, pickBody, spotOf } from './bodies';
+import { Follow, type Spot, spotOf } from './bodies';
 import { Overload } from '../calm/body';
 import { sense } from '../calm/bridge';
 import { type BodyReading, BodyWatch, type Care, type Danger } from './body';
@@ -31,7 +33,13 @@ export interface SafetySettings {
 }
 export const settings = (): SafetySettings => (child()?.safety as SafetySettings | undefined) ?? {};
 
-export const watch = { on: false, ready: false, problem: null as CameraProblem | 'failed' | null, reading: null as BodyReading | null };
+export const watch = {
+  on: false,
+  ready: false,
+  dark: false,
+  problem: null as CameraProblem | 'failed' | null,
+  reading: null as BodyReading | null,
+};
 
 /* ---------- one body reader, also used by the camera check ---------- */
 /** Milliseconds for one picture. Above this the smaller model takes over, because many quick looks notice a fall better than a few exact ones. */
@@ -41,6 +49,7 @@ export class Eye {
   spot: Spot | null = null;
   light = 128;
   private seenAt = 0;
+  private follow = new Follow();
   private sight = new Sight();
   private overload = new Overload();
   private took: number[] = [];
@@ -59,9 +68,9 @@ export class Eye {
   read(
     video: HTMLVideoElement,
     now: number,
-  ): { reading: BodyReading; dots: PoseLandmarkerResult['landmarks'][number] | null; people: number } {
+  ): { reading: BodyReading; dots: PoseLandmarkerResult['landmarks'][number] | null; people: number; hits: number } {
     const r = this.model.detectForVideo(video, now),
-      i = pickBody(r.landmarks, this.spot && now - this.seenAt < 4000 ? this.spot : null),
+      { i, other } = this.follow.next(r.landmarks, now),
       dots = r.landmarks[i] ?? null,
       spot = dots ? spotOf(dots) : null;
     const s = this.sight.look(video, now, spot ?? (now - this.seenAt < 700 ? this.spot : null));
@@ -76,12 +85,14 @@ export class Eye {
       world: r.worldLandmarks[i] ?? null,
       aspect: video.videoWidth / video.videoHeight,
       bumped: s.bumped,
+      other,
       stir: s.stir,
     });
     // hands over the ears, rocking, hitting the own head: a calm break may help
-    sense('body', this.overload.step(now, dots, video.videoWidth / video.videoHeight).amount);
+    const { amount, hits } = this.overload.step(now, dots, video.videoWidth / video.videoHeight);
+    sense('body', amount);
     this.pace(performance.now() - now);
-    return { reading, dots, people: r.landmarks.length };
+    return { reading, dots, people: r.landmarks.length, hits };
   }
   private pace(ms: number): void {
     if (this.quick || this.took.length > 30) return;
@@ -111,6 +122,9 @@ let stream: MediaStream | null = null,
   timer = 0,
   run = 0,
   retryAt = 0,
+  /** since when it has been too dark to see anybody well */
+  darkAt = 0,
+  hitsTold = -1e9,
   asking: { kind: Danger; upFor: number; last: number; up: () => void } | null = null;
 
 async function start(): Promise<void> {
@@ -149,7 +163,8 @@ function stop(): void {
   closeCamera(stream);
   eye?.close();
   stream = video = eye = null;
-  Object.assign(watch, { on: false, ready: false, reading: null });
+  Object.assign(watch, { on: false, ready: false, dark: false, reading: null });
+  darkAt = 0;
   badge();
 }
 function look(): void {
@@ -157,8 +172,17 @@ function look(): void {
   if (!watch.on || !eye || !video) return;
   try {
     if (video.readyState >= 2) {
-      const { reading } = eye.read(video, began);
+      const { reading, hits } = eye.read(video, began);
       watch.reading = reading;
+      darkAt = eye.light < 32 ? darkAt || began : 0;
+      if (watch.dark !== (!!darkAt && began - darkAt > 8000)) {
+        watch.dark = !watch.dark;
+        badge();
+      }
+      if (hits >= HITS && began - hitsTold > 15 * 60_000) {
+        hitsTold = began;
+        hurtsItself();
+      }
       if (asking) gotUp(reading, began);
       else if (reading.danger) ask(reading.danger);
     }
@@ -167,6 +191,13 @@ function look(): void {
   }
   const took = performance.now() - began;
   timer = window.setTimeout(look, Math.max(80 - took, took * 0.7, 15));
+}
+/** So many hits on the own head within twelve seconds are no scratching and no game. */
+const HITS = 8;
+function hurtsItself(): void {
+  const { line, more } = watchLetter('hits', undefined, language(), child()?.name ?? '');
+  nfyAdd('hurt', [line, ...more].join(' '));
+  mail('hits', true);
 }
 /** They stood up and move about: no need to frighten the family. */
 function gotUp(r: BodyReading, now: number): void {
@@ -207,12 +238,14 @@ function badge(): void {
           ? t('Safety watch needs the camera. Ask a grown-up to allow it.')
           : watch.problem
             ? t('Safety watch could not start. It tries again by itself.')
-            : t('Safety watch is on. The camera checks that you are safe. Nothing is recorded.'),
+            : watch.dark
+              ? t('It is too dark to see you. Please turn on a lamp.')
+              : t('Safety watch is on. The camera checks that you are safe. Nothing is recorded.'),
       );
     document.body.append(b);
   }
-  b.classList.toggle('off', !watch.on);
-  b.innerHTML = `${icon('shield', 16)}<span>${watch.on ? t('Safety watch') : t('Safety watch is off')}</span>`;
+  b.classList.toggle('off', !watch.on || watch.dark);
+  b.innerHTML = `${icon('shield', 16)}<span>${!watch.on ? t('Safety watch is off') : watch.dark ? t('Too dark to see') : t('Safety watch')}</span>`;
 }
 
 /* ---------- asking ---------- */
@@ -272,9 +305,11 @@ function help(kind: Danger, practice: boolean): void {
   );
 }
 /** The server writes the email and only uses addresses that the family has saved. */
-function mail(kind: Danger | 'help' | 'okay', answered: boolean): void {
+function mail(kind: Danger | 'help' | 'okay' | 'hits', answered: boolean): void {
   const id = child()?.kid,
     family = state.UID as string | null;
   if (cloudLive() && family && id)
-    void Promise.resolve(cloudInvoke('safety-alert', { family_id: family, child_id: id, kind, answered })).catch(() => undefined);
+    void Promise.resolve(cloudInvoke('safety-alert', { family_id: family, child_id: id, kind, answered, lang: language() })).catch(
+      () => undefined,
+    );
 }

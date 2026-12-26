@@ -411,6 +411,129 @@ export const FINE: ((r: R) => Scene)[] = [
       table: true,
     };
   },
+  r => {
+    // throws itself on the sofa, bounces, and watches a film there
+    const l = { ...lie(span(r, -0.3, 0.3), span(r, -0.35, -0.1), [r() < 0.5 ? 1 : -1, 0, span(r, -0.15, 0.15)], r() < 0.4) },
+      high = span(r, 0.36, 0.46);
+    l.hips = [l.hips[0], high, l.hips[2]];
+    const up: Shape = { ...l, hips: [l.hips[0], high + 0.08, l.hips[2]] };
+    return {
+      name: 'throws itself on the sofa and stays there',
+      start: stand(l.hips[0] * 0.5, 0.15),
+      steps: [
+        [span(r, 1.5, 3), idle(hold(stand(l.hips[0] * 0.5, 0.15)), r)],
+        [span(r, 0.35, 0.7), l, 'fall'],
+        [0.15, up],
+        [0.18, l],
+        [12, idle(hold(l), r, 0.35)],
+      ],
+      want: null,
+    };
+  },
+  r => {
+    const at = (z: number, t: number): Shape => ({
+      ...floor(0, z),
+      hips: [Math.sin(t) * 0.05, 0.32, z],
+      back: [0, 0.22, 0.95],
+      neck: [0, 0.6, 0.8],
+      thigh: [
+        [0, -1, 0.15 + Math.sin(t * 5) * 0.4],
+        [0, -1, 0.15 - Math.sin(t * 5) * 0.4],
+      ],
+      shin: [
+        [0, -0.05, -1],
+        [0, -0.05, -1],
+      ],
+      upper: [
+        [0, -1, Math.sin(t * 5) * 0.35],
+        [0, -1, -Math.sin(t * 5) * 0.35],
+      ],
+      fore: [
+        [0, -1, 0.1],
+        [0, -1, 0.1],
+      ],
+    });
+    const v = span(r, 0.12, 0.28);
+    return {
+      name: 'crawls towards the camera like a bear',
+      start: stand(0, -0.5),
+      steps: [
+        [1.5, idle(hold(stand(0, -0.5)), r)],
+        [span(r, 0.8, 1.4), at(-0.5, 0)],
+        [6, (_u, t) => at(-0.5 + v * t, t)],
+        [span(r, 0.8, 1.4), stand(0, -0.5 + v * 6)],
+        [3, idle(hold(stand(0, -0.5 + v * 6)), r)],
+      ],
+      want: null,
+    };
+  },
+  r => {
+    const d: Shape = {
+      ...floor(),
+      back: [0.05, span(r, 0.35, 0.6), 0.85],
+      neck: [0, 0.1, 1],
+      upper: [
+        [0.2, -0.7, 0.7],
+        [-0.2, -0.7, 0.7],
+      ],
+      fore: [
+        [-0.1, -0.3, 1],
+        [0.1, -0.3, 1],
+      ],
+    };
+    return {
+      name: 'sits on the floor and bends over a drawing',
+      start: stand(),
+      steps: [
+        [1.2, idle(hold(stand()), r)],
+        [span(r, 0.6, 1.1), floor()],
+        [span(r, 0.5, 1), d],
+        [26, idle(hold(d), r, 0.3)],
+      ],
+      want: null,
+    };
+  },
+  r => {
+    const plank = (q: number): Shape => {
+        const h = 0.1 + 0.2 * q;
+        return {
+          ...stand(),
+          hips: [0, h, 0],
+          back: [1, 0.25 * q + 0.08, 0.1],
+          neck: [1, 0.35, 0.1],
+          side: [0, 0, 1],
+          thigh: [
+            [-1, -0.3 * q, 0],
+            [-1, -0.3 * q, 0],
+          ],
+          shin: [
+            [-1, -0.3 * q, 0],
+            [-1, -0.3 * q, 0],
+          ],
+          upper: [
+            [0.25 * (1 - q), -1, 0.7 * (1 - q)],
+            [0.25 * (1 - q), -1, -0.7 * (1 - q)],
+          ],
+          fore: [
+            [0, -1, -0.5 * (1 - q)],
+            [0, -1, 0.5 * (1 - q)],
+          ],
+        };
+      },
+      hz = span(r, 0.4, 0.7);
+    return {
+      name: 'does push-ups',
+      start: stand(),
+      steps: [
+        [1.2, idle(hold(stand()), r)],
+        [span(r, 1, 1.6), plank(1)],
+        [9, (_u, t) => plank(0.5 + 0.5 * Math.cos(t * hz * 6.28))],
+        [1.2, stand()],
+        [3, idle(hold(stand()), r)],
+      ],
+      want: null,
+    };
+  },
 ];
 
 /** Accidents. */
@@ -470,6 +593,87 @@ export const BAD: ((r: R) => Scene)[] = [
         [2.5, idle(hold(chair()), r)],
         [span(r, 0.35, 0.6), l, 'fall'],
         [9, idle(hold(l), r, 0.08)],
+      ],
+      want: 'fall',
+    };
+  },
+  r => {
+    // people brace themselves: down on the knees and hands first. Recorded falls look like this and take about a second
+    const d = way(r),
+      l = lie(d[0] * 0.25, d[2] * 0.25, d, true),
+      hands: Shape = {
+        ...stand(d[0] * 0.05, d[2] * 0.05),
+        hips: [d[0] * 0.05, 0.3, d[2] * 0.05],
+        back: [d[0], 0.35, d[2]],
+        neck: [d[0], 0.3, d[2]],
+        upper: [
+          [d[0] * 0.5, -1, d[2] * 0.5],
+          [d[0] * 0.5, -1, d[2] * 0.5],
+        ],
+        thigh: [
+          [d[0] * 0.3, -1, d[2] * 0.3],
+          [d[0] * 0.3, -1, d[2] * 0.3],
+        ],
+        shin: [
+          [-d[0], -0.3, -d[2]],
+          [-d[0], -0.3, -d[2]],
+        ],
+      };
+    return {
+      name: 'trips and catches itself with the hands',
+      start: stand(),
+      steps: [
+        [span(r, 1.5, 3), idle(hold(stand()), r)],
+        [span(r, 0.5, 0.8), hands, 'fall'],
+        [span(r, 0.35, 0.65), l],
+        [9, idle(hold(l), r, 0.08)],
+      ],
+      want: 'fall',
+    };
+  },
+  r => {
+    const high: Shape = { ...lie(0, -0.25, [1, 0, 0]) },
+      l = lie(span(r, -0.1, 0.1), 0.25, [1, 0, span(r, -0.3, 0.3)], r() < 0.5);
+    high.hips = [0, 0.42, -0.25];
+    return {
+      name: 'rolls off the sofa',
+      start: { ...chair(0, -0.2), hips: [0, 0.38, -0.2] },
+      steps: [
+        [2.5, idle(hold({ ...chair(0, -0.2), hips: [0, 0.38, -0.2] }), r, 0.5)],
+        [1.6, high],
+        [3, idle(hold(high), r, 0.4)],
+        [span(r, 0.35, 0.6), l, 'fall'],
+        [9, idle(hold(l), r, 0.1)],
+      ],
+      want: 'fall',
+    };
+  },
+  r => {
+    const l = lie(0.1, 0, way(r)),
+      hz = span(r, 3, 5);
+    return {
+      name: 'falls and shakes',
+      start: stand(),
+      steps: [
+        [2, idle(hold(stand()), r, 0.5)],
+        [span(r, 0.45, 0.8), l, 'fall'],
+        [
+          14,
+          (_u, t) => {
+            const q = Math.sin(t * hz * 6.28) * 0.35;
+            return {
+              ...l,
+              upper: [
+                [l.upper[0][0], l.upper[0][1] + q, l.upper[0][2]],
+                [l.upper[1][0], l.upper[1][1] - q, l.upper[1][2]],
+              ],
+              thigh: [
+                [l.thigh[0][0], l.thigh[0][1] + q * 0.6, l.thigh[0][2]],
+                [l.thigh[1][0], l.thigh[1][1] - q * 0.6, l.thigh[1][2]],
+              ],
+            };
+          },
+        ],
       ],
       want: 'fall',
     };

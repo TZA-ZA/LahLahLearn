@@ -33,9 +33,9 @@ describe('safety watch', () => {
   it('notices accidents it can see', () => {
     // half out of the picture, or hidden behind a table, there is only so much to see
     const hard: Record<string, number> = {
-      'falls out of the picture': 0.3,
-      'falls off the chair behind the table': 0,
-      'slumps over at the table': 0.4,
+      'falls out of the picture': 0.5,
+      'falls off the chair behind the table': 0.6,
+      'slumps over at the table': 0.8,
     };
     BAD.forEach((make, k) => {
       const all = many(make, 7000 * (k + 1)),
@@ -80,6 +80,7 @@ describe('safety watch', () => {
         [
           [3, sit],
           [1.5, end === 'slump' ? over : stand(-2.4)],
+          [1, end === 'slump' ? over : stand(-3)],
         ],
         cam,
         r,
@@ -95,6 +96,28 @@ describe('safety watch', () => {
       }
       expect(said, `${end} ${stir}`).toEqual(want ? [want] : []);
     }
+  });
+
+  it('gives a child who falls for fun more time to get up, but still asks', () => {
+    const fall = (okays: number): number => {
+      const body = new BodyWatch(),
+        r = dice(21),
+        s = BAD[0]!(r),
+        cam = camera(r);
+      for (let i = 0; i < okays; i++) body.okay('fall', 500 * i);
+      let first = 0,
+        at = 0;
+      for (const f of film(s.start, s.steps, cam, r, 12)) {
+        first ||= f.t;
+        if (body.step(f).danger) return (f.t - first) / 1000;
+        at = f.t;
+      }
+      return at;
+    };
+    const none = fall(0),
+      twice = fall(2);
+    expect(twice).toBeGreaterThan(none + 1.5);
+    expect(twice).toBeLessThan(none + 6);
   });
 
   it('asks again later after "I’m okay", and says when somebody has left', () => {
