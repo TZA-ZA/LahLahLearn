@@ -1,5 +1,6 @@
 # Every change is checked: types, code style, tests, known weak spots in the libraries, and the build.
-# A change on main also goes to GitHub Pages (Settings > Pages > Source: GitHub Actions).
+# A change on main also goes to GitHub Pages, once Settings > Pages > Source says "GitHub Actions". While it still says
+# "Deploy from a branch", GitHub shows the unbuilt files, which send visitors to lahlahlearn.com, and nothing is sent.
 name: Site
 
 on:
@@ -35,9 +36,23 @@ jobs:
         with:
           path: dist
 
-  pages:
+  source:
     needs: check
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      is: ${{ steps.ask.outputs.is }}
+    steps:
+      - id: ask
+        run: echo "is=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type | head -c 20)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  pages:
+    needs: source
+    if: needs.source.outputs.is == 'workflow'
     runs-on: ubuntu-latest
     permissions:
       pages: write
