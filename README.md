@@ -6,7 +6,7 @@ Live site: https://lahlahlearn.com
 
 ## What is in it
 
-Children have 38 short lessons in three classes (Seed, Sprout and Bloom), 17 stories, calm games, a 3D World, a 3D Journey across ten islands, films for hand signs and move breaks, a calm corner and Pip, a helper that answers questions. They can dress up Pip, join the world challenge and play with friends they know.
+Children have 38 short lessons in three classes (Seed, Sprout and Bloom), 17 stories, calm games, a 3D World, a 3D Journey across twelve islands, films for hand signs and move breaks, a calm corner and Pip, a helper that answers questions. They can dress up Pip, join the world challenge and play with friends they know.
 
 Families, teachers and therapists have the Care Circle: progress, a weekly report, check-ups, guides on supporting a child, a list of real therapy centres in Malaysia, chat with therapists our team has checked, and pages for schools with classes, attendance and tasks.
 
