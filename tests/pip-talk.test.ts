@@ -381,6 +381,10 @@ describe('Pip keeps the thread', () => {
     expect(b.reply.text).toContain(a.talk.open!.ask);
     expect(b.reply.choices).toEqual(a.reply.choices);
     expect(c.reply.wait).toMatchObject({ game: { right: 1, round: 2 } });
+    const cow = think('what does a cow eat?', a.talk, 0, kid, lib, now);
+    expect(cow.reply.text).toMatch(/grass/i);
+    expect(cow.reply.text).toContain(a.talk.open!.ask);
+    expect(cow.reply.choices).toEqual(a.reply.choices);
     const s = think('tell me a story', newTalk(0), 0, kid, lib, now),
       t = think('why did the dinosaurs die', s.talk, 0, kid, lib, now);
     expect(t.reply.text).toMatch(/66 million/);

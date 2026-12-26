@@ -3,10 +3,10 @@ import { CLOUD, cloudContext, cloudHelps, cloudInit, cloudWorks, famPick } from 
 import { cloudUseFamily } from '../cloud/storage.js';
 import { wait } from '../../features/offline/keep';
 import { $, lsDel, lsGet, lsSet, toast, todayStr, yesterStr } from './dom.js';
-import { DB, G, P, UID, mode, session, setMode, setSession, set_G, set_P } from './state.js';
+import { DB, G, P, UID, mode, setMode, setSession, set_G, set_P } from './state.js';
 import { ageSync, kidDel, kidKey, kidsLoad, kidsSync } from '../family/children.js';
-import { tidyProfile } from '../family/ways.js';
 import { lbPush } from '../family/stars.js';
+import { noGuess } from '../family/ways.js';
 
 export const newG = m => ({
   v: 1,
@@ -35,9 +35,8 @@ export const newG = m => ({
 });
 
 export function normG(g) {
-  const b = newG();
-  g = Object.assign(b, g);
-  g.mastery = Object.assign(b.mastery, g.mastery);
+  const b = newG(g && g.mastery);
+  g = Object.assign({}, b, g, { mastery: b.mastery });
   for (const k in g.mastery) if (!Number.isFinite(+g.mastery[k])) g.mastery[k] = 35;
   g.mins = g.mins || {};
   g.days = g.days || [];
@@ -100,8 +99,7 @@ export const dpath = n => 'data/users/' + UID + '/' + n;
 
 export async function loadAll() {
   let p = null,
-    g = null,
-    old = false;
+    g = null;
   if (mode === 'cloud') {
     try {
       const [a, b] = await Promise.all([DB.doc(dpath('profile')).get(), DB.doc(dpath('progress')).get()]);
@@ -121,17 +119,23 @@ export async function loadAll() {
       }
     } catch (e) {}
   }
-  set_P(p ? JSON.parse(JSON.stringify(p)) : null);
+  set_P(p ? noGuess(JSON.parse(JSON.stringify(p))) : null);
   if (P) {
     ageSync(P);
-    old = (P.vx || 0) < 3;
-    tidyProfile(P);
+    P.prefs = P.prefs || {};
+    if (!P.vx) {
+      P.prefs.voice = false;
+      P.vx = 1;
+    }
   }
+  try {
+    if (P && !lsGet('ll.style') && P.gender && P.gender !== 'na')
+      document.documentElement.dataset.style = P.gender === 'girl' ? 'candy' : 'lagoon';
+  } catch (e) {}
   set_G(P ? normG(g ? JSON.parse(JSON.stringify(g)) : {}) : null);
   setSession(lsGet('ll1.session') === '1' && !!P);
   setSync();
   await kidsLoad();
-  if (old && session) save(true);
 }
 
 export let saveT = 0;

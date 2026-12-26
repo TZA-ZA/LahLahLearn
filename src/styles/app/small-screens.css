@@ -15,6 +15,38 @@ body {
   display: flex;
   width: fit-content;
 }
+.pv-toc,
+.pv-toc li a {
+  max-width: 100%;
+}
+.pv-toc li a {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .who-c {
+    display: grid !important;
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    align-content: center;
+    column-gap: 16px;
+    row-gap: 2px;
+    text-align: left;
+  }
+  .who-c > :first-child {
+    grid-row: 1 / span 4;
+    width: 104px;
+    height: auto;
+  }
+  .who-c .pip {
+    height: 104px;
+  }
+  .who-plus {
+    width: 88px;
+    height: 88px;
+  }
+}
 
 @media (max-width: 430px) {
   .top .logo-img {
@@ -35,7 +67,7 @@ body {
 }
 @media (max-width: 359px) {
   .rtools #stylebtn {
-    display: none;
+    display: none; /* also in Settings */
   }
 }
 
@@ -43,6 +75,27 @@ body {
 .pc-lock {
   min-width: 44px;
   min-height: 44px;
+}
+
+/* the bottom bar on phones: the same small bar, with buttons big enough for a thumb and room for whole words */
+@media (max-width: 640px) {
+  .dock.on {
+    transform: translate(-50%, 0) !important;
+    gap: 4px;
+  }
+  .dock.on .dk {
+    justify-content: center;
+    min-width: 54px;
+    min-height: 48px;
+    padding-inline: 6px;
+  }
+  .dock.on .dk span {
+    max-width: 76px;
+    font-size: 0.68rem;
+    line-height: 1.12;
+    text-align: center;
+    white-space: normal;
+  }
 }
 
 /* tablets: the menu gives up its last words when there is no room, so the buttons on the right always stay */
@@ -57,7 +110,6 @@ body {
     justify-content: center;
     max-height: calc(44px + 2 * 4px);
     overflow: hidden;
-    row-gap: 20px !important;
   }
   .rtools .calmbtn span:last-child {
     display: none;

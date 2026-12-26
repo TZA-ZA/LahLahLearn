@@ -1,20 +1,25 @@
 /* Every English sentence the app can say by itself, sorted into packs. tests/voice.test.ts checks that each one has a
    recording, and writes the list for tools/voice/record.py when VOICE_LINES names a file. */
 import { readFileSync } from 'node:fs';
+import { GUIDE } from '../../src/app/core/page-guide.js';
+import { SAYS } from '../../src/app/dashboard/dashboard.js';
+import { INT_L, LIFE, TALK_SC } from '../../src/app/grow/scenes.js';
+import { LSN2 } from '../../src/app/learn/ask.js';
+import { ABCW, DISC } from '../../src/app/learn/discover.js';
+import { explainQ } from '../../src/app/learn/explain.js';
+import { PRAISE, TRYAGAIN } from '../../src/app/learn/generators.js';
+import { LQ_CH, LQ_COL } from '../../src/app/quest/lantern-quest.js';
+import { SDG } from '../../src/app/world/goals.js';
+import { WTOP } from '../../src/app/world/goals-data.js';
 import { type Line, lineOf } from '../../src/features/kit/voice';
 import { sentences, voiceId } from '../../src/features/kit/sentences';
 import { CLASSES } from '../../src/features/lesson/classes';
 import { numberWord, spoken } from '../../src/features/lesson/numbers';
 import type { Opt, Task, Txt, Unit } from '../../src/features/lesson/types';
 import { HUES, THINGS } from '../../src/features/lesson/units/words';
-import { DECKS } from '../../src/features/look/decks';
-import { GOALS } from '../../src/features/ourworld/goals';
-import { TOPICS } from '../../src/features/ourworld/topics';
-import { goalQuestions, questions } from '../../src/features/ourworld/words';
 import { ANIMALS, animals, many, nameOf } from '../../src/features/pip/animals';
 import { type Page, readBook } from '../../src/features/pip/search';
 import * as play from '../../src/features/play3d/rounds';
-import { letter } from '../../src/features/quest/rounds';
 import { FEELINGS, STORIES, teller } from '../../src/features/stories/data';
 
 export interface Spoken {
@@ -29,18 +34,10 @@ const files = (glob: Record<string, unknown>) => Object.keys(glob).map(f => new 
 const FOLDERS: Record<string, string> = {
   lesson: 'common',
   stories: 'common',
-  ourworld: 'common',
-  look: 'look',
-  life: 'life',
   moves: 'moves',
-  rooms: 'common',
   calm: 'common',
-  quest: 'play',
   play3d: 'play',
-  pairs: 'play',
   meadow: 'world3d',
-  draw: 'make',
-  write: 'make',
   talk: 'talk',
   help: 'help',
   signs: 'signs',
@@ -118,24 +115,41 @@ export async function spokenLines(): Promise<Spoken[]> {
   }
   add('common', ...Object.values(FEELINGS).map(line));
 
-  for (const x of TOPICS) {
-    add('world-' + x.g, line(x.name), ...x.cards.map(c => line(c.text)));
-    for (const q of questions(x)) task('world-' + x.g, q);
+  /* the pages from before the lessons: questions with their hints and reasons, picture cards, talks, routines, our world */
+  const ask = (pack: string, q: { prompt: string; ans: string; opts: { id: string; label: string }[] }) => {
+    add(pack, q.prompt);
+    for (const o of [null, ...q.opts.map(o => o.label)]) {
+      const e = explainQ({ ...q, spoken: q.prompt, vis: '' }, o) as { why: string; wrong: string; hint: string };
+      add(pack, e.hint, e.wrong, e.why);
+    }
+  };
+  const quiz = (pack: string, prompt: string, right: string, wrong: string[]) =>
+    ask(pack, { prompt, ans: right, opts: [right, ...wrong].map(x => ({ id: x, label: x })) });
+  for (const w of WTOP) {
+    add('world-' + w.g, w.n, ...w.slides.map(x => x[1]));
+    for (const [p, r, ws] of w.qs as [string, string, string[]][]) quiz('world-' + w.g, p, r, ws);
   }
-  for (const g of GOALS) add('world-goals', line(g.name), line(g.line), line(g.can));
-  for (let i = 0; i < 40; i++) for (const q of goalQuestions()) task('world-goals', q);
-
-  for (const d of Object.values(DECKS))
-    for (const c of d.cards) add('look', line(c.say), line(c.name), line(c.line), ...(c.ex ?? []).map(e => line(e[1])));
+  for (const g of SDG as [number, string, string, string][]) add('world-goals', g[1], g[2], 'I can: ' + g[3]);
+  for (const d of Object.values(DISC as Record<string, { n: string; items: () => { say: string }[] }>))
+    add('look', d.n, ...d.items().map(x => x.say));
+  for (const [ch, sound] of Object.entries(LSN2 as Record<string, string>)) add('look', `${ch.toUpperCase()} says ${sound}.`);
+  for (const l of LIFE as unknown as { t: string; steps: [string, string][] }[])
+    add('life', l.t, ...l.steps.flatMap((x, i) => [x[1], `${i + 1}.`]));
+  for (const x of TALK_SC as unknown as { t: string; turns: [string, [string, number, string][]][] }[])
+    for (const loves of ['animals', ...(INT_L as [string, string, string][]).map(i => i[2].toLowerCase())])
+      add('talk', x.t, ...x.turns.flatMap(u => [u[0], ...u[1].filter(o => o[1]).map(o => o[0])].map(y => y.replace('{int}', loves))));
+  for (const c of LQ_CH) add('play', c.t, c.say);
+  for (const c of LQ_COL) add('play', `Tap ${c[0]}.`);
+  for (const w of ABCW) add('play', `Which letter does ${w[0]} start with?`);
+  for (const g of Object.values(GUIDE as unknown as Record<string, [string, string[]]>)) add('common', g[0], ...g[1]);
+  add('common', ...Object.values(PRAISE as Record<string, string[]>).flat(), ...Object.values(TRYAGAIN), ...Object.values(SAYS));
 
   /* games */
   const thing = (id: string) => line(THINGS.find(x => x.id === id)?.name);
-  for (const h of Object.values(HUES)) add('play', `Tap the ${line(h.name)} lantern.`, `Tap the ${line(h.name)} balloon.`);
-  for (let n = 1; n <= 12; n++) add('play', `There are ${n} fireflies.`, `Pop the bubbles in order. Start at ${n}.`);
+  for (const h of Object.values(HUES)) add('play', `Tap the ${line(h.name)} balloon.`);
+  for (let n = 1; n <= 12; n++) add('play', `Pop the bubbles in order. Start at ${n}.`);
   for (const x of THINGS) add('play', `Next comes the ${line(x.name)}.`, `Find the shadow of the ${line(x.name)}.`, line(x.name));
   for (let i = 0; i < 500; i++) {
-    const l = letter('en');
-    add('play', `Which letter comes first in ${l.word}?`, `${l.word} starts with ${l.right}.`);
     for (const lv of [1, 2, 3, 4] as const) {
       const s = play.sounds(lv, 'en', ''),
         w = play.spell(lv, 'en', ''),
@@ -170,7 +184,7 @@ export async function spokenLines(): Promise<Spoken[]> {
   for (const f of src) {
     const folder = /features\/([a-z0-9]+)\//.exec(f)![1]!,
       pack = FOLDERS[folder];
-    if (!pack || /\/(units|book)\/|topics\.ts|goals\.ts|stories\/data|decks\.ts|settings|Settings|PlanPage/.test(f)) continue;
+    if (!pack || /\/(units|book)\/|stories\/data|settings|Settings|PlanPage/.test(f)) continue;
     const text = readFileSync(f, 'utf8');
     for (const m of text.matchAll(THREE)) if (/[\u3400-\u9fff]/.test(m[5] ?? m[6] ?? '')) add(pack, un(m[1] ?? m[2] ?? ''));
     for (const m of text.matchAll(T)) {

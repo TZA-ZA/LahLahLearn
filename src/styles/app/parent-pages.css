@@ -1,23 +1,107 @@
-/* the grown-ups' pages: calm and flat */
+/* ---- parent pages: calm, flat, editorial ---- */
 #page[data-r='care'],
+#page[data-r='profile'],
 #page[data-r='pricing'],
-#page[data-r='home'] {
+#page[data-r='home'],
+#page[data-r='together'],
+#page[data-r='study'],
+#page[data-r='helpers'] {
   --r: 18px;
   --shadow: none;
 }
-#page[data-r='care'] .card {
+#page[data-r='care'] .card,
+#page[data-r='profile'] .card,
+#page[data-r='together'] .card,
+#page[data-r='study'] .card,
+#page[data-r='helpers'] .card {
   box-shadow: none;
   border: 1px solid var(--line);
   background: var(--surf);
   padding: clamp(20px, calc(2.4vw / var(--z, 1)), 30px);
 }
-#page[data-r='care'] .card.glow::before {
+#page[data-r='care'] .card.glow::before,
+#page[data-r='profile'] .card.glow::before {
   display: none;
 }
-#page[data-r='care'] .wrap {
+#page[data-r='care'] h2,
+#page[data-r='profile'] h2,
+#page[data-r='together'] h2,
+#page[data-r='study'] h2,
+#page[data-r='helpers'] h2 {
+  font-size: clamp(2rem, calc(4vw / var(--z, 1)), 2.9rem);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+#page[data-r='care'] h3,
+#page[data-r='profile'] h3 {
+  font-size: 1.15rem;
+  letter-spacing: 0;
+}
+#page[data-r='care'] .wrap,
+#page[data-r='profile'] .wrap {
   gap: 28px !important;
+}
+#page[data-r='care'] .promo,
+#page[data-r='pricing'] .promo {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--sun) 28%, var(--surf));
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--sun) 60%, transparent) !important;
+  padding: 14px 18px;
+}
+#page[data-r='care'] .promo .ti2,
+#page[data-r='pricing'] .promo .ti2 {
+  background: var(--sun);
+  color: var(--on-sun);
+}
+#page[data-r='care'] .kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surf);
+  overflow: hidden;
+}
+#page[data-r='care'] .kpis > div {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  padding: 18px 20px;
+  border-right: 1px solid var(--line);
+}
+#page[data-r='care'] .kpis > div:last-child {
+  border-right: 0;
+}
+#page[data-r='care'] .kpis dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+#page[data-r='care'] .kpis dd {
+  font-size: 1.7rem;
+}
+#page[data-r='care'] .tag {
+  border-radius: 999px;
+}
+#page[data-r='profile'] .tabs,
+#page[data-r='profile'] [role='tablist'] {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  gap: 6px;
+}
+#page[data-r='profile'] [role='tab'] {
+  border-radius: 10px 10px 0 0;
 }
 #page[data-r='pricing'] .card,
 #page[data-r='pricing'] [class*='plan'] {
   box-shadow: none;
+}
+@media (max-width: 640px) {
+  #page[data-r='care'] .kpis > div {
+    border-bottom: 1px solid var(--line);
+  }
 }

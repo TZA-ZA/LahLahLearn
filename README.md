@@ -31,8 +31,8 @@ Without a backend everything stays on the device, which is enough to try nearly 
 
 | Folder | What it holds |
 | --- | --- |
-| `src/features` | One folder for each part of the app, in React and strict TypeScript |
-| `src/app` | The frame: pages, accounts, saving, languages, sound |
+| `src/app` | The pages, accounts, saving, languages and sound |
+| `src/features` | The newer parts, one folder each, in React and strict TypeScript |
 | `src/journey` | The 3D Journey, a page of its own built on three.js |
 | `src/sw` | The service worker for offline use |
 | `src/admin` | The team page |
@@ -43,7 +43,7 @@ Without a backend everything stays on the device, which is enough to try nearly 
 
 ## Languages
 
-Words sit next to the part of the app that uses them, in files called `strings.ts` or `words.ts`. A test fails when a sentence has no Malay or Chinese.
+The words of `src/app` are in `src/app/i18n`. The newer parts keep theirs in files called `strings.ts` or `words.ts`. A test fails when a sentence has no Malay or Chinese.
 
 ## Team
 

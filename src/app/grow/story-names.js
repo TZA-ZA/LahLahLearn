@@ -11,6 +11,15 @@ export function nmGet() {
   return Object.assign({ hero: false, main: '', second: '', third: '', mum: '', dad: '', gran: '', friend: '' }, (P && P.names) || {});
 }
 
+export function nmFam(t) {
+  const N = nmGet();
+  if (typeof t !== 'string') return t;
+  if (N.mum) t = t.replace(/\bMum\b/g, N.mum);
+  if (N.dad) t = t.replace(/\bDad\b/g, N.dad);
+  if (N.gran) t = t.replace(/\bGrandma\b/g, N.gran);
+  return t;
+}
+
 export function namesHTML() {
   const N = nmGet(),
     kid = esc((P.firstName || P.name || '').split(' ')[0]) || tr('your child');
@@ -18,7 +27,6 @@ export function namesHTML() {
     `<label class="nm-f${dis ? ' off' : ''}"><b>${l}</b><input class="in" data-nm="${k}" maxlength="24" placeholder="${ph}" value="${esc(N[k] || '')}" ${dis ? 'disabled' : ''}><small class="muted">${hint}</small></label>`;
   return `<div class="card stack nm-card" style="gap:14px"><div class="row" style="gap:12px;flex-wrap:nowrap"><span class="nm-ic" aria-hidden="true">${ic('book', 22)}</span><div class="stack" style="gap:2px"><b>Names in stories</b><span class="muted small">Give the people in every story any names you like. Leave a box empty to keep the story's own name.</span></div></div>
    <label class="row nm-hero" style="justify-content:space-between;gap:12px;flex-wrap:nowrap"><span><b>Make ${kid} the main character</b><br><span class="muted small">Every story is about ${kid}.</span></span><input type="checkbox" data-nm="hero" ${N.hero ? 'checked' : ''}></label>
-   <fieldset class="nm-says" ${N.hero ? '' : 'hidden'}><legend>${tr('In the story we say')}</legend>${['he', 'she'].map(x => `<label><input type="radio" name="nmSays" value="${x}" ${N.says === x ? 'checked' : ''}> ${x}</label>`).join('')}</fieldset>
    <div class="nm-grid">${f('main', 'Main character', 'Kai', 'The hero of each story', N.hero)}${f('second', 'Second character', 'Aunty May', 'A friend or grown-up who helps')}${f('third', 'Third character', 'Grandpa', 'Someone else in the story')}</div>
    <div class="nm-pv"><span class="muted small">${tr('Example')}</span><p id="nmPv"></p></div>
    <div class="row"><button class="btn pri" id="nmSave">${ic('check', 16)} Save names</button></div></div>`;
@@ -28,8 +36,6 @@ export function namesBind(box) {
   const pv = () => {
     const N = Object.assign({}, P.names || {});
     $$('[data-nm]', box).forEach(x => (N[x.dataset.nm] = x.type === 'checkbox' ? x.checked : x.value.trim()));
-    N.says = $('[name=nmSays]:checked', box)?.value;
-    $('.nm-says', box).hidden = !N.hero;
     const mi = $('[data-nm=main]', box);
     if (mi) {
       mi.disabled = !!N.hero;
@@ -44,7 +50,7 @@ export function namesBind(box) {
     const e = $('#nmPv', box);
     if (e) e.textContent = line;
   };
-  $$('[data-nm], [name=nmSays]', box).forEach(x => (x.oninput = x.onchange = pv));
+  $$('[data-nm]', box).forEach(x => (x.oninput = x.onchange = pv));
   pv();
   const b = $('#nmSave', box);
   if (b)
@@ -53,7 +59,6 @@ export function namesBind(box) {
       $$('[data-nm]', box).forEach(
         x => (N[x.dataset.nm] = x.type === 'checkbox' ? x.checked : x.value.replace(/[<>]/g, '').trim().slice(0, 24)),
       );
-      N.says = $('[name=nmSays]:checked', box)?.value;
       P.names = N;
       save(true);
       toast(tr('Names saved.'));

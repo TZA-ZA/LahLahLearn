@@ -170,6 +170,8 @@ export function recordAnswer(skill, ok, quiet) {
   } catch (e) {}
 }
 
+export const plantCount = () => Math.floor(G.pts / 5);
+
 export function setLbRefresh(value) {
   return (lbRefresh = value);
 }

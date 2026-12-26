@@ -1,0 +1,232 @@
+/* ===== About: spiral gallery ===== */
+.ab-spiral {
+  position: relative;
+  min-height: 42rem;
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.ab-spiral .sp3-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ab-spiral.nogl {
+  min-height: 0;
+}
+.ab-sph2 {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  margin: 0;
+  font: 600 0.72rem var(--f-b);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* ===== minimal scroll bar ===== */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+.msb {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  height: min(180px, 32vh);
+  width: 14px;
+  translate: 0 -50%;
+  z-index: 60;
+  display: none;
+  cursor: pointer;
+  touch-action: none;
+}
+.msb.on {
+  display: block;
+}
+.msb::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  transition: opacity 640ms;
+}
+.msb i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  transition:
+    width 400ms,
+    margin 400ms,
+    background 400ms;
+  will-change: transform;
+}
+.msb {
+  opacity: 0.45;
+  transition: opacity 800ms;
+}
+.msb.act,
+.msb:hover {
+  opacity: 1;
+}
+.msb:hover i,
+.msb.drag i {
+  width: 6px;
+  margin-left: -3px;
+  background: var(--brand);
+}
+@media (pointer: coarse) {
+  .msb {
+    right: 6px;
+  }
+}
+
+/* ===== Apple-style dock (desktop) ===== */
+.dock.mac {
+  align-items: flex-end;
+  gap: 10px;
+  height: 64px;
+  padding: 0 12px 9px;
+  border-radius: 22px !important;
+  overflow: visible;
+}
+.dock.mac .dk {
+  --s: 46px;
+  width: var(--s);
+  height: var(--s);
+  min-width: 0;
+  padding: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50% !important;
+  background: color-mix(in srgb, var(--surf) 70%, var(--line));
+  color: var(--muted);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 6px 14px -8px rgba(0, 0, 0, 0.35);
+  transition:
+    background 320ms,
+    color 320ms;
+}
+.dock.mac .dk svg {
+  width: calc(var(--s) * 0.46);
+  height: calc(var(--s) * 0.46);
+}
+.dock.mac .dk span {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 6px;
+  max-width: none;
+  overflow: visible;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 0.74rem/1 var(--f-b);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 256ms,
+    translate 256ms;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.5);
+}
+.dock.mac .dk:hover span,
+.dock.mac .dk:focus-visible span {
+  opacity: 1;
+  translate: -50% 0;
+}
+.dock.mac .dk:hover {
+  color: var(--ink);
+}
+.dock.mac .dk.on {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.dock.mac .dk.on::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.pl-btn {
+  transition:
+    translate 0s,
+    transform 320ms var(--ease),
+    background 400ms,
+    box-shadow 400ms;
+}
+
+/* ===== intro: scroll velocity band ===== */
+.lp-sv {
+  overflow: hidden;
+  padding-block: clamp(18px, calc(3vw / var(--z, 1)), 34px);
+  background: var(--bg);
+  border-block: 1px solid var(--lp-line);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.6vw, 8px);
+}
+.sv-row {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sv-row.drag {
+  cursor: grabbing;
+}
+.sv-tr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.sv-tr span {
+  font: 700 clamp(1.6rem, calc(3.6vw / var(--z, 1)), 50px)/1.1 var(--f-d);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  padding-right: 0.5em;
+}
+.sv-row.alt span {
+  color: var(--brand);
+}

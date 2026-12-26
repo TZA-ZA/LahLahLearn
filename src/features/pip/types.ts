@@ -28,6 +28,10 @@ export interface Choice {
   dot?: string;
   /** any other picture, with its folder and its ending */
   img?: string;
+  /** what is sent, when it is not the text */
+  say?: string;
+  /** a page to open */
+  go?: string;
   /** an answer in the talk about being hurt (features/hurt/matter.ts) */
   act?: Act;
 }

@@ -1,5 +1,6 @@
 import { OB } from '../account/onboarding.js';
-import { KIDS, feat } from '../billing/prices.js';
+import { KIDS, feat, planNow } from '../billing/prices.js';
+import { trialSync } from '../billing/trial.js';
 import { overlayClose } from './overlay.js';
 import { CU, careUser, set_CU } from '../care/portal.js';
 import { CLOUD, cloudHelps, cloudWorkHome } from '../cloud/client.js';
@@ -8,14 +9,15 @@ import { ic } from './icons.js';
 import { setSync } from './progress.js';
 import { R, cur, setTeardowns, set_cur, teardowns } from './routes.js';
 import { G, P, session } from './state.js';
-import { LANG, tr } from '../i18n/translate.js';
+import { LANG } from '../i18n/translate.js';
 import { reveal } from './theme.js';
 import { lbStart } from '../family/stars.js';
+import { grGoSync } from '../grow/grow.js';
 import { lvSimple } from '../learn/learn-page.js';
 import { pixWatch } from '../learn/pixels.js';
 import { arcSVG } from '../learn/topic-icons.js';
-import { guideSync } from './guide-button.js';
-import { curArg, fromIsl, setCurArg, setFromIsl } from '../pip/config.js';
+import { guideSync, mpEnhance } from '../motion/primitives.js';
+import { aiCfg, curArg, fromIsl, setCurArg, setFromIsl } from '../pip/config.js';
 import { helperChip, stopHelpers } from '../../features/watch/bridge';
 import { musSync } from '../sound/music.js';
 import { studyUI } from '../pip/focus.js';
@@ -61,28 +63,15 @@ const HELPERS = [
   'challenge',
 ];
 
-export const FULL = ['welcome', 'onboard'];
+export const FULL = ['welcome', 'onboard', 'pick', 'who'];
 
-/* The bottom bar: home and the four rooms (src/features/rooms). Grown-ups get the Care Circle in the last place. */
 const DOCK = [
   ['dashboard', 'Home', 'home'],
-  ['room-learn', 'Learn', 'book'],
-  ['room-play', 'Play', 'game'],
-  ['room-make', 'Make', 'palette'],
-  ['room-calm', 'Calm', 'heart'],
-  ['care', 'Care', 'chart'],
+  ['learn', 'Learn', 'book'],
+  ['myworld', 'My World', 'globe'],
+  ['together', 'Leaderboard', 'trophy'],
+  ['care', 'Care Circle', 'chart'],
 ];
-
-/* which place in the bottom bar a page belongs to */
-function placeOf(base, arg) {
-  if (base === 'dashboard' || base === 'care') return base;
-  if (base === 'room') return { look: 'room-learn', practice: 'room-learn', treasures: 'room-calm' }[arg] || 'room-' + (arg || 'learn');
-  if (['myworld', 'journey', 'explore', 'play', 'friends', 'challenge', 'together'].includes(base)) return 'room-play';
-  if (base === 'wardrobe' || (base === 'learn' && /^make-(?!story)/.test(arg || ''))) return 'room-make';
-  if (base === 'talk' || (base === 'learn' && /^(grow|make-story-feel)/.test(arg || ''))) return 'room-calm';
-  if (base === 'quest' || (base === 'learn' && arg === 'quest')) return 'room-play';
-  return ['learn', 'signs', 'world', 'clips', 'study'].includes(base) ? 'room-learn' : '';
-}
 
 const parseHash = () => {
   const h = (location.hash || '').slice(1),
@@ -119,7 +108,7 @@ const timeTxt = sec => {
 export function updateClock() {
   const c = $('#clockchip');
   if (!c) return;
-  const show = session && G && !['welcome', 'auth', 'onboard'].includes(cur);
+  const show = session && G && !['welcome', 'auth', 'onboard', 'pick'].includes(cur);
   c.hidden = !show;
   if (!show) return;
   const sec = G.mins[todayStr()] || 0,
@@ -158,39 +147,36 @@ export function chrome() {
   document.body.classList.toggle('guest', !session);
   $('#dock').classList.toggle(
     'on',
-    !!(session && !(CLOUD.helperOnly || CLOUD.readonly) && !['welcome', 'auth', 'onboard', 'who', 'helping'].includes(cur)),
+    !!(session && !(CLOUD.helperOnly || CLOUD.readonly) && !['welcome', 'auth', 'onboard', 'pick', 'who', 'helping'].includes(cur)),
   );
-  const place = placeOf(cur, curArg);
-  $('#dock').innerHTML = DOCK.filter(d => d[0] !== (kid ? 'care' : 'room-calm'))
+  /* the 3D World and its games take the whole screen; src/app/world3d/explore.js says when */
+  if (cur !== 'explore') document.documentElement.classList.remove('game');
+  const dockCur =
+    cur === 'profile'
+      ? ''
+      : cur === 'myworld' || cur === 'journey' || cur === 'explore' || cur === 'play'
+        ? 'myworld'
+        : cur === 'world' || cur === 'signs'
+          ? 'learn'
+          : cur;
+  $('#dock').innerHTML = DOCK.filter(d => d[0] !== 'learn' && !(kid && d[0] === 'care'))
     .map(
       ([k, l, i]) =>
-        `<button class="dk ${k}${place === k ? ' on' : ''}" data-go="${k}"${place === k ? ' aria-current="page"' : ''}><i>${ic(i, 24)}</i><span data-notr>${tr(l)}</span></button>`,
+        `<button class="dk ${dockCur === k || (k === 'dashboard' && dockCur === 'learn') ? 'on' : ''}" data-go="${k}" aria-label="${l}">${ic(i, 22)}<span>${l}</span></button>`,
     )
     .join('');
-  document.documentElement.classList.toggle(
-    'game',
-    cur === 'play' ||
-      cur === 'quest' ||
-      (cur === 'learn' && curArg === 'quest') ||
-      (cur === 'explore' && !!curArg && !curArg.startsWith('sec-')),
-  );
-  /* on a wide screen a grown-up has the menu at the top, so the children's bar does not cover these pages */
-  document.documentElement.classList.toggle('grown', !kid && (cur === 'care' || curArg === 'plan' || GROWN.includes(cur)));
-  const many = KIDS && KIDS.list.length > 1;
-  let links = !session
-    ? [
-        ['guides', 'Guides'],
-        ['places', 'Find help'],
-        ['school', 'School'],
-        ['pricing', 'Plans'],
-        ['home', 'About'],
-      ]
-    : kid
-      ? many
-        ? [['who', 'Switch child']]
-        : []
-      : [['dashboard', 'My page'], ...(many ? [['who', 'Switch child']] : []), ['care', 'Care Circle']];
-  if (session && !kid) links.push(['pricing', 'Plans'], ['community', 'Community'], ['home', 'About']);
+  let links = (session ? [['dashboard', 'My page']].concat(KIDS && KIDS.list.length > 1 ? [['who', 'Switch child']] : []) : [])
+    .concat(session && !kid ? [['care', 'Care Circle']] : [])
+    .concat(
+      kid
+        ? [['community', 'Friends']]
+        : [
+            ['pricing', 'Plans'],
+            ['community', 'Community'],
+            ['home', 'About'],
+            ['team', 'Our team'],
+          ],
+    );
   if (CLOUD.on && CLOUD.user) {
     if (CLOUD.helperOnly || CLOUD.readonly)
       links = (cloudHelps().length ? [['helping', 'Children']] : []).concat(CLOUD.readonly ? [['care', 'Care Circle']] : []).concat([
@@ -201,17 +187,16 @@ export function chrome() {
       ]);
     else if (!kid && cloudHelps().length) links.push(['helping', 'Children you support']);
   }
-  const TLI = { dashboard: 'home', who: 'users', community: 'users' };
+  const TLI = { dashboard: 'home', learn: 'book', who: 'users', community: 'users' };
   document.body.classList.toggle('pics', !!(session && kid && typeof lvSimple === 'function' && lvSimple()));
   $('#topnav').innerHTML = links
     .map(
       ([k, l]) =>
-        `<button class="tl ${cur === k ? 'on' : ''}" data-go="${k}" aria-label="${l}">${TLI[k] ? `<span class="tli">${ic(TLI[k], 20)}</span>` : ''}<span class="tlw">${l}</span></button>`,
+        `<button class="tl ${(k === 'learn' ? dockCur === 'learn' : k === 'dashboard' ? cur === k || dockCur === 'learn' : cur === k) ? 'on' : ''}" data-go="${k}" aria-label="${l}">${TLI[k] ? `<span class="tli">${ic(TLI[k], 20)}</span>` : ''}<span class="tlw">${l}</span></button>`,
     )
     .join('');
   document.body.classList.toggle('inworld', cur === 'explore');
-  /* hills and a rainbow belong to the child's own pages, never behind something to read */
-  document.body.classList.toggle('scene', /^(dashboard$|room)/.test(cur));
+  document.body.classList.toggle('scene', !['explore', 'onboard', 'pick', 'who', 'learn', 'talk', 'signs', 'play', 'world'].includes(cur));
   $('#meb').innerHTML = session && P ? (kid ? ic('lock', 18) : ic('gear', 18)) : ic('user', 18);
   studyUI();
   $('#meb').className = 'ibtn' + (cur === 'profile' ? ' on' : '');
@@ -240,7 +225,7 @@ export function chrome() {
       }
     } else if (pl) pl.remove();
   }
-  $('#foot').style.display = (FULL.includes(cur) && cur !== 'welcome') || (cur === 'explore' && parseHash().arg) ? 'none' : '';
+  $('#foot').style.display = FULL.includes(cur) || (cur === 'explore' && parseHash().arg) ? 'none' : '';
   setSync();
   updateClock();
   musSync();
@@ -259,13 +244,13 @@ function resolve() {
   if (session && P) {
     let need = { myworld: 'world', journey: 'world', explore: 'world', study: 'ai', talk: 'signs', signs: 'signs', play: 'games' }[base];
     if (base === 'learn' && /^make-(draw|write)/.test(arg || '')) need = 'draw';
-    if (need && !feat(need)) {
+    if (need && !feat(need) && !(need === 'ai' && aiCfg().url && aiCfg().key && planNow() !== 'free')) {
       arg = need;
       base = 'locked';
     }
   }
-  if (!session && !PUBLIC.includes(base) && base !== 'onboard') base = 'auth';
-  if (base === 'onboard' && !session && !OB.live) base = 'auth';
+  if (!session && !PUBLIC.includes(base) && base !== 'onboard' && base !== 'pick') base = 'auth';
+  if ((base === 'onboard' || base === 'pick') && !session && !OB.live) base = 'auth';
   if (session && (base === 'welcome' || base === 'auth') && !OB.live) base = 'dashboard';
   return { base, arg };
 }
@@ -329,8 +314,13 @@ export function render(base, arg) {
   }
   reveal(pg);
   window.scrollTo(0, 0);
+  try {
+    grGoSync();
+  } catch (e) {}
   lbStart();
   guideSync();
+  trialSync();
+  mpEnhance();
 }
 
 function islBackSync() {
@@ -352,7 +342,7 @@ function islBackSync() {
     el.innerHTML =
       '<button class="btn sm ghost" data-go="explore-island"><span style="display:inline-flex;transform:rotate(180deg)">' +
       ic('arrow', 15) +
-      '</span> Back to the 3D World</button>';
+      '</span> Back to My World</button>';
   }
   pg.insertBefore(el, pg.firstChild);
 }

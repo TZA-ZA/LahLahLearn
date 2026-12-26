@@ -62,6 +62,13 @@ html.fx-quiet #dock,
 html.fx-quiet #foot {
   display: none;
 }
+@media (max-width: 700px), (max-height: 560px) {
+  html.fx-busy #dock,
+  html.fx-busy .qtool,
+  html.fx-busy .totop {
+    display: none !important;
+  }
+}
 /* a whole screen for one thing */
 .fx-full {
   position: fixed;

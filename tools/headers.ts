@@ -3,6 +3,7 @@
    and nothing can be sent to a place that is not on this list. */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { OWN_SERVICES } from '../src/app/pip/services.js';
 
 /** the database's address, read from the public settings so the two cannot drift apart */
 export function backend(): string {
@@ -31,7 +32,9 @@ export function appPolicy(o: { header?: boolean; also?: string[] } = {}): string
     'img-src': ["'self'", 'data:', 'blob:', TILES],
     'font-src': ["'self'"],
     'media-src': ["'self'", 'blob:', 'data:'],
-    'connect-src': ["'self'", 'blob:', 'data:', db, db.replace('https:', 'wss:'), ...LOOKUP, ...(o.also ?? [])].filter(Boolean),
+    'connect-src': ["'self'", 'blob:', 'data:', db, db.replace('https:', 'wss:'), ...LOOKUP, ...OWN_SERVICES, ...(o.also ?? [])].filter(
+      Boolean,
+    ),
     'worker-src': ["'self'", 'blob:'],
     'frame-src': ["'self'", FILMS],
     'manifest-src': ["'self'"],
@@ -47,10 +50,11 @@ export function appPolicy(o: { header?: boolean; also?: string[] } = {}): string
 export const finished = (html: string): string =>
   html.replace(/\s*<!-- Only in the source\.[^>]*-->|\s*<script data-source-only>[\s\S]*?<\/script>/g, '');
 
-/** pages that are only text: nothing may run at all */
+/** pages that are only text: nothing runs but the switch for light and dark (public/pages.js) */
 export const plainPolicy = (): string =>
   text({
     'default-src': ["'none'"],
+    'script-src': ["'self'"],
     'style-src': ["'self'"],
     'img-src': ["'self'"],
     'font-src': ["'self'"],

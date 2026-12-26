@@ -127,6 +127,16 @@ describe('something hurts', () => {
     expect(last().t).toMatch(/grown-up/);
     expect(last().told).toBe('sent');
   });
+  it('comes before a quiz or a story', async () => {
+    for (const game of ['quiz me', 'tell me a story']) {
+      sent.length = 0;
+      await S.send(game);
+      await S.send('my tummy hurts');
+      expect(sent).toEqual(['pain tummy']);
+      expect(last().t).toMatch(/grown-up/);
+      expect(last().choices, 'the quiz is over').toBeUndefined();
+    }
+  });
   it('is quick when it is serious', async () => {
     await S.send('i can not breathe');
     expect(sent).toEqual(['pain chest urgent']);

@@ -1,14 +1,19 @@
-/* Settings, "Calm breaks": when they begin by themselves, and what the last ones were like. */
+/* Settings, Helpers, "Calm breaks": when they begin by themselves, and what the last ones were like. */
 import { useState } from 'react';
 import { child, firstName, language } from '../kit/app';
 import { locale, t } from '../kit/i18n';
-import { Icon, Tabs, Toggle } from '../kit/ui';
+import { Icon, Toggle } from '../kit/ui';
 import { openCalm } from './bridge';
 import { answer, notes, SEEN } from './open';
 import type { When } from './signs';
 import './strings';
 import { change, settings } from './watcher';
 
+const WHEN: [When, string][] = [
+  ['early', 'Early'],
+  ['usual', 'Normal'],
+  ['late', 'Late'],
+];
 const END = { better: 'Felt better', left: 'Closed it', told: 'Used the cards to tell somebody' } as const;
 
 export function CalmSettings() {
@@ -26,7 +31,19 @@ export function CalmSettings() {
   };
   if (!child()) return null;
   return (
-    <>
+    <div className="card stack ca-set">
+      <div className="row">
+        <span className="x3ico">
+          <Icon name="cloud" size={26} />
+        </span>
+        <div className="stack">
+          <h3>{t('Calm breaks')}</h3>
+          <span className="muted small">{t('Try it once together, so that {name} knows it.', { name })}</span>
+        </div>
+        <button className="btn sm" onClick={() => openCalm()}>
+          {t('Open the calm corner')}
+        </button>
+      </div>
       <Toggle
         on={auto}
         onChange={on => set({ auto: on })}
@@ -39,38 +56,33 @@ export function CalmSettings() {
       </Toggle>
       {auto && (
         <>
-          <div className="se-row">
-            <div>
+          <div className="row between">
+            <div className="stack">
               <b>{t('How soon')}</b>
-              <small>{t('Earlier means more breaks, and more that were not needed.')}</small>
+              <span className="muted small">{t('Earlier means more breaks, and more that were not needed.')}</span>
             </div>
-            <Tabs<When>
-              label={t('How soon')}
-              value={s.when ?? 'usual'}
-              onChange={when => set({ when })}
-              options={[
-                { id: 'early', label: t('Early') },
-                { id: 'usual', label: t('Normal') },
-                { id: 'late', label: t('Late') },
-              ]}
-            />
+            <div className="mini-seg" role="group" aria-label={t('How soon')}>
+              {WHEN.map(([k, label]) => (
+                <button
+                  key={k}
+                  className={(s.when ?? 'usual') === k ? 'on' : ''}
+                  aria-pressed={(s.when ?? 'usual') === k}
+                  onClick={() => set({ when: k })}
+                >
+                  {t(label)}
+                </button>
+              ))}
+            </div>
           </div>
           <Toggle on={!!s.ask} onChange={ask => set({ ask })} hint={t('A small question comes first, and {name} can say no.', { name })}>
             {t('Ask first')}
           </Toggle>
         </>
       )}
-      <div className="se-row">
-        <div>
-          <b>{t('See the calm corner')}</b>
-          <small>{t('Try it once together, so that {name} knows it.', { name })}</small>
-        </div>
-        <button className="btn pri" onClick={() => openCalm()}>
-          {t('Open it')}
-        </button>
-      </div>
-      <h2 className="h3 ca-last">{t('Last calm breaks')}</h2>
-      {list.length ? (
+      <details open={fresh.some(n => n.ok === undefined)}>
+        <summary>
+          <b>{t('Last calm breaks')}</b> <span className="muted">{list.length || t('None yet.')}</span>
+        </summary>
         <ul className="ca-notes">
           {list.map(n => (
             <li key={n.t}>
@@ -115,19 +127,17 @@ export function CalmSettings() {
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="fx-small">{t('None yet.')}</p>
-      )}
-      <p className="fx-small">
-        {t('It can miss a moment or be wrong. It learns from your answers, and when {name} says "I am okay" or closes it at once.', {
-          name,
-        })}
-      </p>
-      {s.learned && Object.values(s.learned).some(v => (v ?? 1) < 0.98) && (
-        <button className="btn sm ghost" onClick={() => set({ learned: {} })}>
-          {t('Forget what it learned')}
-        </button>
-      )}
-    </>
+        <p className="muted small">
+          {t('It can miss a moment or be wrong. It learns from your answers, and when {name} says "I am okay" or closes it at once.', {
+            name,
+          })}
+        </p>
+        {s.learned && Object.values(s.learned).some(v => (v ?? 1) < 0.98) && (
+          <button className="btn sm ghost" onClick={() => set({ learned: {} })}>
+            {t('Forget what it learned')}
+          </button>
+        )}
+      </details>
+    </div>
   );
 }

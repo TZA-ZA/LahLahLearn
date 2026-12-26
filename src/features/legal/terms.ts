@@ -333,6 +333,14 @@ export const COOKIES: Doc = {
               ],
             ],
             [
+              ['Your choice about statistics', 'Pilihan anda tentang statistik', '您对统计的选择'],
+              [
+                'Whether we may count, without names, which lessons are used. It is off unless you choose “Accept all”, and you can change it under “Cookie settings” at the bottom of every page. At the moment nothing is counted.',
+                'Sama ada kami boleh mengira, tanpa nama, pelajaran mana yang digunakan. Ia dimatikan melainkan anda memilih “Terima semua”, dan anda boleh mengubahnya di “Tetapan kuki” di bawah setiap halaman. Buat masa ini tiada apa-apa yang dikira.',
+                '我们是否可以不记名地统计哪些课程被使用。除非您选择“全部接受”，否则是关闭的；您可以在每个页面底部的“Cookie设置”里更改。目前没有进行任何统计。',
+              ],
+            ],
+            [
               ['Drawings', 'Lukisan', '画作'],
               ['The last pictures your child has saved.', 'Gambar terakhir yang disimpan oleh anak anda.', '孩子最近保存的图画。'],
             ],

@@ -75,7 +75,7 @@ function GuidesPage({ arg }: { arg: string }) {
           <input type="search" value={q} placeholder={t('Noise, reading, biting…')} onChange={e => setQ(e.target.value)} />
         </label>
       </div>
-      <div className="gd">
+      <div className="gd-two">
         <nav className="gd-list" aria-label={t('What is happening?')}>
           {list.length > 0 && <h2>{t('What is happening?')}</h2>}
           <ul>

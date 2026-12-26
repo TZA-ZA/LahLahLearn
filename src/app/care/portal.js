@@ -1,10 +1,11 @@
 import { CLOUD, cloudLive } from '../cloud/client.js';
 import { $, lsGet, lsSet, toast } from '../core/dom.js';
+import { save } from '../core/progress.js';
 import { careNext, chrome, go, setCareNext } from '../core/router.js';
 import { R, cur } from '../core/routes.js';
-import { UID } from '../core/state.js';
+import { G, UID } from '../core/state.js';
 import { tr } from '../i18n/translate.js';
-import { guideSync } from '../core/guide-button.js';
+import { guideSync } from '../motion/primitives.js';
 
 /* ===== Parent portal: PIN-protected Care Circle, roles, strengths, weekly report, therapist visits ===== */
 const PORTAL_KEY = 'll.portal';
@@ -183,6 +184,12 @@ function firstAcc(a) {
   p.acc.push({ id: rnd(8), email: (cloudLive() && CLOUD.user && CLOUD.user.email) || '', slots: [], ...a });
   portalSet(p);
   cloudPinSave(p.acc[0]);
+  // where the weekly report goes
+  const to = p.acc[p.acc.length - 1].email;
+  if (to && G) {
+    G.rep = { ...G.rep, email: to };
+    save();
+  }
   if (cloudLive() && !CLOUD.readonly)
     CLOUD.sb
       .from('family_members')

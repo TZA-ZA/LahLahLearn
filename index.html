@@ -75,6 +75,14 @@
         margin: 0 auto 6px;
         filter: drop-shadow(0 12px 18px rgba(60, 80, 60, 0.25));
       }
+      .sp-m {
+        margin-top: 10px;
+        font:
+          600 1.05rem ui-rounded,
+          system-ui,
+          sans-serif;
+        color: #3b4a40;
+      }
       .sp-d {
         display: flex;
         gap: 8px;
@@ -85,7 +93,7 @@
         width: 12px;
         height: 12px;
         border-radius: 50%;
-        background: #26784e;
+        background: #2f8a5b;
         opacity: 0.35;
         animation: spd 1920ms infinite;
       }
@@ -148,6 +156,7 @@
     <div id="splash" aria-hidden="true">
       <div class="sp-in">
         <img class="sp-logo" src="/assets/img/logo-full.webp" alt="LahLahLearn" width="360" height="171" />
+        <div class="sp-m">Empowering a brighter future for every child</div>
         <div class="sp-d"><i></i><i></i><i></i></div>
       </div>
     </div>
@@ -238,7 +247,25 @@
         <div class="wrap ft">
           <div class="ft-b">
             <img class="ft-logo" src="/assets/img/logo.webp" alt="LahLahLearn" width="150" height="72" loading="lazy" />
-            <p>Short lessons, stories and games for ages 3 to 8, made with special needs in mind.</p>
+            <p>Empowering a brighter future for every child. Calm, playful learning for ages 3 to 8.</p>
+          </div>
+          <nav class="ft-col" aria-label="Explore">
+            <h2 class="ft-h">Explore</h2>
+            <a class="fl" href="about/" data-go="home">About</a><a class="fl" href="team/" data-go="team">Our team</a
+            ><a class="fl" href="#pricing" data-go="pricing">Plans</a><a class="fl" href="#guides" data-go="guides">Guides</a
+            ><a class="fl" href="#places" data-go="places">Find help</a><a class="fl" href="#school" data-go="school">School</a
+            ><a class="fl" href="contact/">Contact</a>
+          </nav>
+          <nav class="ft-col" aria-label="Legal">
+            <h2 class="ft-h">Legal</h2>
+            <a class="fl" href="terms/" data-go="terms">Terms of service</a
+            ><a class="fl" href="privacy/" data-go="privacy">Privacy policy</a
+            ><a class="fl" href="refunds/" data-go="refunds">Refund policy</a
+            ><a class="fl" href="cookies/" data-go="cookies">Cookie policy</a><button data-cookies>Cookie settings</button>
+          </nav>
+          <div class="ft-col ft-c">
+            <h2 class="ft-h">Contact</h2>
+            <p>Questions or ideas? We would love to hear from you.</p>
             <a class="ft-mail" href="mailto:lahlahlearn@gmail.com"
               ><svg
                 width="16"
@@ -256,25 +283,9 @@
               >lahlahlearn@gmail.com</a
             >
           </div>
-          <nav class="ft-col" aria-label="Explore">
-            <h2 class="ft-h">Explore</h2>
-            <a class="fl" href="about/" data-go="home">About</a><a class="fl" href="team/" data-go="team">Our team</a
-            ><a class="fl" href="#learn-plan" data-go="learn-plan">Lessons</a><a class="fl" href="#pricing" data-go="pricing">Plans</a>
-          </nav>
-          <nav class="ft-col" aria-label="For grown-ups">
-            <h2 class="ft-h">For grown-ups</h2>
-            <a class="fl" href="#guides" data-go="guides">Guides</a><a class="fl" href="#places" data-go="places">Find help</a
-            ><a class="fl" href="#school" data-go="school">School</a><a class="fl" href="contact/" data-go="contact">Contact</a>
-          </nav>
-          <nav class="ft-col" aria-label="Legal">
-            <h2 class="ft-h">Legal</h2>
-            <a class="fl" href="terms/" data-go="terms">Terms of service</a
-            ><a class="fl" href="privacy/" data-go="privacy">Privacy policy</a
-            ><a class="fl" href="refunds/" data-go="refunds">Refund policy</a><a class="fl" href="cookies/" data-go="cookies">Cookies</a>
-          </nav>
           <div class="ft-x">
             <span>&copy; <span class="ft-y">2026</span> LahLahLearn</span><span id="syncState" style="font-weight: 600"></span
-            ><span class="ft-love">Made by students in Malaysia</span>
+            ><span class="ft-love">Made with care for every child</span>
           </div>
         </div>
       </footer>
@@ -301,5 +312,9 @@
     </svg>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div id="overlay"></div>
+    <form name="feedback" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
+      <input name="bot-field" /><input name="kind" /><input name="name" /><input name="email" /><textarea name="message"></textarea>
+      <input name="page" />
+    </form>
   </body>
 </html>

@@ -265,15 +265,25 @@ check("changing the registration means a new check", one("select public.therapis
 as_user("pc"); check("and hides the listing again", one("select public.therapists_find()") == [])
 as_user("head"); check("school staff see their school when they log in", [(x["role"], x["approved"]) for x in one("select public.my_context()")["schools"]] == [("staff", True)])
 
-# --------------------------------------------------------------- community, start plan, tidying up
+# --------------------------------------------------------------- community, plan, tidying up
 as_user("pa")
-conn.execute("insert into public.community_posts(board, author_name, avatar, sticker, body, rating) values ('kids', 'Aisha Lim, Taman Jaya', 'fox', 'star', 'call me 012 345 6789', 5)")
-row = q("select author_name, body, rating, avatar from public.community_posts where board = 'kids'")[0]
-check(f"a child's words and name never reach the board {row}", row == ("A friend with Fox", "I finished a lesson!", None, "fox"))
-check("a child cannot invent a picture", fails("insert into public.community_posts(board, author_name, sticker, body) values ('kids', 'x', 'hello', 'x')", like="pick a picture"))
+post = "insert into public.community_posts(board, author_name, sticker, body, rating) values (%s, %s, %s, %s, 5)"
+for text in ("call me 012 345 6789", "I live at Jalan 5", "My school is SK Sunway", "write to me@example.com", "see www.example.com"):
+    check(f"nothing that leads to a child: {text}", fails(post, ("kids", "M. with Pip", "star", text), like="do not share"))
+for text in ("You are stupid", "shut up", "5ex", "i h@te you", "sh1t"):
+    check(f"no unkind words: {text}", fails(post, ("kids", "M. with Pip", "star", text), like="kind words"))
+check("a sad child is sent to a grown-up", fails(post, ("kids", "M. with Pip", "star", "I want to die"), like="grown-up you trust"))
+check("no long texts from children", fails(post, ("kids", "M. with Pip", "star", "a " * 120), like="shorter"))
+conn.execute(post, ("kids", "Aisha Lim, Taman Jaya", "hello", "I counted to 20 and made a badge!"))
+row = q("select author_name, sticker, body, rating from public.community_posts where board = 'kids'")[0]
+check(f"a child is only an initial and a buddy {row}", row == ("A friend with Pip", "spark", "I counted to 20 and made a badge!", 5))
+conn.execute("delete from public.community_posts where board = 'kids'")
+conn.execute(post, ("kids", "M. with Fox", "book", "I love story time!"))
+check("a kind post stays as it is", q("select author_name, sticker, body from public.community_posts where board = 'kids'")[0] == ("M. with Fox", "book", "I love story time!"))
 check("nobody can post as another person", fails("insert into public.community_posts(board, author_id, author_name, sticker, body) values ('kids', %s, 'x', 'star', 'x')", (users["pb"],)))
 check("parents cannot post phone numbers", fails("insert into public.community_posts(board, author_name, body, rating) values ('parents', 'Mia', 'write to me 012-345 6789', 5)", like="phone"))
-conn.execute("insert into public.community_posts(board, author_name, body, rating) values ('parents', 'Mia', 'She asks for the calm corner by herself.', 5)")
+conn.execute("insert into public.community_posts(board, author_name, body, rating) values ('parents', 'Mia Tan', 'She uses it on my phone and asks for the calm corner by herself.', 5)")
+check("a parent is a first name", one("select author_name from public.community_posts where board = 'parents'") == "Mia")
 as_user(None)
 check("visitors can read the boards", one("select count(body) from public.community_posts") == 2)
 check("but not which account wrote a post", fails("select author_id from public.community_posts") and fails("select reports from public.community_posts"))
@@ -301,7 +311,7 @@ as_user("head"); check("it can be reported again", one("select public.team_desk(
 conn.execute("select public.post_check(%s, false)", (pid,))
 check("a bad post goes for good", one("select count(id) from public.community_posts where board = 'parents'") == 0)
 owner(); conn.execute("delete from public.feedback"); as_user("pc")
-check("a new family starts with everything", q("select plan, plan_status from public.families where id = %s", (fam["pc"],))[0] == ("family", "active"))
+check("a new family starts on the free plan, as before", q("select plan, plan_status from public.families where id = %s", (fam["pc"],))[0] == ("free", "none"))
 owner()
 conn.execute("insert into public.email_log(kind, to_email, status, created_at) values ('test', 'a@example.com', 'sent', now() - interval '91 days'), ('test', 'b@example.com', 'sent', now() - interval '89 days')")
 conn.execute("insert into public.feedback(kind, message, created_at) values ('idea', 'old', now() - interval '3 years'), ('idea', 'new', now())")

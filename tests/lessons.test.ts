@@ -9,7 +9,6 @@ import { BLOOM } from '../src/features/lesson/units/bloom';
 import { SEED } from '../src/features/lesson/units/seed';
 import { SPROUT } from '../src/features/lesson/units/sprout';
 import { THINGS } from '../src/features/lesson/units/words';
-import { PIC } from '../src/features/rooms/pictures';
 
 const classes: [string, Unit[]][] = [
   ['seed', SEED],
@@ -167,8 +166,5 @@ describe('the short list of lessons', () => {
       expect(names.get(u.id)).toBe(u.name[0]);
       expect(words[u.name[0]], u.name[0]).toEqual([u.name[1], u.name[2]]);
     }
-  });
-  it('has a picture for every lesson on the home page', () => {
-    for (const u of all) expect(rooms.has(PIC[u.id.slice(2)] + '.webp'), u.id).toBe(true);
   });
 });

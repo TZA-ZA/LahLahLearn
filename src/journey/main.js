@@ -12,7 +12,9 @@ import { init as animalsLand } from './animals/land.js';
 import { init as sceneDayNight } from './scene/day-night.js';
 import { init as ridesCar } from './rides/car.js';
 import { init as uiDrawer } from './ui/drawer.js';
+import { init as introFilmSound } from './intro/film-sound.js';
 import { init as questsTreasure } from './quests/treasure.js';
+import { init as introFilmShots } from './intro/film-shots.js';
 import { init as start } from './start.js';
 
 /* Each part starts in this order: later parts use what earlier ones set up. */
@@ -28,7 +30,9 @@ for (const run of [
   sceneDayNight,
   ridesCar,
   uiDrawer,
+  introFilmSound,
   questsTreasure,
+  introFilmShots,
   start,
 ])
   run();

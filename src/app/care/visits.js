@@ -5,11 +5,12 @@ import { careAcc, cloudCare, cloudInvoke, cloudRefreshCare } from '../cloud/care
 import { CLOUD } from '../cloud/client.js';
 import { kindError } from '../cloud/errors.js';
 import { $, $$, esc, toast } from '../core/dom.js';
-import { withUndo } from '../core/undo.js';
 import { ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
 import { G, P, UID } from '../core/state.js';
-import { tr, dateLang } from '../i18n/translate.js';
+import { dateLang, tr } from '../i18n/translate.js';
+import { mpUndo } from '../motion/primitives.js';
+import { visitFile } from '../../features/care/visit-file';
 
 const SLOT_D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 
@@ -46,11 +47,11 @@ export function visitsHTML(user) {
       : upsetWeek() >= 3
         ? 'There were ' + upsetWeek() + ' upset moments this week. A check-up may help.'
         : 'Things look steady. A regular weekly check-up is still a good idea.';
-  return `<section class="gr-sec"><div class="gr-sh"><span class="gr-n">1</span><div><h2 class="h3">Upcoming check-ups</h2><p class="muted small">Suggestion from the Care Circle: ${esc(sug)}</p></div></div>${ap.length ? ap.map(a => `<div class="vs-r"><span class="vs-d" aria-hidden="true">${new Date(a.when).getDate()}</span><div><b>${fmt(a.when)}</b><small>${esc(a.who)} · ${a.mode === 'online' ? 'Online' : 'In person'}${a.note ? ' · ' + esc(a.note) : ''}</small></div><button class="btn sm ghost" data-ics="${a.when}">Add to calendar</button>${user.role !== 'teacher' ? `<button class="btn sm ghost" data-cx="${a.when}">Cancel</button>` : ''}</div>`).join('') : '<p class="muted">No check-ups booked yet.</p>'}</section>
+  return `<section class="gr-sec"><div class="gr-sh"><span class="gr-n">1</span><div><h3>Upcoming check-ups</h3><p class="muted small">Suggestion from the Care Circle: ${esc(sug)}</p></div></div>${ap.length ? ap.map(a => `<div class="vs-r"><span class="vs-d" aria-hidden="true">${new Date(a.when).getDate()}</span><div><b>${fmt(a.when)}</b><small>${esc(a.who)} · ${a.mode === 'online' ? 'Online' : 'In person'}${a.note ? ' · ' + esc(a.note) : ''}</small></div><button class="btn sm ghost" data-ics="${a.when}">Add to calendar</button>${user.role !== 'teacher' ? `<button class="btn sm ghost" data-cx="${a.when}">Cancel</button>` : ''}</div>`).join('') : '<p class="muted">No check-ups booked yet.</p>'}</section>
    ${
      user.role === 'teacher'
        ? ''
-       : `<section class="gr-sec"><div class="gr-sh"><span class="gr-n">2</span><div><h2 class="h3">Book a check-up</h2></div></div>
+       : `<section class="gr-sec"><div class="gr-sh"><span class="gr-n">2</span><div><h3>Book a check-up</h3></div></div>
    <label class="stack" style="gap:4px"><b class="small">Therapist</b><select class="in" id="vwho">${th.map(a => `<option value="a:${a.id}">${esc(a.name)} (on LahLahLearn)</option>`).join('')}<option value="x">Someone else</option></select></label>
    <div id="vsl"></div>
    <label class="stack" style="gap:4px"><b class="small">Note for the therapist (optional)</b><input class="in" id="vnote" maxlength="120" placeholder="For example: more tantrums this week"></label>
@@ -59,7 +60,7 @@ export function visitsHTML(user) {
    }
    ${
      user.role === 'therapist'
-       ? `<section class="gr-sec"><div class="gr-sh"><span class="gr-n">3</span><div><h2 class="h3">My available times</h2><p class="muted small">Parents can book these times.</p></div></div><div class="vs-slots">${SLOT_D.map(
+       ? `<section class="gr-sec"><div class="gr-sh"><span class="gr-n">3</span><div><h3>My available times</h3><p class="muted small">Parents can book these times.</p></div></div><div class="vs-slots">${SLOT_D.map(
            d =>
              `<div class="vs-c"><b>${d}</b>${SLOT_H.map(h => {
                const k = d + ' ' + h,
@@ -77,8 +78,7 @@ export function bindVisits(user) {
     b =>
       (b.onclick = () => {
         const a = G.appts.find(x => x.when === +b.dataset.ics),
-          f = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-        const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${a.when}@lahlahlearn\r\nDTSTAMP:${f(Date.now())}\r\nDTSTART:${f(a.when)}\r\nDTEND:${f(a.when + 3600000)}\r\nSUMMARY:Check-up for ${P.name} with ${a.who}\r\nDESCRIPTION:${(a.note || 'LahLahLearn check-up').replace(/[\r\n]/g, ' ')}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+          ics = visitFile(a, tr(`Check-up for ${P.name} with ${a.who}`), tr('LahLahLearn check-up'));
         const l = document.createElement('a');
         l.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
         l.download = 'checkup.ics';
@@ -87,7 +87,7 @@ export function bindVisits(user) {
   );
   if (cloudCare())
     $$('[data-cx]').forEach(b =>
-      withUndo(b, async () => {
+      mpUndo(b, async () => {
         const a = (G.appts || []).find(x => x.when === +b.dataset.cx);
         if (!a || !a.id) return;
         const r = await CLOUD.sb.from('appointments').update({ status: 'canceled' }).eq('id', a.id);
@@ -101,7 +101,7 @@ export function bindVisits(user) {
     );
   else
     $$('[data-cx]').forEach(b =>
-      withUndo(b, () => {
+      mpUndo(b, () => {
         G.appts = G.appts.filter(x => x.when !== +b.dataset.cx);
         save();
         careDraw();

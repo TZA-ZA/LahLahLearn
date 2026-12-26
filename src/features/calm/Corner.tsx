@@ -2,8 +2,9 @@
    always the same order, and small lamps that show how much is left. */
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import { mic } from '../watch/heard';
+import { way } from '../../app/family/ways.js';
 import { setSayCalm } from '../../app/voice/say.js';
-import { chime, child, firstName, sayIfOn } from '../kit/app';
+import { chime, firstName, sayIfOn } from '../kit/app';
 import { t } from '../kit/i18n';
 import { Icon } from '../kit/ui';
 import type { Reason } from './bridge';
@@ -37,11 +38,9 @@ function speak(text: string): void {
 const SOUND = 'll.calmsound';
 /** Quiet from the start for a child who does not like sounds, or when it was loud. */
 function soundFirst(why: Reason[]): boolean {
-  const c = child(),
-    mine = localStorage.getItem(SOUND);
+  const mine = localStorage.getItem(SOUND);
   if (mine) return mine === 'on';
-  const no = [...((c?.dislikes as string[] | undefined) ?? []), ...((c?.ways as string[] | undefined) ?? [])];
-  return !why.includes('loud') && !no.some(x => /loud|noise|sound|quiet/.test(x));
+  return !why.includes('loud') && !way('quiet');
 }
 
 const TELL = [

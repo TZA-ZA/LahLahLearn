@@ -1,26 +1,27 @@
 /* Pieces every lesson, test and practice round is made of. */
 import { type ReactNode, useEffect, useRef } from 'react';
+import { pip } from '../../app/core/buddy.js';
 import { qCount } from '../../app/family/ways.js';
 import { starsToday } from '../../app/family/stars.js';
 import { tr } from '../../app/i18n/translate.js';
 import { RWI, rwKind } from '../../app/rewards/treasures.js';
 import { child, chime, go, sayIfOn } from '../kit/app';
 import { t } from '../kit/i18n';
-import { Icon } from '../kit/ui';
+import { Icon, useBusy } from '../kit/ui';
 import { type Line, lineOf, read, stopSay } from '../kit/voice';
-import { startCalm } from '../rooms/Rooms';
+import { startCalm } from '../calm/bridge';
 import type { Prize } from './classes';
 import { Show } from './Show';
 import type { Look, Make, T3, Task, Unit } from './types';
 
 export type Stage = 'warm' | 'look' | 'play' | 'ask' | 'real';
-export const STAGES: { id: Stage; icon: string; name: string }[] = [
-  { id: 'warm', icon: 'sun', name: 'Warm up' },
-  { id: 'look', icon: 'eye', name: 'Look' },
-  { id: 'play', icon: 'hand', name: 'Together' },
-  { id: 'ask', icon: 'star', name: 'Your turn' },
-  { id: 'real', icon: 'home', name: 'At home' },
-];
+export const STAGES: Record<Stage, string> = {
+  warm: 'Warm up',
+  look: 'Look',
+  play: 'Together',
+  ask: 'Your turn',
+  real: 'At home',
+};
 /** said out loud when a new part starts, so the change is no surprise */
 export const START: Record<Stage, T3> = {
   warm: ['Let us warm up.', 'Mari panaskan badan.', '先来热热身。'],
@@ -58,44 +59,44 @@ export const picOf = (u: Unit): string =>
       ? `films/books/${u.pic.slice(2)}.webp`
       : `assets/rooms/${u.pic}.webp`;
 
-export function Top({ steps, at, back, onBack }: { steps: { in: Stage }[]; at: number; back: string; onBack?: () => void }) {
-  const now = steps[at]!.in,
-    parts = STAGES.filter(s => steps.some(x => x.in === s.id)),
-    k = parts.findIndex(s => s.id === now);
-  const mine = steps.map((x, i) => ({ x, i })).filter(o => o.x.in === now);
+/** The page around a lesson, a test or practice: the way back, and one white card. */
+export function Frame({ back, name, label, children }: { back: string; name: string; label: string; children: ReactNode }) {
+  useBusy();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  return (
+    <div className="wrap stack le-wrap">
+      <div>
+        <button className="btn sm ghost" onClick={() => go(back)}>
+          <Icon name="arrow" size={15} className="flip" /> {name}
+        </button>
+      </div>
+      <section className="card le" aria-label={label}>
+        {children}
+      </section>
+    </div>
+  );
+}
+
+/** The top of the card: what this is, how far it is, and a calm break. */
+export function Top({ name, at, of }: { name: string; at: number; of: number }) {
   return (
     <header className="le-top">
-      <button className="fx-round" onClick={() => (onBack ? onBack() : go(back))} aria-label={t('My class')}>
-        <Icon name="arrow" size={22} className="flip" />
-      </button>
-      <ol className="le-parts" aria-label={t('Parts of the lesson')}>
-        {parts.map((s, i) => (
-          <li
-            key={s.id}
-            className={i < k ? 'was' : i === k ? 'on' : ''}
-            aria-current={i === k ? 'step' : undefined}
-            style={i === k ? { ['--far' as string]: Math.round((mine.findIndex(o => o.i === at) / mine.length) * 100) + '%' } : undefined}
-          >
-            <Icon name={i < k ? 'check' : s.icon} size={20} />
-            <b>{t(s.name)}</b>
-            {i === k && mine.length > 1 && (
-              <span className="le-dots" role="img" aria-label={t('{n} of {m}', { n: mine.findIndex(o => o.i === at) + 1, m: mine.length })}>
-                {mine.map(o => (
-                  <i key={o.i} className={o.i < at ? 'was' : o.i === at ? 'on' : ''} />
-                ))}
-              </span>
-            )}
-          </li>
+      <span className="chip">{name}</span>
+      <span className="tc-dots" role="img" aria-label={t('{n} of {m}', { n: at + 1, m: of })}>
+        {Array.from({ length: of }, (_, i) => (
+          <i key={i} className={i <= at ? 'on' : ''} />
         ))}
-      </ol>
+      </span>
       <Rest />
     </header>
   );
 }
 /** A calm break is always one tap away. The lesson waits where it is. */
-export const Rest = () => (
-  <button className="fx-round le-rest" onClick={startCalm} aria-label={t('Take a calm break')}>
-    <Icon name="heart" size={22} />
+const Rest = () => (
+  <button className="ibtn le-rest" onClick={startCalm} aria-label={t('Take a calm break')}>
+    <Icon name="heart" size={20} />
   </button>
 );
 
@@ -122,19 +123,27 @@ export function Card({
   }, [card, first]);
   return (
     <div className="le-look">
-      <div className={'le-show' + (art || card.show?.film || card.show?.scene ? ' wide' : '')} aria-hidden="true">
-        {art ?? (card.show && <Show o={card.show} />)}
+      <div className="tc-in">
+        <div className={'tc-vis' + (art || card.show?.film || card.show?.scene ? ' wide' : '')} aria-hidden="true">
+          {art ?? (card.show && <Show o={card.show} />)}
+        </div>
+        <div className="tc-txt">
+          <h2 aria-live="polite">{lineOf(card.text)}</h2>
+          <button className="btn sm ghost" onClick={() => (quiet.current = read([card.text], undefined, true))}>
+            <Icon name="vol" size={16} /> {t('Hear it')}
+          </button>
+        </div>
       </div>
-      <p aria-live="polite">{lineOf(card.text)}</p>
-      <nav className="le-keys">
-        <button className="fx-round" onClick={onBack} disabled={!onBack} aria-label={t('Back')}>
-          <Icon name="arrow" size={24} className="flip" />
-        </button>
-        <button className="fx-round" onClick={() => (quiet.current = read([card.text], undefined, true))} aria-label={t('Hear it again')}>
-          <Icon name="vol" size={24} />
-        </button>
-        <button ref={next} className="fx-round go" onClick={onNext} aria-label={t('Next')}>
-          <Icon name="arrow" size={32} />
+      <nav className="tc-nav">
+        {onBack ? (
+          <button className="btn" onClick={onBack}>
+            <Icon name="arrow" size={18} className="flip" /> {t('Back')}
+          </button>
+        ) : (
+          <span />
+        )}
+        <button ref={next} className="btn pri" onClick={onNext}>
+          {t('Next')} <Icon name="arrow" size={18} />
         </button>
       </nav>
     </div>
@@ -146,33 +155,36 @@ export function AtHome({ text, onDone }: { text: T3; onDone: () => void }) {
     if (child()?.prefs?.voice) return read([START.real, text]);
   }, [text]);
   return (
-    <div className="le-look home">
-      <img src="assets/img/pip-hello.webp" alt="" width={300} height={300} draggable={false} />
-      <h1>{t('Try this at home')}</h1>
-      <p>{lineOf(text)}</p>
-      <nav className="le-keys">
-        <button className="fx-round" onClick={() => read([text], undefined, true)} aria-label={t('Hear it again')}>
-          <Icon name="vol" size={24} />
-        </button>
-        <button className="btn pri lg" onClick={onDone}>
-          {t('I will try it')}
+    <div className="le-look">
+      <div className="tc-in">
+        <div className="tc-vis" aria-hidden="true">
+          <img src="assets/img/pip-wave.webp" alt="" width={300} height={300} className="le-friend" draggable={false} />
+        </div>
+        <div className="tc-txt">
+          <h2>{t('Try this at home')}</h2>
+          <p>{lineOf(text)}</p>
+          <button className="btn sm ghost" onClick={() => read([text], undefined, true)}>
+            <Icon name="vol" size={16} /> {t('Hear it')}
+          </button>
+        </div>
+      </div>
+      <nav className="tc-nav">
+        <span />
+        <button className="btn pri" onClick={onDone}>
+          {t('I will try it')} <Icon name="arrow" size={18} />
         </button>
       </nav>
     </div>
   );
 }
 
+/** The last card: Pip says well done, today's stars, perhaps a prize, and where to go next. */
 export function End({
-  pic,
-  art,
   title,
   children,
   prize,
   buttons,
 }: {
-  pic?: string;
-  /** a picture that is not a file */
-  art?: ReactNode;
   title: string;
   children?: ReactNode;
   prize?: Prize | null;
@@ -186,21 +198,16 @@ export function End({
   const n = starsToday();
   return (
     <div className="le-end">
-      <div className="le-badge">
-        {art ?? <img src={pic} alt="" width={640} height={480} draggable={false} />}
-        <i>
-          <Icon name="check" size={34} />
-        </i>
+      <div className="pipline">
+        <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: pip(96) }} />
+        <h2 className="say">{title}</h2>
       </div>
-      <h1>{title}</h1>
       {children}
-      <p className="le-stars" role="img" aria-label={t('{n} of 5 stars today', { n })}>
+      <div className="stars big" role="img" aria-label={t('{n} of 5 stars today', { n })}>
         {[0, 1, 2, 3, 4].map(i => (
-          <span key={i} className={i < n ? 'on' : ''} style={{ animationDelay: i * 90 + 'ms' }}>
-            <Icon name="star" size={34} />
-          </span>
+          <i key={i} className={i < n ? 'on' : ''} style={{ animationDelay: i * 120 + 'ms' }} />
         ))}
-      </p>
+      </div>
       {prize && (
         <div className="le-prize">
           <span dangerouslySetInnerHTML={{ __html: (RWI as Record<string, string>)[prize.id] ?? '' }} />
@@ -210,7 +217,7 @@ export function End({
           </div>
         </div>
       )}
-      <nav className="le-keys">{buttons}</nav>
+      <div className="row">{buttons}</div>
     </div>
   );
 }

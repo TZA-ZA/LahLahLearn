@@ -1,6 +1,25 @@
 import { addWords } from '../kit/i18n';
 
 addWords({
+  '{n} credits': ['{n} kredit', '{n}点'],
+  'Saved to memory': ['Disimpan dalam ingatan', '已保存到记忆'],
+  'Used 1 credit': ['Guna 1 kredit', '用了1点'],
+  'Used {n} credits': ['Guna {n} kredit', '用了{n}点'],
+  'Voice not supported here': ['Suara tidak disokong di sini', '这里不支持语音'],
+  'Stop recording': ['Henti merakam', '停止录音'],
+  'Can you explain my lesson?': ['Boleh awak terangkan pelajaran saya?', '你能讲解我的课程吗？'],
+  'You have finished every lesson of your class! Shall we try the class test?': [
+    'Kamu sudah habis semua pelajaran kelas kamu! Mahu cuba ujian kelas?',
+    '你已经学完这个班的所有课程了！要不要试试班级测验？',
+  ],
+  'Your next lesson is "{x}".': ['Pelajaran kamu yang seterusnya ialah "{x}".', '你的下一课是“{x}”。'],
+  'Start the lesson': ['Mula pelajaran', '开始上课'],
+  'Help me plan my learning today.': ['Bantu saya merancang pembelajaran hari ini.', '帮我安排今天的学习吧。'],
+  'Here are three small steps for today. Which one shall we start with?': [
+    'Ini tiga langkah kecil untuk hari ini. Kita mula dengan yang mana?',
+    '今天有三个小步骤。我们先从哪一个开始？',
+  ],
+  'Can you help with my homework?': ['Boleh awak bantu kerja rumah saya?', '你能帮我做功课吗？'],
   'Where his answers come from': ['Dari mana jawapannya', '答案从哪里来'],
   'Pip works out sums, spelling and animals by himself and looks the rest up in his own books, which we wrote for children. That is free, works without internet, and nothing your child writes leaves this device.':
     [

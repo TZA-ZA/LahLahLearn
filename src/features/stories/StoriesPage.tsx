@@ -1,53 +1,51 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+/* Stories: numbered cards on the chalkboard page, the page-turning book, and a small question at the end. */
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { nfyAdd } from '../../app/care/alerts.js';
+import { starTxt } from '../../app/family/stars.js';
 import { growDone, growMark } from '../../app/grow/marks.js';
+import { backPage, coverPage, flipBook, wordPage } from '../../app/stories/book.js';
 import { child, chime, go, recordAnswer, save, sayIfOn, store, touchDay } from '../kit/app';
+import { BackRow, Board, INK, nextOf, Tickets, type Ticket } from '../kit/board';
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
-import { Full, Head, Icon, Tabs } from '../kit/ui';
+import { Icon, useBusy } from '../kit/ui';
 import { stopSay, voiceFor } from '../kit/voice';
-import { Book } from './Book';
-import { FEELINGS, type Feeling, type Shelf, STORIES, type Story, storyOf, teller } from './data';
+import { FEELINGS, type Feeling, STORIES, type Story, storyOf, teller } from './data';
+import './stories.css';
+import './strings';
 
-const LIST = 'learn-make-story';
-const SHELVES: Shelf[] = ['book', 'life', 'feel'];
-const isShelf = (x: string): x is Shelf => (SHELVES as string[]).includes(x);
+const LIST = 'learn-make-story',
+  FEEL = 'learn-grow-emo',
+  KEEP = 'll.stories';
 const seen = (s: Story): boolean => !!(s.kind === 'feel' ? growDone('emo', s.id) : growDone('mk', 'story' + s.id));
+/** Stories about feelings have a list of their own. */
+const homeOf = (s: Story): string => (s.kind === 'feel' ? FEEL : LIST);
+const COVERS = ['#3f8f63', '#d9783f', '#2f7fb0', '#c4577f', '#6a59c4', '#9a7a14'];
+const colour = (s: Story): string => COVERS[STORIES.indexOf(s) % COVERS.length]!;
 
-function Shelves({ first }: { first: Shelf }) {
-  const [on, setOn] = useState(first);
+function List({ feelings }: { feelings: boolean }) {
+  const list: Ticket[] = STORIES.filter(s => (s.kind === 'feel') === feelings).map(s => ({
+    id: s.id,
+    name: teller(s)(s.name),
+    sub: `${t('Story')} · ${s.feel && feelings ? teller(s)(FEELINGS[s.feel]).toLowerCase() : t('{n} pages', { n: s.pages.length })}`,
+    done: seen(s),
+    to: `${LIST}-${s.id}`,
+  }));
   return (
-    <div className="wrap st-list">
-      <Head title={t('Stories')} back="room-learn">
-        {t('Pick a story. The pictures move.')}
-      </Head>
-      <Tabs
-        label={t('Stories')}
-        value={on}
-        onChange={k => {
-          setOn(k);
-          store.set('ll.shelf', k);
-        }}
-        options={[
-          { id: 'book', label: t('Picture books') },
-          { id: 'life', label: t('Friends and school') },
-          { id: 'feel', label: t('Feelings') },
-        ]}
-      />
-      <div className="st-cards">
-        {STORIES.filter(s => s.kind === on).map(s => (
-          <button key={s.id} className="st-card" onClick={() => go(`${LIST}-${s.id}`)}>
-            <img src={`films/books/${s.pages[0]!.film}.webp`} alt="" width={576} height={375} loading="lazy" draggable={false} />
-            <b>{teller(s)(s.name)}</b>
-            {seen(s) && (
-              <i className="fx-tick" role="img" aria-label={t('Done')}>
-                <Icon name="check" size={16} />
-              </i>
-            )}
-          </button>
-        ))}
-      </div>
-    </div>
+    <Board
+      title={feelings ? t('Feelings in real life') : t('Stories')}
+      over={feelings ? t('Feelings and life') : t('Make and move')}
+      sub={
+        feelings ? t('Watch a short story. Say how the person feels. Pick what they can do.') : t('Read along. Pip reads each page to you.')
+      }
+      ink={feelings ? INK.sun : INK.green}
+      back="learn"
+      done={list.filter(x => x.done).length}
+      total={list.length}
+      start={nextOf(list)?.to}
+    >
+      <Tickets list={list} />
+    </Board>
   );
 }
 
@@ -64,19 +62,19 @@ interface Choice {
   face?: string;
 }
 
-/** One question with three answers. A wrong answer shows the page again, and that answer steps aside. */
+/** One question with three answers. A wrong answer steps aside, and the page of the story that helps comes back. */
 function Question(props: {
   q: string;
   skill: string;
-  back: string;
   choices: Choice[];
-  not: string[];
+  look: { film: string; text: string };
+  done?: ReactNode;
   onRight: () => void;
-  onWrong: (id: string) => void;
 }) {
-  const { q, choices, not } = props;
+  const { q, skill, choices, look, done, onRight } = props;
   const right = choices[0]!.id;
   const [order] = useState(() => mix(choices));
+  const [not, setNot] = useState<string[]>([]);
   const [ok, setOk] = useState(false);
   const wait = useRef(0);
   useEffect(() => {
@@ -88,44 +86,58 @@ function Question(props: {
   }, [q]);
   const pick = (id: string) => {
     if (ok) return;
-    recordAnswer(props.skill, id === right);
-    if (id !== right) return props.onWrong(id);
+    recordAnswer(skill, id === right);
+    if (id !== right) {
+      setNot([...not, id]);
+      return sayIfOn(look.text);
+    }
     setOk(true);
     chime(3, true);
     sayIfOn(t('Yes! You listened well.'));
-    wait.current = window.setTimeout(props.onRight, 2200);
+    wait.current = window.setTimeout(onRight, done ? 0 : 1900);
   };
   return (
-    <Full className="st ask" label={t('Question time')}>
-      <header className="st-top">
-        <button className="fx-round" onClick={() => go(props.back)} aria-label={t('Back')}>
-          <Icon name="arrow" size={22} className="flip" />
-        </button>
-      </header>
-      <div className="st-q">
-        <h1>{q}</h1>
-        <div className={choices[0]!.face ? 'st-faces' : 'st-opts'}>
-          {order.map(c => {
-            const yes = ok && c.id === right;
-            return (
-              <button
-                key={c.id}
-                className={'st-opt' + (yes ? ' yes' : '')}
-                disabled={not.includes(c.id) || (ok && !yes)}
-                onClick={() => pick(c.id)}
-              >
-                {c.face && <img src={`assets/faces/${c.face}.webp`} alt="" width={256} height={256} draggable={false} />}
-                <span>{c.text}</span>
-                {yes && !c.face && <Icon name="check" size={24} />}
-              </button>
-            );
-          })}
-        </div>
-        <p className="st-say" role="status">
-          {ok ? t('Yes! You listened well.') : not.length ? t('Let us look again.') : ''}
-        </p>
+    <div className="card stack st-q">
+      <h3>{q}</h3>
+      <div className={choices[0]!.face ? 'gr-faces' : 'gr-opts'}>
+        {order.map(c => (
+          <button
+            key={c.id}
+            className={(c.face ? 'gr-face' : 'qopt') + (ok && c.id === right ? ' right' : not.includes(c.id) ? ' soft' : '')}
+            disabled={ok || not.includes(c.id)}
+            onClick={() => pick(c.id)}
+          >
+            {c.face && <img src={`assets/faces/${c.face}.webp`} alt="" width={256} height={256} draggable={false} />}
+            <span>{c.text}</span>
+          </button>
+        ))}
       </div>
-    </Full>
+      {!!not.length && !ok && (
+        <div className="fb st-look">
+          <video
+            src={`films/books/${look.film}.mp4`}
+            poster={`films/books/${look.film}.webp`}
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-hidden="true"
+          />
+          <div>
+            <strong>{t('Think about the story. Try another.')}</strong>
+            <p>{look.text}</p>
+          </div>
+        </div>
+      )}
+      <div role="status">
+        {ok && (
+          <div className="fb">
+            <strong>{t('Yes! You listened well.')}</strong>
+            {done}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -143,104 +155,101 @@ const FAR: Record<Feeling, [Feeling, Feeling]> = {
   tired: ['excited', 'angry'],
 };
 
-type Stage = 'read' | 'feel' | 'feel-look' | 'ask' | 'ask-look' | 'end';
+/** The book itself is drawn by src/app/stories/book.js. */
+function Pages({ s, onEnd }: { s: Story; onEnd: () => void }) {
+  const host = useRef<HTMLDivElement>(null);
+  const end = useRef(onEnd);
+  useEffect(() => {
+    end.current = onEnd;
+  });
+  useEffect(() => {
+    const say = teller(s),
+      c = colour(s);
+    const film = (id: string) => (live: boolean) =>
+      `<div class="bk-art">${live ? `<video src="films/books/${id}.mp4" poster="films/books/${id}.webp" muted loop playsinline aria-hidden="true"></video>` : `<img src="films/books/${id}.webp" alt="">`}</div>`;
+    return flipBook(host.current!, {
+      title: say(s.name),
+      films: true,
+      pages: [
+        coverPage(film(s.pages[0]!.film)(false), t('Story'), say(s.name), c),
+        ...s.pages.map((p, i) => wordPage(film(p.film), say(p.text), i)),
+        backPage('Now answer one little question.', c),
+      ],
+      read: store.get<{ read?: boolean }>(KEEP, {}).read,
+      onRead: (read: boolean) => store.set(KEEP, { read }),
+      onBack: () => go(homeOf(s)),
+      endLabel: t('Answer the question'),
+      onEnd: () => end.current(),
+    }) as () => void;
+  }, [s]);
+  return <div ref={host} />;
+}
 
 function Tale({ s }: { s: Story }) {
+  useBusy();
   const tell = useMemo(() => teller(s), [s]);
-  const leaves = useMemo(() => s.pages.map(p => ({ film: p.film, text: tell(p.text) })), [s, tell]);
-  const [stage, setStage] = useState<Stage>('read');
-  const [not, setNot] = useState<string[]>([]);
+  const [stage, setStage] = useState<'read' | 'feel' | 'ask'>('read');
   const [first, setFirst] = useState(false);
   const title = tell(s.name),
-    shelf = `${LIST}-${s.kind}`;
-  const next = (to: Stage) => {
-    setNot([]);
-    setStage(to);
+    shelf = STORIES.filter(x => (x.kind === 'feel') === (s.kind === 'feel')),
+    next = shelf[(shelf.indexOf(s) + 1) % shelf.length]!;
+  const to = (x: 'feel' | 'ask') => {
+    setStage(x);
+    window.scrollTo(0, 0);
   };
+  if (stage === 'read') return <Pages s={s} onEnd={() => to(s.feel ? 'feel' : 'ask')} />;
+  const page = (i: number) => ({ film: s.pages[i]!.film, text: tell(s.pages[i]!.text) });
   const finish = () => {
     const isFirst = !!(s.kind === 'feel' ? growMark('emo', s.id, 5) : growMark('mk', 'story' + s.id, 4));
     touchDay();
     if (isFirst) nfyAdd('story', t('{name} finished "{title}".', { name: child()?.name ?? '', title }));
     save();
     setFirst(isFirst);
-    setStage('end');
   };
-  if (stage === 'read') return <Book key="read" title={title} leaves={leaves} back={shelf} onEnd={() => next(s.feel ? 'feel' : 'ask')} />;
-  if (stage === 'feel-look' || stage === 'ask-look') {
-    const from = stage === 'feel-look' ? 2 : s.ask.see;
-    return (
-      <Book
-        key={stage}
-        title={title}
-        leaves={leaves}
-        back={shelf}
-        from={from}
-        only
-        onEnd={() => setStage(stage === 'feel-look' ? 'feel' : 'ask')}
-      />
-    );
-  }
-  if (stage === 'feel' && s.feel)
-    return (
-      <Question
-        key={'feel' + not.length}
-        q={tell(['How does {A} feel?', 'Apa perasaan {A}?', '{A}有什么感受？'])}
-        skill="feel"
-        back={shelf}
-        choices={[s.feel, ...FAR[s.feel]].map(f => ({ id: f, text: tell(FEELINGS[f]), face: `${s.who ?? 'bear'}-${f}` }))}
-        not={not}
-        onRight={() => next('ask')}
-        onWrong={id => {
-          setNot([...not, id]);
-          setStage('feel-look');
-        }}
-      />
-    );
-  if (stage === 'ask')
-    return (
-      <Question
-        key={'ask' + not.length}
-        q={tell(s.ask.q)}
-        skill={s.feel ? 'feel' : 'know'}
-        back={shelf}
-        choices={s.ask.opts.map((o, i) => ({ id: String(i), text: tell(o) }))}
-        not={not}
-        onRight={finish}
-        onWrong={id => {
-          setNot([...not, id]);
-          setStage('ask-look');
-        }}
-      />
-    );
-  const last = s.pages.at(-1)!.film;
   return (
-    <Full className="st end" label={t('The end')}>
-      <div className="st-book">
-        <article className="st-page">
-          <video src={`films/books/${last}.mp4`} poster={`films/books/${last}.webp`} className="st-art" autoPlay loop muted playsInline />
-          <h1>{t('The end')}</h1>
-          <p>
-            {title} {first && <b>{s.kind === 'feel' ? '+5 ★' : '+4 ★'}</b>}
-          </p>
-        </article>
-      </div>
-      <nav className="st-keys">
-        <button className="btn pri lg" onClick={() => go(shelf)}>
-          {t('Another story')}
-        </button>
-        <button className="btn lg" onClick={() => next('read')}>
-          {t('Read it again')}
-        </button>
-      </nav>
-    </Full>
+    <div className="wrap stack st-ask">
+      <BackRow to={homeOf(s)}>
+        <h2>{title}</h2>
+      </BackRow>
+      {stage === 'feel' && s.feel ? (
+        <Question
+          key="feel"
+          q={tell(['How does {A} feel?', 'Apa perasaan {A}?', '{A}有什么感受？'])}
+          skill="feel"
+          choices={[s.feel, ...FAR[s.feel]].map(f => ({ id: f, text: tell(FEELINGS[f]), face: `${s.who ?? 'bear'}-${f}` }))}
+          look={page(2)}
+          onRight={() => to('ask')}
+        />
+      ) : (
+        <Question
+          key="ask"
+          q={tell(s.ask.q)}
+          skill={s.feel ? 'feel' : 'know'}
+          choices={s.ask.opts.map((o, i) => ({ id: String(i), text: tell(o) }))}
+          look={page(s.ask.see)}
+          onRight={finish}
+          done={
+            <>
+              {first && <span>{starTxt() as string}</span>}
+              <div className="row">
+                <button className="btn pri" onClick={() => go(`${LIST}-${next.id}`)}>
+                  {t('Next')} <Icon name="arrow" size={17} />
+                </button>
+                <button className="btn" onClick={() => go(homeOf(s))}>
+                  {t('All stories')}
+                </button>
+              </div>
+            </>
+          }
+        />
+      )}
+    </div>
   );
 }
 
-/** arg: "" or the name of a shelf for the list, or the id of a story */
+/** arg: "" for the list, "feel" for the stories about feelings, or the id of a story */
 export function open(arg: string): void {
   const s = arg ? storyOf(arg) : undefined;
   if (s) voiceFor(`story-${s.id}`);
-  const kept = store.get<string>('ll.shelf', 'book');
-  const first = isShelf(arg) ? arg : isShelf(kept) ? kept : 'book';
-  mountPage(s ? <Tale key={s.id} s={s} /> : <Shelves key={first} first={first} />);
+  mountPage(s ? <Tale key={s.id} s={s} /> : <List key={arg} feelings={arg === 'feel'} />);
 }

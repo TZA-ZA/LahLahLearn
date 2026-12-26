@@ -247,8 +247,7 @@ check('one from the day before yesterday is not sent any more', r.data?.old === 
 r = await invoke(A.sb, 'billing', { action: 'checkout', family_id: fam, children: 2, cycle: 'year' });
 check('nothing can be bought', r.status === 410, r);
 const { data: ctx } = await A.sb.rpc('my_context');
-check('a new family starts with everything while it is free', ctx.memberships[0].plan === 'family', ctx);
-await A.sb.rpc('demo_set_plan', { p_family: fam, p_plan: 'free' });
+check('a new family starts on the free plan', ctx.memberships[0].plan === 'free', ctx);
 
 // ---- competitions: the server marks the answers itself
 const { makeSet } = await import('../functions/_shared/questions.ts');

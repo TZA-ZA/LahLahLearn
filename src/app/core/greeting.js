@@ -11,7 +11,7 @@ export let greetPending = true;
 
 /* the right greeting for the hour. Malay has one for noon, one for the afternoon and one for the evening */
 const WORDS = {
-  en: [[5, 'Good morning'], [12, 'Good afternoon'], [17, 'Good evening']],
+  en: [[5, 'Good morning'], [12, 'Good afternoon'], [17, 'Good evening'], [21, 'Good night']],
   ms: [[5, 'Selamat pagi'], [12, 'Selamat tengah hari'], [14, 'Selamat petang'], [19, 'Selamat malam']],
   zh: [[5, '早上好'], [12, '下午好'], [18, '晚上好']],
 }; // prettier-ignore

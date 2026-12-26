@@ -1,4 +1,5 @@
 import { set_KIDS } from '../billing/prices.js';
+import { careDraw } from '../care/overview.js';
 import { CU, portalGet, setCareTab, set_CU } from '../care/portal.js';
 import { CLOUD, cloudApplyPlan, cloudHelps, cloudLive } from './client.js';
 import { cloudAfterLogin, cloudSignOut } from './sign-in.js';
@@ -10,6 +11,7 @@ import { go } from '../core/router.js';
 import { R, cur } from '../core/routes.js';
 import { G, P, UID, setMode, setSession, set_DB, set_G, set_P, set_UID } from '../core/state.js';
 import { kidMeta } from '../family/children.js';
+import { noGuess } from '../family/ways.js';
 import { tr } from '../i18n/translate.js';
 
 /* ---- Care Circle data */
@@ -75,7 +77,7 @@ export async function cloudRefreshCare() {
   try {
     await cloudCareLoad();
   } catch (e) {}
-  if (cur === 'care') R.care();
+  if (cur === 'care') careDraw();
 }
 
 let cNoteT = 0;
@@ -131,7 +133,7 @@ async function helperOpen(fid, cid) {
   }
   CLOUD.readonly = true;
   CLOUD.view = { family_id: fid, child_id: cid, role: m.role };
-  set_P(Object.assign({}, c.data.profile, { kid: cid }));
+  set_P(noGuess({ ...c.data.profile, kid: cid }));
   P.prefs = P.prefs || {};
   set_G(normG(pr.data ? pr.data.data : {}));
   set_KIDS({ active: cid, list: [kidMeta(P, G)] });

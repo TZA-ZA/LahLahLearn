@@ -57,7 +57,9 @@ export function QuestionView({ q, onFirst, onSolved, onNext, nextLabel, after, c
 
   const page = useRef<HTMLElement>(null);
 
-  useEffect(() => sayIfOn(ask), [ask]);
+  useEffect(() => {
+    sayIfOn(ask);
+  }, [ask]);
   // the last button was at the bottom; the new question starts at the top
   useEffect(() => {
     page.current?.closest('.fx-full')?.scrollTo(0, 0);

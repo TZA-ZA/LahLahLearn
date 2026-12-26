@@ -67,7 +67,7 @@ export function hear(text) {
 export let sayStarted = 0;
 
 /* is this one of Pip's recorded lines? null: no. undefined: the list of recordings is still on its way */
-export const pipHas = (text, tongue) => (voxGet().engine === 'pip' && (tongue || tongueOf(text)) === 'en' ? recordingOf(text) : null);
+export const pipHas = (text, tongue) => (voxGet().engine === 'kokoro' && (tongue || tongueOf(text)) === 'en' ? recordingOf(text) : null);
 
 let turn = 0;
 
@@ -120,10 +120,15 @@ export function say(text, tongue, instead) {
   const device = instead || (() => sayDevice(text, null, tongue)),
     ids = pipHas(text, tongue);
   if (ids !== null) return sayRecorded(text, ids, device);
-  /* while building: which lines still need a recording (tools/voice) */
-  if (import.meta.env.DEV && voxGet().engine === 'pip' && (tongue || tongueOf(text)) === 'en')
-    (window.__unrecorded ??= new Set()).add(text);
   turn++;
+  /* a service the family chose, with their own key */
+  if (!['kokoro', 'device'].includes(voxGet().engine)) {
+    import('./engines.js').then(m => m.voxSpeak(text, false, device)).catch(device);
+    return true;
+  }
+  /* while building: which lines still need a recording (tools/voice) */
+  if (import.meta.env.DEV && voxGet().engine === 'kokoro' && (tongue || tongueOf(text)) === 'en')
+    (window.__unrecorded ??= new Set()).add(text);
   return device();
 }
 

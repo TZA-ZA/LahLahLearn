@@ -1,0 +1,19 @@
+/* Small things the newer pages need from the frame around them. */
+
+/* a game or the 3D World fills the screen: one thing at a time */
+html.game header.top,
+html.game #dock,
+html.game #foot,
+html.game .qtool,
+html.game .guidebtn,
+html.game .totop,
+html.game .msb {
+  display: none !important;
+}
+.h3 {
+  font: 600 1.3rem/1.25 var(--f-d);
+}
+/* news from the app lies over a window that is open */
+html.fx-lock .toast {
+  z-index: 200;
+}

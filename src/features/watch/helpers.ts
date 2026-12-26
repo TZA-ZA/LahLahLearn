@@ -276,7 +276,8 @@ function usual(): number {
     .sort((a, b) => a - b);
   return days.length < 3 ? 0 : days[days.length >> 1]!;
 }
-const age = (): number => {
+/** How old the child is; without a birthday, from the age group. */
+export const age = (): number => {
   const c = child();
   return (ageNow(c) as number | null) ?? (c?.age === '7-8' ? 8 : 4);
 };
@@ -537,6 +538,7 @@ ready({
   stopCamera,
   startMic,
   stopMic,
+  age,
   start,
   turn,
   helpersOn,

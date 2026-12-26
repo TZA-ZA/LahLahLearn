@@ -13,6 +13,7 @@ import { R, cur } from './core/routes.js';
 import { G, P, session, setSession } from './core/state.js';
 import { applyA11y, themeSync } from './core/theme.js';
 import { tr, trStart, wordsReady } from './i18n/translate.js';
+import { mpScramble } from './motion/primitives.js';
 import { stopSay } from './voice/playback.js';
 import { lbPrizeCheck } from './world/journey-bridge.js';
 
@@ -62,7 +63,15 @@ export function init() {
     };
     const limitCheck = () => {
       const ov = $('#limitov');
-      if (!session || !G || !P || !P.limit || !kidMode() || ['welcome', 'auth', 'onboard', 'who', 'care'].includes(cur) || calmOpen) {
+      if (
+        !session ||
+        !G ||
+        !P ||
+        !P.limit ||
+        !kidMode() ||
+        ['welcome', 'auth', 'onboard', 'pick', 'who', 'care'].includes(cur) ||
+        calmOpen
+      ) {
         if (ov) ov.remove();
         return;
       }
@@ -106,6 +115,8 @@ export function init() {
     try {
       $$('.ft-y').forEach(e => (e.textContent = new Date().getFullYear()));
     } catch (e) {}
+    const sm0 = $('.sp-m');
+    if (sm0) mpScramble(sm0, 900);
     const sp0 = $('#splash');
     if (sp0) {
       const wait = Math.max(0, 450 - (performance.now() || 0));

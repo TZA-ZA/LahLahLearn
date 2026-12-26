@@ -1,4 +1,5 @@
 import { OB } from '../account/onboarding.js';
+import { setSetTab } from '../account/settings.js';
 import { KIDS, KID_MAX, set_KIDS } from '../billing/prices.js';
 import { BUDDIES } from '../core/buddy.js';
 import { lsDel, lsGet, lsSet, toast } from '../core/dom.js';
@@ -7,8 +8,8 @@ import { go, kidMode } from '../core/router.js';
 import { DB, G, P, UID, mode, set_G, set_P } from '../core/state.js';
 import { applyA11y, setStyle, styleKey } from '../core/theme.js';
 import { tr } from '../i18n/translate.js';
-import { tidyProfile } from './ways.js';
 import { studyStop } from '../pip/focus.js';
+import { noGuess } from './ways.js';
 
 /* Exact age: saved with the year it was given, so a child who was 3 in 2026 is 4 in 2027. The age band used by lessons follows it. */
 export function ageBand(n) {
@@ -23,13 +24,20 @@ export function ageNow(p) {
 
 export function ageSync(p) {
   const n = ageNow(p);
-  if (n) p.age = ageBand(n);
+  if (n) {
+    p.age = ageBand(n);
+    if (p.traits) p.traits.age = p.age;
+  }
   return p;
 }
 
 export function ageLabel(p) {
   const n = ageNow(p);
   return n ? 'Age ' + n : { '3-4': 'Age 3 to 4', '5-6': 'Age 5 to 6', '7-8': 'Age 7 to 8' }[p && p.age] || '';
+}
+
+export function ageOf(v) {
+  return /^\d+$/.test(String(v || '')) ? ageBand(+v) : v;
 }
 
 export const kidNewId = () => 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -44,6 +52,7 @@ export const kidMeta = (p, g) => ({
   age: p.age,
   ageN: p.ageN,
   ageYr: p.ageYr,
+  gender: p.gender,
   buddy: p.buddy || 'pip',
   pts: (g && g.pts) || 0,
 });
@@ -160,10 +169,14 @@ export async function kidSwitch(id, stay) {
   try {
     studyStop();
   } catch (e) {}
-  const plan = P.plan;
-  set_P(tidyProfile(snap.p));
+  const plan = P.plan,
+    trial = P.trial;
+  set_P(noGuess(snap.p));
+  P.prefs = P.prefs || {};
   P.kid = id;
   P.plan = plan || 'free';
+  if (trial) P.trial = trial;
+  else delete P.trial;
   set_G(normG(snap.g || {}));
   KIDS.active = id;
   if (meta.style) setStyle(meta.style);
@@ -185,7 +198,8 @@ export function kidAdd() {
     return;
   }
   if (kidMode()) {
-    go('profile-kids');
+    setSetTab('kids');
+    go('profile');
     return;
   }
   OB.addKid = true;

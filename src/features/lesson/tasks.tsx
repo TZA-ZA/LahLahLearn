@@ -185,7 +185,7 @@ function Give({ task, glow, over, miss, win }: Part<'give'>) {
   return (
     <>
       <div className="le-pip">
-        <img src={`assets/img/pip-${over ? 'cheer' : 'hello'}.webp`} alt="Pip" width={300} height={300} draggable={false} />
+        <img src={`assets/img/pip-${over ? 'cheer' : 'wave'}.webp`} alt="Pip" width={300} height={300} draggable={false} />
         <div className="le-mat" aria-label={t('Pip has {n}', { n })}>
           {given.map(i => (
             <Item key={i} i={i} />
@@ -774,6 +774,7 @@ const PRAISE: T3[] = [
   ['Good thinking!', 'Bagus fikiran kamu!', '想得好！'],
 ];
 const LOOK_AGAIN: T3 = ['Not that one. Look again.', 'Bukan yang itu. Tengok lagi.', '不是那个，再看一看。'];
+const YELLOW: T3 = ['Look for the yellow light.', 'Cari cahaya kuning.', '找一找黄色的光。'];
 /** With several steps in one task, one slip is still a good answer. */
 const slips = (k: Task['k']): number => (['sort', 'match', 'order', 'build', 'find', 'pay', 'give'].includes(k) ? 1 : 0);
 
@@ -781,6 +782,7 @@ const slips = (k: Task['k']): number => (['sort', 'match', 'order', 'build', 'fi
 export function TaskView(props: { task: Task; help: Help; intro?: Line; onDone: (firstTry: boolean) => void }) {
   const { task, help, intro, onDone } = props;
   const [misses, setMisses] = useState(0);
+  const [hints, setHints] = useState(0);
   const [over, setOver] = useState(false);
   const [note, setNote] = useState<{ text: Txt; good?: boolean } | null>(null);
   const [lit, setLit] = useState(-1);
@@ -841,21 +843,21 @@ export function TaskView(props: { task: Task; help: Help; intro?: Line; onDone: 
     chime(4, true);
     if (voiceOn()) quiet.current = read([text, ...said.filter((x): x is Txt => x !== undefined).map(aloud)]);
   };
-  const part = { glow: !over && misses >= (help === 'full' ? 1 : 2), over, miss, win, lit };
+  /* asking for a hint brings the words first, then a light on the right answer */
+  const shownBy = hints > (task.hint ? 1 : 0);
+  const hint = () => {
+    quiet.current();
+    const text = hints || !task.hint ? YELLOW : task.hint;
+    setHints(hints + 1);
+    setNote({ text });
+    quiet.current = read([aloud(text)], undefined, true);
+  };
+  const part = { glow: !over && (shownBy || misses >= (help === 'full' ? 1 : 2)), over, miss, win, lit };
   const show = task.show,
     side = !!show && seen(show);
   return (
     <div className={'le-task k-' + task.k + (side ? ' side' : '')} ref={box}>
-      <header className="le-q">
-        <button
-          className="le-hear"
-          onClick={() => (quiet.current = read([...lines, ...(alone && misses ? [aloud(shown!)] : [])], undefined, true))}
-          aria-label={t('Hear it again')}
-        >
-          <Icon name="vol" size={24} />
-        </button>
-        <h1>{lineOf(task.q)}</h1>
-      </header>
+      <h2 className="qtext">{lineOf(task.q)}</h2>
       {show && (
         <div className={'le-show' + (show.film || show.scene ? ' wide' : '')}>
           <Show o={show} words={!side || show.pic === 'row'} />
@@ -895,29 +897,47 @@ export function TaskView(props: { task: Task; help: Help; intro?: Line; onDone: 
           <Find task={task} {...part} />
         )}
       </div>
-      <footer className="le-foot">
-        <p role="status" className={note?.good ? 'good' : ''}>
-          {note && lineOf(note.text)}
-        </p>
-        {over && hearsLittle() && (
-          <video
-            className="le-sign"
-            src={clipOf(signLang(), 'good')}
-            poster={pictureOf(signLang(), 'good')}
-            autoPlay
-            muted
-            loop
-            playsInline
-            role="img"
-            aria-label={t('The hand sign for “good”')}
-          />
-        )}
-        {over && (
-          <button ref={next} className="btn pri lg le-next" onClick={() => onDone(misses <= slips(task.k))}>
-            {t('Next')} <Icon name="arrow" size={20} />
+      {!over && (
+        <div className="row le-help">
+          <button
+            className="btn sm ghost"
+            onClick={() => (quiet.current = read([...lines, ...(alone && misses ? [aloud(shown!)] : [])], undefined, true))}
+          >
+            <Icon name="vol" size={16} /> {t('Hear it')}
           </button>
+          <button className="btn sm ghost" onClick={hint}>
+            <span aria-hidden="true">💡</span> {t('Hint')}
+          </button>
+        </div>
+      )}
+      <div role="status">
+        {note && !note.good && (
+          <div className="qx hint">
+            <p>{lineOf(note.text)}</p>
+          </div>
         )}
-      </footer>
+        {note?.good && (
+          <div className="fb le-good">
+            <strong>{lineOf(note.text)}</strong>
+            {hearsLittle() && (
+              <video
+                className="le-sign"
+                src={clipOf(signLang(), 'good')}
+                poster={pictureOf(signLang(), 'good')}
+                autoPlay
+                muted
+                loop
+                playsInline
+                role="img"
+                aria-label={t('The hand sign for “good”')}
+              />
+            )}
+            <button ref={next} className="btn pri le-next" onClick={() => onDone(misses <= slips(task.k) && !shownBy)}>
+              {t('Next')} <Icon name="arrow" size={17} />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

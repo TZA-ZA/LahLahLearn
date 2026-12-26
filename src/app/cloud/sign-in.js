@@ -11,7 +11,9 @@ import { go, setCareNext } from '../core/router.js';
 import { R } from '../core/routes.js';
 import { P, setMode, setSession, set_DB, set_G, set_P, set_UID } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
+import { LOGO_SRC } from '../home/landing.js';
 import { tr } from '../i18n/translate.js';
+import { mpScramble } from '../motion/primitives.js';
 
 /* ---- sign in */
 export async function cloudAfterLogin(o = {}) {
@@ -138,14 +140,21 @@ function cloudProviders() {
   );
 }
 
-/* a short loading screen after logging in, so the app opens on a finished page: the logo, what is happening, three dots */
+/* a short loading screen after logging in, so the app opens on a finished page */
 export function loginLoad(msg) {
+  /* same look as the splash shown on refresh: logo, tagline, three dots */
   const el = document.createElement('div');
   el.id = 'lglSplash';
   el.className = 'lgl';
   el.setAttribute('role', 'status');
-  el.innerHTML = `<div class="sp-in"><img class="sp-logo" src="assets/img/logo-full.webp" alt="" width="360" height="171"><div class="sp-m">${esc(msg || tr('Loading'))}</div><div class="sp-d" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
+  el.setAttribute('aria-live', 'polite');
+  el.setAttribute('aria-label', msg || tr('Loading'));
+  el.innerHTML = `<div class="sp-in">${LOGO_SRC ? `<img class="sp-logo" src="${LOGO_SRC}" alt="LahLahLearn" width="360" height="171">` : ''}<div class="sp-m">${tr('Empowering a brighter future for every child')}</div><div class="sp-d" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
   document.body.appendChild(el);
+  try {
+    const m = $('.sp-m', el);
+    if (m && typeof mpScramble === 'function') mpScramble(m, 900);
+  } catch (e) {}
   const t0 = performance.now();
   return {
     close() {

@@ -9,6 +9,8 @@ import { R } from '../core/routes.js';
 import { mkSeg, segPill } from '../core/segments.js';
 import { P, setSession } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
+import { mtImg } from '../home/about.js';
+import { LOGO_SRC } from '../home/landing.js';
 import { tr } from '../i18n/translate.js';
 import { sndBind, sndBtn } from '../sound/music.js';
 
@@ -32,8 +34,9 @@ function pageAuth(arg) {
   const rb =
     '<svg class="au2-rb" viewBox="0 0 600 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="22" opacity=".7"><path d="M40 340a260 260 0 0 1 520 0" stroke="#ff9f8f"/><path d="M66 340a234 234 0 0 1 468 0" stroke="#ffd36b"/><path d="M92 340a208 208 0 0 1 416 0" stroke="#9fe3b2"/><path d="M118 340a182 182 0 0 1 364 0" stroke="#9ccdf2"/><path d="M144 340a156 156 0 0 1 312 0" stroke="#c9b6f2"/></g></svg>';
   $('#page').innerHTML = `<div class="au2">${reg ? sndBtn() : ''}
-   <section class="au2-l" aria-hidden="false"><div class="au2-top"><h2 class="au2-h">Lessons that wait for your child</h2></div>
-     ${rb}<div class="au2-hill"></div><img class="au2-logo" src="assets/img/logo.webp" alt="LahLahLearn" draggable="false"><div class="au2-fox"><img src="assets/img/fox-hello.webp" alt="" draggable="false" ></div></section>
+   <section class="au2-l" aria-hidden="false"><div class="au2-top"><span class="au2-badge">${ic('heart', 15)} Built for calm learning</span>
+     <h2 class="au2-h"><span>Learn calmly.</span><span>Grow every day.</span></h2></div>
+     ${rb}<div class="au2-hill"></div>${LOGO_SRC ? `<img class="au2-logo" src="${LOGO_SRC}" alt="LahLahLearn" draggable="false">` : ''}<div class="au2-fox">${mtImg('hello')}</div></section>
    <section class="au2-r"><div class="au2-card">
     ${mkSeg(
       'aseg',
@@ -43,12 +46,17 @@ function pageAuth(arg) {
       ],
       reg ? 'register' : 'login',
     )}
-    <div class="au2-hd"><h1>${reg ? 'Create your account' : 'Welcome back!'}</h1><p>${reg ? 'Free to start. It takes about a minute.' : has ? 'Continue where ' + esc(P.name) + ' left off.' : 'Log in to continue.'}</p></div>
-    ${reg ? `<p class="au2-now">This account is for you, the grown-up. Your child never needs an email or password.</p>` : ''}
-    <label class="au2-f"><span>${reg ? 'Your email' : 'Email'}${reg ? `<small>${CLOUD.on ? 'We send a code to check it.' : 'Nothing is sent. It stays on this device.'}</small>` : ''}</span><input class="au2-in" id="aEm" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-label="Email address" aria-describedby="aEmErr"></label><p class="em-err" id="aEmErr" role="alert" hidden></p>
-    ${reg ? `<div class="au2-agree"><b class="au2-agh">Before you start</b><label class="au2-ck"><input type="checkbox" id="aOk" aria-describedby="aOkErr"><span>${tr('I am 18 or older and the child’s parent or legal guardian.')} ${tr('I agree to the')} <a href="#terms" target="_blank" rel="noopener">${tr('terms of service')}</a> ${tr('and the')} <a href="#privacy" target="_blank" rel="noopener">${tr('privacy policy')}</a>${tr(', and LahLahLearn may keep what I tell it about my child’s needs.')}</span></label></div><p class="em-err" id="aOkErr" role="alert" hidden></p>` : ''}
+    <div class="au2-hd"><h1>${reg ? 'Create your account' : 'Welcome back!'}</h1><p>${reg ? 'Free to start. About three minutes in 4 short steps.' : has ? 'Continue where ' + esc(P.name) + ' left off.' : 'Log in to continue.'}</p></div>
+    ${
+      reg
+        ? `<ol class="au2-steps" aria-label="How set-up works"><li class="on" aria-current="step"><i>1</i><span>Account</span></li><li><i>2</i><span>Your child</span></li><li><i>3</i><span>How they learn</span></li><li><i>4</i><span>Colours and sound</span></li></ol>
+    <div class="au2-now"><b>Step 1 of 4: your parent account</b><span>This account is for you, the grown-up. Your child never needs an email or password.</span></div>`
+        : ''
+    }
+    <label class="au2-f"><span>${reg ? 'Your email' : 'Email'}${reg ? '<small>We send a 6-digit code to check it. You also log in with it.</small>' : ''}</span><input class="au2-in" id="aEm" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-label="Email address" aria-describedby="aEmErr"></label><p class="em-err" id="aEmErr" role="alert" hidden></p>
+    ${reg ? `<div class="au2-agree"><b class="au2-agh">Before you start</b><label class="au2-ck"><input type="checkbox" id="aOk" aria-describedby="aOkErr"><span>I am the child&rsquo;s parent or legal guardian, I am 18 or older, and I agree to the <a href="terms/" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy/" target="_blank" rel="noopener">Privacy Policy</a>, including how my child&rsquo;s data is used.</span></label></div><p class="em-err" id="aOkErr" role="alert" hidden></p>` : ''}
     <button class="au2-go" id="aGo" type="button"><span>${reg ? 'Create account' : has ? 'Continue as ' + esc(P.name) : 'Log in'}</span>${ic('arrow', 18)}</button>
-    <p class="au2-note">${reg ? 'Next: your child&rsquo;s name and age. You can add up to 2 more children later.' : CLOUD.on ? 'Sign in with your email and password.' : 'Your family is saved on this device only.'}</p>
+    <p class="au2-note">${reg ? 'Next: your child&rsquo;s name and age. You can add up to 2 more children later.' : 'Sign in with your email and password.'}</p>
     <p class="au2-sw">${reg ? 'Already have an account? ' : 'New here? '}<a href="#auth-${reg ? 'login' : 'register'}" id="aSw">${reg ? 'Log in' : 'Create account'}</a></p>
    </div></section></div>`;
   if (reg) sndBind();

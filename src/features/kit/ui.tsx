@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { go, icon } from './app';
 import { t } from './i18n';
-import { coverPage, holdPage } from './layers';
+import { coverPage, holdPage, wear } from './layers';
 
 export function Icon({ name, size = 20, className }: { name: string; size?: number; className?: string }) {
   return (
@@ -25,10 +25,15 @@ export function Back({ to, children }: { to: string; children?: ReactNode }) {
 /** While a child is busy with a question, the footer and the bottom bar step aside. */
 export function useQuiet(on: boolean): void {
   useEffect(() => {
-    document.documentElement.classList.toggle('fx-quiet', on);
-    if (on) window.scrollTo({ top: 0 });
-    return () => document.documentElement.classList.remove('fx-quiet');
+    if (!on) return;
+    window.scrollTo({ top: 0 });
+    return wear('fx-quiet');
   }, [on]);
+}
+
+/** A lesson, a story or a dance: on a phone the bottom bar and the round "?" step aside, so they never lie on a button. */
+export function useBusy(): void {
+  useEffect(() => wear('fx-busy'), []);
 }
 
 /** One thing at a time: a whole screen without the header, the bottom bar and the footer. */

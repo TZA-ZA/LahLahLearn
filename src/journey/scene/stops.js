@@ -225,7 +225,8 @@ export function buildSigns() {
     const t = add(new T.TorusGeometry(2, 0.09, 8, 30, Math.PI), m, 0, 3.4 + k * 0.17, 0, g);
     t.scale.set(1 + k * 0.04, 1 + k * 0.04, 1);
   });
-  W.fades = (W.fades || []).concat([{ pts, mats: am, o: 1 }]);
+  // `at`: close to the camera the arch above would fill the whole picture
+  W.fades = (W.fades || []).concat([{ pts, at: P[i], mats: am, o: 1 }]);
 }
 
 /* anything standing between the camera and the child fades out, so the player is never hidden behind a pole */
@@ -239,7 +240,7 @@ export function fadeOccluders(dt) {
     dz = pz - cz,
     L2 = dx * dx + dz * dz || 1;
   W.fades.forEach(f => {
-    let hide = false;
+    let hide = !!f.at && Math.hypot(cx - f.at[0], cz - f.at[1]) < 5;
     for (const [x, z] of f.pts) {
       const t = ((x - cx) * dx + (z - cz) * dz) / L2;
       if (t <= 0 || t >= 1.02) continue;

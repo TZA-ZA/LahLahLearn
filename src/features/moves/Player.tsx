@@ -1,17 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { calmOpen } from '../../app/calm/state.js';
 import { stopSay } from '../../app/voice/playback.js';
-import { chime, go, hear, sayIfOn } from '../kit/app';
+import { chime, hear, sayIfOn, store } from '../kit/app';
 import { t } from '../kit/i18n';
-import { Full, Icon } from '../kit/ui';
+import { Icon } from '../kit/ui';
+import { lookingAway } from '../watch/bridge';
 import { Band } from './band';
-import { beatsFor, FILMS, friendOf, type Kind, type Routine, say3, type Step } from './data';
+import { beatsFor, FILMS, friendOf, type Routine, say3, type Step } from './data';
 import { useBeat } from './useFilm';
 
-export interface Choices {
+interface Choices {
   slow: boolean;
   music: boolean;
 }
+const KEEP = 'll.moves';
 
 /** The friend shows the move first, unless the step before was the same move. */
 function watchBeats(r: Routine, i: number): number {
@@ -21,9 +23,13 @@ function watchBeats(r: Routine, i: number): number {
 }
 const speaking = (words: string): number => 900 + words.length * 75;
 
-export function Player({ routine, kind, choices, onDone }: { routine: Routine; kind: Kind; choices: Choices; onDone: () => void }) {
+/** The film on its stage, the words under it, and Back, Pause and Next. */
+export function Player({ routine, over, onDone }: { routine: Routine; over: boolean; onDone: () => void }) {
+  const [choices, setChoices] = useState<Choices>(() => store.get<Choices>(KEEP, { slow: false, music: true }));
   const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [run, setPlaying] = useState(true);
+  const [away, setAway] = useState(false);
+  const playing = run && !over && !away;
   const [beat, setBeat] = useState(0);
   const filmRef = useRef<HTMLVideoElement>(null);
   const band = useRef<Band | null>(null);
@@ -38,13 +44,13 @@ export function Player({ routine, kind, choices, onDone }: { routine: Routine; k
     (d: number) => {
       stopSay();
       const n = i + d;
+      if (over || n < 0) return;
       if (n >= routine.steps.length) return onDone();
-      if (n < 0) return;
       setBeat(0);
       setI(n);
       setPlaying(true);
     },
-    [i, onDone, routine],
+    [i, onDone, over, routine],
   );
 
   useBeat(filmRef, i, step.film, playing, rate, b => {
@@ -88,7 +94,18 @@ export function Player({ routine, kind, choices, onDone }: { routine: Routine; k
     const calm = () => setPlaying(false);
     document.addEventListener('visibilitychange', stop);
     addEventListener('ll:calm', calm);
+    // with the camera helper on, the film waits while nobody is looking
+    let since = 0;
+    const eyes = window.setInterval(() => {
+      if (!lookingAway()) {
+        since = 0;
+        return setAway(false);
+      }
+      since ||= performance.now();
+      if (performance.now() - since > 3500) setAway(true);
+    }, 400);
     return () => {
+      window.clearInterval(eyes);
       document.removeEventListener('visibilitychange', stop);
       removeEventListener('ll:calm', calm);
       stopSay();
@@ -103,67 +120,82 @@ export function Player({ routine, kind, choices, onDone }: { routine: Routine; k
     if (step.cycle) count = ((count - 1) % step.cycle) + 1;
   }
   const breath = step.film === 'breathe' ? beat % 12 : null;
-  const list = `learn-make-${kind}`;
+  const set = (x: Partial<Choices>) => {
+    const n = { ...choices, ...x };
+    setChoices(n);
+    store.set(KEEP, n);
+  };
 
   return (
-    <Full className={'mv ' + friendOf(step.film)}>
-      <header className="mv-top">
-        <button className="fx-round" onClick={() => go(list)} aria-label={t('Back')}>
-          <Icon name="arrow" size={22} className="flip" />
-        </button>
-        <ol className="mv-steps" aria-label={t('Move {n} of {m}', { n: i + 1, m: routine.steps.length })}>
-          {routine.steps.map((_, k) => (
-            <li key={k} style={{ '--w': k < i ? 1 : k === i ? Math.min(1, beat / all) : 0 } as React.CSSProperties} />
-          ))}
-        </ol>
-      </header>
-      <div className="mv-film">
-        <video
-          ref={filmRef}
-          key={step.film}
-          src={`films/moves/${step.film}.mp4`}
-          poster={`films/moves/${step.film}.webp`}
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-        />
+    <>
+      <div className={'gr-stage mv-stage ' + friendOf(step.film)}>
+        <div className="mv-film">
+          <video
+            ref={filmRef}
+            key={step.film}
+            src={`films/moves/${step.film}.mp4`}
+            poster={`films/moves/${step.film}.webp`}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          />
+        </div>
         <span className={'mv-turn' + (mine ? ' mine' : '')}>
           <Icon name={mine ? 'star' : 'eye'} size={18} />
           {breath != null ? (breath < 5 ? t('Breathe in') : t('Breathe out')) : mine ? t('Your turn') : t('Watch')}
         </span>
+        {!run && !over && (
+          <button className="mv-big" onClick={() => setPlaying(true)} aria-label={t('Play')}>
+            <Icon name="play" size={54} />
+          </button>
+        )}
+        <div className="gr-cap" aria-live="polite">
+          <span>{words}</span>
+          <button className="mv-hear" onClick={() => hear(words)} aria-label={t('Hear it')}>
+            <Icon name="vol" size={20} />
+          </button>
+        </div>
         {count != null && (
           <b className="mv-count" key={count} aria-hidden="true">
             {count}
           </b>
         )}
-        {!playing && (
-          <button className="mv-big" onClick={() => setPlaying(true)} aria-label={t('Play')}>
-            <Icon name="play" size={54} />
-          </button>
-        )}
       </div>
-      <div className="mv-words" aria-live="polite">
-        <p>{words}</p>
-        <button className="mv-hear" onClick={() => hear(words)} aria-label={t('Hear it')}>
-          <Icon name="vol" size={20} />
+      <div className="gr-seg" role="img" aria-label={t('Move {n} of {m}', { n: i + 1, m: routine.steps.length })}>
+        {routine.steps.map((_, k) => (
+          <i
+            key={k}
+            style={{ '--w': (over || k < i ? 100 : k === i ? Math.min(100, (beat / all) * 100) : 0) + '%' } as React.CSSProperties}
+          />
+        ))}
+      </div>
+      <div className="row mv-keys">
+        <button className="btn" disabled={!i || over} onClick={() => move(-1)}>
+          <Icon name="arrow" size={16} className="flip" /> {t('Back')}
+        </button>
+        <button className="btn" disabled={over} onClick={() => setPlaying(p => !p)}>
+          <Icon name={run ? 'pause' : 'play'} size={16} /> {run ? t('Pause') : t('Play')}
+        </button>
+        <button className="btn" disabled={over} onClick={() => move(1)}>
+          {t('Next')} <Icon name="arrow" size={16} />
+        </button>
+        <button className="btn ghost" aria-pressed={choices.slow} onClick={() => set({ slow: !choices.slow })}>
+          {t('Slow')} {choices.slow && <Icon name="check" size={16} />}
+        </button>
+        <button className="btn ghost" aria-pressed={choices.music} onClick={() => set({ music: !choices.music })}>
+          <Icon name={choices.music ? 'vol' : 'volx'} size={16} /> {t('Music')}
         </button>
       </div>
-      <div className="mv-keys">
-        <button className="fx-round" disabled={!i} onClick={() => move(-1)} aria-label={t('Move before')}>
-          <Icon name="arrow" size={22} className="flip" />
-        </button>
-        <button className="fx-round main" onClick={() => setPlaying(p => !p)} aria-label={playing ? t('Pause') : t('Play')}>
-          <Icon name={playing ? 'pause' : 'play'} size={30} />
-        </button>
-        <button className="fx-round" onClick={() => move(1)} aria-label={t('Next move')}>
-          <Icon name="arrow" size={22} />
-        </button>
-      </div>
+      {away && !over && (
+        <p className="dv-away" role="status">
+          {t('Paused. Look at the screen to keep going.')}
+        </p>
+      )}
       {!last && routine.steps[i + 1]!.film !== step.film && (
         <link rel="preload" as="video" type="video/mp4" href={`films/moves/${routine.steps[i + 1]!.film}.mp4`} />
       )}
-    </Full>
+    </>
   );
 }

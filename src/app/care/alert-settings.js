@@ -1,7 +1,7 @@
 import { NFG, nfyOffGet, nfyPush, pushEnable, pushOn } from './alerts.js';
 import { careDraw } from './overview.js';
 import { $, $$, esc, lsDel, lsSet, toast } from '../core/dom.js';
-import { ic } from '../core/icons.js';
+import { IC, ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
 import { cur } from '../core/routes.js';
 import { P } from '../core/state.js';
@@ -11,7 +11,7 @@ import { settingsChanged, watching } from '../../features/watch/start';
 export function alertSetHTML(full = true) {
   const on = pushOn(),
     off = nfyOffGet();
-  return `<section class="gr-sec al-sec"><div class="gr-sh"><span class="gr-ico">${ic('bell', 22)}</span><div><h2 class="h3">Alerts</h2><p class="al-desc">Get a notification on this phone or computer when something happens. Choose which kinds you want.</p></div></div>
+  return `<section class="gr-sec al-sec"><div class="gr-sh"><span class="gr-ico">${ic('bell', 22)}</span><div><h3>Alerts</h3><p class="al-desc">Get a notification on this phone or computer when something happens. Choose which kinds you want.</p></div></div>
    <div class="al-dev"><span class="al-dot ${on ? 'on' : ''}" aria-hidden="true"></span><span>${on ? 'Alerts are on for this device.' : 'Alerts are off for this device.'}</span><button class="btn ${on ? 'ghost' : 'pri'} sm" id="alDev">${on ? 'Turn off here' : 'Turn on alerts here'}</button>${on ? '<button class="btn ghost sm" id="alTest">Send a test</button>' : ''}</div>
    <div class="al-list">${NFG.map(([k, n, i, d]) => `<label class="al-row"><span class="es-ic">${ic(i, 20)}</span><span class="al-t"><b>${n}</b><small>${d}</small></span><input type="checkbox" class="sw-in" data-alg="${k}" ${off[k] ? '' : 'checked'} aria-label="${esc(n)} alerts"></label>`).join('')}</div>
   </section>
@@ -115,8 +115,8 @@ export function safetyHTML() {
   const camOk = !!sf.cam,
     camT = CAM[sf.cam === 2 ? 2 : sf.cam ? 1 : 0],
     live = watching();
-  return `<div class="sx" id="swSec">
-   <div class="sx-top swp-hero ${on ? 'on' : ''}"><span class="sx-ic" aria-hidden="true">${ic('shield', 26)}</span><div><h2 class="h3" id="swH">Safety watch</h2><p>If your child falls, lies still or slumps over, it asks if they are okay, then alerts you.</p></div>
+  return `<section class="sx" id="swSec" aria-labelledby="swH">
+   <div class="sx-top swp-hero ${on ? 'on' : ''}"><span class="sx-ic" aria-hidden="true">${ic('shield', 26)}</span><div><h3 id="swH">Safety watch</h3><p>If your child falls, lies still or slumps over, it asks if they are okay, then alerts you.</p></div>
     <label class="sx-sw"><input type="checkbox" id="swOn" ${on ? 'checked' : ''} aria-label="Safety watch"><span class="sf-tg" aria-hidden="true"></span><b id="swPill">${on ? 'On' : 'Off'}</b></label>
     <ul class="sx-facts">
      <li><span class="sx-fi">${ic('user', 16)}</span><span><b>33</b> body points</span></li>
@@ -124,23 +124,23 @@ export function safetyHTML() {
      <li class="${camOk ? 'ok' : 'todo'}"><span class="sx-fi">${ic(camOk ? 'check' : 'cam', 16)}</span><span>${camT}</span></li>
      ${on ? `<li class="${live ? 'ok' : ''}"><span class="sx-fi">${ic(live ? 'check' : 'shield', 16)}</span><span>${live ? 'Watching now' : 'Starts on the child screens'}</span></li>` : ''}
     </ul></div>
-   <div class="sx-box"><h3 class="h4">How it works</h3>
+   <div class="sx-box"><h4>How it works</h4>
     <ol class="sx-steps">
      <li><b>1</b><div><strong>Watches</strong><span>Reads 33 points from head to feet, in the picture and in depth, to spot a fall, lying still or slumping over.</span></div></li>
      <li><b>2</b><div><strong>Asks</strong><span>Your child sees “Are you okay?” for 20 seconds. Getting up and moving about counts as an answer.</span></div></li>
      <li><b>3</b><div><strong>Alerts</strong><span>No answer, or a tap on Help, and the people below are told. With the microphone helper on, crying after a fall is told at once.</span></div></li>
     </ol></div>
-   <div class="sx-box"><h3 class="h4">How sensitive</h3>
+   <div class="sx-box"><h4>How sensitive</h4>
     <div class="sx-seg" role="radiogroup" aria-label="How sensitive">${SN.map(([k, l]) => `<button type="button" role="radio" aria-checked="${k === sens}" class="${k === sens ? 'on' : ''}" data-sxs="${k}">${l}</button>`).join('')}</div>
     <p class="sx-hint" id="sxSensT">${SW_HINT[sens]}</p>
     <label class="sx-away"><span><b>Tell me when my child leaves the picture</b><small>A fall outside the picture cannot be seen. This helps you notice.</small></span><select class="in" id="swAway">${AWAY.map(([v, l]) => `<option value="${v}"${v === (sf.away || 0) ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
-   <div class="sx-box"><h3 class="h4">Who should we alert?</h3>
+   <div class="sx-box"><h4>Who should we alert?</h4>
     <div class="sx-list">${[0, 1, 2].map(row).join('')}</div>
     ${shown < 3 ? `<button class="sx-add" id="sxAdd" type="button">+ Add another person</button>` : ''}</div>
    <div class="sx-act"><button class="btn pri" id="swSave">Save</button><div class="sx-tools"><button class="sx-tool" id="swCam" type="button"><span class="sx-ti" aria-hidden="true">${ic('cam', 20)}</span><span class="sx-tt"><b>Check the camera</b><small>See if the whole body fits</small></span></button><button class="sx-tool" id="swTry" type="button"><span class="sx-ti" aria-hidden="true">${ic('bell', 20)}</span><span class="sx-tt"><b>Preview the alert</b><small>What your child will see</small></span></button></div></div>
    <p class="small" id="swMsg" role="status" aria-live="polite" style="margin:0"></p>
    <p class="sx-note">Video stays on this device and is never recorded. It can miss a fall, so it does not replace a grown-up nearby. Emergency: ${ctry[4]}.</p>
-  </div>`;
+  </section>`;
 }
 
 const SW_HINT = {
@@ -311,4 +311,11 @@ export function alertSetBind(sec, redo) {
         } catch (e) {}
       }, 900);
     };
+}
+
+export function init() {
+  Object.assign(IC, {
+    eye: 'M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',
+    cam: 'M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 100-8 4 4 0 000 8z',
+  });
 }

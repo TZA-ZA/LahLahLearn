@@ -6,6 +6,7 @@ import { cloud } from '../kit/cloud';
 import { language, toast } from '../kit/app';
 import { t } from '../kit/i18n';
 import { mountIn } from '../kit/mount';
+import { boyVoice } from '../kit/recorded';
 import { Icon } from '../kit/ui';
 import './offline.css';
 import { canKeep, chosen, choose, holdOn, type Kept, look, remove, save, space } from './packs';
@@ -25,7 +26,7 @@ const SIGNS: Thing[] = [
   { id: 'signs-zh', name: 'Hand signs in Chinese', hint: 'All sign clips, letters and numbers', icon: 'hand', colour: '#f2a08a' },
   { id: 'signs-ta', name: 'Hand signs in Tamil', hint: 'All sign clips, letters and numbers', icon: 'hand', colour: '#f2a08a' },
 ];
-const things = (): Thing[] => {
+export const things = (): Thing[] => {
   const signs = [...SIGNS].sort((a, b) => Number(b.id.endsWith(language())) - Number(a.id.endsWith(language())));
   return [
     {
@@ -36,7 +37,7 @@ const things = (): Thing[] => {
       colour: '#8fc7e8',
     },
     {
-      id: 'voice',
+      id: boyVoice() ? 'voice-boy' : 'voice',
       name: 'Pip’s recorded voice',
       hint: 'Questions, stories and letter sounds in English',
       icon: 'vol',

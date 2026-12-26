@@ -204,11 +204,11 @@ function question(text: string, talk: Talk): string {
   return q ?? talk.open?.ask ?? all[all.length - 1]!.trim();
 }
 /** Something else was asked in the middle of a game or a story: answer it, and come back. */
-function aside(p: Page, l: L, sure: number, talk: Talk): Reply {
+function aside(r: Reply, l: L, talk: Talk): Reply {
   return {
-    ...page(p, l, sure),
+    ...r,
     about: talk.about ?? undefined,
-    text: p.say[l] + '\n' + fill(l, ['Back to us: {q}', 'Kembali kepada kita: {q}', '回到刚才：{q}'], { q: talk.open!.ask }),
+    text: r.text + '\n' + fill(l, ['Back to us: {q}', 'Kembali kepada kita: {q}', '回到刚才：{q}'], { q: talk.open!.ask }),
     wait: talk.wait ?? undefined,
     tale: talk.tale,
     choices: talk.open!.choices,
@@ -274,7 +274,7 @@ function decide(raw: string, s: string, l: L, talk: Talk, kid: Kid, lib: Library
         };
       }
     } else if (near && near.sure > 0.85) return page(near.page, l, near.sure);
-    else if (top && top.sure > 0.85 && isQuestion(raw, l) && talk.open) return aside(top.page, l, top.sure, talk);
+    else if (top && top.sure > 0.85 && isQuestion(raw, l) && talk.open) return aside(page(top.page, l, top.sure), l, talk);
     return tale(raw, l, talk.tale, kid);
   }
   /* "my name is Zara" is never an answer */
@@ -290,9 +290,11 @@ function decide(raw: string, s: string, l: L, talk: Talk, kid: Kid, lib: Library
   /* in the middle of a game */
   if (talk.wait && (talk.wait.kind === 'number' || talk.wait.kind === 'word')) {
     const a = answer(raw, talk.wait, l),
-      asks = isQuestion(raw, l) && (l === 2 ? s.length > 4 : s.split(' ').length > 2);
+      asks = isQuestion(raw, l) && (l === 2 ? s.length > 4 : s.split(' ').length > 2),
+      life = asks && !fit && beasts.length ? animals(raw, l, null) : null;
+    if (life?.sure === 1 && talk.open) return aside(life, l, talk);
     if (a && (fit || (!(near && near.sure > 0.85) && !(asks && top && top.sure > 0.8)))) return a;
-    if (asks && top && !near && top.sure > 0.8 && talk.open) return aside(top.page, l, top.sure, talk);
+    if (asks && top && !near && top.sure > 0.8 && talk.open) return aside(page(top.page, l, top.sure), l, talk);
     // "I don't know" and other words that are no number: ask again in a friendly way
     if (!a && !asks && !near)
       return {

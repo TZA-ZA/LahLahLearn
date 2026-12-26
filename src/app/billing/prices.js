@@ -8,7 +8,8 @@ export let KIDS = null;
 
 export let billCycle = 'month';
 
-/* ---- Prices in the family's own currency (worked out from the device time zone, changeable on the Plans page). ---- */
+/* ---- Prices in the family's own currency (worked out from the device time zone, changeable on the Plans page).
+   The same price points are set on the Stripe prices, so families are charged exactly what they see. ---- */
 export const CUR_P = {
   MYR: [[60, 105, 135], 20, 'RM'],
   SGD: [[18, 30, 39], 6, 'S$'],
@@ -135,11 +136,11 @@ function curDetect() {
 }
 
 /* Essentials = build your own plan: a lower base price, and parents switch extras on or off.
-   Prices are in MYR for 1 child a month and scale to other currencies by the Family price. */
+   Prices are in MYR for 1 child a month and scale to other currencies by the Family price. The same numbers are in scripts/stripe-setup.mjs. */
 export const ESS_BASE = 25;
 
 export const ESS_X = [
-  ['world', '3D World and 3D Journey', 'globe', 'Walk, drive, row and explore islands.', 8],
+  ['world', 'My World', 'globe', '3D World and 3D Journey: walk, drive, row and explore islands.', 8],
   ['care', 'Care Circle', 'users', 'Share progress with teachers and therapists.', 8],
   ['reports', 'Weekly reports', 'chart', 'A progress report by email every week.', 5],
   ['checkups', 'Check-ups', 'heart', 'Book check-ups with a therapist.', 5],
@@ -170,20 +171,15 @@ export function essAmt(n, on) {
 /* Is a feature part of this family's plan? Free has only the daily lessons. Essentials switches the extras on or off. */
 export const PLAN_BASIC = [
   ['buddy', 'Pip, your buddy', 'spark', 'Talk and play with Pip.'],
-  ['calm', 'Calm breaks', 'heart', 'A quiet corner to breathe and rest. Free for everybody.'],
+  ['calm', 'Calm breaks', 'heart', 'A quiet corner to breathe and rest.'],
   ['signs', 'Picture cards and hand signs', 'hand', 'Say things with pictures and signs.'],
   ['games', 'Memory games', 'game', 'Flip the cards and find the pairs.'],
   ['draw', 'Drawing and tracing', 'pen', 'Draw pictures and trace letters.'],
 ];
 
-/* What a new family starts with. Everything is free while we are building, so everything is switched on.
-   When payments begin, set this to 'free' (and the default of families.plan in the database). */
-export const START_PLAN = 'family';
-
 export const planNow = () => (P && P.plan) || 'free';
 
 export const feat = k => {
-  if (k === 'calm' || k === 'signs') return true; /* a child who needs a rest, or a way to say something, gets it on every plan */
   const p = planNow();
   if (p === 'free') return false;
   if (p === 'learn' && ESS_X.some(x => x[0] === k)) return !!(P && P.addons && P.addons[k]);
@@ -212,6 +208,10 @@ export const CUR_SN = {
 };
 
 export let CUR = 'MYR';
+
+export let schN = 15;
+
+export let schAI = true;
 
 export const FAM = {};
 
@@ -244,6 +244,19 @@ export const rmTxt = v => curSym() + curNum(v);
 export function set_KIDS(value) {
   return (KIDS = value);
 }
+export function setBillCycle(value) {
+  return (billCycle = value);
+}
+export function set_ESS(value) {
+  return (ESS = value);
+}
+export function setSchN(value) {
+  return (schN = value);
+}
+export function setSchAI(value) {
+  return (schAI = value);
+}
+
 export function init() {
   /* the old "preview a plan" mode is gone now that every plan is free to switch on */
   try {

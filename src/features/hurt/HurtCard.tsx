@@ -1,8 +1,10 @@
 /* On top of the Care Circle: the child is hurt, what happened, and what to do now. It stays until a parent has seen it. */
 import { useEffect, useState } from 'react';
 import { nfyBell } from '../../app/care/bell.js';
+import { teardowns } from '../../app/core/routes.js';
 import { firstName } from '../kit/app';
 import { locale, t } from '../kit/i18n';
+import { mountIn } from '../kit/mount';
 import { Icon } from '../kit/ui';
 import { letter, load, type Row, seen, unseen } from './inbox';
 import { HelpNumbers } from './Numbers';
@@ -89,4 +91,11 @@ export function HurtCard() {
       </footer>
     </section>
   );
+}
+
+/** The Care Circle draws itself again and again, so the last card is taken down first. */
+let close: () => void = () => undefined;
+export function show(box: HTMLElement): void {
+  close();
+  close = mountIn(box, <HurtCard />, teardowns as (() => void)[]);
 }

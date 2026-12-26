@@ -1,9 +1,13 @@
 /* Pip's recorded voice. Every English sentence the app says by itself was recorded once (tools/voice), and the
    sentences of a lesson lie together in one small file, a pack. A text is only played from recordings when every
    sentence of it is there, so the voice never changes in the middle. */
+import { voxGet } from '../../app/voice/config.js';
 import { sentences, voiceId } from './sentences';
 
-const FOLDER = 'audio/voice/';
+/** the girl's recordings, or the boy's when a grown-up chose him */
+export const boyVoice = (): boolean => (voxGet() as unknown as { kokoro: { voice: string } }).kokoro.voice === 'am_puck';
+const folder = (): string => (boyVoice() ? 'audio/voice/boy/' : 'audio/voice/');
+let from = '';
 /** which pack a sentence is in: the names of the packs, then six letters for each sentence with two for its pack */
 interface List {
   packs: string[];
@@ -19,14 +23,21 @@ export function readList(text: string): List {
   return { packs: names.split(' ').filter(Boolean), of };
 }
 /** Loads the list of what was recorded. Called shortly after the app has opened. */
-export const openVoice = (): Promise<List | null> =>
-  (asked ??= fetch(FOLDER + 'list.txt')
+export function openVoice(): Promise<List | null> {
+  if (folder() !== from) {
+    // the other voice was chosen
+    from = folder();
+    list = asked = null;
+    open.clear();
+  }
+  return (asked ??= fetch(from + 'list.txt')
     .then(r => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
     .then(x => (list = readList(x)))
     .catch(() => {
       asked = null;
       return null;
     }));
+}
 
 /** A pack: how many sentences, then for each its name and length, then the sounds. */
 export function readPack(data: ArrayBuffer): Map<string, Uint8Array<ArrayBuffer>> {
@@ -53,7 +64,7 @@ function pack(i: number): Promise<Pack | null> {
     open.set(i, have);
     return have;
   }
-  const p = fetch(`${FOLDER}${list!.packs[i]}.bin`)
+  const p = fetch(`${from}${list!.packs[i]}.bin`)
     .then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
     .then(readPack)
     .catch(() => {
@@ -74,7 +85,7 @@ export function warm(...names: string[]): void {
 
 /** The names of the sentences when all of them were recorded, or null. Undefined: the list is not here yet. */
 export function recordingOf(text: string): string[] | null | undefined {
-  if (!list) {
+  if (!list || folder() !== from) {
     void openVoice();
     return undefined;
   }

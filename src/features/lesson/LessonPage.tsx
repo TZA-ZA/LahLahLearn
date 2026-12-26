@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { child, go, recordAnswer, store, todayStr } from '../kit/app';
 import { t } from '../kit/i18n';
 import { mountPage } from '../kit/mount';
-import { Full, Icon } from '../kit/ui';
+import { Icon } from '../kit/ui';
 import { lineOf, voiceFor } from '../kit/voice';
 import {
   CLASSES,
@@ -21,7 +21,7 @@ import {
 } from './classes';
 import './lesson.css';
 import { some } from './make';
-import { AtHome, Card, cook, End, picOf, Rest, short, type Stage, START, Top } from './parts';
+import { AtHome, Card, cook, End, Frame, short, type Stage, STAGES, START, Top } from './parts';
 import './strings';
 import { type Help, TaskView } from './tasks';
 import type { Look, Make, T3, Task, Unit } from './types';
@@ -106,36 +106,30 @@ function Lesson({ u, lv }: { u: Unit; lv: number }) {
   };
   const starts = !at || steps[at - 1]!.in !== stage;
 
+  const name = lineOf(u.name);
   if (end) {
     const nx = nextIn(lv);
     return (
-      <Full className={'le c-' + CLASSES[lv]!.id} label={t('Lesson done!')}>
+      <Frame back="learn" name={t('My lessons')} label={t('Lesson done!')}>
         <End
-          pic={picOf(u)}
           title={t('Lesson done!')}
           buttons={
             <>
-              {end.chest ? (
-                <button className="btn pri lg" onClick={() => go('learn')}>
-                  {t('Open my treasure chest')}
-                </button>
-              ) : (
-                <button className="btn pri lg" onClick={() => go('dashboard')}>
-                  {t('Now I choose')}
-                </button>
-              )}
-              <button className="btn lg" onClick={() => go(nx ? 'learn-cu-' + nx.id : 'learn')}>
-                {nx ? t('Next lesson') : t('My class')}
+              <button className="btn pri lg" onClick={() => go(end.chest || !nx ? 'learn' : 'learn-cu-' + nx.id)}>
+                {end.chest ? t('Open my treasure chest') : nx ? t('Next lesson') : t('My lessons')} <Icon name="arrow" size={18} />
+              </button>
+              <button className="btn" onClick={() => go('dashboard')}>
+                {t('Now I choose')}
               </button>
             </>
           }
         />
-      </Full>
+      </Frame>
     );
   }
   return (
-    <Full className={'le c-' + CLASSES[lv]!.id} label={lineOf(u.name)}>
-      <Top steps={steps} at={at} back="learn" />
+    <Frame back="learn" name={t('My lessons')} label={name}>
+      <Top name={`${name} · ${t(STAGES[stage])}`} at={at} of={steps.length} />
       {step.card ? (
         <Card
           key={at}
@@ -149,7 +143,7 @@ function Lesson({ u, lv }: { u: Unit; lv: number }) {
       ) : (
         <AtHome text={u.real} onDone={finish} />
       )}
-    </Full>
+    </Frame>
   );
 }
 
@@ -167,26 +161,25 @@ function Test({ lv }: { lv: number }) {
       return { skill: u.skill, ...cook([some(u.ask, 1)[0]!], had)[0]! };
     });
   });
-  const [at, setAt] = useState(-1);
+  const [at, setAt] = useState(0);
   const right = useRef(0);
   const [end, setEnd] = useState<{ right: number; passed: boolean; prize: Prize | null } | null>(null);
-  const name = lineOf(cls.name);
+  const name = t('{cls}: class test', { cls: lineOf(cls.name) });
   if (end) {
     const up = end.passed ? CLASSES[lv + 1] : undefined;
     const title = !end.passed ? t('Good try!') : up ? t('Welcome to {cls}!', { cls: lineOf(up.name) }) : t('You finished every class!');
     return (
-      <Full className={'le c-' + (up ?? cls).id} label={title}>
+      <Frame back="learn" name={t('My lessons')} label={title}>
         <End
-          pic={end.passed ? 'assets/rooms/fame.webp' : 'assets/rooms/practice.webp'}
           title={title}
           prize={end.prize}
           buttons={
             <>
               <button className="btn pri lg" onClick={() => go('learn')}>
-                {t('My class')}
+                {t('My lessons')}
               </button>
               {!end.passed && (
-                <button className="btn lg" onClick={() => open('exam-' + cls.id)}>
+                <button className="btn" onClick={() => open('exam-' + cls.id)}>
                   {t('Try again')}
                 </button>
               )}
@@ -198,44 +191,13 @@ function Test({ lv }: { lv: number }) {
             {!end.passed && t('{n} right opens the next class. You can try as often as you like.', { n: TEST_PASS })}
           </p>
         </End>
-      </Full>
+      </Frame>
     );
   }
-  if (at < 0)
-    return (
-      <Full className={'le c-' + cls.id} label={t('Class test')}>
-        <header className="le-top">
-          <button className="fx-round" onClick={() => go('learn')} aria-label={t('My class')}>
-            <Icon name="arrow" size={22} className="flip" />
-          </button>
-          <Rest />
-        </header>
-        <div className="le-look home">
-          <img src="assets/img/pip-teach.webp" alt="" width={300} height={300} draggable={false} />
-          <h1>{t('{cls}: show what you know', { cls: name })}</h1>
-          <p>{t('Ten questions. No clock. You can take a break any time.')}</p>
-          <nav className="le-keys">
-            <button className="btn pri lg" onClick={() => setAt(0)}>
-              {t('Start')}
-            </button>
-          </nav>
-        </div>
-      </Full>
-    );
   const q = tasks[at]!;
   return (
-    <Full className={'le c-' + cls.id} label={t('Class test')}>
-      <header className="le-top">
-        <button className="fx-round" onClick={() => go('learn')} aria-label={t('My class')}>
-          <Icon name="arrow" size={22} className="flip" />
-        </button>
-        <p className="le-bar" role="img" aria-label={t('{n} of {m}', { n: at + 1, m: TEST_Q })}>
-          {tasks.map((_, i) => (
-            <i key={i} className={i < at ? 'was' : i === at ? 'on' : ''} />
-          ))}
-        </p>
-        <Rest />
-      </header>
+    <Frame back="learn" name={t('My lessons')} label={name}>
+      <Top name={name} at={at} of={TEST_Q} />
       <TaskView
         key={at}
         task={q.task}
@@ -247,7 +209,7 @@ function Test({ lv }: { lv: number }) {
           setEnd({ right: right.current, ...finishTest(lv, right.current) });
         }}
       />
-    </Full>
+    </Frame>
   );
 }
 

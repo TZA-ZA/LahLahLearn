@@ -109,7 +109,7 @@ function Hud(p: { moves: Moves; on: (f: () => void) => () => void; get: () => Ex
 
   return (
     <div className={'mh' + (touch ? ' touch' : '')}>
-      <button className="mh-r mh-back" aria-label={t('Back')} onClick={() => go('room-play')}>
+      <button className="mh-r mh-back" aria-label={t('Back')} onClick={() => go('myworld')}>
         <Icon name="arrow" size={26} />
       </button>
       <div className="mh-right">

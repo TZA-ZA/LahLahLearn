@@ -1,4 +1,5 @@
 import { $, esc } from '../core/dom.js';
+import { withPage } from '../core/overlay.js';
 import { save } from '../core/progress.js';
 import { go } from '../core/router.js';
 import { G, P } from '../core/state.js';
@@ -9,7 +10,7 @@ import { say } from '../voice/say.js';
 
 /* ===== Journey and treasures =====
    Each class is a path of stepping stones. Steps open one at a time, in order; the class test opens when every step is done.
-   Treasure chests on the path give things for the 3D World: hats for the buddy, a little friend, decorations to place.
+   Treasure chests on the path give things for My World: hats for the buddy, a little friend, decorations to place.
    Kept calm on purpose: no timers, nothing is ever lost, and stars stay capped at 5 a day.
    G.rw = {got:{id:time}, put:{decorId:[x,z,rot]}, hat:id|'', pal:id|''} */
 export const RWI = {
@@ -47,8 +48,15 @@ export const RW = [
   { id: 'd-trophy', n: 'Star statue', t: 'decor', lv: 2, at: 'test' },
 ];
 
-/* a chest opens after this many steps of the class */
 export const RW_AT = { c1: 3, c2: 6 };
+
+/* a chest opens after this many steps of the class */
+export const JR_O = [0, -1, 0, 1];
+
+export const JR_STAR =
+  '<svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>';
+
+export let RWNEW = null;
 
 export let ISLDECO = false;
 
@@ -64,7 +72,7 @@ export const rwHas = id => !!rwGet().got[id];
 
 export const rwFor = (lv, at) => RW.find(x => x.lv === lv && x.at === at);
 
-export const rwKind = x => (x.t === 'hat' ? 'Hat for your buddy' : x.t === 'pal' ? 'Little friend' : 'For the 3D World');
+export const rwKind = x => (x.t === 'hat' ? 'Hat for your buddy' : x.t === 'pal' ? 'Little friend' : 'For My World');
 
 export function rwGive(id) {
   const r = rwGet(),
@@ -122,10 +130,11 @@ export function rwShow(xs, then) {
         ? 'A hat for your buddy.'
         : xs[0].t === 'pal'
           ? 'A little friend who flies with you.'
-          : 'Something new for the 3D World.'
-      : 'They are waiting in the 3D World.';
+          : 'Something new for My World.'
+      : 'They are waiting in My World.';
   ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="rwT" aria-describedby="rwD"><div class="card stack rw-card"><div class="rw-burst" aria-hidden="true">${xs.map(x => `<span class="rw-i">${RWI[x.id]}</span>`).join('')}</div><h3 id="rwT">${one ? 'You found a treasure!' : 'You found treasures!'}</h3><p id="rwD"><b>${xs.map(x => esc(x.n)).join(', ')}</b><br><span class="muted small">${what}</span></p><div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><button class="btn pri lg" id="rwOk">Keep going</button><button class="btn" id="rwDeco">Decorate my world</button></div></div></div>`;
   document.addEventListener('keydown', key, true);
+  withPage(off);
   $('#rwOk').onclick = shut;
   $('#rwDeco').onclick = () => {
     off();
@@ -141,6 +150,9 @@ export function rwShow(xs, then) {
   } catch (e) {}
 }
 
+export function set_RWNEW(value) {
+  return (RWNEW = value);
+}
 export function set_ISLDECO(value) {
   return (ISLDECO = value);
 }

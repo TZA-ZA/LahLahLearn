@@ -1,6 +1,7 @@
 /* The talk with Pip. It stays when a child opens another page and comes back, and is gone when the app is closed. */
 import { useSyncExternalStore } from 'react';
 import { nfyAdd } from '../../app/care/alerts.js';
+import { aiModel } from '../../app/pip/credits.js';
 import { child, firstName, language } from '../kit/app';
 import { t } from '../kit/i18n';
 import { family } from '../hurt/family';
@@ -28,6 +29,9 @@ export interface Turn {
   glad?: boolean;
   /** came from the thinking helper */
   helped?: boolean;
+  /** the credits this answer used, and which model gave it */
+  cost?: number;
+  model?: string;
   /** somebody hurt the child: where the talk about it is */
   matter?: Step;
   /** the family knows, or will know when the internet is back */
@@ -72,6 +76,7 @@ export function begin(fresh = false): void {
 }
 const add = (turn: Omit<Turn, 'id'>): void => set({ turns: [...state.turns, { ...turn, id: ++n }].slice(-80) });
 export const pipSays = (text: string, more: Partial<Turn> = {}): void => add({ r: 'pip', t: text, ...more });
+export const childSays = (text: string): void => add({ r: 'me', t: text });
 
 /* ---------- somebody hurt the child ---------- */
 let about: { step: Step; detail: string; l: L } | null = null,
@@ -169,6 +174,8 @@ export async function send(raw: string, shown = raw): Promise<void> {
     return;
   }
   add({ r: 'me', t: shown });
+  // whoever is hurt does not go on with a quiz or a story
+  if (hurt) talk = { ...talk, wait: null, tale: null, open: null };
   const pain =
     hurt?.kind === 'pain' && !hurt.soft ? await family.tell('pain', hurt.other ? 'other' : (hurt.part ?? ''), !!hurt.urgent) : undefined;
   if (hurt?.urgent) {
@@ -199,7 +206,8 @@ export async function send(raw: string, shown = raw): Promise<void> {
       ? think(['help me calm down', 'tolong saya bertenang', '帮我冷静'][l]!, talk, l, kidNow(), book)
       : think(text, talk, appLang(), kidNow(), book, new Date(), state.task === 'homework' ? 'homework' : null);
     let { reply } = thought;
-    let helped = false;
+    let helped = false,
+      cost = 0;
     // his own books come first; the helper is asked when they do not know
     const unsure = reply.kind === 'none' || (reply.kind === 'fact' && reply.sure < 0.62);
     if (unsure && hurt?.kind === 'pain') reply = { kind: 'calm', sure: 1, text: PAIN[l] };
@@ -216,6 +224,7 @@ export async function send(raw: string, shown = raw): Promise<void> {
         if (said) {
           reply = { kind: 'fact', sure: 1, text: said.text, choices: said.choices };
           helped = true;
+          cost = said.cost ?? 0;
         }
       }
     }
@@ -229,6 +238,8 @@ export async function send(raw: string, shown = raw): Promise<void> {
       kind: reply.kind,
       kept: note,
       helped,
+      cost,
+      model: cost ? (aiModel() as { name: string }).name : undefined,
       glad: !!reply.right,
       told: pain,
       nowhere: hurt?.kind === 'pain' && !hurt.part && !hurt.other,

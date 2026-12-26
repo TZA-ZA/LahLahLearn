@@ -1,18 +1,23 @@
 /* Whole-screen pages, windows and the calm corner can lie on top of each other. They are counted, so that the last one
    to go frees the page and not the first. */
-let held = 0;
+const worn = new Map<string, number>();
 
-/** Keeps the page from scrolling until the function that comes back is called. */
-export function holdPage(): () => void {
+/** Gives the page a class until the function that comes back is called. Several can ask for the same one. */
+export function wear(name: string): () => void {
+  const html = document.documentElement.classList;
   let on = true;
-  held++;
-  document.documentElement.classList.add('fx-lock');
+  worn.set(name, (worn.get(name) ?? 0) + 1);
+  html.add(name);
   return () => {
     if (!on) return;
     on = false;
-    if (!--held) document.documentElement.classList.remove('fx-lock');
+    const left = worn.get(name)! - 1;
+    worn.set(name, left);
+    if (!left) html.remove(name);
   };
 }
+/** Keeps the page from scrolling until the function that comes back is called. */
+export const holdPage = (): (() => void) => wear('fx-lock');
 
 let covers = 0;
 

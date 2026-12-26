@@ -124,6 +124,9 @@ function trAll() {
   } catch (e) {}
 }
 
+/* an English word with two meanings: in the other languages it is translated like `meant`. The element needs data-notr */
+export const trAs = (en, meant) => (LANG === 'en' ? en : tr(meant));
+
 export function trQueue() {
   if (LANG === 'en' && !trObs.had) return;
   /* never put off by the next change: on a busy page something changes all the time */

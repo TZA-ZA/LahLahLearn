@@ -1,5 +1,6 @@
 /* "Check the camera": shows what Safety watch sees, so a grown-up can put the device in a good place. */
 import { useEffect, useRef, useState } from 'react';
+import { teardowns } from '../../app/core/routes.js';
 import { child, firstName, progress, save } from '../kit/app';
 import { t } from '../kit/i18n';
 import { mountIn } from '../kit/mount';
@@ -199,5 +200,6 @@ export function openCheck(onDone?: () => void): void {
         onDone?.();
       }}
     />,
+    teardowns as (() => void)[],
   );
 }

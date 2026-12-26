@@ -5,7 +5,9 @@ import { ICON, MASCOT_ART } from './art/icons.js';
 import { loadPics, watchPics } from './art/pics';
 import { $, $$, todayStr } from './core/helpers.js';
 import { S, SAVE_KEY, lsSet, needXP, save } from './core/save.js';
-import { openWelcome, welcome } from './intro/welcome';
+import { fmBuddyShots } from './intro/film-shots.js';
+import { introPage } from './intro/pages.js';
+import { welcome } from './intro/welcome';
 import { setupInput } from './player/input.js';
 import { setupFriends } from './player/friends.js';
 import { makePlayer, rideBtn } from './player/player.js';
@@ -266,13 +268,16 @@ export function init() {
   })();
   window.LahLahJourney = window.LahLahJourney || {};
   try {
-    openWelcome();
+    introPage();
   } catch (e) {
     console.warn(e);
   }
   loadThree()
     .then(TH => {
       set_T(TH);
+      try {
+        fmBuddyShots(true);
+      } catch (e) {}
       return fontsReady(2200);
     })
     .then(() => {

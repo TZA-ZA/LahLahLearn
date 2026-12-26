@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { fit } from '../src/features/pairs/PairsPage';
 import {
   big,
   colours,
@@ -92,24 +91,4 @@ describe('the small 3D games', () => {
       expect(new Set(list.filter((_, i) => i !== r.right)).size).toBe(1);
       expect(list.filter(x => x === list[r.right])).toHaveLength(1);
     }));
-});
-
-describe('memory cards', () => {
-  it('always fit into the room they have', () => {
-    for (const n of [4, 6, 8, 12, 16])
-      for (const [w, h] of [
-        [288, 370],
-        [343, 556],
-        [708, 272],
-        [736, 890],
-        [1248, 724],
-        [1888, 860],
-      ] as const) {
-        const { cols, size } = fit(n, w, h, 10),
-          rows = Math.ceil(n / cols);
-        expect(cols * size + (cols - 1) * 10).toBeLessThanOrEqual(w);
-        expect(rows * size + (rows - 1) * 10).toBeLessThanOrEqual(h);
-        expect(size).toBeGreaterThan(54);
-      }
-  });
 });

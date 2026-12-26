@@ -990,27 +990,37 @@ do $$ begin
   end if;
 end $$;
 
--- ================================================================ children share pictures, never words
+-- ================================================================ what children and parents write for everybody
 
--- Kids' corner can be read by everybody, so the sentence and the name are written here and not by the app.
-create or replace function public.kids_picture(p_sticker text) returns text
+-- Everybody can read the community page, so a text is checked here too and not only in the app
+-- (src/app/community/community.js, src/app/pip/kind-words.js). Numbers and signs in place of letters count as the letters.
+create or replace function public.unkind(p text) returns boolean
 language sql immutable set search_path = public as $$
-  select case p_sticker
-    when 'star' then 'I finished a lesson!' when 'book' then 'I love story time!' when 'spark' then 'I learned something new'
-    when 'heart' then 'I feel happy today' when 'draw' then 'I drew a picture!' when 'brave' then 'I was brave today'
-    when 'trophy' then 'I passed my class test!' when 'globe' then 'I played in 3D World' end
+  select t ~ ('(^|[^a-z])(sex|sexy|porno?|nudes?|naked|boobs?|penis|vagina|dick|cock|pussy|tits|horny|nsfw|fuck(ing|er|ed)?|shit|bitch|bastard'
+    || '|asshole|arse|cunt|whore|slut|piss|wank|dildo|orgasm|rape|pedo|murder|drugs?|cocaine|weed|vape|beer|vodka|alcohol|drunk|retard'
+    || '|babi|bodoh|sial|celaka|pukimak|lancau|pantat|go die|just die|shut *up|i hate (you|u|him|her|them|everyone|everybody|my)'
+    || '|(you|u) ?(.?re|are|r) (so |really )?(stupid|dumb|ugly|an idiot|idiot|fat|gross|useless|bad))([^a-z]|$)')
+  from (select translate(lower(coalesce(p, '')), '0134578@$', 'oieastbas') as t) x
 $$;
 create or replace function public.community_check() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  new.body := btrim(new.body);
+  if new.body ~* '(suicide|kill *my ?self|want to die|hurt my ?self|cut my ?self|end my life)' then
+    raise exception 'Please talk to a grown-up you trust right now.';
+  end if;
+  if public.unkind(new.body) then raise exception 'Please use kind words.'; end if;
+  if new.body ~* '(\d[\d\s-]{5,}\d|@|https?://|www\.|\.com|whatsapp|instagram|tiktok|telegram|snapchat|my address|i live (at|in)|my school is|meet me|call me|phone number|my (phone|number) is)' then
+    raise exception 'Please do not share phone numbers, emails, links or where you live.';
+  end if;
   if new.board = 'kids' then
-    new.body := public.kids_picture(new.sticker);
-    if new.body is null then raise exception 'Please pick a picture.'; end if;
-    new.avatar := case when new.avatar in ('pip', 'cloud', 'fox') then new.avatar else 'pip' end;
-    new.author_name := 'A friend with ' || initcap(new.avatar);
-    new.rating := null;
-  elsif new.body ~* '(\d[\d\s-]{6,}\d|@|https?://|www\.|whatsapp|instagram|tiktok|telegram|snapchat)' then
-    raise exception 'Please do not share phone numbers, emails or links.';
+    -- a child is an initial and a buddy: "M. with Pip"
+    if char_length(new.body) > 200 then raise exception 'That is a long text. Please make it shorter.'; end if;
+    if new.author_name !~ '^([[:alpha:]]\.|A friend) with (Pip|Cloud|Fox)$' then new.author_name := 'A friend with Pip'; end if;
+    if coalesce(new.sticker, '') not in ('star', 'book', 'heart', 'trophy', 'globe', 'spark') then new.sticker := 'spark'; end if;
+  else
+    if new.author_name <> 'A parent' then new.author_name := public.first_name(new.author_name); end if;
+    new.sticker := null;
   end if;
   if (select count(*) from public.community_posts where author_id = new.author_id and created_at > now() - interval '1 day') >= 10 then
     raise exception 'That is a lot of posts today. Please try again tomorrow.';
@@ -1021,9 +1031,6 @@ end $$;
 revoke select on public.community_posts from anon, authenticated;
 grant select (id, board, author_name, avatar, sticker, body, rating, created_at) on public.community_posts to anon;
 grant select (id, board, author_id, author_name, avatar, sticker, body, rating, created_at) on public.community_posts to authenticated;
--- words that children typed before are taken off the page
-update public.community_posts set body = coalesce(public.kids_picture(sticker), 'I learned something new'), sticker = case when public.kids_picture(sticker) is null then 'spark' else sticker end,
-  author_name = 'A friend with Pip', rating = null where board = 'kids';
 
 -- ================================================================ the Hall of Fame
 
@@ -1067,28 +1074,11 @@ language sql stable security definer set search_path = public as $$
     from public.leaderboard l where auth.uid() is not null order by l.pts desc limit 200) x
 $$;
 
--- ================================================================ while everything is free
+-- ================================================================ no guesses about a child
 
--- A new family starts with everything switched on (START_PLAN in src/app/billing/prices.js says the same).
--- When payments begin: set these defaults back to 'free' and 'none'.
-alter table public.families alter column plan set default 'family', alter column plan_status set default 'active';
--- The free week is gone: families whose week is running or ran out get the same as new families. Who chose Free keeps Free.
-update public.families set plan = 'family', plan_status = 'active', trial_ends_at = null, updated_at = now()
-where plan = 'free' and plan_status = 'none' and trial_ends_at is not null;
-
--- Earlier versions asked parents about behaviour and kept what the app concluded from it, such as "autism" or "adhd".
--- Only what helps the child stays (the app does the same in src/app/family/ways.js).
-update public.children c set profile = (c.profile - array['diffs', 'traits', 'sens', 'gender', 'time', 'tone', 'abc', 'words', 'sentence', 'world'])
-  || jsonb_build_object('ways', coalesce(c.profile->'ways', (
-    select coalesce(jsonb_agg(w.id order by w.n), '[]'::jsonb) from (values
-      (1, 'short', c.profile->'traits'->'energy' ?| array['restless', 'distracted', 'impulsive'] or c.profile->'diffs' ? 'adhd'),
-      (2, 'plain', c.profile->'diffs' ?| array['autism', 'speech', 'hearing']),
-      (3, 'calm', c.profile->'traits'->'react' ?| array['tantrum', 'irritable', 'meltdown', 'hit']),
-      (4, 'quiet', coalesce(c.profile->'traits'->'sens', c.profile->'sens') ? 'sound'),
-      (5, 'soft', coalesce(c.profile->'traits'->'sens', c.profile->'sens') ?| array['light', 'busy'])
-    ) w(n, id, yes) where w.yes)))
-  || case when c.profile ? 'comm' or c.profile->'traits'->>'comm' is null then '{}'::jsonb else jsonb_build_object('comm', c.profile->'traits'->'comm') end
-where c.profile ?| array['diffs', 'traits', 'sens', 'gender', 'time', 'tone', 'abc', 'words', 'sentence', 'world'];
+-- Earlier versions worked out a guess from the parent's answers, such as "autism" or "adhd", and kept it with the child. The app
+-- does not need it (src/app/family/ways.js), so it goes. The answers themselves stay.
+update public.children set profile = profile - 'diffs' where profile ? 'diffs';
 
 -- the weekly email in the language of the family (the app saves the language that is chosen there)
 alter table public.families add column report_lang text not null default 'en' check (report_lang in ('en', 'ms', 'zh'));

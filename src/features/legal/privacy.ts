@@ -69,9 +69,9 @@ export const PRIVACY: Doc = {
             [
               ['Your child', 'Anak anda', '您的孩子'],
               [
-                'First name or nickname, age, language, what your child can do already, how your child tells you things, what helps (such as short lessons or a quiet page) and what your child loves. Only a name and an age are needed. We do not ask for a diagnosis. Answers and notes about what helps can still say something about health, so we keep them only with your clear consent.',
-                'Nama pertama atau nama panggilan, umur, bahasa, apa yang anak sudah boleh buat, cara anak memberitahu anda sesuatu, apa yang membantu (seperti pelajaran pendek atau halaman yang senyap) dan apa yang anak suka. Hanya nama dan umur diperlukan. Kami tidak bertanya tentang diagnosis. Jawapan dan nota tentang apa yang membantu masih boleh menceritakan sesuatu tentang kesihatan, jadi kami menyimpannya hanya dengan persetujuan jelas anda.',
-                '名字或昵称、年龄、语言、孩子已经会什么、怎样表达、什么能帮到孩子（例如较短的课程或安静的页面），以及孩子喜欢什么。只有名字和年龄是必填的。我们不询问诊断。关于什么能帮到孩子的回答和笔记仍可能透露健康情况，所以只有您明确同意我们才会保存。',
+                'Name (a nickname is fine), age, girl or boy if you tell us, language, what your child can do already, how your child plays, talks and reacts, what bothers or helps your child, and what your child loves. You can skip every question except the name. We do not ask for a diagnosis and do not guess one. The answers and the notes about what helps can still say something about health, so we keep them only with your clear consent.',
+                'Nama (nama panggilan pun boleh), umur, perempuan atau lelaki jika anda beritahu, bahasa, apa yang anak sudah boleh buat, cara anak bermain, bercakap dan bertindak balas, apa yang mengganggu atau membantu anak, dan apa yang anak suka. Semua soalan boleh dilangkau kecuali nama. Kami tidak bertanya tentang diagnosis dan tidak menekanya. Jawapan dan nota tentang apa yang membantu masih boleh menceritakan sesuatu tentang kesihatan, jadi kami menyimpannya hanya dengan persetujuan jelas anda.',
+                '名字（昵称也可以）、年龄、性别（如果您告诉我们）、语言、孩子已经会什么、孩子怎样玩、说话和反应、什么会困扰或帮到孩子，以及孩子喜欢什么。除了名字，其他问题都可以跳过。我们不询问诊断，也不猜测诊断。这些回答和笔记仍可能透露健康情况，所以只有您明确同意我们才会保存。',
               ],
             ],
             [
@@ -149,9 +149,9 @@ export const PRIVACY: Doc = {
             [
               ['Posts and letters to us', 'Hantaran dan surat kepada kami', '帖子和给我们的信'],
               [
-                'Reviews by parents, the pictures children tap in Kids’ corner, reports about posts, and what you write to us.',
-                'Ulasan ibu bapa, gambar yang dipilih kanak-kanak di Sudut kanak-kanak, laporan tentang hantaran, dan apa yang anda tulis kepada kami.',
-                '家长的评价、孩子在儿童角选的图片、相关举报，以及您写给我们的内容。',
+                'Reviews by parents, what children share in Kids’ corner, reports about posts, and what you write to us. If you ask us to tell you when LahLahLearn launches: your email address, until we have sent that email.',
+                'Ulasan ibu bapa, apa yang kanak-kanak kongsi di Sudut kanak-kanak, laporan tentang hantaran, dan apa yang anda tulis kepada kami. Jika anda minta diberitahu apabila LahLahLearn dilancarkan: alamat e-mel anda, sehingga e-mel itu dihantar.',
+                '家长的评价、孩子在儿童角分享的内容、相关举报，以及您写给我们的内容。如果您请我们在LahLahLearn正式推出时通知您：您的电邮地址，保存到我们发出那封邮件为止。',
               ],
             ],
             [
@@ -314,9 +314,14 @@ export const PRIVACY: Doc = {
               '世界挑战里，所有人都能看到虚构的名字、国家和星星。',
             ],
             [
-              'A first name appears in the Hall of Fame only if you switch it on.',
-              'Nama pertama muncul dalam Dewan Kemasyhuran hanya jika anda membukanya.',
-              '只有您打开后，名字才会出现在荣誉榜。',
+              'A first name appears in the Hall of Fame, and as the finder of the crown in the 3D Journey, only if you switch the Hall of Fame on.',
+              'Nama pertama muncul dalam Dewan Kemasyhuran, dan sebagai penemu mahkota dalam Pengembaraan 3D, hanya jika anda menghidupkan Dewan Kemasyhuran.',
+              '只有您打开荣誉榜后，名字才会出现在荣誉榜，以及作为3D旅程中找到皇冠的人显示。',
+            ],
+            [
+              'In Kids’ corner everybody sees the first letter of the name and the buddy, for example “A. with Pip”. Under a parent’s review stands a first name.',
+              'Di Sudut kanak-kanak, semua orang melihat huruf pertama nama dan rakannya, contohnya “A. with Pip”. Di bawah ulasan ibu bapa ada nama pertama.',
+              '在儿童角，所有人看到的是名字的第一个字母和小伙伴，例如“A. with Pip”。家长的评价下面会显示名字。',
             ],
             [
               'School staff see what belongs to their class, after you have joined it with a code.',
@@ -337,9 +342,9 @@ export const PRIVACY: Doc = {
       h: ['Children', 'Kanak-kanak', '儿童'],
       b: [
         [
-          'Only a parent or guardian aged 18 or over can open an account and agree for a child. We never ask children for an email address, a phone number, an address or a photo. Children cannot write to each other or to strangers.',
-          'Hanya ibu bapa atau penjaga berumur 18 tahun ke atas boleh membuka akaun dan memberi persetujuan bagi pihak anak. Kami tidak sekali-kali meminta alamat e-mel, nombor telefon, alamat atau gambar daripada kanak-kanak. Kanak-kanak tidak boleh menulis kepada satu sama lain atau kepada orang yang tidak dikenali.',
-          '只有年满18岁的家长或监护人可以开设账号并代孩子同意。我们从不向孩子索取电邮、电话、住址或照片。孩子不能互相写信，也不能写信给陌生人。',
+          'Only a parent or guardian aged 18 or over can open an account and agree for a child. We never ask children for an email address, a phone number, an address or a photo. In Kids’ corner a child can share a picture and a short line that everybody can read. A filter stops phone numbers, links, addresses and unkind words, and there are no private messages for children.',
+          'Hanya ibu bapa atau penjaga berumur 18 tahun ke atas boleh membuka akaun dan memberi persetujuan bagi pihak anak. Kami tidak sekali-kali meminta alamat e-mel, nombor telefon, alamat atau gambar daripada kanak-kanak. Di Sudut kanak-kanak, anak boleh berkongsi gambar dan satu ayat pendek yang boleh dibaca oleh semua orang. Penapis menghalang nombor telefon, pautan, alamat dan perkataan yang tidak baik, dan tiada mesej peribadi untuk kanak-kanak.',
+          '只有年满18岁的家长或监护人可以开设账号并代孩子同意。我们从不向孩子索取电邮、电话、住址或照片。孩子可以在儿童角分享一张图片和一句简短的话，所有人都能看到。过滤器会挡住电话号码、链接、住址和不友善的话，孩子之间没有私信。',
         ],
         [
           'We built the app to follow the PDPA in Malaysia, and to do what COPPA in the United States and the GDPR in Europe ask for children: a parent agrees first, we collect little, and the parent can see and delete it. No outside body has checked this yet.',

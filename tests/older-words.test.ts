@@ -54,6 +54,8 @@ function textsOf(file: string): string[] {
         .replace(/&(rsquo|#39);/g, '’')
         .replace(/&quot;/g, '"')
         .replace(/&nbsp;/g, ' ')
+        .replace(/&copy;/g, '©')
+        .replace(/&minus;/g, '−')
         .replace(/\s+/g, ' ')
         .trim(),
     )
@@ -68,6 +70,13 @@ const TRY = [
   ['Seed class', '5', '5'],
   ['Mei', 'a lesson'],
   ['Mei', '3', 'Counting', '2', 's'],
+  ['Family', '5,000', ''],
+  ['5', 's'],
+  ['1', ''],
+  ['day'],
+  ['b'],
+  [''],
+  ['Seed', 'Class'],
 ];
 const fill = (x: string, v: string[]) => {
   let i = 0;
@@ -78,7 +87,16 @@ const same = (x: string) => (x.includes(HOLE) ? TRY.every(v => tr(fill(x, v), 'm
 describe('older pages', () => {
   it('have all their words in Malay and Chinese', () => {
     // addresses, names and selectors are the same everywhere
-    const own = /^@?lahlahlearn$|@(example|gmail|clinic)\.com|^[.#[]|\[data-|\[role=|->|^(translate|saturate|left:|BEGIN:)/i;
+    const own = new RegExp(
+      [
+        '^@?lahlahlearn$|@(example|gmail|clinic)\\.com|^https?:|^sk-|^[.#[]|\\[data-|\\[role=|->|^[\\w-]+=|<svg|<voice|^jr-|^--',
+        '^(translate|saturate|left:|BEGIN:|(perspective|rotate[XY]?|scale[XY]?|matrix|polygon|drop-shadow)\\(|width:|.px )',
+        '^(Pip( AI)?|Kai|OpenMoji|\\(CC BY-SA 4\\.0\\)|API URL|Status|Model|Aa|CC|0 min|.(Instagram|LinkedIn))$',
+        // a mail to the team stays in English, and pieces that only stand inside a longer sentence
+        '^Hello LahLahLearn|From: |^, . less$|^\\(includes',
+      ].join('|'),
+      'i',
+    );
     const missing = files(join(root, 'src/app'), /\.js$/)
       .filter(f => !f.includes('/i18n/'))
       .flatMap(f =>

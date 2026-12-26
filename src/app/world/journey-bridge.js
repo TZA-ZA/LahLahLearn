@@ -162,7 +162,7 @@ function pageJourney() {
   document.body.classList.add('jr-full');
   $('#page').innerHTML =
     `<div class="jr-wrap"><iframe id="jrF" aria-label="3D Journey" src="journey/index.html" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
-   <button class="jr-back" data-go="room-play" aria-label="Back">${ic('arrow', 26)}</button></div>`;
+   <button class="jr-back" data-go="myworld" aria-label="Back to My World">${ic('arrow', 26)}</button></div>`;
   let off = null,
     here = true;
   import('../../features/together/journey').then(m => here && (off = m.relay($('#jrF')))).catch(e => console.warn(e));

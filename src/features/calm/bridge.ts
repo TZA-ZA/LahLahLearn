@@ -1,4 +1,5 @@
 /* The way into the calm corner for the rest of the app. The corner itself is only fetched when it is needed. */
+import { progress, save, today } from '../kit/app';
 import type { Sign } from './signs';
 
 export type Reason = Sign | 'tired';
@@ -10,6 +11,17 @@ export interface Opening {
 
 export function openCalm(how: Opening = {}): void {
   void import('./open').then(m => m.open(how)).catch(() => undefined);
+}
+
+/** Somebody tapped the heart: the break is counted, then it opens. */
+export function startCalm(): void {
+  const g = progress() as { breaks?: number } | null;
+  if (g) {
+    g.breaks = (g.breaks ?? 0) + 1;
+    (today() as { breaks: number }).breaks++;
+    save();
+  }
+  openCalm();
 }
 
 interface Watcher {

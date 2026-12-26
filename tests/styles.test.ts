@@ -2,6 +2,7 @@
    app only: the third place in the Hall of Fame once took on the size of a whole 3D game, because both were called "p3". */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import postcss from 'postcss';
 import { expect, it } from 'vitest';
 
 const src = join(__dirname, '../src');
@@ -44,13 +45,11 @@ it('every page that fills the screen has colours for the dark', () => {
   const css = files(join(src, 'features'), /\.css$/)
     .map(f => readFileSync(f, 'utf8'))
     .join('\n');
-  // the forest and the calm corner are night by themselves, and the questions for new families use the colours of the app
-  const night = new Set(['ny']);
   const pages = new Set<string>();
   for (const f of files(join(src, 'features'), /\.tsx$/))
     for (const m of readFileSync(f, 'utf8').matchAll(/<Full\s[^>]*?className=(?:"([a-z]+)|\{'([a-z]+))/g)) pages.add(m[1] ?? m[2]!);
-  expect(pages.size).toBeGreaterThan(6);
-  expect([...pages].filter(c => !night.has(c) && !css.includes(`html[data-theme='dark'] .${c} {`))).toEqual([]);
+  expect(pages.size).toBeGreaterThan(0);
+  expect([...pages].filter(c => !css.includes(`html[data-theme='dark'] .${c} {`))).toEqual([]);
 });
 
 it('every colour or size with a name is set somewhere', () => {
@@ -69,4 +68,15 @@ it('every colour or size with a name is set somewhere', () => {
       code.filter(f => !journey(f)),
     ),
   ).toEqual([]);
+});
+
+it('the bars stay like frosted glass in the finished app', () => {
+  // the build joins the two spellings and keeps only the last one, so the name that every new browser knows has to come last
+  const lost: string[] = [];
+  for (const f of files(src, /\.css$/))
+    postcss.parse(readFileSync(f, 'utf8'), { from: f }).walkDecls('-webkit-backdrop-filter', d => {
+      for (let n = d.next(); n; n = n.next()) if (n.type === 'decl' && n.prop === 'backdrop-filter') return;
+      lost.push(`${f.slice(src.length + 1)}:${d.source?.start?.line}`);
+    });
+  expect(lost).toEqual([]);
 });

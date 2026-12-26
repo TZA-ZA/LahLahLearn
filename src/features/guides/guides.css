@@ -1,4 +1,4 @@
-.gd {
+.gd-two {
   display: grid;
   grid-template-columns: 330px minmax(0, 1fr);
   align-items: start;
@@ -183,7 +183,7 @@
   max-width: 76ch;
 }
 @media (max-width: 900px) {
-  .gd {
+  .gd-two {
     grid-template-columns: minmax(0, 1fr);
   }
   .gd-open {

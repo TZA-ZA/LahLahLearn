@@ -1,9 +1,9 @@
-/* The door to the grown-ups' pages: a PIN pad that fits every screen, three short steps to set it up, and a way back in with
-   the recovery code. */
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+/* The door to the grown-ups' pages, as families know it: a card with a lock, a pad for the PIN, one short form to set it up,
+   and a way back in with the recovery code or a code by email. */
+import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { chime, firstName, go } from '../kit/app';
 import { t } from '../kit/i18n';
-import { Full, Icon } from '../kit/ui';
+import { Icon, useBusy } from '../kit/ui';
 import { fits, lock, recovery, right, salt, waiting, wrong } from './pin';
 import './gate.css';
 import './strings';
@@ -24,6 +24,59 @@ const ROLE: Record<Role, { name: string; icon: string }> = {
   teacher: { name: 'Teacher', icon: 'book' },
   therapist: { name: 'Therapist', icon: 'care' },
 };
+
+/** The page around the card: the way back to the child, and the lock on top. */
+function Card(props: { title: string; line?: string; wide?: boolean; onBack?: () => void; children: ReactNode }) {
+  const { title, line, wide, onBack, children } = props;
+  useBusy();
+  return (
+    <div className="wrap stack gt">
+      <div className="row">
+        <button type="button" className="btn sm ghost" onClick={onBack ?? (() => go('dashboard'))}>
+          <Icon name="arrow" size={15} className="flip" />{' '}
+          {onBack ? t('Back') : t("Back to {name}'s page", { name: firstName() || t('the child') })}
+        </button>
+      </div>
+      <div className={'gr-sec' + (wide ? ' wide' : '')}>
+        <div className="cg-lock" aria-hidden="true">
+          <Icon name="lock" size={34} />
+        </div>
+        <h3>{title}</h3>
+        {line && <p className="muted">{line}</p>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function Who({
+  list,
+  on,
+  onPick,
+}: {
+  list: { id: string; icon: string; name: string; small?: string }[];
+  on: string;
+  onPick: (id: string) => void;
+}) {
+  return (
+    <div className="cg-who" role="radiogroup" aria-label={t('Who are you?')}>
+      {list.map(x => (
+        <button
+          type="button"
+          key={x.id}
+          role="radio"
+          aria-checked={x.id === on}
+          className={'cg-a' + (x.id === on ? ' on' : '')}
+          onClick={() => onPick(x.id)}
+        >
+          <Icon name={x.icon} size={20} />
+          <b>{x.name}</b>
+          {x.small && <small>{x.small}</small>}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function Pad({ pin, onPin, off, children }: { pin: string; onPin: (pin: string) => void; off?: boolean; children?: ReactNode }) {
   const now = useRef({ pin, onPin, off });
@@ -47,23 +100,23 @@ function Pad({ pin, onPin, off, children }: { pin: string; onPin: (pin: string) 
   }, []);
   return (
     <>
-      <div className="gt-dots" role="img" aria-label={t('{n} of 4 numbers', { n: pin.length })}>
+      <div className="cg-dots" role="img" aria-label={t('{n} of 4 numbers', { n: pin.length })}>
         {[0, 1, 2, 3].map(i => (
           <i key={i} className={i < pin.length ? 'on' : ''} />
         ))}
       </div>
-      {children}
-      <div className="gt-pad">
+      <div className="cg-pad">
         {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].map((k, i) =>
           k ? (
-            <button key={i} onClick={() => press(k)} disabled={off} aria-label={k === '<' ? t('Delete') : k}>
-              {k === '<' ? <Icon name="undo" size={26} /> : k}
+            <button type="button" className="cg-k" key={i} onClick={() => press(k)} disabled={off} aria-label={k === '<' ? t('Delete') : k}>
+              {k === '<' ? '⌫' : k}
             </button>
           ) : (
-            <span key={i} />
+            <i key={i} />
           ),
         )}
       </div>
+      {children}
     </>
   );
 }
@@ -79,6 +132,42 @@ function useWait(): [number, () => void] {
   return [left, () => setLeft(waiting())];
 }
 const clock = (s: number): string => (s < 120 ? t('{n} seconds', { n: s }) : t('{n} minutes', { n: Math.ceil(s / 60) }));
+const Note = ({ left = 0, children }: { left?: number; children?: ReactNode }) => (
+  <p className="gr-tip gt-note" role="status">
+    {left > 0 ? t('Too many tries. Please wait {x}.', { x: clock(left) }) : children}
+  </p>
+);
+
+/** Four numbers in a row or four times the same one are the first ones a child tries. */
+const easy = (p: string): boolean => /^(\d)\1{3}$/.test(p) || '01234567890'.includes(p) || '09876543210'.includes(p);
+/** What is wrong with the two PINs, or nothing. */
+function pinTrouble(one: string, two: string): string {
+  if (!/^\d{4}$/.test(one)) return t('The PIN needs 4 numbers.');
+  if (easy(one)) return t('That one is easy to guess. Please choose another.');
+  return one === two ? '' : t('The PINs do not match.');
+}
+function PinFields({ one, two, onOne, onTwo }: { one: string; two: string; onOne: (p: string) => void; onTwo: (p: string) => void }) {
+  const field = (name: string, value: string, set: (p: string) => void) => (
+    <label className="stack">
+      <b className="small">{name}</b>
+      <input
+        className="in"
+        type="password"
+        inputMode="numeric"
+        maxLength={4}
+        autoComplete="new-password"
+        value={value}
+        onChange={e => set(e.target.value.replace(/\D/g, ''))}
+      />
+    </label>
+  );
+  return (
+    <div className="gt-two">
+      {field(t('4-digit PIN'), one, onOne)}
+      {field(t('Repeat PIN'), two, onTwo)}
+    </div>
+  );
+}
 
 /** A code by email: the way back in for somebody who lost the PIN and the recovery code. */
 export interface Mail {
@@ -94,13 +183,13 @@ export interface Enter {
   onChange: (a: Account) => void;
 }
 export function EnterPin({ accounts, mail, onOpen, onChange }: Enter) {
-  const [who, setWho] = useState(0),
+  const [who, setWho] = useState(accounts[0]!.id),
     [pin, setPin] = useState(''),
     [note, setNote] = useState(''),
     [busy, setBusy] = useState(false),
     [lost, setLost] = useState(false),
     [left, look] = useWait();
-  const a = accounts[who]!;
+  const a = accounts.find(x => x.id === who) ?? accounts[0]!;
   const enter = async (p: string) => {
     setPin(p);
     setNote('');
@@ -122,122 +211,100 @@ export function EnterPin({ accounts, mail, onOpen, onChange }: Enter) {
     chime(2);
     onOpen(a);
   };
-  if (lost) return <Lost a={a} mail={who ? undefined : mail} onBack={() => setLost(false)} onOpen={onOpen} onChange={onChange} />;
+  if (lost)
+    return <Lost a={a} mail={a === accounts[0] ? mail : undefined} onBack={() => setLost(false)} onOpen={onOpen} onChange={onChange} />;
   return (
-    <Full className="gt" label={t('For grown-ups')}>
-      <Top />
-      <section>
-        <h1>{t('For grown-ups')}</h1>
-        <p>{t('Please enter your PIN.')}</p>
-        {accounts.length > 1 && (
-          <div className="gt-who" role="radiogroup" aria-label={t('Who are you?')}>
-            {accounts.map((x, i) => (
-              <button
-                key={x.id}
-                role="radio"
-                aria-checked={i === who}
-                onClick={() => {
-                  setWho(i);
-                  setPin('');
-                  setNote('');
-                }}
-              >
-                <Icon name={ROLE[x.role].icon} size={20} />
-                <b>{x.name}</b>
-              </button>
-            ))}
-          </div>
-        )}
-        <Pad pin={pin} onPin={p => void enter(p)} off={busy || left > 0}>
-          <p className="gt-note" role="status">
-            {left > 0 ? t('Too many tries. Please wait {x}.', { x: clock(left) }) : note}
-          </p>
-        </Pad>
-        <button className="btn ghost sm" onClick={() => setLost(true)}>
-          {t('I forgot my PIN')}
-        </button>
-      </section>
-    </Full>
+    <Card title={t('Who is looking?')} line={t('The Care Circle is for parents, teachers and therapists. Enter your PIN.')}>
+      <Who
+        list={accounts.map(x => ({ id: x.id, icon: ROLE[x.role].icon, name: x.name, small: t(ROLE[x.role].name) }))}
+        on={a.id}
+        onPick={id => {
+          setWho(id);
+          setPin('');
+          setNote('');
+        }}
+      />
+      <Pad pin={pin} onPin={p => void enter(p)} off={busy || left > 0}>
+        <Note left={left}>{note}</Note>
+      </Pad>
+      <button type="button" className="btn ghost sm" onClick={() => setLost(true)}>
+        {t('I forgot my PIN')}
+      </button>
+    </Card>
   );
 }
-const Top = () => (
-  <header>
-    <button
-      className="fx-round"
-      onClick={() => go('dashboard')}
-      aria-label={t("Back to {name}'s page", { name: firstName() || t('the child') })}
-    >
-      <Icon name="arrow" size={22} className="flip" />
-    </button>
-  </header>
-);
 
 function Lost({ a, mail, onBack, onOpen, onChange }: { a: Account; onBack: () => void } & Pick<Enter, 'mail' | 'onOpen' | 'onChange'>) {
   const [code, setCode] = useState(''),
+    [one, setOne] = useState(''),
+    [two, setTwo] = useState(''),
     [known, setKnown] = useState(false),
     [mailed, setMailed] = useState(false),
     [busy, setBusy] = useState(false),
     [note, setNote] = useState(''),
     [left, look] = useWait();
-  if (known)
-    return (
-      <NewPin
-        title={t('Choose a new PIN')}
-        onDone={async p => {
-          const s = salt(),
-            b = { ...a, salt: s, h: await lock(p, s) };
-          right();
-          onChange(b);
-          onOpen(b);
-        }}
-      />
-    );
+  const check = async () => {
+    const c = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const ok = mailed ? await mail!.check(c) : !!a.rs && !!a.rh && (await fits(c, a.rs, a.rh)).ok;
+    if (ok) {
+      setKnown(true);
+      return setNote('');
+    }
+    if (wrong()) look();
+    else setNote(mailed ? t('That code is not right or too old.') : t('That recovery code is not right.'));
+  };
+  const change = async () => {
+    const bad = pinTrouble(one, two);
+    if (bad) return setNote(bad);
+    const s = salt(),
+      b = { ...a, salt: s, h: await lock(one, s) };
+    right();
+    onChange(b);
+    onOpen(b);
+  };
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (left || busy) return;
+    setBusy(true);
+    await (known ? change() : check());
+    setBusy(false);
+  };
   return (
-    <Full className="gt" label={t('I forgot my PIN')}>
-      <header>
-        <button className="fx-round" onClick={onBack} aria-label={t('Back')}>
-          <Icon name="arrow" size={22} className="flip" />
-        </button>
-      </header>
-      <form
-        onSubmit={async e => {
-          e.preventDefault();
-          if (left || busy) return;
-          const c = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
-          setBusy(true);
-          const ok = mailed ? await mail!.check(c) : !!a.rs && !!a.rh && (await fits(c, a.rs, a.rh)).ok;
-          setBusy(false);
-          if (ok) return setKnown(true);
-          if (wrong()) look();
-          else setNote(mailed ? t('That code is not right or too old.') : t('That recovery code is not right.'));
-        }}
-      >
-        <h1>{t('I forgot my PIN')}</h1>
-        <p>
-          {mailed
+    <Card
+      title={known ? t('Choose a new PIN') : t('I forgot my PIN')}
+      line={
+        known
+          ? t('Four numbers that your child does not know.')
+          : mailed
             ? t('We sent a code to {x}. Type it here.', { x: mail!.to })
-            : t('Type the recovery code you wrote down when you set your PIN.')}
-        </p>
-        <label>
-          <b>{mailed ? t('Code from the email') : t('Recovery code')}</b>
-          <input
-            className="in"
-            value={code}
-            onChange={e => setCode(e.target.value)}
-            maxLength={12}
-            autoComplete="off"
-            autoCapitalize="characters"
-            spellCheck={false}
-          />
-        </label>
-        <p className="gt-note" role="status">
-          {left > 0 ? t('Too many tries. Please wait {x}.', { x: clock(left) }) : note}
-        </p>
-        <button className="btn pri lg" disabled={!code.trim() || left > 0 || busy}>
-          {t('Next')}
+            : t('Type the recovery code you wrote down when you set your PIN.')
+      }
+      onBack={onBack}
+    >
+      <form className="stack" onSubmit={e => void submit(e)}>
+        {known ? (
+          <PinFields one={one} two={two} onOne={setOne} onTwo={setTwo} />
+        ) : (
+          <label className="stack">
+            <b className="small">{mailed ? t('Code from the email') : t('Recovery code')}</b>
+            <input
+              className="in"
+              value={code}
+              onChange={e => setCode(e.target.value)}
+              maxLength={12}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+            />
+          </label>
+        )}
+        <Note left={left}>{note}</Note>
+        <button className="btn pri" disabled={(!known && !code.trim()) || left > 0 || busy}>
+          {known ? t('Set new PIN') : t('Next')}
         </button>
-        {mail ? (
-          !mailed && (
+        {!known &&
+          !mailed &&
+          (mail ? (
             <button
               type="button"
               className="btn ghost"
@@ -253,75 +320,13 @@ function Lost({ a, mail, onBack, onOpen, onChange }: { a: Account; onBack: () =>
             >
               <Icon name="mail" size={18} /> {t('Send a code to my email')}
             </button>
-          )
-        ) : (
-          <p className="gt-small">
-            {t('Without the code there is no way back in. You can delete the data of this website in your browser and start again.')}
-          </p>
-        )}
+          ) : (
+            <p className="muted small">
+              {t('Without the code there is no way back in. You can delete the data of this website in your browser and start again.')}
+            </p>
+          ))}
       </form>
-    </Full>
-  );
-}
-
-/** Choose four numbers, then the same ones again. */
-function NewPin({
-  title,
-  line,
-  onDone,
-  onBack,
-}: {
-  title: string;
-  line?: string;
-  onDone: (pin: string) => void | Promise<void>;
-  onBack?: () => void;
-}) {
-  const [one, setOne] = useState(''),
-    [pin, setPin] = useState(''),
-    [note, setNote] = useState(''),
-    [busy, setBusy] = useState(false);
-  const type = (p: string) => {
-    setPin(p);
-    setNote('');
-    if (p.length < 4) return;
-    if (!one) {
-      if (/^(\d)\1{3}$/.test(p) || '01234567890'.includes(p) || '09876543210'.includes(p)) {
-        setPin('');
-        return setNote(t('That one is easy to guess. Please choose another.'));
-      }
-      setOne(p);
-      setPin('');
-      return;
-    }
-    if (p !== one) {
-      setOne('');
-      setPin('');
-      return setNote(t('The two were different. Please start again.'));
-    }
-    setBusy(true);
-    void onDone(p);
-  };
-  return (
-    <Full className="gt" label={title}>
-      {onBack ? (
-        <header>
-          <button className="fx-round" onClick={onBack} aria-label={t('Back')}>
-            <Icon name="arrow" size={22} className="flip" />
-          </button>
-        </header>
-      ) : (
-        <Top />
-      )}
-      <section>
-        <h1>{one ? t('The same PIN again') : title}</h1>
-        <p>{one ? t('So we know there is no mistake.') : (line ?? t('Four numbers that your child does not know.'))}</p>
-        <Pad pin={pin} onPin={type} off={busy}>
-          <p className="gt-note" role="status">
-            {note}
-          </p>
-        </Pad>
-      </section>
-    </Full>
+    </Card>
   );
 }
 
@@ -334,36 +339,31 @@ export interface SetUp {
   onSkip?: () => void;
 }
 export function SetPin({ cloud, name: known, onDone, onOpen, onSkip }: SetUp) {
-  const [step, setStep] = useState<'who' | 'pin' | 'code'>('who'),
-    [name, setName] = useState(known),
+  const [name, setName] = useState(known),
     [role, setRole] = useState<Role>('parent'),
+    [email, setEmail] = useState(''),
+    [one, setOne] = useState(''),
+    [two, setTwo] = useState(''),
+    [note, setNote] = useState(''),
+    [busy, setBusy] = useState(false),
     [code, setCode] = useState(''),
     [copied, setCopied] = useState(false);
-  if (step === 'pin')
+  if (code)
     return (
-      <NewPin
-        title={t('Choose a PIN')}
-        onBack={() => setStep('who')}
-        onDone={async p => {
-          const c = recovery(),
-            s = salt(),
-            rs = salt();
-          onDone({ name: name.trim(), role, salt: s, h: await lock(p, s), rs, rh: await lock(c, rs) });
-          right();
-          setCode(c);
-          setStep('code');
-        }}
-      />
-    );
-  if (step === 'code')
-    return (
-      <Full className="gt" label={t('Your recovery code')}>
-        <section>
-          <h1>{t('Your recovery code')}</h1>
-          <p>{t('Write it down. You need it when you forget your PIN. It is shown only once.')}</p>
-          <output className="gt-code">{code}</output>
-          <div className="gt-row">
+      <div className="wrap gt">
+        <div className="gr-sec">
+          <div className="cg-lock" aria-hidden="true">
+            ✅
+          </div>
+          <h3>{t('Your portal is ready')}</h3>
+          <p>{t('Write down this recovery code. You will need it if you forget your PIN. It is shown only once.')}</p>
+          <output className="cg-code">{code}</output>
+          <div className="row">
+            <button type="button" className="btn pri lg" onClick={onOpen}>
+              {t('I saved it')} <Icon name="arrow" size={18} />
+            </button>
             <button
+              type="button"
               className="btn"
               onClick={() =>
                 void navigator.clipboard
@@ -374,47 +374,73 @@ export function SetPin({ cloud, name: known, onDone, onOpen, onSkip }: SetUp) {
             >
               <Icon name={copied ? 'check' : 'copy'} size={18} /> {copied ? t('Copied') : t('Copy')}
             </button>
-            <button className="btn pri" onClick={onOpen}>
-              {t('I wrote it down')}
-            </button>
           </div>
-        </section>
-      </Full>
+        </div>
+      </div>
     );
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    const n = name.trim(),
+      m = email.trim();
+    if (!n) return setNote(t('Please add your name.'));
+    if (m && !/^\S+@\S+\.\S{2,}$/.test(m)) return setNote(t('Please check the email address, or leave it empty.'));
+    const bad = pinTrouble(one, two);
+    if (bad) return setNote(bad);
+    setBusy(true);
+    const c = recovery(),
+      s = salt(),
+      rs = salt();
+    onDone({ name: n, role, ...(m && { email: m }), salt: s, h: await lock(one, s), rs, rh: await lock(c, rs) });
+    right();
+    setCode(c);
+  };
   return (
-    <Full className="gt" label={t('For grown-ups')}>
-      <Top />
-      <form
-        onSubmit={e => {
-          e.preventDefault();
-          if (name.trim()) setStep('pin');
-        }}
-      >
-        <h1>{t('For grown-ups')}</h1>
-        <p>{t('A PIN keeps these pages closed when your child uses this device.')}</p>
-        <label>
-          <b>{t('Your name')}</b>
+    <Card
+      wide
+      title={cloud ? t('Set a PIN for this device') : t('Create your parent portal')}
+      line={
+        cloud
+          ? t('You are signed in. A PIN keeps the Care Circle closed when your child uses this device.')
+          : t('A PIN keeps these pages closed when your child uses this device.')
+      }
+    >
+      <form className="stack" onSubmit={e => void submit(e)} noValidate>
+        <label className="stack">
+          <b className="small">{t('Your name')}</b>
           <input className="in" value={name} onChange={e => setName(e.target.value)} maxLength={40} autoComplete="name" />
         </label>
         {!cloud && (
-          <div className="gt-who" role="radiogroup" aria-label={t('Who are you?')}>
-            {(Object.keys(ROLE) as Role[]).map(r => (
-              <button type="button" key={r} role="radio" aria-checked={role === r} onClick={() => setRole(r)}>
-                <Icon name={ROLE[r].icon} size={20} />
-                <b>{t(ROLE[r].name)}</b>
-              </button>
-            ))}
-          </div>
+          <>
+            <Who
+              list={(Object.keys(ROLE) as Role[]).map(r => ({ id: r, icon: ROLE[r].icon, name: t(ROLE[r].name) }))}
+              on={role}
+              onPick={r => setRole(r as Role)}
+            />
+            <label className="stack">
+              <b className="small">{t('Email (for weekly reports)')}</b>
+              <input
+                className="in"
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                autoComplete="email"
+                placeholder="name@example.com"
+              />
+            </label>
+          </>
         )}
-        <button className="btn pri lg" disabled={!name.trim()}>
-          {t('Next')}
+        <PinFields one={one} two={two} onOne={setOne} onTwo={setTwo} />
+        <Note>{note}</Note>
+        <button className="btn pri lg" disabled={busy}>
+          {t('Create account')} <Icon name="arrow" size={18} />
         </button>
         {onSkip && (
-          <button type="button" className="btn ghost sm" onClick={onSkip}>
+          <button type="button" className="btn ghost" onClick={onSkip}>
             {t('Skip for now')}
           </button>
         )}
       </form>
-    </Full>
+    </Card>
   );
 }

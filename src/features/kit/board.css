@@ -1,0 +1,32 @@
+/* The chalkboard page. Its look comes from the app's own styles; these lines keep the kit's plain headings out of its way. */
+.fx .sk-chalk h2 {
+  font: 700 clamp(1.8rem, calc(4.4 * var(--vw)), 2.6rem) / 1.1 var(--f-d);
+}
+.fx .gr-chalkp {
+  margin: -4px 0 0;
+}
+.sk-slim {
+  display: none;
+  font: 700 1.3rem/1.15 var(--f-d);
+}
+/* a page to play on has a lower chalkboard, so the film and its buttons fit on the screen */
+.fx .slim .sk-chalk {
+  min-height: 0;
+  padding: 20px 26px;
+  gap: 8px;
+}
+.fx .slim .sk-chalk h2 {
+  font-size: clamp(1.6rem, calc(3.4 * var(--vw)), 2.1rem);
+}
+.slim .sk-teacher {
+  width: 112px;
+}
+/* on small screens the film matters more than the chalkboard */
+@media (max-width: 640px), (max-height: 560px) {
+  .slim .sk-slim {
+    display: block;
+  }
+  .slim .sk-board {
+    display: none;
+  }
+}

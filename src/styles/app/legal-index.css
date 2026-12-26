@@ -1,0 +1,110 @@
+/* ===== Legal pages: slim scroll index on the right ===== */
+.sidx {
+  position: fixed;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  padding: 10px 6px;
+  transition: opacity 400ms;
+  touch-action: none;
+}
+body.has-sidx .msb {
+  display: none !important;
+}
+.sidx.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+.sidx-tr {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: flex-end;
+}
+.sidx-tr::before {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.sidx-fill {
+  position: absolute;
+  right: 3px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.sidx a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 8px;
+  text-decoration: none;
+}
+.sidx-tk {
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+  transition:
+    width 320ms,
+    background 320ms;
+}
+.sidx a.past .sidx-tk {
+  background: color-mix(in srgb, var(--brand) 60%, transparent);
+}
+.sidx a.on .sidx-tk,
+.sidx a:hover .sidx-tk,
+.sidx a.hv .sidx-tk {
+  width: 16px;
+  background: var(--brand);
+}
+.sidx-lb {
+  position: absolute;
+  right: 26px;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surf);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.35);
+  font: 600 0.78rem var(--f-b);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateX(4px);
+  pointer-events: none;
+  transition:
+    opacity 240ms,
+    transform 240ms;
+}
+.sidx a:hover .sidx-lb,
+.sidx a:focus-visible .sidx-lb,
+.sidx a.hv .sidx-lb {
+  opacity: 1;
+  transform: none;
+}
+.sidx a:focus-visible {
+  outline: none;
+}
+.sidx a:focus-visible .sidx-tk {
+  width: 18px;
+}
+@media (max-width: 700px) {
+  .sidx {
+    right: 2px;
+  }
+  .sidx-tr {
+    gap: 7px;
+  }
+}

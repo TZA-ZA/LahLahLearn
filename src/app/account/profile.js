@@ -1,32 +1,106 @@
-import { CONFIRM, set_CONFIRM } from './redraw.js';
-import { KIDS } from '../billing/prices.js';
+import { CONFIRM, setSetTab, set_CONFIRM, settingsPanel } from './settings.js';
+import { KIDS, KID_MAX } from '../billing/prices.js';
 import { confirmLogout } from './log-out.js';
+import { alertSetBind, alertSetHTML } from '../care/alert-settings.js';
 import { cloudInvoke } from '../cloud/care.js';
 import { CLOUD } from '../cloud/client.js';
-import { kindError } from '../cloud/errors.js';
 import { cloudSignOut } from '../cloud/sign-in.js';
-import { $, esc as safe, toast } from '../core/dom.js';
+import { buddySVG, sp } from '../core/buddy.js';
+import { $, $$, esc, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
+import { withPage } from '../core/overlay.js';
 import { newG, save, wipe } from '../core/progress.js';
 import { go } from '../core/router.js';
+import { R } from '../core/routes.js';
 import { G, P, set_G } from '../core/state.js';
 import { applyA11y } from '../core/theme.js';
+import { ageLabel, kidAdd, kidBud, kidSwitch, kidsSync } from '../family/children.js';
 import { tr } from '../i18n/translate.js';
+import { planName } from '../pip/credits.js';
+import { aiOwnBind, aiOwnHTML } from '../pip/model-settings.js';
 
-export function accountPanel(box, redraw) {
-  box.innerHTML = `<div class="row"><button class="btn lgred" id="out">${ic('out', 18)} Log out</button><button class="btn ghost" id="rst">${CONFIRM === 'r' ? 'Press again to confirm' : 'Reset progress'}</button><button class="btn ghost" id="del" style="color:var(--warn)">Delete account</button></div>`;
+function pageWho() {
+  if (!KIDS || !P) {
+    go('dashboard');
+    return;
+  }
+  kidsSync();
+  const L = KIDS.list;
+  const cards = L.map(
+    (k, i) =>
+      `<button class="pkcard who-c ${k.id === P.kid ? 'on' : ''}" data-kid="${k.id}" style="--d:${i}" aria-label="Learn as ${esc(k.name)}"><span class="pkart">${buddySVG(kidBud(k.buddy), 150, 'hello')}</span><b>${esc(k.name)}</b><span class="muted">${ageLabel(k)} · ${k.pts || 0} stars</span><span class="pkok" aria-hidden="true">${ic('check', 18)}</span></button>`,
+  ).join('');
+  const add =
+    L.length < KID_MAX
+      ? `<button class="pkcard who-add" id="whoAdd"><span class="pkart"><span class="who-plus">${ic('plus', 46)}</span></span><b>Add a child</b><span class="muted">${KID_MAX - L.length} more can join this account</span></button>`
+      : '';
+  $('#page').innerHTML =
+    `<div class="ob"><div class="wrap obbody" style="max-width:1100px"><div class="obq stack" style="gap:26px;align-items:center;text-align:center">
+   <span class="chip">${ic('users', 15)} Family account</span><h2>${sp('Who is learning today?')}</h2>
+   <p class="muted" style="margin-top:-10px">Tap your buddy to start. Each child keeps their own level, stars and buddy.</p>
+   <div class="pkgrid who-g" style="--n:${L.length + (L.length < KID_MAX ? 1 : 0)}">${cards}${add}</div>
+   <button class="btn ghost" id="whoMng">${ic('gear', 16)} Manage children</button></div></div></div>`;
+  $$('[data-kid]').forEach(b => (b.onclick = () => kidSwitch(b.dataset.kid)));
+  const a = $('#whoAdd');
+  if (a) a.onclick = kidAdd;
+  $('#whoMng').onclick = () => {
+    setSetTab('kids');
+    set_CONFIRM('');
+    go('profile');
+  };
+}
+
+export function setAccount(box) {
+  box.innerHTML =
+    alertSetHTML(true) +
+    aiOwnHTML() +
+    `<div class="row"><button class="btn lgred" id="out">${ic('out', 18)} Log out</button>${CLOUD.on && CLOUD.user ? `<button class="btn ghost" id="outAll">${CONFIRM === 'o' ? 'Press again to confirm' : 'Log out everywhere'}</button>` : ''}<button class="btn ghost" id="copy">Copy of your data</button><button class="btn ghost" id="rst">${CONFIRM === 'r' ? 'Press again to confirm' : 'Reset progress'}</button><button class="btn ghost" id="del" style="color:var(--warn)">Delete account</button></div>`;
   $('#out').onclick = confirmLogout;
+  aiOwnBind(box, () => R.profile());
+  alertSetBind(box, () => R.profile());
+  // for a lost phone, or a password that somebody else has seen
+  if ($('#outAll'))
+    $('#outAll').onclick = async e => {
+      if (CONFIRM !== 'o') {
+        set_CONFIRM('o');
+        R.profile();
+        return;
+      }
+      set_CONFIRM('');
+      e.currentTarget.disabled = true;
+      try {
+        await cloudSignOut(true);
+        applyA11y();
+        go('auth-login');
+      } catch (err) {
+        console.warn(err);
+        toast(tr('That did not work. Please try again in a moment.'));
+        R.profile();
+      }
+    };
+  $('#copy').onclick = async e => {
+    const b = e.currentTarget;
+    b.disabled = true;
+    try {
+      await (await import('../../features/settings/copy')).saveCopy();
+      toast(tr('Saved. The file opens in any browser.'));
+    } catch (err) {
+      console.warn(err);
+      toast(tr('That did not work. Please try again in a moment.'));
+    }
+    b.disabled = false;
+  };
   $('#rst').onclick = () => {
     if (CONFIRM !== 'r') {
       set_CONFIRM('r');
-      redraw();
+      R.profile();
       return;
     }
     set_CONFIRM('');
     set_G(newG({ read: G.mastery.read, num: G.mastery.num, att: G.mastery.att, talk: G.mastery.talk }));
     save();
     toast('Progress reset.');
-    redraw();
+    R.profile();
   };
   $('#del').onclick = () =>
     confirmDelete(async () => {
@@ -68,7 +142,7 @@ function confirmDelete(done) {
     les = (G && G.lessons) || 0,
     kids = (KIDS && KIDS.list && KIDS.list.length) || 1;
   function esc2(s) {
-    return safe(s);
+    return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   }
   const keep = () => {
     shut();
@@ -102,13 +176,13 @@ function confirmDelete(done) {
         '?subject=' +
         encodeURIComponent('Before I delete my LahLahLearn account');
     };
-    $('#dlNext').onclick = cloud ? stepMail : stepType;
+    $('#dlNext').onclick = cloud ? stepMail : () => stepType();
     $('#dlNo').focus();
   };
   const WHAT =
     'This permanently removes the parent account, every child profile, all progress, the Care Circle and your parent PIN. It cannot be undone.';
   /* this device only: type the word */
-  const stepType = () => {
+  const stepType = old => {
     ov.innerHTML = `<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dlT2" aria-describedby="dlD2"><div class="card dl-card">
      <h3 id="dlT2">Delete the account for good?</h3>
      <p id="dlD2" class="muted">${WHAT}</p>
@@ -122,6 +196,16 @@ function confirmDelete(done) {
     $('#dlBack').onclick = keep;
     yes.onclick = async () => {
       if (yes.disabled) return;
+      if (old === true) {
+        yes.disabled = true;
+        try {
+          await cloudInvoke('delete-account', { confirm: 'DELETE' });
+        } catch (e) {
+          yes.disabled = false;
+          toast(e.message);
+          return;
+        }
+      }
       shut();
       done();
     };
@@ -147,10 +231,15 @@ function confirmDelete(done) {
         const r = await cloudInvoke('delete-account', { action: 'request' });
         stepCode((r && r.sent_to) || em, (r && r.minutes) || 15);
       } catch (e) {
+        /* a server that has not been updated to email codes yet answers like this: use the typed confirmation with it */
+        if (/confirm the deletion/i.test(e.message || '')) {
+          stepType(true);
+          return;
+        }
         b.disabled = false;
         b.textContent = tr('Email me the code');
         er.hidden = false;
-        er.textContent = kindError(e);
+        er.textContent = e.message;
       }
     };
     b.focus();
@@ -184,7 +273,7 @@ function confirmDelete(done) {
         say('');
         toast(tr('We sent a new code.'));
       } catch (e) {
-        say(kindError(e));
+        say(e.message);
       }
       a.disabled = false;
     };
@@ -198,7 +287,7 @@ function confirmDelete(done) {
         done();
       } catch (e) {
         yes.textContent = tr('Delete forever');
-        say(kindError(e));
+        say(e.message);
         inp.focus();
         inp.select();
       }
@@ -206,5 +295,18 @@ function confirmDelete(done) {
     inp.focus();
   };
   document.addEventListener('keydown', esc, true);
+  withPage(shut);
   step1();
+}
+
+function pageProfile() {
+  $('#page').innerHTML = `<div class="wrap stack" style="gap:20px;max-width:820px">
+   <div class="row" style="flex-wrap:nowrap;gap:16px"><span class="av" style="width:60px;height:60px;font-size:1.5rem">${esc(P.name[0].toUpperCase())}</span><div class="stack" style="gap:2px"><h2>Settings</h2><span class="muted">${esc(P.name)} · ${planName()} plan · ${G.pts} stars</span></div></div>
+   <div id="setpanel" class="stack" style="gap:14px"></div></div>`;
+  settingsPanel($('#setpanel'), R.profile);
+}
+
+export function init() {
+  R.who = pageWho;
+  R.profile = pageProfile;
 }

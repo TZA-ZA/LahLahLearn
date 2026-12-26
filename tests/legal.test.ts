@@ -34,13 +34,17 @@ describe('legal texts', () => {
 
 describe('plain pages', () => {
   const files = pages();
-  it('are all there, with one heading, a description and no script that runs', () => {
+  it('are all there, with one heading, a description and only the switch for light and dark as a script', () => {
     for (const f of ['about', 'team', 'contact', 'privacy', 'terms', 'refunds', 'cookies'].map(x => x + '/index.html').concat('404.html')) {
       const s = files[f]!;
       expect(s, f).toBeTruthy();
       expect(s.match(/<h1/g), f).toHaveLength(1);
       expect(/<meta name="description" content="([^"]{20,170})"/.exec(s)?.[1], f).toBeTruthy();
-      expect([...s.matchAll(/<script(?![^>]*ld\+json)/g)], f).toHaveLength(0);
+      expect(s.match(/<script(?![^>]*ld\+json)[^>]*>/g), f).toEqual([
+        // on GitHub Pages the site lives in a folder
+        expect.stringMatching(/^<script src="(\.\.|\/LahLahLearn)?\/pages\.js">$/),
+      ]);
+      expect(s, f).not.toMatch(/ style=|<style|onclick/);
       for (const m of s.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g))
         expect(() => JSON.parse(m[1]!) as unknown, f).not.toThrow();
       expect(s, f).not.toMatch(/undefined|\[object|\]\(/);

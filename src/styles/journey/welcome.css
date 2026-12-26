@@ -1,13 +1,4 @@
-/* The first screen of the Journey: a film, one sentence, one button. The same card is used for the crown and the trophy. */
-#intro {
-  z-index: 40;
-  background: linear-gradient(#8ed3f2, #cdeefa 62%, #f4e3b6 62%);
-  transition: opacity 0.3s;
-}
-#intro.out {
-  opacity: 0;
-  pointer-events: none;
-}
+/* A card with a short film in it: the end of the Journey and the lost crown. */
 .card.wel {
   width: min(640px, 100%, calc((100dvh - 260px) * 1.5));
   min-width: min(100%, 300px);
@@ -41,20 +32,6 @@
   margin-block: 14px 8px;
   font-size: 1.7rem;
   text-wrap: balance;
-}
-.wel-d {
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-}
-.wel-d i {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ink) 16%, var(--paper));
-}
-.wel-d i.on {
-  background: var(--brand);
 }
 .wel > .rowc:last-child {
   flex-wrap: wrap-reverse;

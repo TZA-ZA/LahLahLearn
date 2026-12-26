@@ -46,7 +46,7 @@ export function sndBind(onOn) {
 
 export const musOn = () => lsGet('ll.music') !== '0' && !sndMuted();
 
-const MUS_OFF_ROUTES = ['welcome', 'auth', 'onboard', 'explore', 'learn', 'signs', 'talk', 'world', 'journey'];
+const MUS_OFF_ROUTES = ['welcome', 'auth', 'onboard', 'pick', 'explore', 'learn', 'signs', 'talk', 'world', 'journey'];
 
 function musEl() {
   if (MUS) return MUS;
