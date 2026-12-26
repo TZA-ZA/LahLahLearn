@@ -1,16 +1,20 @@
-/* The two helpers a grown-up can switch on: the camera reads the face, the microphone hears how fast the child breathes.
+/* The two helpers a grown-up can switch on: the camera reads the face, the microphone hears fast breathing and crying.
    Everything is worked out on this device. Pictures and sound are never kept and never sent. */
 import type { FaceLandmarker } from '@mediapipe/tasks-vision';
 import { calmOpen } from '../../app/calm/state.js';
+import { nfyAdd } from '../../app/care/alerts.js';
 import { cur } from '../../app/core/routes.js';
-import { BGM } from '../../app/sound/music.js';
+import { ageNow } from '../../app/family/children.js';
+import { BGM, MUS, stepBack } from '../../app/sound/music.js';
 import { sayAudio } from '../../app/voice/playback.js';
-import { icon, progress, save, signedIn, todayStr } from '../kit/app';
+import { child, firstName, icon, progress, save, signedIn, todayStr } from '../kit/app';
+import { Ears } from '../kit/ears';
 import { t } from '../kit/i18n';
 import { type CameraProblem, closeCamera, faceModel, openCamera } from '../kit/vision';
 import { type BreathReading, BreathReader } from './breath';
 import { type FaceReading, FaceReader, type Point, box, pickFace } from './face';
 import { offer, sense } from '../calm/bridge';
+import { Crying, type Heard } from '../calm/cry';
 import { Loud } from '../calm/signs';
 import { ready } from './bridge';
 import { setHeard } from './heard';
@@ -44,6 +48,10 @@ export const mic = {
   problem: null as Problem | null,
   reading: null as BreathReading | null,
   curve: [] as number[],
+  /** can it tell crying from other sounds? The model for that comes a little later than the breathing */
+  ears: 'off' as 'off' | 'coming' | 'on' | 'cannot',
+  /** how sure it is that somebody cries, 0 to 1 */
+  crying: 0,
 };
 
 /* ---------- screens can listen ---------- */
@@ -224,26 +232,81 @@ function remember(r: FaceReading, at: number): void {
     saveSoon();
   }
   if (r.here) {
-    // a clearly upset face says enough by itself; a cross or sad one adds to other signs
-    sense('face', r.upset ? 1 : Math.max(r.scores.upset * 0.7, r.scores.frustrated * 0.5, r.scores.sad * 0.45));
+    // a clearly upset face says enough by itself, once it knows how this face looks when it is relaxed.
+    // Before that it is good for a question. A cross or sad face adds to other signs
+    sense(
+      'face',
+      r.upset
+        ? r.learned === 1
+          ? 1
+          : 0.8
+        : Math.max(r.scores.distress * 0.75, r.scores.upset * 0.7, r.scores.frustrated * 0.4, r.scores.sad * 0.35),
+    );
     if (r.tired) offer('tired');
   }
 }
 
 /* ---------- microphone ---------- */
+const playing = (a: unknown): boolean => (a as HTMLAudioElement | null)?.paused === false;
 /** Is the app itself making a sound right now? */
 const talking = (): boolean =>
   [...document.querySelectorAll<HTMLMediaElement>('audio,video')].some(m => !m.paused && !m.muted) ||
-  (BGM as HTMLAudioElement | null)?.paused === false ||
-  !!((sayAudio as HTMLAudioElement | null) && !(sayAudio as unknown as HTMLAudioElement).paused) ||
+  playing(BGM) ||
+  playing(MUS) ||
+  playing(sayAudio) ||
   window.speechSynthesis?.speaking;
 
 let sound: MediaStream | null = null,
   audio: AudioContext | null = null,
   breath = new BreathReader(),
   loud = new Loud(),
+  crying = new Crying(),
+  listener: Ears | null = null,
   beat = 0,
   micRun = 0;
+
+/** How fast this child usually breathes: the middle of the last calm days, when there are enough of them. */
+function usual(): number {
+  const days = Object.entries(book<Days>('breath'))
+    .filter(([day, d]) => day !== todayStr() && d[1]! >= 12)
+    .sort()
+    .slice(-10)
+    .map(([, d]) => d[2]! / d[1]!)
+    .sort((a, b) => a - b);
+  return days.length < 3 ? 0 : days[days.length >> 1]!;
+}
+const age = (): number => {
+  const c = child();
+  return (ageNow(c) as number | null) ?? (c?.age === '7-8' ? 8 : 4);
+};
+
+let toldAt = -Infinity;
+/** Somebody has been crying for about a minute. Whoever looks after the child should know, also when they are in another room. */
+function tellFamily(): void {
+  const name = firstName();
+  if (!name || !signedIn() || performance.now() - toldAt < 15 * 60_000) return;
+  toldAt = performance.now();
+  nfyAdd('upset', `The microphone helper has heard crying for about a minute. Please check on ${name}.`);
+}
+
+/** Keeps the last second of the sound as it is, for the model. The browser itself overwrites it all the time. */
+function lastSecond(ctx: AudioContext, from: AudioNode): () => Float32Array<ArrayBuffer> {
+  const SIZE = 32_768,
+    now = ctx.createAnalyser(),
+    before = ctx.createAnalyser(),
+    wait = ctx.createDelay(1);
+  now.fftSize = before.fftSize = SIZE;
+  wait.delayTime.value = SIZE / ctx.sampleRate;
+  from.connect(now);
+  from.connect(wait).connect(before);
+  return () => {
+    // one reader holds two thirds of a second, so there are two, one after the other
+    const all = new Float32Array(SIZE * 2);
+    before.getFloatTimeDomainData(all.subarray(0, SIZE));
+    now.getFloatTimeDomainData(all.subarray(SIZE));
+    return all.slice(-Math.min(SIZE * 2, Math.round(ctx.sampleRate * 0.975)));
+  };
+}
 
 export async function startMic(): Promise<void> {
   if (mic.state !== 'off') return;
@@ -272,14 +335,39 @@ export async function startMic(): Promise<void> {
     low.frequency.value = 150;
     high.type = 'lowpass';
     high.frequency.value = 2500;
-    ctx.createMediaStreamSource(s).connect(low).connect(high);
-    breath = new BreathReader();
+    const source = ctx.createMediaStreamSource(s),
+      piece = lastSecond(ctx, source);
+    source.connect(low).connect(high);
+    breath = new BreathReader(age(), signedIn() && progress() ? usual() : 0);
     loud = new Loud();
-    let noise = 0;
+    crying = new Crying();
+    let noise = 0,
+      peak = 0;
     // the app's own music and voice are not the child
-    const hear = (t: number, v: number): void => {
-      breath.push(t, v);
+    const hear = (t: number, v: number, pitch = 0): void => {
+      breath.push(t, v, pitch);
       noise = loud.push(t, v, talking());
+      if (v > peak) peak = v;
+    };
+    /** Once a second: is that crying? A quiet room is not worth the work. */
+    const listenClosely = (): void => {
+      const t = performance.now(),
+        quiet = peak < Math.max(0.0025, loud.room * 1.5);
+      if (!listener || listener.busy) return;
+      peak = 0;
+      if (quiet) return note(t, null);
+      void listener.hear(piece(), ctx.sampleRate).then(h => {
+        if (me !== micRun) return;
+        note(t, h);
+        // with music of its own it hears badly. If there may be crying, the music makes room for a while
+        if (h && h.cry > 0.06 && (playing(BGM) || playing(MUS))) stepBack(8000);
+      });
+    };
+    const note = (t: number, h: Heard | null): void => {
+      crying.push(t, h);
+      mic.crying = crying.cry;
+      sense('cry', crying.cry);
+      if (crying.long) tellFamily();
     };
     let own = false;
     try {
@@ -287,7 +375,7 @@ export async function startMic(): Promise<void> {
       const node = new AudioWorkletNode(ctx, 'll-loudness'),
         mute = ctx.createGain();
       mute.gain.value = 0;
-      node.port.onmessage = (e: MessageEvent<[number, number]>) => hear(e.data[0], e.data[1]);
+      node.port.onmessage = (e: MessageEvent<[number, number, number]>) => hear(...e.data);
       high.connect(node).connect(mute).connect(ctx.destination);
       own = true;
     } catch {
@@ -300,7 +388,15 @@ export async function startMic(): Promise<void> {
     if (me !== micRun) return stopMic();
     mic.state = 'on';
     mic.reading = breath.reading;
-    let checked = performance.now();
+    mic.ears = 'coming';
+    void Ears.open().then(e => {
+      if (me !== micRun) return e?.close();
+      listener = e;
+      mic.ears = e ? 'on' : 'cannot';
+      tell(true);
+    });
+    let checked = performance.now(),
+      asked = checked;
     beat = window.setInterval(
       () => {
         if (!own) {
@@ -308,7 +404,12 @@ export async function startMic(): Promise<void> {
           hear(performance.now(), Math.sqrt(buf.reduce((n, x) => n + x * x, 0) / buf.length));
         }
         mic.curve = breath.curve();
-        sense('loud', noise);
+        // a loud voice counts when it is an upset one. Laughing and the vacuum cleaner are loud too
+        sense('loud', noise * (listener ? Math.max(0.45, crying.upset) : 1));
+        if (performance.now() - asked > 960) {
+          asked = performance.now();
+          listenClosely();
+        }
         if (performance.now() - checked > 5000) {
           checked = performance.now();
           const fast = breath.check();
@@ -350,9 +451,10 @@ export function stopMic(): void {
   clearInterval(beat);
   sound?.getTracks().forEach(x => x.stop());
   void audio?.close().catch(() => {});
-  sound = audio = null;
+  listener?.close();
+  sound = audio = listener = null;
   setHeard(null);
-  Object.assign(mic, { state: 'off', reading: null, curve: [] });
+  Object.assign(mic, { state: 'off', reading: null, curve: [], ears: 'off', crying: 0 });
   tell(true);
 }
 
@@ -368,6 +470,8 @@ export const lookingAway = (): boolean => cam.state === 'on' && !!cam.reading &&
 export function rested(): void {
   recent = [];
   if (cam.state === 'on') reader.rest();
+  crying = new Crying();
+  mic.crying = 0;
 }
 /** The small sign in the top bar that says a helper is on. */
 export function helperChip(): void {

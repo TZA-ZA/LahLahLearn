@@ -44,7 +44,13 @@ const things = (): Thing[] => {
     },
     signs[0]!,
     { id: 'music', name: 'Music', hint: 'The quiet tunes in the background', icon: 'play', colour: '#f6cf6b' },
-    { id: 'camera', name: 'Camera helpers', hint: 'For practising signs and the safety watch', icon: 'eye', colour: '#c3b1e8' },
+    {
+      id: 'camera',
+      name: 'Camera and microphone helpers',
+      hint: 'For practising signs, Safety watch and hearing a child cry',
+      icon: 'eye',
+      colour: '#c3b1e8',
+    },
     ...signs.slice(1),
   ];
 };

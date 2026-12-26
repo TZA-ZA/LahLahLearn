@@ -6,7 +6,7 @@ import { sfxPop } from './effects.js';
 import { TTS_AU, stopSay } from '../voice/playback.js';
 
 /* app music: plays after login, pauses on narration pages and in My World */
-let MUS = null;
+export let MUS = null;
 
 let musRetry = false;
 
@@ -128,7 +128,15 @@ let duckOn = false;
 
 let duckT = 0;
 
+let backUntil = 0;
+
+/** The music makes room for a while, for example when the microphone helper thinks that it hears crying. */
+export function stepBack(ms) {
+  backUntil = Math.max(backUntil, Date.now() + ms);
+}
+
 function otherSound() {
+  if (Date.now() < backUntil) return true;
   try {
     if (window.speechSynthesis && speechSynthesis.speaking) return true;
   } catch (e) {}

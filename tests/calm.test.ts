@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { Overload } from '../src/features/calm/body';
 import { at, breathOf, hugOf } from '../src/features/calm/pace';
-import { Burst, learn, type Level, Loud, type Sign, Signs, Switches, Taps } from '../src/features/calm/signs';
+import { Burst, learn, type Learned, type Level, Loud, type Sign, Signs, Switches, Taps, wasNeeded } from '../src/features/calm/signs';
 import type { Dot } from '../src/features/watch/body';
 
+type Event = [number, (s: Signs, t: number) => void];
 /** Plays events in time and says the highest level that was reached, and when. */
 function play(events: [number, (s: Signs, t: number) => void][], until: number, s = new Signs()): { level: Level; t: number; why: Sign[] } {
   const list = [...events].sort((a, b) => a[0] - b[0]);
@@ -87,22 +88,65 @@ describe('noticing that it is getting too much', () => {
     expect(long.level).toBe('rest');
     expect(play(taps(1, 6, 0.5, null, 5), 20).level).toBe('rest');
   });
-  it('trusts a face that is clearly upset, and adds up signs that say little alone', () => {
-    const upset: [number, (s: Signs, t: number) => void][] = Array.from({ length: 20 }, (_, i) => [
-      2 + i * 0.1,
-      (s, t) => s.hold(t, 'face', 1),
-    ]);
-    expect(play(upset, 10).level).toBe('rest');
-    const cross: [number, (s: Signs, t: number) => void][] = Array.from({ length: 80 }, (_, i) => [
-      2 + i * 0.1,
-      (s, t) => s.hold(t, 'face', 0.45),
-    ]);
-    expect(play(cross, 12).level).toBe('fine');
-    const wrong: [number, (s: Signs, t: number) => void][] = [3, 5, 7, 9].map(x => [x, (s, t) => s.add(t, 'wrong', 0.34)]);
+  it('knows a flat hand from a finger, when the screen can tell', () => {
+    const w = new Taps(),
+      hit = (from: number, n: number, size: number): Event[] =>
+        Array.from({ length: n }, (_, i) => [
+          from + i * 0.6,
+          (s, t) => {
+            const by = w.tap(t, 'next' + i, 1, size);
+            if (by) s.add(t, 'taps', by);
+          },
+        ]);
+    expect(play(hit(1, 6, 28), 12).level).toBe('fine');
+    // one hand that lies on the screen while the child looks
+    expect(play(hit(1, 1, 90), 12).level).toBe('fine');
+    expect(play(hit(1, 6, 90), 12).level).toBe('rest');
+  });
+  /** a sign that is measured all the time */
+  const held = (sign: Sign, value: number, from: number, to: number): Event[] =>
+    Array.from({ length: Math.round((to - from) * 10) }, (_, i) => [from + i * 0.1, (s, t) => s.hold(t, sign, value)]);
+  it('asks when a face is upset, and begins by itself when it stays upset', () => {
+    // reading a face is the least sure of all signs, so a short moment only leads to a question
+    const short = play(held('face', 1, 2, 4), 12);
+    expect(short.level).toBe('ask');
+    const long = play(held('face', 1, 2, 10), 14);
+    expect(long.level).toBe('rest');
+    expect(long.t).toBeGreaterThan(5);
+    expect(long.t).toBeLessThan(9);
+    // before it knows how this face looks when it is relaxed it only asks
+    expect(play(held('face', 0.8, 2, 30), 40).level).toBe('ask');
+    expect(play(held('face', 0.45, 2, 10), 12).level).toBe('fine');
+  });
+  it('begins by itself when the child cries', () => {
+    const sure = play(held('cry', 1, 2, 5), 12);
+    expect(sure).toMatchObject({ level: 'rest', why: ['cry'] });
+    expect(sure.t).toBeLessThan(3.5);
+    expect(play(held('cry', 0.6, 2, 8), 12).level).toBe('ask');
+    expect(play(held('cry', 0.35, 2, 8), 12).level).toBe('fine');
+  });
+  it('does not ask while a sign is still growing: a question that is taken away again only confuses', () => {
+    const grows = [0.3, 0.45, 0.6, 0.72, 0.84, 0.96, 1, 1].flatMap((v, i) => held('cry', v, 2 + i, 3 + i)),
+      s = new Signs(),
+      seen: Level[] = [];
+    let k = 0;
+    for (let t = 0; t < 12_000; t += 100) {
+      while (grows[k] && grows[k]![0] * 1000 <= t) grows[k++]![1](s, t);
+      const { level } = s.look(t);
+      if (level !== 'fine' && !seen.includes(level)) seen.push(level);
+    }
+    expect(seen[0]).toBe('rest');
+    // it stops growing: then it asks
+    expect(play([...held('cry', 0.4, 2, 3), ...held('cry', 0.65, 3, 9)], 12).level).toBe('ask');
+  });
+  it('adds up signs that say little alone', () => {
+    const cross = held('face', 0.45, 2, 10),
+      wrong: Event[] = [3, 5, 7, 9].map(x => [x, (s, t) => s.add(t, 'wrong', 0.34)]);
     expect(play(wrong.slice(0, 2), 20).level).toBe('fine');
     expect(play(wrong, 20).level).toBe('ask');
-    const both = play([...cross, ...wrong, ...taps(8, 9.6, 0.2, null)], 20);
-    expect(both.level).toBe('rest');
+    expect(play([...cross, ...wrong, ...taps(8, 9.6, 0.2, null)], 20).level).toBe('rest');
+    // half sure of the face and half sure of the crying is quite sure
+    expect(play([...held('face', 0.8, 2, 6), ...held('cry', 0.6, 2, 6)], 12).level).toBe('rest');
   });
   it('learns from the answers', () => {
     let l = {};
@@ -164,6 +208,27 @@ const watch = (f: (t: number) => Dot[] | null, seconds = 16, step = 66): { ears:
   }
   return got;
 };
+
+describe('what a break that began by itself teaches', () => {
+  it('was not needed when the child closes it at once, and was right when the child breathes along', () => {
+    expect(wasNeeded('left', 0, 4)).toBe(false);
+    expect(wasNeeded('left', 1, 11)).toBe(false);
+    expect(wasNeeded('better', 5, 60)).toBe(true);
+    expect(wasNeeded('told', 0, 20)).toBe(true);
+    expect(wasNeeded('left', 3, 30)).toBe(true);
+    // looked at it for a while and left: nobody knows
+    expect(wasNeeded('left', 0, 40)).toBe(null);
+  });
+  it('makes a sign that is often wrong count less, and the others stay as they are', () => {
+    let l: Learned = {};
+    for (let i = 0; i < 4; i++) l = learn(l, ['switch', 'taps'], false);
+    expect(l.switch).toBeLessThan(0.7);
+    expect(l.cry).toBeUndefined();
+    // a parent knows best, so an answer of a parent counts more
+    expect(learn({}, ['face'], false, 2).face).toBeLessThan(learn({}, ['face'], false).face!);
+    expect(learn({ face: 0.7 }, ['face'], true, 2).face).toBeGreaterThan(learn({ face: 0.7 }, ['face'], true).face!);
+  });
+});
 
 describe('what the body says', () => {
   it('sees nothing in a child who sits, writes or waves', () => {

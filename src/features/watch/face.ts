@@ -46,7 +46,8 @@ export interface FaceReading {
   talking: boolean;
   upset: boolean;
   feeling: Feeling | null;
-  scores: Record<'happy' | 'calm' | 'frowning' | 'frustrated' | 'sad' | 'surprised' | 'upset', number>;
+  /** `distress`: a face that screams or cries */
+  scores: Record<'happy' | 'calm' | 'frowning' | 'frustrated' | 'sad' | 'surprised' | 'distress' | 'upset', number>;
   /** how good the picture is for this, 0 to 1, and what would help */
   quality: number;
   tip: Tip | null;
@@ -146,8 +147,57 @@ const FULL: Record<Part, number> = {
   stretch: 0.35,
   wide: 0.3,
 };
+/** Three distances in the face: how far the lips are apart, how high the inner ends of the brows are over the eyes, and how much
+    lower they are than the outer ends. The model's own values are weak here: bared teeth often count as a smile. */
+interface Lines {
+  open: number;
+  brow: number;
+  slope: number;
+}
+/** The usual face of most people, and how far a relaxed face can be from it. From 958 labelled photos (github.com/muxspace/facial_expressions). */
+const MOST: Record<keyof Lines, [low: number, usual: number, high: number]> = {
+  open: [0, 0.05, 0.2],
+  brow: [0.064, 0.093, 0.125],
+  slope: [-0.025, 0.003, 0.03],
+};
+const LINES = ['open', 'brow', 'slope'] as const;
+function lines(L: Point[], aspect: number): Lines {
+  const at = (i: number): [number, number, number] => [L[i]!.x * aspect, L[i]!.y, (L[i]!.z ?? 0) * aspect],
+    far = (a: number, b: number): number => {
+      const p = at(a),
+        q = at(b);
+      return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+    },
+    wide = far(234, 454) || 1,
+    [ax, ay] = at(33),
+    [bx, by] = at(263),
+    tip = Math.atan2(by - ay, bx - ax),
+    // heights are measured along the face, also when the head is tipped
+    up = (...i: number[]): number => i.reduce((n, k) => n + at(k)[1] * Math.cos(tip) - at(k)[0] * Math.sin(tip), 0) / i.length;
+  return {
+    open: far(13, 14) / (far(61, 291) || 1),
+    brow: (up(133, 362) - up(55, 285)) / wide,
+    slope: (up(46, 276) - up(55, 285)) / wide,
+  };
+}
+/** 0 to 1: does this face scream or cry? An open mouth with the brows down, against the own relaxed face. The weights were fitted on the
+    same photos: it finds about 6 of 10 angry faces, and is wrong for about 4 of 100 relaxed and 5 of 100 smiling ones. */
+const distress = (now: Lines, own: Lines, smile: number, talking: boolean): number =>
+  1 /
+  (1 +
+    Math.exp(
+      -1.6 *
+        (11.3 * (now.open - own.open) -
+          35.8 * (now.brow - own.brow) -
+          32.9 * (now.slope - own.slope) -
+          1.9 * smile -
+          2.65 -
+          (talking ? 0.9 : 0)),
+    ));
+
 interface Usual {
   parts: Record<Part, number>;
+  lines: Lines;
   /** how much each part wobbles by itself */
   wobble: Record<Part, number>;
   turn: number;
@@ -159,6 +209,7 @@ interface Usual {
 }
 interface Sample {
   parts: Record<Part, number>;
+  lines: Lines;
   turn: number;
   nod: number;
   lean: number;
@@ -169,7 +220,7 @@ interface Sample {
 /** Seconds of a clear, relaxed face that it needs to get to know a child. */
 const LEARN = 5;
 
-const NONE: FaceReading['scores'] = { happy: 0, calm: 0, frowning: 0, frustrated: 0, sad: 0, surprised: 0, upset: 0 };
+const NONE: FaceReading['scores'] = { happy: 0, calm: 0, frowning: 0, frustrated: 0, sad: 0, surprised: 0, distress: 0, upset: 0 };
 
 export class FaceReader {
   private last = 0;
@@ -394,6 +445,7 @@ export class FaceReader {
         stretch: two('mouthStretch'),
         wide: two('eyeWide'),
       },
+      lines: lines(L, f.aspect),
       turn,
       nod,
       lean,
@@ -403,6 +455,7 @@ export class FaceReader {
     };
     this.stir += (Math.abs(this.still.step(turn + nod, dt) - turn - nod) - this.stir) * clamp(dt * 1.2);
     if (!U) {
+      this.early(now, dt, t, out);
       this.learn(now, dt, out);
       return out;
     }
@@ -432,9 +485,36 @@ export class FaceReader {
     };
   }
 
+  /** Before it knows the child: only a clear scream or cry counts, compared with the usual face of most people. */
+  private early(s: Sample, dt: number, t: number, out: FaceReading): void {
+    const most = Object.fromEntries(LINES.map(k => [k, MOST[k][1]])) as unknown as Lines,
+      v = distress(s.lines, most, s.parts.smile, out.talking) * ramp(0.15, 0.6, out.quality),
+      S = this.scores;
+    S.distress += (v - S.distress) * (1 - Math.exp(-dt / 0.85));
+    this.crying(t, S.distress > 0.7, S.distress < 0.4, 4000);
+    this.upset = !!this.cryAt && t - this.cryAt > 4000;
+    S.upset = this.upset ? 0.8 : 0;
+    out.upset = this.upset;
+    out.scores = { ...S };
+    if (this.upset) out.feeling = 'upset';
+  }
+  private crying(t: number, yes: boolean, no: boolean, wait: number): boolean {
+    if (yes) this.cryAt ||= t;
+    else if (no) this.cryAt = 0;
+    return !!this.cryAt && t - this.cryAt > wait;
+  }
+
   private learn(s: Sample, dt: number, out: FaceReading): void {
-    // only a clear picture of a face at rest says what this child looks like at rest
-    const rest = out.quality > 0.45 && !out.talking && !this.shut && s.parts.smile < 0.4 && s.jaw < 0.35 && Math.abs(s.turn) < 30;
+    // Only a clear picture of a face at rest says what this child looks like at rest, and nobody rests with an upset face. But some
+    // children always have the mouth open or low brows. After a while that has to be their usual face
+    const rest =
+      (this.scores.distress < 0.45 || this.seenFor > 20) &&
+      out.quality > 0.45 &&
+      !out.talking &&
+      !this.shut &&
+      s.parts.smile < 0.4 &&
+      s.jaw < 0.35 &&
+      Math.abs(s.turn) < 30;
     if (rest) this.samples.push({ s, dt });
     const seconds = this.samples.reduce((n, x) => n + x.dt, 0);
     out.learned = Math.min(0.99, seconds / LEARN);
@@ -447,8 +527,16 @@ export class FaceReader {
       parts[p] = mid(x => x.parts[p]);
       wobble[p] = 1.4826 * middle(all.map(x => Math.abs(x.parts[p] - parts[p])));
     }
+    const own = {} as Lines;
+    for (const k of LINES)
+      own[k] = clamp(
+        mid(x => x.lines[k]),
+        MOST[k][0],
+        MOST[k][2],
+      );
     this.usual = {
       parts,
+      lines: own,
       wobble,
       turn: mid(x => x.turn),
       nod: mid(x => x.nod),
@@ -473,9 +561,7 @@ export class FaceReader {
     d.brow *= 1 - 0.9 * glad;
     d.squint *= 1 - 0.8 * glad;
     d.sneer *= 1 - 0.7 * glad;
-    // a wide open mouth with screwed-up eyes and no smile
-    const crying =
-        clamp((0.5 * d.squint + 0.35 * Math.max(d.brow, d.inner) + 0.3 * Math.max(d.stretch, d.frown)) * open * 1.25) * (1 - 0.85 * glad),
+    const bare = distress(s.lines, U.lines, Math.max(0, s.parts.smile - U.parts.smile), out.talking),
       // while talking, the mouth moves for other reasons
       mouth = out.talking ? 0.35 : 1,
       raw = {
@@ -486,27 +572,31 @@ export class FaceReader {
           (1 - 0.7 * glad) *
           (d.press * mouth + d.sneer > 0.25 ? 1 : 0.55),
         sad:
-          Math.max(clamp(0.5 * d.inner + mouth * (0.5 * d.frown + 0.35 * d.pout)) * (d.inner > 0.12 || d.frown > 0.3 ? 1 : 0.5), crying) *
+          // raised brows and an open mouth are surprise
+          clamp(0.5 * d.inner * (1 - 0.8 * d.outer) + mouth * (0.5 * d.frown + 0.35 * d.pout)) *
+          (d.inner > 0.12 || d.frown > 0.3 ? 1 : 0.5) *
+          (1 - 0.6 * open) *
           (1 - 0.7 * glad),
         surprised:
           clamp(0.45 * d.outer + 0.35 * d.inner + 0.3 * d.wide + 0.25 * open) *
           (d.outer > 0.35 || d.wide > 0.4 ? 1 : 0.4) *
           (1 - 0.4 * d.brow),
+        distress: bare,
       };
     // half a picture says half as much
     const k = (1 - Math.exp(-dt / 0.85)) * ramp(0.15, 0.6, out.quality),
       S = this.scores;
-    for (const n of ['happy', 'frowning', 'frustrated', 'sad', 'surprised'] as const) S[n] += (raw[n] - S[n]) * k;
-    const bad = Math.max(0.8 * S.frowning, S.frustrated, S.sad);
+    for (const n of ['happy', 'frowning', 'frustrated', 'sad', 'surprised', 'distress'] as const) S[n] += (raw[n] - S[n]) * k;
+    const bad = Math.max(0.8 * S.frowning, S.frustrated, S.sad, S.distress);
     // brows together, eyes on the screen and a quiet head: that is thinking hard, and not being cross
     const thinking = S.frowning > 0.3 && S.frustrated < 0.45 && S.sad < 0.35 && this.look && this.stir < 1.6;
     S.calm = 1 - (thinking ? 0.45 * bad : bad);
-    if (out.quality > 0.2) this.tense.add(t, dt, (thinking ? 0.45 * bad : bad) > 0.45);
+    // a frown or a sad mouth alone says little about a stranger's face, and not much more about the own one. It has to be very clear
+    if (out.quality > 0.2) this.tense.add(t, dt, S.distress > 0.5 || Math.max(S.frustrated, S.sad) > 0.72);
     S.upset = this.tense.total > 4 ? this.tense.share : 0;
-    if (crying > 0.42) this.cryAt ||= t;
-    else if (crying < 0.25) this.cryAt = 0;
-    this.upset = (this.upset ? S.upset > 0.35 : S.upset > 0.6) || (!!this.cryAt && t - this.cryAt > 2500);
-    if (this.cryAt && t - this.cryAt > 2500) S.upset = Math.max(S.upset, 0.8);
+    const cries = this.crying(t, S.distress > 0.62, S.distress < 0.4, 2500);
+    this.upset = (this.upset ? S.upset > 0.35 : S.upset > 0.6) || cries;
+    if (cries) S.upset = Math.max(S.upset, 0.8);
     out.upset = this.upset;
     out.scores = { ...S };
 

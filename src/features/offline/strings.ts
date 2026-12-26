@@ -57,8 +57,11 @@ addWords({
   'All sign clips, letters and numbers': ['Semua klip isyarat, huruf dan nombor', '所有手语短片、字母和数字'],
   Music: ['Muzik', '音乐'],
   'The quiet tunes in the background': ['Lagu perlahan di latar', '轻柔的背景音乐'],
-  'Camera helpers': ['Pembantu kamera', '摄像头帮手'],
-  'For practising signs and the safety watch': ['Untuk latihan isyarat dan pemantauan keselamatan', '用于练习手语和安全看护'],
+  'Camera and microphone helpers': ['Pembantu kamera dan mikrofon', '摄像头和麦克风帮手'],
+  'For practising signs, Safety watch and hearing a child cry': [
+    'Untuk latihan isyarat, Pemantau keselamatan dan mendengar anak menangis',
+    '用于练习手语、安全守护和听出孩子在哭',
+  ],
   'LahLahLearn uses {n} on this device. Use Wi-Fi for the bigger things.': [
     'LahLahLearn menggunakan {n} pada peranti ini. Gunakan Wi-Fi untuk yang lebih besar.',
     'LahLahLearn 在这台设备上占用 {n}。较大的内容请用 Wi-Fi 下载。',

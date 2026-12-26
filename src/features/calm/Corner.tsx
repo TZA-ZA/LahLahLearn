@@ -25,7 +25,7 @@ function hello(auto: boolean, why: Reason[]): string {
   if (w === 'tired') return t('You look sleepy. Let us rest.');
   if (w === 'breath') return t('Let us slow down together.');
   if (w === 'wrong') return t('That was tricky. Let us rest a moment.');
-  if (w === 'face' || w === 'body' || w === 'loud') return t('It is okay. I am here with you.');
+  if (w === 'face' || w === 'body' || w === 'loud' || w === 'cry') return t('It is okay. I am here with you.');
   return t('That was a lot. Let us rest a moment.');
 }
 /** During a calm break every other voice is quiet. This one may speak, slowly. */

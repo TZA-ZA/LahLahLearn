@@ -18,6 +18,7 @@
     "format": "prettier --write \"{src,tests,tools,supabase/functions,supabase/tests}/**/*.{ts,tsx,js,mjs,css}\" vite.config.ts"
   },
   "dependencies": {
+    "@mediapipe/tasks-audio": "0.10.21",
     "@mediapipe/tasks-vision": "0.10.21",
     "@supabase/supabase-js": "^2.121.0",
     "leaflet": "^1.9.4",

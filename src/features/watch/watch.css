@@ -120,7 +120,8 @@ html[data-theme='dark'] .wa-say[data-tone='warn'] .h3 {
 }
 .wa-bars [data-k='frowning'] u,
 .wa-bars [data-k='frustrated'] u,
-.wa-bars [data-k='sad'] u {
+.wa-bars [data-k='sad'] u,
+.wa-bars [data-k='cry'] u {
   background: var(--coral);
 }
 .wa-more {
@@ -216,6 +217,11 @@ html[data-theme='dark'] .wa-say[data-tone='warn'] .h3 {
 .wa-breath > .btn {
   grid-column: -2;
 }
+.wa-breath > .wa-bars,
+.wa-breath > .fx-small {
+  grid-column: 1 / -1;
+  margin: 0;
+}
 .wa-breath p {
   color: var(--muted);
 }
@@ -239,6 +245,7 @@ html[data-theme='dark'] .wa-say[data-tone='warn'] .h3 {
   .wa-breath > .btn {
     grid-column: auto;
     justify-self: start;
+    order: 1;
   }
   .wa-minute > div {
     grid-template-columns: minmax(0, 1fr);

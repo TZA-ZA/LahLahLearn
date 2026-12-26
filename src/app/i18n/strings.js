@@ -81,6 +81,11 @@ export const LP = [
     '$1 berehat dengan tenang. Ia bermula sendiri.',
     '$1进行了一次安静休息。它是自动开始的。',
   ],
+  [
+    /^The microphone helper has heard crying for about a minute\. Please check on (.+)\.$/,
+    'Pembantu mikrofon mendengar tangisan selama kira-kira seminit. Sila jenguk $1.',
+    '麦克风助手听到哭声大约一分钟了。请去看看$1。',
+  ],
   /* the second chapter of the 3D Journey */
   [/^(\d+) plus (\d+)\.$/, '$1 campur $2.', '$1加$2。'],
   [/^(\d+) take away (\d+)\.$/, '$1 tolak $2.', '$1减$2。'],

@@ -443,12 +443,26 @@
 }
 .ca-notes li {
   display: flex;
+  align-items: flex-start;
   gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
 }
-.ca-notes span:last-child {
+.ca-notes li > svg,
+.ca-notes li > :first-child {
+  margin-top: 1px;
+}
+.ca-notes + p {
+  margin-top: 14px;
+}
+.ca-notes li > span {
   display: grid;
+}
+.ca-needed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
 }
 /* phones held upright */
 @container (max-aspect-ratio: 4/5) {

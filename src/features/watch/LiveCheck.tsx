@@ -192,7 +192,8 @@ export function LiveCheck() {
     look = (g?.focus as Record<string, number[]> | undefined)?.[day];
   const b = mic.reading,
     curve = mic.curve,
-    top = Math.max(0.0001, ...curve);
+    top = Math.max(0.0001, ...curve),
+    cries = mic.crying >= 0.5;
 
   return (
     <div className="wa">
@@ -302,23 +303,31 @@ export function LiveCheck() {
             <span role="status">
               {mic.state === 'off'
                 ? t('The microphone helper is off')
-                : b?.rate
-                  ? t('About {n} breaths a minute', { n: Math.round(b.rate) })
-                  : b?.state === 'quiet'
-                    ? t('Too quiet to hear the breathing')
-                    : t('Listening…')}
+                : cries
+                  ? t('This sounds like crying')
+                  : b?.rate
+                    ? t('About {n} breaths a minute', { n: Math.round(b.rate) })
+                    : b?.state === 'quiet'
+                      ? t('Too quiet to hear the breathing')
+                      : t('Listening…')}
             </span>
           </h2>
           <p>
             {mic.state === 'off'
-              ? t('It hears how fast {name} breathes, close to the device.', { name })
-              : b?.state === 'fast'
-                ? t('Fast breathing. A calm break is offered when it goes on.')
-                : b?.rate
-                  ? t(b.state === 'calm' ? 'That is a calm speed for a child at rest.' : 'A little quicker than at rest, as after playing.')
-                  : b?.state === 'quiet'
-                    ? t('Move the device a little closer.')
-                    : t('It needs about 20 seconds without talking.')}
+              ? t('It hears crying and fast breathing. For the breathing, the device has to be close to {name}.', { name })
+              : cries
+                ? t('A calm break starts by itself when it goes on.')
+                : b?.state === 'fast'
+                  ? t('Fast breathing. A calm break is offered when it goes on.')
+                  : b?.rate
+                    ? t(
+                        b.state === 'calm'
+                          ? 'That is a calm speed for a child at rest.'
+                          : 'A little quicker than at rest, as after playing.',
+                      )
+                    : b?.state === 'quiet'
+                      ? t('Move the device a little closer.')
+                      : t('It needs about 20 seconds without talking.')}
           </p>
           {mic.problem && (
             <p className="fx-err" role="alert">
@@ -340,6 +349,23 @@ export function LiveCheck() {
         >
           {mic.state === 'off' ? t('Turn on the microphone helper') : t('Turn off the microphone helper')}
         </button>
+        {mic.ears === 'on' && (
+          <dl className="wa-bars">
+            <div data-k="cry">
+              <dt>{t('Crying')}</dt>
+              <dd>
+                <i>
+                  <u style={{ width: percent(mic.crying) }} />
+                </i>
+                <span>{percent(mic.crying)}</span>
+              </dd>
+            </div>
+          </dl>
+        )}
+        {mic.ears === 'coming' && <p className="fx-small">{t('Getting ready to hear crying…')}</p>}
+        {mic.ears === 'cannot' && (
+          <p className="fx-small">{t('This device cannot tell crying from other sounds. The breathing still works.')}</p>
+        )}
       </section>
 
       <div className="wa-day">

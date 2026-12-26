@@ -78,7 +78,7 @@ export const NFG = [
   ['danger', 'Danger and falls', 'shield', 'Safety watch thinks your child may have fallen or be in danger.', ['danger']],
   ['hurt', 'Hurt or in pain', 'heart', 'Your child told Pip or showed with a picture that something or somebody hurts them.', ['hurt']],
   ['safety', 'Unsafe words with Pip', 'shield', 'Your child typed words that are not safe or may be upset.', ['safety']],
-  ['upset', 'Not calm', 'heart', 'Your child seemed upset and a calm break started.', ['upset', 'calm']],
+  ['upset', 'Not calm', 'heart', 'Your child seemed upset and a calm break started, or crying did not stop.', ['upset', 'calm']],
   [
     'learning',
     'Lessons and tests',

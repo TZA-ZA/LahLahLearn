@@ -13,6 +13,11 @@ interface Look {
   width?: number;
   x?: number;
   light?: number;
+  /** how far the lips are apart, against the width of the mouth */
+  open?: number;
+  /** from the eyes up to the inner ends of the brows, and how much lower the inner ends are than the outer ones, against the width of the face */
+  brow?: number;
+  slope?: number;
 }
 const both = (n: string, v: number) => ({ [n + 'Left']: v, [n + 'Right']: v });
 const face = (l: Look): Point[] => {
@@ -38,6 +43,21 @@ const face = (l: Look): Point[] => {
     p[a] = { x: ex, y: 0.46 - (gap * len * 1.333) / 2 };
     p[b] = { x: ex, y: 0.46 + (gap * len * 1.333) / 2 };
   }
+  // the brows and the mouth. The usual values are the middle of 958 photos of relaxed faces
+  const high = w * 1.333,
+    inner = 0.46 - (l.brow ?? 0.093) * high,
+    outer = inner + (l.slope ?? 0.003) * high,
+    lips = ((l.open ?? 0.03) * w * 0.36 * 1.333) / 2;
+  Object.assign(p, {
+    55: { x: x - w * 0.09, y: inner },
+    285: { x: x + w * 0.09, y: inner },
+    46: { x: x - w * 0.36, y: outer },
+    276: { x: x + w * 0.36, y: outer },
+    61: { x: x - w * 0.18, y: 0.62 },
+    291: { x: x + w * 0.18, y: 0.62 },
+    13: { x, y: 0.62 - lips },
+    14: { x, y: 0.62 + lips },
+  });
   return p;
 };
 /** plays looks for some seconds each and returns the readings of the last part */
@@ -111,6 +131,17 @@ const ready = (hz = 12): FaceReader => {
   expect(last.learned).toBe(1);
   return r;
 };
+
+// the numbers below are typical values from photos of angry, surprised and laughing people
+const scream: Look = {
+    open: 0.36,
+    brow: 0.062,
+    slope: -0.03,
+    jaw: 0.25,
+    shapes: { ...both('mouthSmile', 0.46), ...both('mouthLowerDown', 0.4), ...both('eyeSquint', 0.6), ...both('browDown', 0.24) },
+  },
+  wow: Look = { open: 0.36, brow: 0.115, slope: 0.018, jaw: 0.35, shapes: { browInnerUp: 0.55, ...both('browOuterUp', 0.55) } },
+  laugh: Look = { open: 0.3, brow: 0.086, slope: -0.002, jaw: 0.3, shapes: { ...both('mouthSmile', 0.8), ...both('eyeSquint', 0.6) } };
 
 describe('reading a face', () => {
   it('gets to know a relaxed face, and does not learn from a grin', () => {
@@ -196,11 +227,42 @@ describe('reading a face', () => {
   it('notices crying with an open mouth, and a sad face', () => {
     const r = ready();
     const cry = play(r, [
-      [5, { jaw: 0.6, shapes: { ...both('eyeSquint', 0.9), ...both('browDown', 0.55), ...both('mouthStretch', 0.5) } }],
+      [5, { ...scream, jaw: 0.6, shapes: { ...both('eyeSquint', 0.9), ...both('browDown', 0.55), ...both('mouthStretch', 0.5) } }],
     ]).last;
     expect(cry.feeling).toBe('upset');
     const s = ready();
     expect(play(s, [[4, { shapes: { browInnerUp: 0.7, ...both('mouthFrown', 0.4), mouthShrugLower: 0.6 } }]]).last.feeling).toBe('sad');
+  });
+
+  it('sees that a face screams, also when the teeth look like a smile to the model', () => {
+    const r = ready(),
+      { last } = play(r, [[5, scream]]);
+    expect(last.feeling).toBe('upset');
+    expect(last.upset).toBe(true);
+    expect(play(r, [[14, {}]]).last.upset).toBe(false);
+  });
+  it('does not take surprise or a loud laugh for being upset', () => {
+    const a = play(ready(), [[10, wow]]);
+    expect(a.all.some(x => x.upset)).toBe(false);
+    expect(a.last.feeling).toBe('surprised');
+    const b = play(ready(), [[10, laugh]]);
+    expect(b.all.some(x => x.upset)).toBe(false);
+    expect(b.last.feeling).toBe('happy');
+    // singing: the mouth opens wide and closes again
+    const c = play(ready(), [[14, t => ({ open: 0.2 + 0.2 * Math.sin(t * 7), jaw: 0.2 + 0.18 * Math.sin(t * 7) })]], 15);
+    expect(c.all.some(x => x.upset)).toBe(false);
+  });
+  it('does not learn a face that is upset from the first moment', () => {
+    const r = new FaceReader(),
+      { last } = play(r, [[9, scream]]);
+    expect(last.upset).toBe(true);
+    expect(last.learned).toBeLessThan(0.2);
+    expect(play(r, [[16, {}]]).last).toMatchObject({ learned: 1, upset: false, feeling: 'calm' });
+  });
+
+  it('gets to know a child whose mouth is always a little open', () => {
+    const { last } = play(new FaceReader(), [[32, { open: 0.24, brow: 0.068, slope: -0.02, jaw: 0.12 }]]);
+    expect(last).toMatchObject({ learned: 1, upset: false });
   });
 
   it('says what would help the picture', () => {

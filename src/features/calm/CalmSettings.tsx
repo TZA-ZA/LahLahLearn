@@ -1,10 +1,10 @@
 /* Settings, "Calm breaks": when they begin by themselves, and what the last ones were like. */
 import { useState } from 'react';
-import { child, firstName } from '../kit/app';
+import { child, firstName, language } from '../kit/app';
 import { locale, t } from '../kit/i18n';
 import { Icon, Tabs, Toggle } from '../kit/ui';
 import { openCalm } from './bridge';
-import { notes, SEEN } from './open';
+import { answer, notes, SEEN } from './open';
 import type { When } from './signs';
 import './strings';
 import { change, settings } from './watcher';
@@ -16,7 +16,10 @@ export function CalmSettings() {
     s = settings(),
     name = firstName(),
     auto = s.auto !== false,
-    list = notes().slice(0, 6);
+    list = notes().slice(0, 6),
+    [colon, stop] = language() === 'zh' ? ['：', '。'] : [': ', '. '],
+    // only the newest ones are asked about: nobody remembers the others
+    fresh = list.filter(n => n.auto && n.why[0] && n.why[0] !== 'tired').slice(0, 3);
   const set = (k: Parameters<typeof change>[0]) => {
     change(k);
     again(n => n + 1);
@@ -28,7 +31,7 @@ export function CalmSettings() {
         on={auto}
         onChange={on => set({ auto: on })}
         hint={t(
-          'The calm corner opens when {name} jumps between pages or browser tabs, bangs on the screen or shakes the tablet, and when a helper sees an upset face or hands over the ears.',
+          'The calm corner opens when {name} jumps between pages or browser tabs, bangs on the screen or shakes the tablet, and when a helper hears crying, or sees an upset face or hands over the ears.',
           { name },
         )}
       >
@@ -83,10 +86,31 @@ export function CalmSettings() {
                   })}
                 </b>
                 <small>
-                  {n.auto ? t('Started by itself') + (n.why[0] ? ': ' + t(SEEN[n.why[0]]) : '') : t('{name} opened it', { name })}.{' '}
+                  {n.auto ? t('Started by itself') + (n.why[0] ? colon + t(SEEN[n.why[0]]) : '') : t('{name} opened it', { name })}
+                  {stop}
                   {t(END[n.end])}
                   {n.breaths ? ' · ' + t(n.breaths === 1 ? '1 breath' : '{n} breaths', { n: n.breaths }) : ''}
                 </small>
+                {n.ok !== undefined ? (
+                  <small>{t(n.ok ? 'You said: it was needed.' : 'You said: it was not needed.')}</small>
+                ) : (
+                  fresh.includes(n) && (
+                    <span className="ca-needed">
+                      {([true, false] as const).map(ok => (
+                        <button
+                          key={String(ok)}
+                          className="btn sm ghost"
+                          onClick={() => {
+                            answer(n, ok);
+                            again(x => x + 1);
+                          }}
+                        >
+                          {t(ok ? 'It was needed' : 'Not needed')}
+                        </button>
+                      ))}
+                    </span>
+                  )
+                )}
               </span>
             </li>
           ))}
@@ -95,7 +119,9 @@ export function CalmSettings() {
         <p className="fx-small">{t('None yet.')}</p>
       )}
       <p className="fx-small">
-        {t('It can miss a moment or be wrong. When {name} says "I am okay", that sign counts less next time.', { name })}
+        {t('It can miss a moment or be wrong. It learns from your answers, and when {name} says "I am okay" or closes it at once.', {
+          name,
+        })}
       </p>
       {s.learned && Object.values(s.learned).some(v => (v ?? 1) < 0.98) && (
         <button className="btn sm ghost" onClick={() => set({ learned: {} })}>

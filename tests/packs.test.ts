@@ -21,6 +21,10 @@ describe('files kept on a device', () => {
     expect(packOf('audio/voice/a.bin')).toBe('voice');
     expect(packOf('signs/ta/W-hello.mp4')).toBe('signs-ta');
     expect(packOf('vision/models/pose.task')).toBe('camera');
+    for (const f of ['worker.js', 'yamnet.tflite', 'audio_bundle.js', 'audio_wasm_internal.wasm'])
+      expect(packOf('hearing/' + f), f).toBe('camera');
+    // only very old devices need these
+    expect(packOf('hearing/audio_wasm_nosimd_internal.wasm')).toBeNull();
   });
   it('never keeps the team page or the pictures for visitors', () => {
     for (const p of ['admin.html', '_headers', 'assets/start/en/home.webp', 'assets/img/share.png', 'sw.js'])

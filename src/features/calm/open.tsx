@@ -7,7 +7,8 @@ import { mountIn } from '../kit/mount';
 import { rested as helpersRest } from '../watch/bridge';
 import type { Opening, Reason } from './bridge';
 import { Corner, type Ending } from './Corner';
-import { rested } from './watcher';
+import { learn, type Sign, wasNeeded } from './signs';
+import { change, rested, settings } from './watcher';
 
 export interface CalmNote {
   t: number;
@@ -16,6 +17,8 @@ export interface CalmNote {
   /** how it ended */
   end: Ending;
   breaths: number;
+  /** a parent's answer: was it needed? */
+  ok?: boolean;
 }
 /** The last breaks, for the grown-ups. */
 export const notes = (): CalmNote[] => (progress()?.calmLog as CalmNote[] | undefined) ?? [];
@@ -32,8 +35,21 @@ export const SEEN: Record<Reason, string> = {
   body: 'Safety watch saw signs in the body',
   breath: 'fast breathing',
   loud: 'loud sounds for a while',
+  cry: 'the microphone helper heard crying',
   tired: 'sleepy eyes',
 };
+
+/** The signs that led to a break count more or less from now on. Tired eyes are not one of them. */
+function teach(why: Reason[], good: boolean, weight = 1): void {
+  const signs = why.filter((w): w is Sign => w !== 'tired');
+  if (signs.length) change({ learned: learn(settings().learned ?? {}, signs, good, weight) });
+}
+/** A parent says whether a break that began by itself was needed. */
+export function answer(n: CalmNote, ok: boolean): void {
+  n.ok = ok;
+  teach(n.why, ok, 2);
+  save();
+}
 
 export function open({ auto = false, why = [] }: Opening): void {
   const g = progress();
@@ -52,6 +68,7 @@ export function open({ auto = false, why = [] }: Opening): void {
   if (auto && name) nfyAdd('upset', `${name} had a calm break. It started by itself${why[0] ? ' (' + SEEN[why[0]] + ')' : ''}.`);
 
   let over = false;
+  const began = performance.now();
   const close = mountIn(
     document.body,
     <Corner
@@ -66,6 +83,8 @@ export function open({ auto = false, why = [] }: Opening): void {
         behind.forEach(x => (x.inert = false));
         const list = (g.calmLog as CalmNote[] | undefined) ?? [];
         g.calmLog = [{ t: Date.now(), auto, why, end, breaths }, ...list].slice(0, 30) as never;
+        const right = auto ? wasNeeded(end, breaths, (performance.now() - began) / 1000) : null;
+        if (right !== null) teach(why, right);
         save();
         rested();
         helpersRest();

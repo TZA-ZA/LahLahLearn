@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { cpSync, createReadStream, existsSync, globSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, createReadStream, globSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import type { AtRule, Plugin as CssPlugin, Rule } from 'postcss';
@@ -9,21 +9,28 @@ import { appPolicy, headersFile } from './tools/headers';
 import { pages } from './tools/pages';
 import { plainColours } from './tools/plain-colours';
 
-/** Google's vision library needs a few files at a plain address. They are served from our own site, never from a CDN. */
-function visionFiles(): Plugin {
-  const from = resolve(import.meta.dirname, 'node_modules/@mediapipe/tasks-vision/wasm');
+/** Google's libraries for the camera and the microphone need a few files at a plain address. They are served from our own
+    site, never from a CDN. The sound library also comes along in one piece, for the worker in public/hearing. */
+function helperFiles(): Plugin {
+  const of = (name: string): string => resolve(import.meta.dirname, 'node_modules/@mediapipe', name),
+    files: Record<string, string> = { 'hearing/audio_bundle.js': of('tasks-audio/audio_bundle.cjs') };
+  for (const [folder, from] of [
+    ['vision', of('tasks-vision/wasm')],
+    ['hearing', of('tasks-audio/wasm')],
+  ] as const)
+    for (const f of globSync('*', { cwd: from })) files[`${folder}/${f}`] = resolve(from, f);
   return {
-    name: 'vision-files',
+    name: 'helper-files',
     configureServer(server) {
-      server.middlewares.use('/vision', (req, res, next) => {
-        const file = resolve(from, '.' + (req.url ?? '').split('?')[0]);
-        if (!file.startsWith(from) || !existsSync(file)) return next();
+      server.middlewares.use((req, res, next) => {
+        const file = files[(req.url ?? '').split('?')[0]?.slice(1) ?? ''];
+        if (!file) return next();
         res.setHeader('Content-Type', file.endsWith('.wasm') ? 'application/wasm' : 'text/javascript');
         createReadStream(file).pipe(res);
       });
     },
     closeBundle() {
-      cpSync(from, resolve(import.meta.dirname, 'dist/vision'), { recursive: true });
+      for (const [to, from] of Object.entries(files)) cpSync(from, resolve(import.meta.dirname, 'dist', to));
     },
   };
 }
@@ -138,7 +145,7 @@ const BROWSERS = ['chrome103', 'edge103', 'firefox104', 'safari15.4', 'ios15.4']
 export default defineConfig({
   // relative links, so the same build works on lahlahlearn.com, Netlify previews and GitHub Pages
   base: './',
-  plugins: [react(), visionFiles(), plainPages(), guard(), offline()],
+  plugins: [react(), helperFiles(), plainPages(), guard(), offline()],
   css: { postcss: { plugins: [mouseOnly, plainColours()] } },
   build: {
     target: BROWSERS,

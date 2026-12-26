@@ -178,9 +178,9 @@ export const PRIVACY: Doc = {
               '摄像头：安静角、安全守护、手语和活动休息只在设备上查看画面，看完立刻丢弃。它们默认关闭，由您打开，浏览器也会再问您一次。',
             ],
             [
-              'Microphone: the calm corner only measures how loud it is. When your child talks to Pip, the browser turns speech into text. Some browsers send the sound to the company that makes them, for example Google or Apple.',
-              'Mikrofon: sudut tenang hanya mengukur tahap bunyi. Apabila anak bercakap dengan Pip, pelayar menukar pertuturan kepada teks. Sesetengah pelayar menghantar bunyi itu kepada syarikat pembuatnya, contohnya Google atau Apple.',
-              '麦克风：安静角只测量音量。孩子和Pip说话时，由浏览器把语音转成文字。有些浏览器会把声音发送给它的开发公司，例如Google或Apple。',
+              'Microphone: the calm helper listens for crying, fast breathing and loud voices. It is off until you switch it on. The device itself listens, second by second, and throws the sound away at once. When your child talks to Pip, the browser turns speech into text. Some browsers send the sound to the company that makes them, for example Google or Apple.',
+              'Mikrofon: pembantu tenang mendengar tangisan, nafas laju dan suara kuat. Ia ditutup sehingga anda membukanya. Peranti itu sendiri yang mendengar, saat demi saat, dan membuang bunyi itu serta-merta. Apabila anak bercakap dengan Pip, pelayar menukar pertuturan kepada teks. Sesetengah pelayar menghantar bunyi itu kepada syarikat pembuatnya, contohnya Google atau Apple.',
+              '麦克风：安静助手会留意哭声、急促的呼吸和很大的声音。它默认关闭，由您打开。声音只由设备自己一秒一秒地听，听完立刻丢弃。孩子和Pip说话时，由浏览器把语音转成文字。有些浏览器会把声音发送给它的开发公司，例如Google或Apple。',
             ],
             [
               'Drawings and saved pictures, and what the calm corner has learned about your child.',

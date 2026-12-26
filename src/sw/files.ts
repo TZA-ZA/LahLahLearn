@@ -23,7 +23,7 @@ export function packOf(path: string): Pack | null {
   if (/^audio\/voice\//.test(path)) return 'voice';
   if (/^audio\/island/.test(path)) return 'learn';
   if (/^audio\//.test(path)) return 'music';
-  if (/^vision\//.test(path)) return /nosimd/.test(path) ? null : 'camera';
+  if (/^(vision|hearing)\//.test(path)) return /nosimd/.test(path) ? null : 'camera';
   if (/^journey\/|^app\/(journey|three)[.-]/.test(path)) return 'learn';
   if (/^app\/vision_bundle/.test(path)) return 'camera';
   if (/^assets\/img\/(world3d|journey)\.webp/.test(path)) return 'learn';

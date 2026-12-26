@@ -44,10 +44,10 @@ addWords({
   'Yes, rest': ['Ya, berehat', '好，休息'],
   'I am okay': ['Saya okey', '我没事'],
   'Start by itself': ['Bermula sendiri', '自动开始'],
-  'The calm corner opens when {name} jumps between pages or browser tabs, bangs on the screen or shakes the tablet, and when a helper sees an upset face or hands over the ears.':
+  'The calm corner opens when {name} jumps between pages or browser tabs, bangs on the screen or shakes the tablet, and when a helper hears crying, or sees an upset face or hands over the ears.':
     [
-      'Sudut tenang dibuka apabila {name} melompat antara halaman atau tab pelayar, mengetuk skrin dengan kuat atau menggoncang tablet, dan apabila pembantu melihat wajah yang sedih atau tangan menutup telinga.',
-      '当{name}不停切换页面或浏览器标签、用力拍屏幕或摇晃平板，或者辅助功能看到难过的脸或双手捂住耳朵时，安静角就会打开。',
+      'Sudut tenang dibuka apabila {name} melompat antara halaman atau tab pelayar, mengetuk skrin dengan kuat atau menggoncang tablet, dan apabila pembantu mendengar tangisan, atau melihat wajah yang sedih atau tangan menutup telinga.',
+      '当{name}不停切换页面或浏览器标签、用力拍屏幕或摇晃平板，或者辅助功能听到哭声、看到难过的脸或双手捂住耳朵时，安静角就会打开。',
     ],
   'How soon': ['Berapa awal', '多早开始'],
   'Earlier means more breaks, and more that were not needed.': [
@@ -74,10 +74,14 @@ addWords({
   '1 breath': ['1 nafas', '1次呼吸'],
   '{n} breaths': ['{n} nafas', '{n}次呼吸'],
   'None yet.': ['Belum ada.', '还没有。'],
-  'It can miss a moment or be wrong. When {name} says "I am okay", that sign counts less next time.': [
-    'Ia boleh terlepas sesuatu saat atau tersilap. Apabila {name} berkata "Saya okey", tanda itu kurang dikira pada masa akan datang.',
-    '它可能会漏掉某个时刻，也可能判断错。当{name}说“我没事”时，这个迹象下次就会看得轻一些。',
+  'It can miss a moment or be wrong. It learns from your answers, and when {name} says "I am okay" or closes it at once.': [
+    'Ia mungkin terlepas sesuatu saat atau tersilap. Ia belajar daripada jawapan anda, dan apabila {name} berkata "Saya okey" atau terus menutupnya.',
+    '它可能会错过时机，也可能判断错。它会从您的回答中学习，{name}说“我没事”或马上关掉时也会学习。',
   ],
+  'It was needed': ['Memang perlu', '当时需要'],
+  'Not needed': ['Tidak perlu', '不需要'],
+  'You said: it was needed.': ['Anda kata: memang perlu.', '您说：当时需要。'],
+  'You said: it was not needed.': ['Anda kata: tidak perlu.', '您说：不需要。'],
   'Forget what it learned': ['Lupakan apa yang dipelajari', '忘掉学到的内容'],
   'Calm breaks': ['Rehat tenang', '安静休息'],
   'Starts by itself': ['Bermula sendiri', '自动开始'],

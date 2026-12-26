@@ -188,7 +188,8 @@ export function init(): void {
         hit = at.closest?.('button,a,input,textarea,select,label,canvas,video,[role],[data-go],[data-tap]');
       // counting ducks or beating a drum: the same picture is meant to be tapped
       if (hit?.matches('canvas,video,[data-tap]')) return;
-      feel('taps', taps.tap(now(), hit && !hit.matches('main,[role="dialog"],[role="main"]') ? hit : null, down));
+      const what = hit && !hit.matches('main,[role="dialog"],[role="main"]') ? hit : null;
+      feel('taps', taps.tap(now(), what, down, e.pointerType === 'touch' ? Math.min(e.width, e.height) : 0));
     },
     true,
   );

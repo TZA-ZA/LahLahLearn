@@ -131,9 +131,20 @@ addWords({
   'About {n} breaths a minute': ['Kira-kira {n} nafas seminit', '每分钟大约 {n} 次呼吸'],
   'Too quiet to hear the breathing': ['Terlalu senyap untuk mendengar nafas', '太安静，听不到呼吸'],
   'Listening…': ['Mendengar…', '正在听…'],
-  'It hears how fast {name} breathes, close to the device.': [
-    'Ia mendengar kelajuan nafas {name}, berhampiran peranti.',
-    '在设备附近时，可以听出{name}呼吸的快慢。',
+  'It hears crying and fast breathing. For the breathing, the device has to be close to {name}.': [
+    'Ia mendengar tangisan dan nafas laju. Untuk mendengar nafas, peranti perlu dekat dengan {name}.',
+    '它能听出哭声和急促的呼吸。要听到呼吸，设备需要靠近{name}。',
+  ],
+  'This sounds like crying': ['Ini berbunyi seperti tangisan', '听起来像在哭'],
+  'A calm break starts by itself when it goes on.': [
+    'Rehat tenang bermula sendiri jika ia berterusan.',
+    '如果持续下去，安静休息会自动开始。',
+  ],
+  Crying: ['Tangisan', '哭声'],
+  'Getting ready to hear crying…': ['Bersedia untuk mengecam tangisan…', '正在准备识别哭声…'],
+  'This device cannot tell crying from other sounds. The breathing still works.': [
+    'Peranti ini tidak dapat membezakan tangisan daripada bunyi lain. Pernafasan masih boleh didengar.',
+    '这台设备分不出哭声和其他声音，但仍能听到呼吸。',
   ],
   'Fast breathing. A calm break is offered when it goes on.': [
     'Nafas laju. Rehat tenang ditawarkan jika berterusan.',

@@ -3,7 +3,7 @@
    One small sign means little. Several together, or one very clear one, mean the child needs a rest.
    Pure logic: no screen and no sensors in here, so every situation can be played through in a test. */
 
-export type Sign = 'switch' | 'taps' | 'shake' | 'keys' | 'scroll' | 'wrong' | 'face' | 'body' | 'breath' | 'loud';
+export type Sign = 'switch' | 'taps' | 'shake' | 'keys' | 'scroll' | 'wrong' | 'face' | 'body' | 'breath' | 'loud' | 'cry';
 export type When = 'early' | 'usual' | 'late';
 export type Level = 'fine' | 'ask' | 'rest';
 
@@ -15,10 +15,12 @@ const RULES: Record<Sign, { most: number; half: number }> = {
   keys: { most: 0.45, half: 7 },
   scroll: { most: 0.4, half: 6 },
   wrong: { most: 0.46, half: 40 },
-  face: { most: 0.8, half: 6 },
+  // reading a face is the least sure of these, so it asks first. A face that stays upset for some seconds is enough
+  face: { most: 0.58, half: 6 },
   body: { most: 0.78, half: 8 },
   breath: { most: 0.55, half: 25 },
   loud: { most: 0.45, half: 8 },
+  cry: { most: 0.76, half: 8 },
 };
 /** From here on it offers a rest, and from here on the rest begins by itself. */
 const ASK = 0.42,
@@ -40,6 +42,8 @@ export class Signs {
   private amount: Partial<Record<Sign, number>> = {};
   private at = 0;
   private since = { ask: 0, rest: 0 };
+  /** the scores of the last second and a half */
+  private scores: { t: number; v: number }[] = [];
   /** since when a sign has been as strong as it can be */
   private full: Partial<Record<Sign, number>> = {};
   constructor(
@@ -78,6 +82,7 @@ export class Signs {
   clear(): void {
     this.amount = {};
     this.full = {};
+    this.scores = [];
     this.since = { ask: 0, rest: 0 };
   }
 
@@ -104,18 +109,29 @@ export class Signs {
         this.since[which] ||= t;
         return t - this.since[which] >= wait;
       };
-    // it has to last a moment, so that one wild second is not enough
-    const rest = over(REST, 'rest', 500),
-      ask = over(ASK, 'ask', 1500);
+    this.scores = this.scores.filter(x => t - x.t < 1500);
+    this.scores.push({ t, v: score });
+    // it has to last a moment, so that one wild second is not enough. While a sign still grows, the answer can be "rest" in a
+    // second, so there is no question yet
+    const grows = score - this.scores[0]!.v > 0.05,
+      rest = over(REST, 'rest', 500),
+      ask = over(ASK, 'ask', 1500) && !grows;
     return { level: rest ? 'rest' : ask ? 'ask' : 'fine', score, why: parts.filter(p => p.v > 0.12).map(p => p.k) };
   }
 }
 
-/** The child said no to a rest, or was glad about it. The signs that led there count less or a little more from now on. */
-export function learn(old: Learned, why: Sign[], good: boolean): Learned {
+/** The child said no to a rest, or was glad about it. The signs that led there count less or a little more from now on.
+    `weight` 2 is for an answer of a parent. */
+export function learn(old: Learned, why: Sign[], good: boolean, weight = 1): Learned {
   const next = { ...old };
-  for (const k of why.slice(0, 2)) next[k] = clamp((next[k] ?? 1) * (good ? 1.04 : 0.9), 0.55, 1.15);
+  for (const k of why.slice(0, 2)) next[k] = clamp((next[k] ?? 1) * (good ? 1.04 : 0.9) ** weight, 0.55, 1.15);
   return next;
+}
+/** A break that began by itself: was it the right moment? What the child does with it tells. Null when nobody can know.
+    The way out appears after the first breath, about nine seconds in. Leaving before the second one is over means "no, thank you". */
+export function wasNeeded(end: 'better' | 'left' | 'told', breaths: number, seconds: number): boolean | null {
+  if (end !== 'left' || breaths >= 3) return true;
+  return seconds < 18 && breaths < 2 ? false : null;
 }
 
 /* ---------- from single events to signs ---------- */
@@ -123,12 +139,13 @@ export function learn(old: Learned, why: Sign[], good: boolean): Learned {
 /** Fingers on the screen. Tapping quickly is part of many games, so only taps that lead nowhere count. */
 export class Taps {
   private list: { t: number; what: unknown; empty: boolean }[] = [];
-  /** Gives how much this tap adds. `what` is the thing that was hit, or null when it was nothing. `fingers` is how many are down. */
-  tap(t: number, what: unknown, fingers = 1): number {
+  /** Gives how much this tap adds. `what` is the thing that was hit, or null when it was nothing. `fingers` is how many are down,
+      `size` how wide the touch is on the screen, where the device tells: a finger is about 25, a flat hand more than 60. */
+  tap(t: number, what: unknown, fingers = 1, size = 0): number {
     this.list = this.list.filter(x => t - x.t < 2600);
     const empty = what === null || what === undefined;
     this.list.push({ t, what, empty });
-    if (fingers >= 4) return 0.34; // a whole hand
+    if (fingers >= 4 || size > 60) return 0.34; // a whole hand
     const none = this.list.filter(x => x.empty).length,
       same = empty ? 0 : this.list.filter(x => x.what === what).length;
     return Math.max(none >= 5 ? 0.17 : 0, same >= 7 ? 0.17 : 0);
@@ -180,6 +197,10 @@ export class Burst {
 /** Loud for a long time: crying or shouting. Works on the loudness of the microphone helper only. */
 export class Loud {
   private usual = 0;
+  /** how loud this room usually is */
+  get room(): number {
+    return this.usual;
+  }
   private list: { t: number; loud: boolean }[] = [];
   /** 0 to 1. `busy` is true while the app itself plays a sound. */
   push(t: number, v: number, busy = false): number {
