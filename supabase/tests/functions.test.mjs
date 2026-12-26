@@ -137,6 +137,14 @@ check(
   hm[0]?.to,
 );
 await resetCalls();
+r = await invoke(A.sb, 'safety-alert', { family_id: fam, child_id: 'kAisha1', kind: 'cries', answered: true, lang: 'ms' });
+hm = await hurtMail();
+check(
+  'a fall and then crying: the same people, in Malay, and nothing about an answer',
+  r.status === 200 && hm[0]?.to.includes('aunt@example.com') && /menangis/.test(hm[0].text) && !/Kamu okey/.test(hm[0].text),
+  hm[0]?.text,
+);
+await resetCalls();
 r = await invoke(A.sb, 'safety-alert', {
   family_id: fam,
   child_id: 'kAisha1',

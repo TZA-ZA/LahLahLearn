@@ -19,9 +19,9 @@ addWords({
 
   /* live check-in */
   'your child': ['anak anda', '您的孩子'],
-  'For grown-ups. The helpers offer {name} a break when it gets too much. You can switch them on and off here.': [
-    'Untuk orang dewasa. Pembantu menawarkan rehat kepada {name} apabila keadaan terlalu berat. Anda boleh hidupkan dan matikannya di sini.',
-    '供大人使用。当{name}有点吃不消时，助手会建议休息一下。您可以在这里开启或关闭。',
+  'For grown-ups. The helpers offer {name} a break when it gets too much. On this device they stay on until you switch them off.': [
+    'Untuk orang dewasa. Pembantu menawarkan rehat kepada {name} apabila keadaan terlalu berat. Pada peranti ini, pembantu kekal hidup sehingga anda mematikannya.',
+    '供大人使用。当{name}有点吃不消时，助手会建议休息一下。在这台设备上，它们会一直开着，直到您关闭。',
   ],
   'Camera helper': ['Pembantu kamera', '摄像头助手'],
   'Microphone helper': ['Pembantu mikrofon', '麦克风助手'],
@@ -201,6 +201,7 @@ addWords({
     '{what} dan meminta bantuan. Sila periksa sekarang.',
     '{what}并请求帮助，请马上去看看。',
   ],
+  '{what}. Please check now.': ['{what}. Sila periksa sekarang.', '{what}。请马上去看看。'],
   '{what} and did not answer. Please check now.': [
     '{what} dan tidak menjawab. Sila periksa sekarang.',
     '{what}并且没有回应，请马上去看看。',

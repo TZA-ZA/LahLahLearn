@@ -1,6 +1,7 @@
-/* Decides when Safety watch has to run. The camera code is only fetched when a family uses it. */
+/* Decides when Safety watch and the calm helpers have to run. The code for them is only fetched when a family uses it. */
 import { cur } from '../../app/core/routes.js';
 import { child, kidMode } from '../kit/app';
+import { comeBack, remembered } from './remember';
 import type { SafetySettings } from './safety';
 
 /** Pages where nobody is playing. */
@@ -37,7 +38,22 @@ export async function settingsChanged(): Promise<void> {
   safety ??= await import('./safety');
   safety.newSettings();
 }
+/** the child whose helpers have come back already */
+let back = '';
+async function helpersAgain(): Promise<void> {
+  const kid = child()?.kid;
+  if (!kid || back === kid || !kidMode() || document.hidden || GROWN.includes(cur)) return;
+  back = kid;
+  if (!remembered(kid).length) return;
+  const list = await comeBack(kid);
+  if (!list.length) return;
+  const h = await import('./helpers');
+  if (child()?.kid === kid) for (const what of list) void h.start(what);
+}
 export function init(): void {
-  setInterval(() => void sync().catch(() => undefined), 4000);
+  setInterval(() => {
+    void sync().catch(() => undefined);
+    void helpersAgain().catch(() => undefined);
+  }, 4000);
   document.addEventListener('visibilitychange', () => void sync().catch(() => undefined));
 }

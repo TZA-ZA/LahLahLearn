@@ -17,7 +17,8 @@ import { offer, sense } from '../calm/bridge';
 import { Crying, type Heard } from '../calm/cry';
 import { Loud } from '../calm/signs';
 import { ready } from './bridge';
-import { setHeard } from './heard';
+import { setCrying, setHeard } from './heard';
+import { type Helper, remember } from './remember';
 import { Sight } from './sight';
 
 /** Pages where learning time counts. */
@@ -188,7 +189,7 @@ function look(): void {
         aspect: (cam.video.videoWidth || 4) / (cam.video.videoHeight || 3),
         light,
       });
-      remember(cam.reading, at);
+      write(cam.reading, at);
     } catch (e) {
       console.warn('face', e);
     }
@@ -203,7 +204,7 @@ function look(): void {
 }
 
 let wasAt = 0;
-function remember(r: FaceReading, at: number): void {
+function write(r: FaceReading, at: number): void {
   const dt = Math.min(1, wasAt ? (at - wasAt) / 1000 : 0);
   wasAt = at;
   const old = cam.minute[cam.minute.length - 1];
@@ -280,6 +281,23 @@ const age = (): number => {
   return (ageNow(c) as number | null) ?? (c?.age === '7-8' ? 8 : 4);
 };
 
+/** When a helper comes back by itself, some browsers wait for the first touch before they let it listen. */
+const awake = (ctx: AudioContext): Promise<void> =>
+  new Promise(ok => {
+    const events = ['pointerdown', 'keydown'],
+      go = () => {
+        void ctx.resume().catch(() => undefined);
+      };
+    ctx.onstatechange = () => {
+      if (ctx.state !== 'running') return;
+      events.forEach(e => removeEventListener(e, go, true));
+      ctx.onstatechange = null;
+      ok();
+    };
+    events.forEach(e => addEventListener(e, go, true));
+    go();
+  });
+
 let toldAt = -Infinity;
 /** Somebody has been crying for about a minute. Whoever looks after the child should know, also when they are in another room. */
 function tellFamily(): void {
@@ -328,7 +346,7 @@ export async function startMic(): Promise<void> {
     sound = s;
     const ctx = new AudioContext();
     audio = ctx;
-    if (ctx.state === 'suspended') await ctx.resume();
+    if (ctx.state !== 'running') await awake(ctx);
     const low = ctx.createBiquadFilter(),
       high = ctx.createBiquadFilter();
     low.type = 'highpass';
@@ -366,8 +384,11 @@ export async function startMic(): Promise<void> {
     const note = (t: number, h: Heard | null): void => {
       crying.push(t, h);
       mic.crying = crying.cry;
-      sense('cry', crying.cry);
-      if (crying.long) tellFamily();
+      setCrying(crying.cry);
+      // on the page with short films it may be the film that cries
+      const film = cur === 'clips';
+      sense('cry', crying.cry * (film ? 0.5 : 1));
+      if (crying.long && !film) tellFamily();
     };
     let own = false;
     try {
@@ -454,11 +475,26 @@ export function stopMic(): void {
   listener?.close();
   sound = audio = listener = null;
   setHeard(null);
+  setCrying(0);
   Object.assign(mic, { state: 'off', reading: null, curve: [], ears: 'off', crying: 0 });
   tell(true);
 }
 
 /* ---------- for the rest of the app ---------- */
+export const start = (what: Helper): Promise<void> => (what === 'camera' ? startCamera() : startMic());
+/** A grown-up pressed the button. The choice stays for this child on this device. */
+export function turn(what: Helper, on: boolean): void {
+  const kid = child()?.kid;
+  if (!on) {
+    if (what === 'camera') stopCamera();
+    else stopMic();
+    if (kid) remember(kid, what, false);
+    return;
+  }
+  void start(what).then(() => {
+    if (kid && (what === 'camera' ? cam : mic).state !== 'off') remember(kid, what, true);
+  });
+}
 export const helpersOn = (): boolean => cam.state !== 'off' || mic.state !== 'off';
 export function stopHelpers(): void {
   if (cam.state !== 'off') stopCamera();
@@ -472,6 +508,7 @@ export function rested(): void {
   if (cam.state === 'on') reader.rest();
   crying = new Crying();
   mic.crying = 0;
+  setCrying(0);
 }
 /** The small sign in the top bar that says a helper is on. */
 export function helperChip(): void {
@@ -500,6 +537,8 @@ ready({
   stopCamera,
   startMic,
   stopMic,
+  start,
+  turn,
   helpersOn,
   stopHelpers,
   lookingAway,

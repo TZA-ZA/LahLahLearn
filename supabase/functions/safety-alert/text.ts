@@ -8,6 +8,7 @@ const say = (t: T3, l: Lang, name: string): string => t[l === 'ms' ? 1 : l === '
     The app shows the same sentences, so what a parent reads in the email is what the alert in the app says. */
 export const SAW = {
   fall: ['{n} may have fallen', '{n} mungkin terjatuh', '{n}可能摔倒了'],
+  cries: ['{n} may have fallen and is crying', '{n} mungkin terjatuh dan sedang menangis', '{n}可能摔倒了，正在哭'],
   still: ['{n} has been lying very still', '{n} sudah lama terbaring tanpa bergerak', '{n}躺着很久没有动'],
   slump: ['{n} has been slumped over without moving', '{n} terkulai tanpa bergerak', '{n}趴着或歪着，很久没有动'],
   away: ["{n} has been out of the camera's view for a while", '{n} sudah lama tidak kelihatan dalam kamera', '{n}离开镜头已经有一段时间'],

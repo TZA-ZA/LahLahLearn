@@ -6,7 +6,7 @@ import { mountIn } from '../kit/mount';
 import { Icon } from '../kit/ui';
 import type { FaceReading, Feeling, Tip } from './face';
 import { LINES, PUPILS } from './faceLines';
-import { type Moment, type Problem, cam, canUse, listen, mic, news, startCamera, startMic, stopCamera, stopMic } from './helpers';
+import { type Moment, type Problem, cam, canUse, listen, mic, news, turn } from './helpers';
 import './strings';
 import './watch.css';
 
@@ -198,7 +198,10 @@ export function LiveCheck() {
   return (
     <div className="wa">
       <p className="wa-lead">
-        {t('For grown-ups. The helpers offer {name} a break when it gets too much. You can switch them on and off here.', { name })}
+        {t(
+          'For grown-ups. The helpers offer {name} a break when it gets too much. On this device they stay on until you switch them off.',
+          { name },
+        )}
       </p>
 
       <section className="wa-face" aria-label={t('Camera helper')}>
@@ -225,7 +228,7 @@ export function LiveCheck() {
           <button
             className={'btn ' + (cam.state === 'off' ? 'pri' : 'ghost')}
             disabled={!canUse('camera')}
-            onClick={() => (cam.state === 'off' ? void startCamera() : stopCamera())}
+            onClick={() => turn('camera', cam.state === 'off')}
           >
             {cam.state === 'off' ? t('Turn on the camera helper') : t('Turn off the camera helper')}
           </button>
@@ -345,7 +348,7 @@ export function LiveCheck() {
         <button
           className={'btn ' + (mic.state === 'off' ? 'pri' : 'ghost')}
           disabled={mic.state === 'starting' || !canUse('microphone')}
-          onClick={() => (mic.state === 'off' ? void startMic() : stopMic())}
+          onClick={() => turn('microphone', mic.state === 'off')}
         >
           {mic.state === 'off' ? t('Turn on the microphone helper') : t('Turn off the microphone helper')}
         </button>

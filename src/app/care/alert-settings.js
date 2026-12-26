@@ -128,7 +128,7 @@ export function safetyHTML() {
     <ol class="sx-steps">
      <li><b>1</b><div><strong>Watches</strong><span>Reads 33 points from head to feet, in the picture and in depth, to spot a fall, lying still or slumping over.</span></div></li>
      <li><b>2</b><div><strong>Asks</strong><span>Your child sees “Are you okay?” for 20 seconds. Getting up and moving about counts as an answer.</span></div></li>
-     <li><b>3</b><div><strong>Alerts</strong><span>No answer, or a tap on Help, and the people below are told.</span></div></li>
+     <li><b>3</b><div><strong>Alerts</strong><span>No answer, or a tap on Help, and the people below are told. With the microphone helper on, crying after a fall is told at once.</span></div></li>
     </ol></div>
    <div class="sx-box"><h3 class="h4">How sensitive</h3>
     <div class="sx-seg" role="radiogroup" aria-label="How sensitive">${SN.map(([k, l]) => `<button type="button" role="radio" aria-checked="${k === sens}" class="${k === sens ? 'on' : ''}" data-sxs="${k}">${l}</button>`).join('')}</div>

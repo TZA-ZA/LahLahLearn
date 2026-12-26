@@ -13,9 +13,11 @@ import { mountIn } from '../kit/mount';
 import { type CameraProblem, closeCamera, openCamera, poseModel } from '../kit/vision';
 import { AskOkay, HelpNow } from './Ask';
 import { Follow, type Spot, spotOf } from './bodies';
+import { AfterFall } from './after';
 import { Overload } from '../calm/body';
 import { sense } from '../calm/bridge';
 import { type BodyReading, BodyWatch, type Care, type Danger } from './body';
+import { crying } from './heard';
 import { Sight } from './sight';
 import { wanted } from './start';
 import { saw } from './strings';
@@ -125,7 +127,8 @@ let stream: MediaStream | null = null,
   /** since when it has been too dark to see anybody well */
   darkAt = 0,
   hitsTold = -1e9,
-  asking: { kind: Danger; upFor: number; last: number; up: () => void } | null = null;
+  asking: { kind: Danger; upFor: number; last: number; up: () => void; cries: () => void } | null = null;
+const after = new AfterFall();
 
 async function start(): Promise<void> {
   if (watch.on || Date.now() < retryAt) return;
@@ -183,6 +186,11 @@ function look(): void {
         hitsTold = began;
         hurtsItself();
       }
+      // no countdown for a child who fell and cries. With the microphone helper off this is never heard
+      if (after.hurt(began, crying())) {
+        if (asking) asking.cries();
+        else fellAndCries();
+      }
       if (asking) gotUp(reading, began);
       else if (reading.danger) ask(reading.danger);
     }
@@ -198,6 +206,10 @@ function hurtsItself(): void {
   const { line, more } = watchLetter('hits', undefined, language(), child()?.name ?? '');
   nfyAdd('hurt', [line, ...more].join(' '));
   mail('hits', true);
+}
+function fellAndCries(): void {
+  nfyAdd('danger', t('{what}. Please check now.', { what: what('cries', child()?.name ?? '') }));
+  mail('cries', true);
 }
 /** They stood up and move about: no need to frighten the family. */
 function gotUp(r: BodyReading, now: number): void {
@@ -249,14 +261,14 @@ function badge(): void {
 }
 
 /* ---------- asking ---------- */
-const what = (kind: Danger, name: string): string => t(saw(kind), { name });
+const what = (kind: Danger | 'cries', name: string): string => t(saw(kind), { name });
 
 export function ask(kind: Danger, practice = false): void {
   if (asking || document.getElementById('waAsk')) return;
   const c = child();
   if (!c) return;
   const name = c.name;
-  const done = (how: 'ok' | 'help' | 'silent' | 'up') => {
+  const done = (how: 'ok' | 'help' | 'silent' | 'up' | 'cries') => {
     close();
     asking = null;
     eye?.body.okay(kind);
@@ -273,7 +285,11 @@ export function ask(kind: Danger, practice = false): void {
         t(kind === 'away' ? '{what}, and is back now.' : '{what}, then got up and moved about again.', { what: what(kind, name) }),
       );
       toast(t('Good to see you!'));
+    } else if (how === 'cries') {
+      fellAndCries();
+      help(kind, false);
     } else {
+      after.over();
       nfyAdd(
         'danger',
         t(how === 'help' ? '{what} and asked for help. Please check now.' : '{what} and did not answer. Please check now.', {
@@ -284,7 +300,8 @@ export function ask(kind: Danger, practice = false): void {
       help(kind, false);
     }
   };
-  if (!practice) asking = { kind, upFor: 0, last: performance.now(), up: () => done('up') };
+  if (!practice && kind === 'fall') after.fell(performance.now());
+  if (!practice) asking = { kind, upFor: 0, last: performance.now(), up: () => done('up'), cries: () => done('cries') };
   const close = mountIn(document.body, <AskOkay kind={kind} onDone={done} />);
 }
 function help(kind: Danger, practice: boolean): void {
@@ -305,7 +322,7 @@ function help(kind: Danger, practice: boolean): void {
   );
 }
 /** The server writes the email and only uses addresses that the family has saved. */
-function mail(kind: Danger | 'help' | 'okay' | 'hits', answered: boolean): void {
+function mail(kind: Danger | 'cries' | 'help' | 'okay' | 'hits', answered: boolean): void {
   const id = child()?.kid,
     family = state.UID as string | null;
   if (cloudLive() && family && id)

@@ -1,6 +1,6 @@
 // POST { family_id, child_id, kind, answered?, detail?, urgent?, lang?, at? } -> { sent, to, saved?, again? }
 // Two kinds of alerts:
-//  * Safety watch: fall, still, slump, away, help, hits, okay. Told to the parents and the emergency contacts saved for this child.
+//  * Safety watch: fall, cries (a fall and then crying), still, slump, away, help, hits, okay. Told to the parents and the emergency contacts saved for this child.
 //  * a child says that it hurts: pain, person, words. Told to the parents only, and kept for them in hurt_alerts.
 // Only addresses the family saved are used, and only words from text.ts: nothing from the request gets into an email.
 import { esc, HttpError, isEmail, json, plainName, readJson, serveJson, TZ } from '../_shared/http.ts';
