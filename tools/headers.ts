@@ -43,6 +43,10 @@ export function appPolicy(o: { header?: boolean; also?: string[] } = {}): string
   });
 }
 
+/** Takes out what only helps when somebody opens the source itself instead of the finished site (see index.html). */
+export const finished = (html: string): string =>
+  html.replace(/\s*<!-- Only in the source\.[^>]*-->|\s*<script data-source-only>[\s\S]*?<\/script>/g, '');
+
 /** pages that are only text: nothing may run at all */
 export const plainPolicy = (): string =>
   text({

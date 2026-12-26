@@ -18,7 +18,7 @@ export interface Doc {
 }
 
 /** The day these texts took effect. Set it to the day the site goes live. */
-export const SINCE = '2026-12-25';
+export const SINCE = '2026-12-26';
 
 export interface Bit {
   text: string;

@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 import type { AtRule, Plugin as CssPlugin, Rule } from 'postcss';
 import { build, defineConfig, type Plugin } from 'vite';
 import { type FileList, packOf } from './src/sw/files';
-import { appPolicy, headersFile } from './tools/headers';
+import { appPolicy, finished, headersFile } from './tools/headers';
 import { pages } from './tools/pages';
 import { plainColours } from './tools/plain-colours';
 
@@ -87,13 +87,16 @@ function guard(): Plugin {
     apply: 'build',
     transformIndexHtml: {
       order: 'post',
-      handler: () => [
-        {
-          tag: 'meta',
-          attrs: { 'http-equiv': 'Content-Security-Policy', content: appPolicy({ also: process.env.CSP_ALSO?.split(' ') }) },
-          injectTo: 'head-prepend',
-        },
-      ],
+      handler: html => ({
+        html: finished(html),
+        tags: [
+          {
+            tag: 'meta',
+            attrs: { 'http-equiv': 'Content-Security-Policy', content: appPolicy({ also: process.env.CSP_ALSO?.split(' ') }) },
+            injectTo: 'head-prepend',
+          },
+        ],
+      }),
     },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: '_headers', source: headersFile() });

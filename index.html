@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <!-- Only in the source. GitHub Pages shows the source as it is when it is set to "Deploy from a branch". The build takes this out. -->
+    <script data-source-only>
+      if (location.hostname.endsWith('.github.io')) location.replace('https://lahlahlearn.com/' + location.hash);
+    </script>
     <title>LahLahLearn - Fun, calm learning app for kids</title>
     <meta
       name="description"
