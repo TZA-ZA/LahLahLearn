@@ -154,7 +154,7 @@ function pagePricing() {
      )
      .join('')}</div>
    ${essHTML(kn, Y, yr, cycAmt, cp, on, cf, cSub)}
-   <ul class="px-sure"><li>Cancel any time</li><li>Progress always kept</li><li>Made with therapists and teachers</li></ul>
+   <ul class="px-sure"><li>Cancel any time</li><li>Progress always kept</li></ul>
    <section class="pcr" id="credits" aria-labelledby="pcrT"><div class="pcr-in">
     <div class="pcr-hd"><span class="pcr-ic" aria-hidden="true">${ic('spark', 22)}</span><div><h2 id="pcrT">Need more Pip AI?</h2><p>Every plan comes with monthly credits. Top up any time. Bought credits never expire.</p></div></div>
     <ul class="pcr-cost" aria-label="Credits per answer">${AI_MODELS.map((m, i) => `<li><span class="ai-gl" aria-hidden="true">${[1, 2, 3].map(j => `<i class="${j <= i + 1 ? 'on' : ''}" style="height:${j * 3 + 3}px"></i>`).join('')}</span><b>${m.name}</b><span>${m.cost} credit${m.cost > 1 ? 's' : ''} per answer</span></li>`).join('')}</ul>
