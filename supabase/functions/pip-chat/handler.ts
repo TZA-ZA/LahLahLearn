@@ -3,7 +3,7 @@
 // Pip answers most questions in the app, without a server. This is for the rest. The AI key stays here, and each answer spends credits.
 import { env, HttpError, json, optionalEnv, readJson, serveJson } from '../_shared/http.ts';
 import { adminClient, requireUser, roleIn } from '../_shared/clients.ts';
-import { childLine, fit, prepared, RULES, turns } from './prompt.ts';
+import { childLine, fit, flag, prepared, RULES, turns } from './prompt.ts';
 
 /** YYYY-MM-DD in the app's time zone (same as dayStr in _shared/report.ts) */
 const dayStr = (d: Date) =>
@@ -128,7 +128,13 @@ export const handler = serveJson(async req => {
     .filter((c: any) => c.type === 'text')
     .map((c: any) => c.text)
     .join('');
-  const reply = fit(text, data.stop_reason === 'max_tokens');
+  const { hurt, text: words } = flag(text);
+  const reply = fit(words, data.stop_reason === 'max_tokens');
+  if (hurt) {
+    // help costs nothing
+    await admin.rpc('ai_add_bonus', { p_family: b.family_id, p_n: tier.cost });
+    return json({ reply: reply ?? '', hurt, left: (spend.left ?? 0) + tier.cost, cost: 0 });
+  }
   if (!reply) return await giveBack(text ? 'the answer was not fit for a child' : 'empty answer');
   return json({ reply, left: spend.left, cost: tier.cost });
 });

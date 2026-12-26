@@ -51,7 +51,7 @@ Object.entries({
   ANTHROPIC_API_KEY: 'sk-ant-test',
   CRON_SECRET: 'cron-test',
   ADMIN_EMAILS: 'admin@lahlahlearn.test',
-  AI_DAILY_LIMIT: '6',
+  AI_DAILY_LIMIT: '7',
 }).forEach(([k, v]) => Deno.env.set(k, v));
 
 // ---- outbound mocks
@@ -73,6 +73,7 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     if (last.includes('#decline')) return J({ stop_reason: 'refusal', content: [] });
     if (last.includes('#link')) return J({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'Look at https://example.com' }] });
     if (last.includes('#broken')) return J({ error: { message: 'overloaded' } }, 529);
+    if (last.includes('#sad')) return J({ stop_reason: 'end_turn', content: [{ type: 'text', text: '#home\nIt is not your fault.' }] });
     if (last.includes('#long'))
       return J({
         stop_reason: 'max_tokens',

@@ -10,6 +10,7 @@ import type { Reason } from './bridge';
 import { Friend, type Pose } from './Friend';
 import { Lights } from './Lights';
 import { at, type Breath, BREATHS, breathOf, HUGS, hugOf } from './pace';
+import { WhereHurts } from '../hurt/WhereHurts';
 import { calmSound } from './sound';
 import './calm.css';
 import './strings';
@@ -241,7 +242,11 @@ export function Corner({ auto, why, onEnd }: { auto: boolean; why: Reason[]; onE
       )}
       {view === 'tell' && (
         <div className="ca-tell">
-          {card ? (
+          {card === 'hurt' ? (
+            <div className="ca-where">
+              <WhereHurts />
+            </div>
+          ) : card ? (
             <button className="ca-big" onClick={() => setCard(null)}>
               <img src={`assets/${TELL.find(x => x.id === card)!.pic}.webp`} alt="" draggable={false} />
               <b>{t(TELL.find(x => x.id === card)!.say)}</b>

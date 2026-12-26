@@ -107,6 +107,14 @@ export const PRIVACY: Doc = {
               ],
             ],
             [
+              ['When your child is hurt', 'Apabila anak sakit atau disakiti', '孩子受伤或被伤害时'],
+              [
+                'If your child tells Pip, or shows with a picture, that something or somebody hurts them: what kind of hurt it was, and when. The words your child used are not kept.',
+                'Jika anak memberitahu Pip, atau menunjukkan dengan gambar, bahawa ada yang sakit atau seseorang menyakitinya: apa jenisnya, dan bila. Kata-kata anak tidak disimpan.',
+                '如果孩子告诉Pip，或用图片表示哪里痛、有人伤害了自己：是哪一种情况，以及时间。孩子的原话不会保存。',
+              ],
+            ],
+            [
               ['Friends and games', 'Kawan dan permainan', '朋友和游戏'],
               [
                 'Which children are friends, and who is in a game together. Pictures and moves in a game are passed on and not kept.',
@@ -232,6 +240,11 @@ export const PRIVACY: Doc = {
           'Apabila bukunya tiada jawapan, anda dalam talian dan pelan anda ada pembantu AI, soalan itu dihantar kepada Anthropic, sebuah syarikat di Amerika Syarikat. Kami menghantar soalan, beberapa ayat terakhir perbualan, umur, kelas dan bahasa anak, cara bercakap (contohnya ayat pendek), apa yang anak suka dan apa yang Pip ingat. Kami tidak menghantar nama, sekolah atau diagnosis anak. Anthropic biasanya memadamnya dalam 30 hari dan tidak melatih modelnya dengan data itu.',
           '书里没有答案、设备在线、而且您的方案包含AI助手时，问题会发送给美国公司Anthropic。我们会发送问题、对话的最后几句、孩子的年龄、班级和语言、说话方式（例如用短句）、孩子喜欢什么，以及Pip记住的事。我们不发送孩子的名字、学校或诊断。Anthropic通常在30天内删除，也不会用来训练模型。',
         ],
+        [
+          'Pip also notices when a child says that something hurts, or that somebody hurts them. This is worked out on the device, and by the AI helper when it answers. The parents then get an alert in the app and an email. When it is a grown-up in the family, no alert goes out by itself: it could put the child in more danger. Pip then shows the child who else can help, such as a teacher, or Talian Kasih on [15999](tel:15999). Pip can misunderstand, and he can miss something.',
+          'Pip juga perasan apabila anak berkata ada yang sakit, atau seseorang menyakitinya. Ini dinilai pada peranti, dan oleh pembantu AI apabila ia menjawab. Ibu bapa kemudian menerima makluman dalam aplikasi dan e-mel. Jika orang itu ialah orang dewasa dalam keluarga, tiada makluman dihantar secara automatik kerana ia boleh menambah bahaya kepada anak. Pip kemudian menunjukkan siapa lagi yang boleh membantu, seperti cikgu, atau Talian Kasih di [15999](tel:15999). Pip boleh tersalah faham, dan boleh terlepas sesuatu.',
+          'Pip也会留意孩子说哪里痛，或有人伤害自己。这在设备上判断；由AI助手回答时，也由它判断。之后家长会在应用里收到提醒，也会收到电邮。如果对方是家里的大人，就不会自动发出提醒，因为那可能让孩子更危险。Pip会告诉孩子还有谁能帮忙，例如老师，或拨打Talian Kasih [15999](tel:15999)。Pip可能误解，也可能漏掉。',
+        ],
       ],
     },
     {
@@ -280,6 +293,11 @@ export const PRIVACY: Doc = {
         {
           list: [
             ['The parents on the account see everything.', 'Ibu bapa dalam akaun melihat semuanya.', '账号里的家长可以看到全部内容。'],
+            [
+              'Alerts that your child is hurt are for the parents only. People you invite do not see them.',
+              'Makluman bahawa anak sakit atau disakiti hanya untuk ibu bapa. Orang yang anda jemput tidak melihatnya.',
+              '孩子受伤或被伤害的提醒只给家长看，您邀请的人看不到。',
+            ],
             [
               'People you invite see what you share with them, until you end it.',
               'Orang yang anda jemput melihat apa yang anda kongsi, sehingga anda menamatkannya.',
@@ -345,6 +363,11 @@ export const PRIVACY: Doc = {
               'After you delete the account: gone from the database at once, and from backups within 30 days.',
               'Selepas akaun dipadam: hilang daripada pangkalan data serta-merta, dan daripada sandaran dalam 30 hari.',
               '删除账号后：立刻从数据库中删除，并在30天内从备份中清除。',
+            ],
+            [
+              'Alerts that your child is hurt: 90 days, or until you delete them.',
+              'Makluman bahawa anak sakit atau disakiti: 90 hari, atau sehingga anda memadamnya.',
+              '孩子受伤或被伤害的提醒：90天，或直到您删除为止。',
             ],
             [
               'The record of emails we sent: 90 days. Letters you wrote to us: two years.',

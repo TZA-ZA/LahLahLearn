@@ -6,6 +6,7 @@ import { curGet, curNext } from '../../app/learn/course-state.js';
 import { aiBal, aiModel, aiSpendLocal } from '../../app/pip/credits.js';
 import { ksClean } from '../../app/pip/kind-words.js';
 import { child, language, progress, save } from '../kit/app';
+import type { Who } from '../hurt/words';
 import { worry } from './kind';
 import { notes } from './memory';
 import type { Choice } from './types';
@@ -14,6 +15,8 @@ export type Task = 'homework' | 'story' | null;
 export interface Said {
   text: string;
   choices?: Choice[];
+  /** the helper understood that the child is hurt, and by whom */
+  hurt?: Who | 'pain';
 }
 export const helperReady = (): boolean =>
   !!CLOUD.on &&
@@ -77,6 +80,7 @@ export async function askHelper(message: string, history: { r: 'me' | 'pip'; t: 
       G.ai = { ...G.ai, srv: data.left, srvAt: Date.now() };
       save();
     }
+    if (data?.hurt) return { text: '', hurt: data.hurt === 'who' ? 'unknown' : (data.hurt as Who | 'pain') };
     if (!data?.reply) return null;
     if (typeof data.left !== 'number') aiSpendLocal(model.cost);
     return tidy(String(data.reply));

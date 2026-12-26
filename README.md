@@ -10,7 +10,9 @@ Children have 38 short lessons in three classes (Seed, Sprout and Bloom), 17 sto
 
 Families, teachers and therapists have the Care Circle: progress, a weekly report, check-ups, guides on supporting a child, a list of real therapy centres in Malaysia, chat with therapists our team has checked, and pages for schools with classes, attendance and tasks.
 
-Focus helper and Safety watch use the camera on the device itself. No picture leaves it.
+When a child tells Pip, or shows with a picture, that something or somebody hurts them, the parents get an alert in the app and by email. When it is a grown-up at home no alert goes out by itself; Pip shows the child who else can help. The rules are in `src/features/hurt`.
+
+The calm helpers and Safety watch use the camera on the device itself. No picture leaves it.
 
 ## Run it
 

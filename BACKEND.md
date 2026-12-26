@@ -41,7 +41,7 @@ Keys belong only there. Never put one into this repository.
 ## What the server does by itself
 
 - 01:00 UTC every day: weekly reports for the families who chose that day.
-- 19:17 UTC every day: clears what the privacy policy promises to clear (counters after 2 days, the mail log after 90, security events after 180, letters after 2 years).
+- 19:17 UTC every day: clears what the privacy policy promises to clear (counters after 2 days, the mail log and the alerts that a child is hurt after 90, security events after 180, letters after 2 years).
 - Every action that could be abused has a limit: sign-up mails, invitations, friend codes, messages, posts, challenge entries, Pip's answers and the feedback form.
 
 Payments are off. `billing` and `stripe-webhook` only answer that they are switched off.

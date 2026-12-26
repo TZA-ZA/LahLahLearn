@@ -1,3 +1,4 @@
+import type { Act } from '../hurt/matter';
 import type { L, Three } from './text';
 
 /** Something Pip asked and can check. */
@@ -25,6 +26,10 @@ export interface Choice {
   pic?: string;
   /** a colour, for questions about colours */
   dot?: string;
+  /** any other picture, with its folder and its ending */
+  img?: string;
+  /** an answer in the talk about being hurt (features/hurt/matter.ts) */
+  act?: Act;
 }
 export interface Reply {
   text: string;

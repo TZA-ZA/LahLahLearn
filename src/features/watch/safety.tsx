@@ -16,7 +16,7 @@ import { sense } from '../calm/bridge';
 import { type BodyReading, BodyWatch, type Care, type Danger } from './body';
 import { Sight } from './sight';
 import { wanted } from './start';
-import './strings';
+import { saw } from './strings';
 import './watch.css';
 
 export interface SafetySettings {
@@ -216,13 +216,7 @@ function badge(): void {
 }
 
 /* ---------- asking ---------- */
-const what = (kind: Danger, name: string): string =>
-  ({
-    fall: t('{name} may have fallen', { name }),
-    still: t('{name} has been lying very still', { name }),
-    slump: t('{name} has been slumped over without moving', { name }),
-    away: t('{name} has been out of the picture for a while', { name }),
-  })[kind];
+const what = (kind: Danger, name: string): string => t(saw(kind), { name });
 
 export function ask(kind: Danger, practice = false): void {
   if (asking || document.getElementById('waAsk')) return;

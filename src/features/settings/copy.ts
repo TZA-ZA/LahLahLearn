@@ -41,6 +41,7 @@ async function parts(): Promise<Part[]> {
   await get('Learning time by day', 'daily_activity', 'family_id', id);
   await get('People in the Care Circle', 'family_members', 'family_id', id);
   await get('Invites you sent', 'invites', 'family_id', id);
+  await get('Alerts that a child is hurt', 'hurt_alerts', 'family_id', id);
   await get('Shared notes', 'shared_notes', 'family_id', id);
   await get('Check-ups', 'appointments', 'family_id', id);
   const chats = (await get('Chats with therapists and teachers', 'care_threads', 'family_id', id)).map(x => String(x.id));

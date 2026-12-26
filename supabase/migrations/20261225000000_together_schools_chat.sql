@@ -75,6 +75,7 @@ begin
   delete from public.rate_hits where slot < now() - interval '2 days';
   delete from public.security_events where created_at < now() - interval '180 days';
   delete from public.email_log where created_at < now() - interval '90 days';
+  delete from public.hurt_alerts where created_at < now() - interval '90 days';
   delete from public.delete_codes where expires_at < now() - interval '1 day';
   delete from public.feedback where created_at < now() - interval '2 years';
   delete from public.friend_codes where expires_at < now();
@@ -1114,6 +1115,30 @@ to authenticated;
 -- visitors can see the world challenge and its board, and the treasure and launch list as before
 grant execute on function public.challenge_now(), public.challenge_board(uuid) to anon;
 grant execute on function public.treasure_status(text), public.launch_signup(text, text, text) to anon, authenticated;
+
+-- ================================================================ a child is hurt
+
+-- A child told Pip, or showed with a picture, that something or somebody hurts them. Only the parents can read this: a teacher or a
+-- therapist who helps the family can not, because it may be about them. The words of the child are never kept.
+-- When a child says that it is somebody at home, nothing is written here at all (src/features/hurt).
+create table public.hurt_alerts (
+  id         uuid primary key default gen_random_uuid(),
+  family_id  uuid not null references public.families(id) on delete cascade,
+  child_id   text not null references public.children(id) on delete cascade,
+  kind       text not null check (kind in ('pain', 'person', 'words')),
+  detail     text not null default '' check (detail in ('', 'head', 'eye', 'ear', 'tooth', 'throat', 'chest', 'tummy', 'back', 'arm', 'leg', 'other', 'child', 'outside', 'relative')),
+  urgent     boolean not null default false,
+  created_at timestamptz not null default now(),
+  seen_at    timestamptz
+);
+create index hurt_alerts_family_idx on public.hurt_alerts(family_id, created_at desc);
+alter table public.hurt_alerts enable row level security;
+revoke all on public.hurt_alerts from anon, authenticated;
+grant select, delete, update (seen_at) on public.hurt_alerts to authenticated;
+grant select, insert, delete on public.hurt_alerts to service_role;
+create policy "parents see hurt alerts" on public.hurt_alerts for select to authenticated using (public.is_parent(family_id));
+create policy "parents mark hurt alerts" on public.hurt_alerts for update to authenticated using (public.is_parent(family_id)) with check (public.is_parent(family_id));
+create policy "parents remove hurt alerts" on public.hurt_alerts for delete to authenticated using (public.is_parent(family_id));
 
 -- ================================================================ rights that no rule uses
 

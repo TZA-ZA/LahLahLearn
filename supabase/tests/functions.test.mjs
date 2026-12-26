@@ -120,6 +120,121 @@ const S = await login('stranger@example.com');
 r = await invoke(S.sb, 'checkup', { appointment_id: appt.id });
 check('stranger cannot trigger check-up emails', r.status === 403);
 
+// ---- a child is hurt: the parents are told, and nobody else
+const hurtMail = async () => (await calls()).filter(x => x.url.includes('resend')).map(x => JSON.parse(x.body));
+await A.sb
+  .from('children')
+  .update({
+    profile: { name: 'Aisha', interests: ['trains'], safety: { contacts: [{ n: 'Aunt Mei', p: '+60123456789', e: 'aunt@example.com' }] } },
+  })
+  .eq('id', 'kAisha1');
+await resetCalls();
+r = await invoke(A.sb, 'safety-alert', { family_id: fam, child_id: 'kAisha1', kind: 'fall', answered: false });
+let hm = await hurtMail();
+check(
+  'a fall is told to the parents and the emergency contacts',
+  r.status === 200 && hm[0]?.to.includes('amina@example.com') && hm[0].to.includes('aunt@example.com'),
+  hm[0]?.to,
+);
+await resetCalls();
+r = await invoke(A.sb, 'safety-alert', {
+  family_id: fam,
+  child_id: 'kAisha1',
+  kind: 'person',
+  detail: 'child',
+  note: 'Ali hit me <b>x</b>',
+});
+hm = await hurtMail();
+check(
+  'somebody hurt the child: only the parents get the email',
+  r.status === 200 && r.data?.saved === true && hm.length === 1 && hm[0].to.join() === 'amina@example.com',
+  [r, hm[0]?.to],
+);
+check(
+  'it says what to do, with the helpline',
+  /15999/.test(hm[0]?.text) && /999/.test(hm[0]?.text) && /Aisha/.test(hm[0]?.subject),
+  hm[0]?.text,
+);
+check('the words of the child are not in it', !/Ali|<b>x/.test(hm[0]?.html + hm[0]?.text), hm[0]?.html);
+await resetCalls();
+r = await invoke(A.sb, 'safety-alert', { family_id: fam, child_id: 'kAisha1', kind: 'person', detail: 'child' });
+check('the same again a moment later is not sent twice', r.status === 200 && r.data?.again === true && (await hurtMail()).length === 0, r);
+await resetCalls();
+r = await invoke(A.sb, 'safety-alert', { family_id: fam, child_id: 'kAisha1', kind: 'pain', detail: 'tummy', lang: 'ms' });
+hm = await hurtMail();
+check('in the language of the family', r.data?.saved === true && /perut/i.test(hm[0]?.text) && !/tummy/i.test(hm[0]?.text), hm[0]?.text);
+await resetCalls();
+r = await invoke(A.sb, 'safety-alert', {
+  family_id: fam,
+  child_id: 'kAisha1',
+  kind: 'pain',
+  detail: 'http://evil.example',
+  lang: 'xx',
+  at: 'yesterday',
+});
+hm = await hurtMail();
+check(
+  'what it does not know is left out',
+  r.data?.saved === true && !/evil/.test(hm[0]?.html + hm[0]?.text) && /Aisha/.test(hm[0]?.text),
+  hm[0]?.text,
+);
+await resetCalls();
+r = await invoke(T.sb, 'safety-alert', { family_id: fam, child_id: 'kAisha1', kind: 'words' });
+hm = await hurtMail();
+check(
+  "a teacher's device can call for help, and the email goes to the parents",
+  r.data?.saved === true && hm[0]?.to.join() === 'amina@example.com',
+  hm[0]?.to,
+);
+r = await invoke(S.sb, 'safety-alert', { family_id: fam, child_id: 'kAisha1', kind: 'person' });
+check('a stranger cannot send alerts', r.status === 403, r);
+const seenBy = async who =>
+  (await who.sb.from('hurt_alerts').select('id,kind,detail,urgent,seen_at').eq('family_id', fam).order('created_at')).data ?? [];
+const rows = await seenBy(A);
+check(
+  'the parents can read them',
+  rows.length === 4 && rows[0].kind === 'person' && rows[0].detail === 'child' && rows[1].detail === 'tummy' && rows[2].detail === '',
+  rows,
+);
+check('a teacher cannot', (await seenBy(T)).length === 0);
+check('a therapist cannot', (await seenBy(R)).length === 0);
+check('a stranger cannot', (await seenBy(S)).length === 0);
+check('nobody writes them by hand', !!(await A.sb.from('hurt_alerts').insert({ family_id: fam, child_id: 'kAisha1', kind: 'pain' })).error);
+check(
+  'a parent marks one as seen',
+  !(await A.sb.from('hurt_alerts').update({ seen_at: new Date().toISOString() }).eq('id', rows[0].id)).error &&
+    !!(await seenBy(A))[0].seen_at,
+);
+check('and cannot change what it says', !!(await A.sb.from('hurt_alerts').update({ kind: 'pain' }).eq('id', rows[0].id)).error);
+await T.sb.from('hurt_alerts').delete().eq('id', rows[0].id);
+check('a teacher cannot remove one', (await seenBy(A)).length === 4);
+await A.sb.from('hurt_alerts').delete().eq('id', rows[0].id);
+check('a parent can', (await seenBy(A)).length === 3);
+r = await invoke(A.sb, 'safety-alert', {
+  family_id: fam,
+  child_id: 'kAisha1',
+  kind: 'pain',
+  detail: 'arm',
+  at: new Date(Date.now() - 3 * 3600e3).toISOString(),
+});
+check(
+  'one that waited for the internet keeps its own time',
+  r.data?.saved === true &&
+    Math.abs(
+      Date.parse((await A.sb.from('hurt_alerts').select('created_at').eq('detail', 'arm').single()).data.created_at) -
+        (Date.now() - 3 * 3600e3),
+    ) < 60000,
+  r,
+);
+r = await invoke(A.sb, 'safety-alert', {
+  family_id: fam,
+  child_id: 'kAisha1',
+  kind: 'pain',
+  detail: 'leg',
+  at: new Date(Date.now() - 40 * 3600e3).toISOString(),
+});
+check('one from the day before yesterday is not sent any more', r.data?.old === true, r);
+
 // ---- payments are switched off
 r = await invoke(A.sb, 'billing', { action: 'checkout', family_id: fam, children: 2, cycle: 'year' });
 check('nothing can be bought', r.status === 410, r);
@@ -258,6 +373,13 @@ for (const [word, what] of [
 }
 r = await invoke(A.sb, 'pip-chat', { family_id: fam, message: 'tell me #long' });
 check('an answer that ran out of room ends at a full sentence', r.data?.reply === 'Trains run on rails.', r);
+const purse = (await invoke(A.sb, 'pip-chat', { family_id: fam, action: 'balance' })).data.left;
+r = await invoke(A.sb, 'pip-chat', { family_id: fam, message: 'it was #sad yesterday' });
+check(
+  'a child who is hurt is noticed, the sign is taken out, and it costs nothing',
+  r.data?.hurt === 'home' && r.data.reply === 'It is not your fault.' && r.data.cost === 0 && r.data.left === purse,
+  r,
+);
 await resetCalls();
 r = await invoke(A.sb, 'pip-chat', { family_id: fam, message: 'i want to hurt myself' });
 check(

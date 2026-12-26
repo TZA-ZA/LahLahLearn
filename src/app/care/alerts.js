@@ -5,6 +5,7 @@ import { lsGet, lsSet, toast } from '../core/dom.js';
 import { save } from '../core/progress.js';
 import { G, P, UID } from '../core/state.js';
 import { tr } from '../i18n/translate.js';
+import { everyRow, forBell, letter, load as loadHurt, unseen } from '../../features/hurt/inbox';
 
 export const PC_ALL = [
   ['overview', 'Overview'],
@@ -33,6 +34,7 @@ export let PC_TABS = PC_ALL;
 /* ---- notifications: what the child did, kept with the child's progress so every grown-up sees them ---- */
 export const NFK = {
   danger: ['shield', 'Danger alert'],
+  hurt: ['heart', 'Hurt'],
   safety: ['shield', 'Safety'],
   upset: ['heart', 'Not calm'],
   in: ['user', 'Logged in'],
@@ -51,7 +53,13 @@ export const nfyList = () => (G && Array.isArray(G.nfy) ? G.nfy : []);
 
 export const nfyUnread = () => {
   const r = +((G && G.nfyR) || 0);
-  return nfyList().filter(n => n.t > r).length;
+  return nfyList().filter(n => n.t > r).length + unseen().length;
+};
+
+/* for the bell: the alerts of the family, and those that only parents may read (features/hurt) */
+export const nfyAll = () => {
+  const fresh = new Set(unseen().map(r => 'h:' + r.id));
+  return [...forBell(), ...nfyList()].sort((a, b) => fresh.has(b.id) - fresh.has(a.id) || b.t - a.t);
 };
 
 export function nfyAdd(k, m) {
@@ -60,7 +68,7 @@ export function nfyAdd(k, m) {
   const n = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now(), k, m };
   G.nfy.unshift(n);
   if (G.nfy.length > 60) G.nfy.length = 60;
-  save(['danger', 'safety', 'upset'].includes(k));
+  save(['danger', 'hurt', 'safety', 'upset'].includes(k));
   nfyBell(true);
   nfyPush(n, P && P.name);
 }
@@ -68,6 +76,7 @@ export function nfyAdd(k, m) {
 /* ---- Alerts on grown-ups' devices. Parents choose which kinds they get; the list in the portal keeps everything. ---- */
 export const NFG = [
   ['danger', 'Danger and falls', 'shield', 'Safety watch thinks your child may have fallen or be in danger.', ['danger']],
+  ['hurt', 'Hurt or in pain', 'heart', 'Your child told Pip or showed with a picture that something or somebody hurts them.', ['hurt']],
   ['safety', 'Unsafe words with Pip', 'shield', 'Your child typed words that are not safe or may be upset.', ['safety']],
   ['upset', 'Not calm', 'heart', 'Your child seemed upset and a calm break started.', ['upset', 'calm']],
   [
@@ -110,7 +119,7 @@ export async function nfyPush(n, who) {
   if (S.has(n.id)) return;
   S.add(n.id);
   lsSet('ll.pushIds', [...S].slice(-120).join(','));
-  const big = n.k === 'danger' || n.k === 'safety',
+  const big = n.k === 'danger' || n.k === 'safety' || n.k === 'hurt',
     title = (big ? '⚠ ' : '') + (NFK[n.k] ? tr(NFK[n.k][1]) : 'LahLahLearn') + (who ? ' · ' + who : '');
   const opt = {
     body: tr(n.m),
@@ -178,6 +187,15 @@ export function init() {
             ),
         ).data || [];
       let top = since;
+      /* what only parents may read */
+      await loadHurt();
+      everyRow().forEach(r => {
+        const t = Date.parse(r.created_at),
+          nm = ((kids.find(k => k.id === r.child_id) || {}).profile || {}).name || '';
+        if (t <= since) return;
+        top = Math.max(top, t);
+        nfyPush({ id: 'h:' + r.id, t, k: 'hurt', m: letter(r, nm).line }, nm);
+      });
       rows.forEach(r => {
         const nm = ((kids.find(k => k.id === r.child_id) || {}).profile || {}).name || '';
         (Array.isArray(r.nfy) ? r.nfy : [])

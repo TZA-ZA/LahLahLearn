@@ -11,6 +11,7 @@ import { lineOf, stopSay } from '../kit/voice';
 import { allowSay, say } from '../../app/voice/say.js';
 import './board.css';
 import './strings';
+import { WhereHurts } from '../hurt/WhereHurts';
 import { type Page, PAGES, type Word, wordOf } from './words';
 
 const MOST = 6;
@@ -43,6 +44,9 @@ function Board({ first }: { first: Page }) {
   const [page, setPage] = useState(first);
   const [row, setRow] = useState<string[]>([]);
   const [show, setShow] = useState(false);
+  const [where, setWhere] = useState(false);
+  // "it hurts" or "sick" is in the row: the child can show where, and tell the family
+  const hurts = row.some(id => id === 'hurt' || id === 'sick');
   const [lit, setLit] = useState('');
   const off = useRef(0);
   useEffect(
@@ -102,7 +106,14 @@ function Board({ first }: { first: Page }) {
           <Icon name="vol" size={28} />
         </button>
       </header>
-      <h1>{lineOf(page.name)}</h1>
+      {hurts ? (
+        <button className="tk-where" onClick={() => setWhere(true)}>
+          <img src="assets/faces/tiger-hurt.webp" alt="" width={44} height={44} />
+          {t('Where does it hurt?')}
+        </button>
+      ) : (
+        <h1>{lineOf(page.name)}</h1>
+      )}
       <div className={'tk-grid' + (page.whole ? ' whole' : '')} style={{ '--hue': page.hue } as CSSProperties}>
         {page.words.map(x => (
           <button key={x[0]} className={lit === x[0] ? 'on' : ''} onClick={() => tap(x)}>
@@ -130,6 +141,11 @@ function Board({ first }: { first: Page }) {
           </button>
         ))}
       </nav>
+      {where && (
+        <Dialog label={t('Where does it hurt?')} onClose={() => setWhere(false)}>
+          <WhereHurts />
+        </Dialog>
+      )}
       {show && (
         <Dialog label={sentence(row)} onClose={() => setShow(false)} wide className="tk-show">
           <div>

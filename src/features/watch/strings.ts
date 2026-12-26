@@ -1,8 +1,17 @@
+import { SAW } from '../../../supabase/functions/safety-alert/text';
 import { addWords } from '../kit/i18n';
 
-addWords({
-  /* the offer to rest */
+/** What Safety watch saw, in the words of the email. */
+export const saw = (kind: keyof typeof SAW): string => SAW[kind][0].replace('{n}', '{name}');
+addWords(
+  Object.fromEntries(
+    Object.values(SAW)
+      .map(([en, ms, zh]) => [en, ms, zh].map(x => x.replace('{n}', '{name}')))
+      .map(([en, ms, zh]) => [en!, [ms!, zh!]]),
+  ),
+);
 
+addWords({
   /* top bar */
   'The camera and the microphone helper are on': ['Pembantu kamera dan mikrofon sedang dihidupkan', '摄像头助手和麦克风助手已开启'],
   'The camera helper is on': ['Pembantu kamera sedang dihidupkan', '摄像头助手已开启'],
@@ -168,10 +177,7 @@ addWords({
     'Pemantau keselamatan dihidupkan. Kamera memastikan kamu selamat. Tiada apa-apa dirakam.',
     '安全守护已开启。摄像头会看看你是否安全，不会录制任何内容。',
   ],
-  '{name} may have fallen': ['{name} mungkin terjatuh', '{name}可能摔倒了'],
-  '{name} has been lying very still': ['{name} terbaring tanpa bergerak', '{name}一直躺着不动'],
-  '{name} has been slumped over without moving': ['{name} terkulai tanpa bergerak', '{name}一直趴着不动'],
-  '{name} has been out of the picture for a while': ['{name} sudah lama tiada dalam gambar', '{name}离开画面有一会儿了'],
+  'The alert could not be sent. Please try again.': ['Makluman tidak dapat dihantar. Sila cuba lagi.', '提醒没有发送成功，请再试一次。'],
   '{what}. {name} pressed “I’m okay”.': ['{what}. {name} menekan “Saya okey”.', '{what}。{name}按了“我没事”。'],
   '{what}, and is back now.': ['{what}, dan kini sudah kembali.', '{what}，现在回来了。'],
   '{what}, then got up and moved about again.': ['{what}, kemudian bangun dan bergerak semula.', '{what}，之后自己起来活动了。'],

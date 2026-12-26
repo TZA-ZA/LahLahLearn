@@ -1,6 +1,7 @@
 import { addWords } from '../kit/i18n';
 
 addWords({
+  'Alerts that a child is hurt': ['Makluman bahawa anak sakit atau disakiti', '孩子受伤或被伤害的提醒'],
   'Your data at LahLahLearn': ['Data anda di LahLahLearn', '您在 LahLahLearn 的数据'],
   'Made on {date}. Keep this file safe: it is about your child.': [
     'Dibuat pada {date}. Simpan fail ini dengan selamat: ia tentang anak anda.',

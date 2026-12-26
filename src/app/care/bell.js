@@ -1,5 +1,6 @@
 import { dateLang } from '../i18n/translate.js';
-import { NFK, nfyAdd, nfyList, nfyUnread } from './alerts.js';
+import { NFK, nfyAdd, nfyAll, nfyList, nfyUnread } from './alerts.js';
+import { hurtRows, remove as removeHurt } from '../../features/hurt/inbox';
 import { $, $$, dstr, esc, todayStr } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { save, today } from '../core/progress.js';
@@ -161,7 +162,7 @@ export function nfyClose() {
 function nfyPaint() {
   const pop = $('#nfPop');
   if (!pop) return;
-  const list = nfyList().slice(0, 20),
+  const list = nfyAll().slice(0, 20),
     n = list.length;
   pop.innerHTML = `<div class="nf-hd"><b>Notifications <span class="tn">${n}</span></b>${n > 1 ? `<button class="nf-tg" id="nfAll" aria-expanded="${nfyOpenAll}">${nfyOpenAll ? 'Show less' : 'Show all'}</button>` : ''}</div>
    ${
@@ -218,6 +219,8 @@ function nfyPaint() {
       layout();
     };
   $('#nfClr').onclick = () => {
+    const hurt = hurtRows().map(r => r.id);
+    if (hurt.length) void removeHurt(hurt);
     if (G) {
       G.nfy = [];
       save();
@@ -231,7 +234,8 @@ function nfyPaint() {
     sw.style.transform = `translateX(${dir * 110}%)`;
     sw.style.opacity = 0;
     setTimeout(() => {
-      if (G) {
+      if (id.startsWith('h:')) void removeHurt([id.slice(2)]);
+      else if (G) {
         G.nfy = nfyList().filter(x => x.id !== id);
         save();
       }

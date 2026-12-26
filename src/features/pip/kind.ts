@@ -32,9 +32,14 @@ const MORE: [Worry, RegExp][] = [
   ['bad', /\b(?:sialan|haram jadah|puki\w*|butoh|kote|burit|jubo?r?|seks|lucah|bogel|arak|dadah)\b/],
   ['bad', /操你|他妈的|妈的|傻[逼屄]|鸡巴|色情|做爱|性交|裸体|毒品|妓女|混蛋/],
 ];
+/** "I fell and hurt myself" is an accident. Wanting to, or doing it again and again, is not */
+const ACCIDENT =
+    /\b(?:fell|fall(?:en)?|trip(?:ped)?|slip(?:ped)?|accident(?:ally)?|by mistake|scissors|paper|knife|kitchen|play(?:ing|ed)?|bike|bicycle|door|stairs|slide|swing|running|ran|ball|glass)\b/,
+  MEANT = /\b(?:want|wanna|like to|going to|gonna|feel like|on purpose|deserve|hate|always|again|wish|will|kill|suicide|die|life)\b/;
 export function worry(text: string): Worry | null {
   const s = text.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
-  const first = (ksCheck(text) as Worry | null) ?? null;
+  let first = (ksCheck(text) as Worry | null) ?? null;
+  if (first === 'hurt' && ACCIDENT.test(s) && !MEANT.test(s)) first = null;
   if (first === 'hurt') return first;
   const more = MORE.find(([, re]) => re.test(s))?.[0] ?? null;
   // the more serious of the two

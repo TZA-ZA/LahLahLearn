@@ -305,7 +305,10 @@ check("a new family starts with everything", q("select plan, plan_status from pu
 owner()
 conn.execute("insert into public.email_log(kind, to_email, status, created_at) values ('test', 'a@example.com', 'sent', now() - interval '91 days'), ('test', 'b@example.com', 'sent', now() - interval '89 days')")
 conn.execute("insert into public.feedback(kind, message, created_at) values ('idea', 'old', now() - interval '3 years'), ('idea', 'new', now())")
+conn.execute("insert into public.hurt_alerts(family_id, child_id, kind, detail, created_at) values (%s, 'kidA1', 'pain', 'head', now() - interval '91 days'), (%s, 'kidA1', 'pain', 'tummy', now() - interval '89 days')", (fam["pa"], fam["pa"]))
 conn.execute("select public.tidy_limits()")
+check("alerts that a child is hurt are cleared after 90 days", q("select detail from public.hurt_alerts") == [("tummy",)])
+conn.execute("delete from public.hurt_alerts")
 check("old emails and letters are cleared as the privacy policy says", q("select to_email from public.email_log where kind = 'test'") == [("b@example.com",)] and one("select count(*) from public.feedback") == 1)
 
 # --------------------------------------------------------------- closed doors

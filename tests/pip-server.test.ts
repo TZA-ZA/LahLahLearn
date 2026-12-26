@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { childLine, fit, prepared, RULES, turns } from '../supabase/functions/pip-chat/prompt';
+import { childLine, fit, flag, prepared, RULES, turns } from '../supabase/functions/pip-chat/prompt';
 
 describe('Pip on the server', () => {
   it('hears only checked facts about the child', () => {
@@ -65,6 +65,14 @@ describe('Pip on the server', () => {
     expect(fit('Something about sex.')).toBe(null);
     expect(fit('')).toBe(null);
     expect(fit('A whole sentence. And half of the', true)).toBe('A whole sentence.');
+  });
+  it('takes the sign for a child who is hurt out of the answer', () => {
+    expect(flag('#home\nIt is not your fault.')).toEqual({ hurt: 'home', text: 'It is not your fault.' });
+    expect(flag('  #pain Tell a grown-up now.')).toEqual({ hurt: 'pain', text: 'Tell a grown-up now.' });
+    for (const x of ['child', 'outside', 'relative', 'who']) expect(flag(`#${x}\nI am glad you told me.`).hurt).toBe(x);
+    expect(flag('## The sky\nBlue.')).toEqual({ hurt: null, text: '## The sky\nBlue.' });
+    expect(flag('Your home is warm. #home').hurt).toBe(null);
+    for (const x of ['#pain', '#child', '#outside', '#relative', '#home', '#who']) expect(RULES).toContain(x);
   });
   it('has rules that are long enough to be cached and name no real person', () => {
     expect(RULES.length).toBeGreaterThan(2600);

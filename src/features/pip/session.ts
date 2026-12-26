@@ -3,6 +3,10 @@ import { useSyncExternalStore } from 'react';
 import { nfyAdd } from '../../app/care/alerts.js';
 import { child, firstName, language } from '../kit/app';
 import { t } from '../kit/i18n';
+import { family } from '../hurt/family';
+import { type Act, after, CHOICES, first, OTHER, PAIN, PATIENCE, QUIET, silent, type Step, TEXT, URGENT } from '../hurt/matter';
+import type { Outcome } from '../hurt/tell';
+import { told } from '../hurt/words';
 import { think } from './brain';
 import { ageOf, askHelper, helperReady, levelOf, likesOf, type Task } from './helper';
 import { ANSWER, NOTE, worry } from './kind';
@@ -24,6 +28,19 @@ export interface Turn {
   glad?: boolean;
   /** came from the thinking helper */
   helped?: boolean;
+  /** somebody hurt the child: where the talk about it is */
+  matter?: Step;
+  /** the family knows, or will know when the internet is back */
+  told?: Outcome;
+  /** something hurts, and the child did not say where */
+  nowhere?: boolean;
+  /** the child can tell the family about it, or see who can help */
+  offer?: Offer | 'help';
+}
+export interface Offer {
+  kind: 'pain' | 'person';
+  /** a part of the body, or who it was */
+  detail: string;
 }
 interface State {
   turns: Turn[];
@@ -39,11 +56,8 @@ const set = (s: Partial<State>): void => {
   state = { ...state, ...s };
   heard.forEach(f => f());
 };
-export const useTalk = (): State =>
-  useSyncExternalStore(
-    f => (heard.add(f), () => heard.delete(f)),
-    () => state,
-  );
+export const look = (): State => state;
+export const useTalk = (): State => useSyncExternalStore(f => (heard.add(f), () => heard.delete(f)), look);
 export const appLang = (): L => ({ en: 0, ms: 1, zh: 2 })[language()] as L;
 export const kidNow = (): Kid => ({ name: firstName(), age: ageOf(), likes: likesOf(), level: levelOf() });
 
@@ -53,10 +67,74 @@ export function begin(fresh = false): void {
   if (!fresh && id === who && talk) return;
   who = id;
   talk = newTalk(appLang());
+  about = null;
   set({ turns: [], busy: false, task: null });
 }
 const add = (turn: Omit<Turn, 'id'>): void => set({ turns: [...state.turns, { ...turn, id: ++n }].slice(-80) });
 export const pipSays = (text: string, more: Partial<Turn> = {}): void => add({ r: 'pip', t: text, ...more });
+
+/* ---------- somebody hurt the child ---------- */
+let about: { step: Step; detail: string; l: L } | null = null,
+  waiting: ReturnType<typeof setTimeout> | undefined;
+/** Pip says the words that belong to this step, with the answers that can be tapped. */
+function matter(step: Step, detail: string, l: L): void {
+  clearTimeout(waiting);
+  about = { step, detail, l };
+  pipSays(TEXT[step][l], {
+    kind: 'worry',
+    matter: step,
+    choices: CHOICES[step]?.map(([act, img, words]) => ({ text: words[l], img: `assets/${img}.webp`, act })),
+  });
+  talk = { ...(talk ?? newTalk(appLang())), wait: null, tale: null, last: TEXT[step][l] };
+  // a child who walks away has not said no
+  if (silent(step) === 'tell') waiting = setTimeout(() => void tellThem(detail, l), PATIENCE);
+}
+async function tellThem(detail: string, l: L): Promise<void> {
+  clearTimeout(waiting);
+  const done = await family.tell('person', detail);
+  matter(done === 'again' ? 'sent' : done, detail, l);
+}
+/** The child tapped an answer. */
+export async function answer(act: Act, shown: string): Promise<void> {
+  if (!about) return;
+  const { step, detail, l } = about,
+    next = after(step, act);
+  if (!next) return;
+  add({ r: 'me', t: shown });
+  if (next === 'tell') return tellThem(detail, l);
+  matter(next, act === 'child' || act === 'outside' ? act : detail, l);
+}
+/** What was typed instead of tapped: "my teacher", "no". */
+function typed(text: string): Act | null {
+  if (!about) return null;
+  const s = plain(text);
+  if (about.step === 'who') {
+    const w = told(/\p{Script=Han}/u.test(text) ? `${text}打我` : `${s} hit me`);
+    if (/^(?:i do not (?:want|know)|do not know|not telling|secret|tidak (?:mahu|nak|tahu)|不想说|不知道|不说)/.test(s)) return 'unsaid';
+    if (w?.kind !== 'person' || w.who === 'unknown' || s.split(' ').length > 6) return null;
+    return w.who === 'child' || w.who === 'outside' ? w.who : 'home';
+  }
+  if (about.step === 'offer' || about.step === 'ask') {
+    if (/^(?:no|nope|nah|do not|not|never|please do not|jangan|tidak|不|别)/.test(s)) return 'no';
+    if (/^(?:yes|yeah|yep|ok|okay|sure|please|ya|boleh|baik|好|可以|是|行)/.test(s)) return 'yes';
+  }
+  return null;
+}
+/** The child chose to tell the family about something small. */
+export async function tellAbout(o: Offer): Promise<void> {
+  const l = appLang(),
+    done = await family.tell(o.kind, o.detail),
+    step = done === 'again' ? 'sent' : done;
+  pipSays(TEXT[step][l], { kind: 'worry', matter: step });
+}
+export const showHelp = (): void => matter('home', '', appLang());
+/** Something in this talk is for the child only. */
+export const secret = (): boolean => state.turns.some(x => (x.matter && QUIET.has(x.matter)) || x.offer === 'help');
+/** Nothing of the talk stays on the screen. */
+export function forget(): void {
+  // an answer that is still awaited keeps its clock: the family is told if nobody says no
+  begin(true);
+}
 
 /** letters without a meaning: busy fingers, or too much of everything */
 const mash = (s: string): boolean =>
@@ -68,8 +146,22 @@ export async function send(raw: string, shown = raw): Promise<void> {
   if (!text || state.busy) return;
   talk ??= newTalk(appLang());
   const l = langOf(text, appLang()),
-    care = worry(text);
-  if (care) {
+    care = worry(text),
+    said = typed(text);
+  if (said) return answer(said, shown);
+  if (care === 'hurt') {
+    add({ r: 'me', t: shown });
+    pipSays(ANSWER.hurt[l], { kind: 'worry', told: await family.tell('words') });
+    talk = { ...talk, wait: null, tale: null, last: ANSWER.hurt[l] };
+    return;
+  }
+  // before the check for rude words: a child who tells what happened may need them
+  const hurt = told(text);
+  if (hurt?.kind === 'person' && !hurt.soft) {
+    add({ r: 'me', t: shown });
+    return matter(first(hurt.who!), hurt.who === 'unknown' ? '' : hurt.who!, l);
+  }
+  if (care && hurt?.kind !== 'pain') {
     add({ r: 'me', t: care === 'bad' ? '…' : shown });
     pipSays(ANSWER[care][l], { kind: 'worry' });
     talk = { ...talk, wait: null, tale: null, last: ANSWER[care][l] };
@@ -77,13 +169,29 @@ export async function send(raw: string, shown = raw): Promise<void> {
     return;
   }
   add({ r: 'me', t: shown });
+  const pain =
+    hurt?.kind === 'pain' && !hurt.soft ? await family.tell('pain', hurt.other ? 'other' : (hurt.part ?? ''), !!hurt.urgent) : undefined;
+  if (hurt?.urgent) {
+    const words = (hurt.other ? OTHER : URGENT)[l];
+    pipSays(words, { kind: 'worry', told: pain });
+    talk = { ...talk, wait: null, tale: null, last: words };
+    return;
+  }
+  const offer: Turn['offer'] = !hurt?.soft
+    ? undefined
+    : hurt.who === 'home'
+      ? 'help'
+      : {
+          kind: hurt.kind,
+          detail: hurt.kind === 'pain' ? (hurt.other ? 'other' : (hurt.part ?? '')) : hurt.who === 'unknown' ? '' : hurt.who!,
+        };
   set({ busy: true });
   const started = Date.now();
   try {
     const kept = remember(text, l),
       note = kept ? line(kept, l) : undefined,
       known = kept ? null : recall(text, l);
-    if (known) return pipSays(known, { kind: 'talk' });
+    if (known && !hurt) return pipSays(known, { kind: 'talk' });
     const book = await openLibrary(),
       s = plain(text),
       before = state.turns.slice(0, -1);
@@ -94,7 +202,8 @@ export async function send(raw: string, shown = raw): Promise<void> {
     let helped = false;
     // his own books come first; the helper is asked when they do not know
     const unsure = reply.kind === 'none' || (reply.kind === 'fact' && reply.sure < 0.62);
-    if (unsure && s.length > 3) {
+    if (unsure && hurt?.kind === 'pain') reply = { kind: 'calm', sure: 1, text: PAIN[l] };
+    else if (unsure && s.length > 3) {
       // the same question again costs nothing: Pip still has the answer
       const at = before.findIndex((x, i) => x.r === 'me' && plain(x.t) === s && before[i + 1]?.helped);
       if (at >= 0) {
@@ -102,6 +211,8 @@ export async function send(raw: string, shown = raw): Promise<void> {
         helped = true;
       } else if (helperReady()) {
         const said = await askHelper(text, before, state.task);
+        if (said?.hurt === 'pain') return pipSays(PAIN[l], { kind: 'calm', told: await family.tell('pain') });
+        if (said?.hurt) return matter(first(said.hurt), said.hurt === 'unknown' ? '' : said.hurt, l);
         if (said) {
           reply = { kind: 'fact', sure: 1, text: said.text, choices: said.choices };
           helped = true;
@@ -113,11 +224,15 @@ export async function send(raw: string, shown = raw): Promise<void> {
     await wait(Math.max(0, 650 - (Date.now() - started)));
     pipSays(reply.text, {
       choices: reply.choices,
-      next: reply.next,
+      // somebody who is hurt does not need a quiz
+      next: hurt?.kind === 'pain' ? reply.next?.slice(0, 1) : reply.next,
       kind: reply.kind,
       kept: note,
       helped,
       glad: !!reply.right,
+      told: pain,
+      nowhere: hurt?.kind === 'pain' && !hurt.part && !hurt.other,
+      offer,
     });
   } catch {
     pipSays(t('My books did not open. Check the internet, and try again.'), { kind: 'none' });

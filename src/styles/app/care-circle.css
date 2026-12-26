@@ -255,6 +255,15 @@ body.carepro #bgfx {
 html[data-theme='dark'] .nf-pop {
   background: var(--bg2);
 }
+/* on a phone the list is as wide as the screen, so it hangs from the whole top line and not from the bell */
+@media (max-width: 560px) {
+  .pc-acts {
+    position: relative;
+  }
+  .pc-bw {
+    position: static;
+  }
+}
 .nf-hd {
   display: flex;
   align-items: center;

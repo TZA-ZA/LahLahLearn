@@ -11,6 +11,7 @@ import { lineOf } from '../kit/voice';
 import { CLASSES, course, find, isDone, nextIn } from '../lesson/classes';
 import { picOf } from '../lesson/parts';
 import type { Unit } from '../lesson/types';
+import { HurtCard } from '../hurt/HurtCard';
 import { Numbers } from './Numbers';
 import './care.css';
 import './strings';
@@ -105,6 +106,7 @@ function Overview() {
   }, []);
   return (
     <div className="co">
+      <HurtCard />
       <section className="co-card co-today">
         <h2>{t('Today')}</h2>
         <p className="co-say">

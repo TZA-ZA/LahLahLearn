@@ -15,7 +15,10 @@ import { asked } from './brain';
 import { type Ear, hasEars, listen } from './ears';
 import { openLibrary } from './library';
 import { MemoryList } from './MemoryList';
-import { appLang, begin, kidNow, pipSays, send, setTask, type Turn, useTalk } from './session';
+import { type Act, HELP, QUIET } from '../hurt/matter';
+import { HelpNumbers } from '../hurt/Numbers';
+import { WhereHurts } from '../hurt/WhereHurts';
+import { answer, appLang, begin, forget, kidNow, pipSays, secret, send, setTask, showHelp, tellAbout, type Turn, useTalk } from './session';
 import type { Choice } from './types';
 import './pip.css';
 import './strings';
@@ -84,9 +87,16 @@ interface Pick {
   say?: string;
   img?: string;
   dot?: string;
+  act?: Act;
 }
 const picks = (list: Choice[]): Pick[] =>
-  list.map((c, i) => ({ key: i + c.text, text: c.text, img: c.pic && `assets/things/${c.pic}.webp`, dot: c.dot }));
+  list.map((c, i) => ({ key: i + c.text, text: c.text, img: c.img ?? (c.pic && `assets/things/${c.pic}.webp`), dot: c.dot, act: c.act }));
+const TOLD = {
+  sent: 'I have told your family.',
+  again: 'I have told your family.',
+  later: 'I will tell your family when the internet is back.',
+  here: 'I have left a note for your family.',
+} as const;
 
 function useFocusTimer(): { left: number; on: boolean; paused: boolean; done: boolean } {
   const look = () => ({ left: STUDY.left, on: STUDY.run, paused: STUDY.pause, done: STUDY.done });
@@ -101,7 +111,7 @@ function useFocusTimer(): { left: number; on: boolean; paused: boolean; done: bo
 function PipPage() {
   const { turns, busy, task } = useTalk(),
     l = appLang(),
-    [open, setOpen] = useState<'' | 'menu' | 'talk' | 'memory'>(''),
+    [open, setOpen] = useState<'' | 'menu' | 'talk' | 'memory' | 'where'>(''),
     [text, setText] = useState(''),
     [own, setOwn] = useState<Pick[] | null>(null),
     [loud, setLoud] = useState(() => store.get('ll.pipVoice', child()?.prefs?.voice !== false)),
@@ -123,6 +133,10 @@ function PipPage() {
   // the first words
   useEffect(() => {
     begin();
+    // what is for the child only does not wait on the screen for somebody else
+    return () => {
+      if (secret()) forget();
+    };
   }, []);
   const greeting = firstName() ? t('Hi {name}! What shall we do?', { name: firstName() }) : t('Hi! What shall we do?');
   // said at the start of every talk: this is a program and nobody is typing
@@ -170,6 +184,7 @@ function PipPage() {
     const calm = last.kind === 'calm' || last.kind === 'worry';
     const id = window.setTimeout(() => {
       setMood(calm ? 'calm' : last.glad ? 'cheer' : 'idle');
+      if (last.matter && QUIET.has(last.matter)) return;
       readOut(
         last.t,
         (last.choices ?? []).map(c => c.text),
@@ -186,6 +201,13 @@ function PipPage() {
     setText('');
     setMood('think');
     void send(words, shown);
+  };
+  const reply = (x: Pick) => {
+    if (!x.act) return say(x.say ?? x.text, x.text);
+    if (busy) return;
+    quiet();
+    chime(1);
+    void answer(x.act, x.text);
   };
   const act = (id: string) => {
     chime(2);
@@ -274,6 +296,8 @@ function PipPage() {
     tiles = ORDER[level]!.map(id => TILES.find(x => x.id === id)!),
     face: Mood = ear ? 'listen' : busy ? 'think' : mood,
     calmNow = last?.kind === 'calm' || last?.kind === 'worry',
+    // the page with the phone numbers: nothing else, and a way to make it go away quickly
+    helps = !!last?.matter && HELP.has(last.matter),
     cards = list.length > 0 && list.every(x => x.img || x.dot);
 
   return (
@@ -289,6 +313,19 @@ function PipPage() {
           </button>
         )}
         <span className="pi-gap" />
+        {helps && (
+          <button
+            className="pi-hide"
+            onClick={() => {
+              quiet();
+              forget();
+              setOwn(null);
+              setMood('idle');
+            }}
+          >
+            {t('Hide this talk')}
+          </button>
+        )}
         <button
           className="fx-round"
           aria-pressed={loud}
@@ -304,12 +341,14 @@ function PipPage() {
         >
           <Icon name={loud ? 'vol' : 'volx'} size={20} />
         </button>
-        <button className="fx-round" onClick={() => setOpen('menu')} aria-label={t('More')} aria-haspopup="dialog">
-          <Icon name="dots" size={20} />
-        </button>
+        {!helps && (
+          <button className="fx-round" onClick={() => setOpen('menu')} aria-label={t('More')} aria-haspopup="dialog">
+            <Icon name="dots" size={20} />
+          </button>
+        )}
       </header>
 
-      <div className={'pi-stage' + (first ? ' first' : '')}>
+      <div className={'pi-stage' + (first ? ' first' : '') + (last?.matter ? ' matter' : '')}>
         <Pip mood={face} />
         <div className="pi-words">
           {me && !first && <p className="pi-me">{me.t}</p>}
@@ -330,6 +369,12 @@ function PipPage() {
                 <Words text={pip?.t ?? greeting} />
                 {!pip && <small className="pi-kept">{what}</small>}
                 {pip?.kept && last === pip && <small className="pi-kept">{t('I will remember: {x}', { x: pip.kept })}</small>}
+                {pip?.told && last === pip && (
+                  <small className="pi-told">
+                    <Icon name="check" size={16} />
+                    {t(TOLD[pip.told])}
+                  </small>
+                )}
                 <button
                   className="pi-hear"
                   onClick={() =>
@@ -359,9 +404,12 @@ function PipPage() {
                 </div>
               )}
               {list.length > 0 && (
-                <div className={cards ? 'pi-cards' : 'pi-list'} style={{ '--n': list.length } as CSSProperties}>
+                <div
+                  className={cards ? (list.length === 4 ? 'pi-cards four' : 'pi-cards') : 'pi-list'}
+                  style={{ '--n': list.length } as CSSProperties}
+                >
                   {list.map((x, i) => (
-                    <button key={x.key} className={lit === i ? 'lit' : undefined} onClick={() => say(x.say ?? x.text, x.text)}>
+                    <button key={x.key} className={lit === i ? 'lit' : undefined} onClick={() => reply(x)}>
                       {x.img && <img src={x.img} alt="" draggable={false} />}
                       {x.dot && <i style={{ background: x.dot }} />}
                       <b>{x.text}</b>
@@ -369,8 +417,30 @@ function PipPage() {
                   ))}
                 </div>
               )}
-              {!first && !list.length && (
+              {helps && <HelpNumbers />}
+              {!first && !list.length && !helps && (
                 <div className="pi-next">
+                  {last?.nowhere && (
+                    <button className="pi-tell" onClick={() => setOpen('where')}>
+                      <Icon name="hand" size={18} />
+                      {t('Where does it hurt?')}
+                    </button>
+                  )}
+                  {last?.offer === 'help' && (
+                    <button className="pi-tell" onClick={showHelp}>
+                      <Icon name="heart" size={18} />
+                      {t('Who can help me?')}
+                    </button>
+                  )}
+                  {last?.offer && last.offer !== 'help' && (
+                    <button
+                      className="pi-tell"
+                      onClick={() => void tellAbout(last.offer as Exclude<typeof last.offer, 'help' | undefined>)}
+                    >
+                      <Icon name="bell" size={18} />
+                      {t('Tell my family')}
+                    </button>
+                  )}
                   {calmNow && (
                     <button className="pi-calm" onClick={startCalm}>
                       <Icon name="heart" size={18} />
@@ -485,6 +555,11 @@ function PipPage() {
               </li>
             ))}
           </ol>
+        </Dialog>
+      )}
+      {open === 'where' && (
+        <Dialog label={t('Where does it hurt?')} onClose={() => setOpen('')}>
+          <WhereHurts />
         </Dialog>
       )}
       {open === 'memory' && (
