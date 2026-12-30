@@ -23,6 +23,24 @@ describe('legal texts', () => {
         expect(l).toMatch(/^(#(privacy|terms|refunds|cookies|contact)|mailto:lahlahlearn@gmail\.com|tel:\d+|https:\/\/[\w.]+)$/);
     }
   });
+  it('tell what the Malaysian law wants a parent to know', () => {
+    const say = (d: typeof PRIVACY, i: number): string => d.s.flatMap(s => s.b.flatMap(texts).map(x => x[i])).join(' ');
+    // Personal Data Protection Act 2010 with the changes of 2024: sections 7, 12B, 30 to 43A and 129, and the breach guideline
+    const wanted: [RegExp, RegExp, RegExp][] = [
+      [/must give an email address/, /mesti memberi alamat e-mel/, /必须提供电邮地址/],
+      [/teachers, therapists, relatives and schools you invite/, /yang anda jemput atau sertai/, /您邀请或加入的/],
+      [/within 72 hours.*seven days/, /72 jam.*tujuh hari/, /72小时.*七天/],
+      [/within 21 days.*14 days/, /21 hari.*14 hari/, /21天.*14天/],
+      [/Take back your consent/, /Menarik balik persetujuan/, /撤回同意/],
+      [/harm or distress/, /memudaratkan atau menyusahkan/, /要求停止/],
+      [/straight to another service/, /terus ke perkhidmatan lain/, /直接传送到其他服务/],
+      [/A program, and not a person/, /Program, bukan manusia/, /由程序而不是真人/],
+      [/under 18/, /bawah 18 tahun/, /未满18岁/],
+      [/Singapore/, /Singapura/, /新加坡/],
+    ];
+    for (const row of wanted) row.forEach((re, i) => expect(say(PRIVACY, i)).toMatch(re));
+    expect(say(TERMS, 0)).toMatch(/must report it to the police.*Tribunal for Consumer Claims/);
+  });
   it('cut a text into words and links', () => {
     expect(bits('Write to [us](mailto:a@b.c). Thanks')).toEqual([
       { text: 'Write to ' },

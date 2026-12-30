@@ -161,6 +161,11 @@ export const TERMS: Doc = {
             ],
           ],
         },
+        [
+          'Nothing here keeps anybody from protecting a child. In Malaysia whoever knows of a sexual offence against a child must report it to the police, and doctors and people who look after children for their work must also report when a child is hurt or neglected.',
+          'Tiada apa-apa di sini yang menghalang sesiapa daripada melindungi seorang kanak-kanak. Di Malaysia, sesiapa yang mengetahui kesalahan seksual terhadap kanak-kanak mesti melaporkannya kepada polis, dan doktor serta orang yang menjaga kanak-kanak sebagai pekerjaan juga mesti melapor apabila seorang kanak-kanak dicederakan atau diabaikan.',
+          '这里的任何规定都不妨碍任何人保护孩子。在马来西亚，任何人得知有针对儿童的性犯罪，都必须向警方举报；医生和以照顾儿童为职业的人，发现孩子受伤害或被忽视时也必须举报。',
+        ],
       ],
     },
     {
@@ -249,6 +254,11 @@ export const TERMS: Doc = {
           'The laws of Malaysia apply, and its courts decide. If you live elsewhere, you also keep the protection that the law there gives you. Please write to us first at [lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com); most things can be solved with a letter.',
           'Undang-undang Malaysia terpakai, dan mahkamahnya membuat keputusan. Jika anda tinggal di tempat lain, perlindungan undang-undang di sana kekal. Sila tulis kepada kami dahulu di [lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com); kebanyakan perkara boleh diselesaikan dengan sepucuk surat.',
           '适用马来西亚法律，由马来西亚法院管辖。如果您住在其他地方，当地法律给予您的保护仍然有效。请先写信到[lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com)，大多数问题都可以这样解决。',
+        ],
+        [
+          'Consumers in Malaysia can also take a case to the Tribunal for Consumer Claims.',
+          'Pengguna di Malaysia juga boleh membawa tuntutan ke Tribunal Tuntutan Pengguna.',
+          '马来西亚的消费者也可以向消费者索赔仲裁庭提出申诉。',
         ],
       ],
     },

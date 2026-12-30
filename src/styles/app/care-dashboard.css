@@ -2472,6 +2472,12 @@ body.noanim .au2-fox img {
   margin: 1px 0 0;
   accent-color: var(--brand);
 }
+.au2-ck small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
 .au2-ck a {
   color: inherit;
   text-decoration: underline;

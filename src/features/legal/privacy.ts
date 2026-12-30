@@ -50,6 +50,11 @@ export const PRIVACY: Doc = {
           'LahLahLearn dibuat oleh tiga orang pelajar di Selangor, Malaysia. Di bawah Akta Perlindungan Data Peribadi 2010 (PDPA), kami ialah pengawal data, iaitu kami bertanggungjawab atas data anda. Tulis kepada [lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com) jika ada soalan.',
           'LahLahLearn由马来西亚雪兰莪的三名大学生制作。根据《2010年个人资料保护法令》(PDPA)，我们是资料控制者，对您的资料负责。有任何问题请写信到[lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com)。',
         ],
+        [
+          'If it is about personal data, start your letter with “Data protection”. We read those letters first.',
+          'Jika ia tentang data peribadi, mulakan surat anda dengan “Perlindungan data”. Kami membaca surat itu dahulu.',
+          '如果与个人资料有关，来信请以“资料保护”开头，我们会优先阅读。',
+        ],
       ],
     },
     {
@@ -167,6 +172,26 @@ export const PRIVACY: Doc = {
       ],
     },
     {
+      id: 'from',
+      h: [
+        'Where it comes from, and what you have to give',
+        'Dari mana datangnya, dan apa yang perlu diberikan',
+        '资料从哪里来，哪些必须提供',
+      ],
+      b: [
+        [
+          'From you, when you open the account and answer our questions. From your child, while playing and learning. And from the teachers, therapists, relatives and schools you invite or join.',
+          'Daripada anda, semasa membuka akaun dan menjawab soalan kami. Daripada anak anda, semasa bermain dan belajar. Dan daripada guru, ahli terapi, saudara dan sekolah yang anda jemput atau sertai.',
+          '来自您：开设账号和回答问题时。来自孩子：玩耍和学习时。也来自您邀请或加入的老师、治疗师、家人和学校。',
+        ],
+        [
+          'You must give an email address, a password and a name for your child (a nickname is enough). Without them we cannot open an account. Everything else is your choice. If you skip a question, the lessons fit your child a little less well, and nothing else changes.',
+          'Anda mesti memberi alamat e-mel, kata laluan dan nama anak anda (nama panggilan sudah cukup). Tanpanya kami tidak dapat membuka akaun. Yang lain adalah pilihan anda. Jika satu soalan dilangkau, pelajaran mungkin kurang sesuai dengan anak anda, dan tiada perkara lain yang berubah.',
+          '您必须提供电邮地址、密码和孩子的名字（昵称即可），否则无法开设账号。其他都由您决定。跳过某个问题，课程可能没那么贴合孩子，除此之外没有任何影响。',
+        ],
+      ],
+    },
+    {
       id: 'device',
       h: ['What stays on your device', 'Apa yang kekal pada peranti anda', '哪些只留在您的设备上'],
       b: [
@@ -244,6 +269,22 @@ export const PRIVACY: Doc = {
           'Pip also notices when a child says that something hurts, or that somebody hurts them. This is worked out on the device, and by the AI helper when it answers. The parents then get an alert in the app and an email. When it is a grown-up in the family, no alert goes out by itself: it could put the child in more danger. Pip then shows the child who else can help, such as a teacher, or Talian Kasih on [15999](tel:15999). Pip can misunderstand, and he can miss something.',
           'Pip juga perasan apabila anak berkata ada yang sakit, atau seseorang menyakitinya. Ini dinilai pada peranti, dan oleh pembantu AI apabila ia menjawab. Ibu bapa kemudian menerima makluman dalam aplikasi dan e-mel. Jika orang itu ialah orang dewasa dalam keluarga, tiada makluman dihantar secara automatik kerana ia boleh menambah bahaya kepada anak. Pip kemudian menunjukkan siapa lagi yang boleh membantu, seperti cikgu, atau Talian Kasih di [15999](tel:15999). Pip boleh tersalah faham, dan boleh terlepas sesuatu.',
           'Pip也会留意孩子说哪里痛，或有人伤害自己。这在设备上判断；由AI助手回答时，也由它判断。之后家长会在应用里收到提醒，也会收到电邮。如果对方是家里的大人，就不会自动发出提醒，因为那可能让孩子更危险。Pip会告诉孩子还有谁能帮忙，例如老师，或拨打Talian Kasih [15999](tel:15999)。Pip可能误解，也可能漏掉。',
+        ],
+      ],
+    },
+    {
+      id: 'auto',
+      h: ['What the app decides by itself', 'Apa yang diputuskan sendiri oleh aplikasi', '哪些由应用自动决定'],
+      b: [
+        [
+          'A program, and not a person, works out which lesson comes next and how hard it is, when the calm corner opens, and when Safety watch or Pip sends an alert. It uses the answers, the taps and, if you switched them on, the camera and the microphone.',
+          'Program, bukan manusia, yang menentukan pelajaran seterusnya dan tahap kesukarannya, bila sudut tenang dibuka, dan bila Pemantau keselamatan atau Pip menghantar amaran. Ia menggunakan jawapan, ketikan dan, jika anda membukanya, kamera dan mikrofon.',
+          '下一课学什么、有多难，安静角何时打开，安全守护或Pip何时发出提醒，都由程序而不是真人决定。它依据答案、点击，以及您打开后的摄像头和麦克风。',
+        ],
+        [
+          'Nobody is refused anything, charged or judged because of this. You can change your child’s class yourself and switch off the calm corner and Safety watch. If you think a program got something wrong, write to us and a person will look at it.',
+          'Tiada sesiapa ditolak, dikenakan bayaran atau dinilai kerananya. Anda boleh menukar kelas anak anda sendiri serta menutup sudut tenang dan Pemantau keselamatan. Jika anda rasa program itu tersilap, tulis kepada kami dan seorang manusia akan menyemaknya.',
+          '没有人会因此被拒绝服务、被收费或被评判。您可以自己更改孩子的班级，也可以关闭安静角和安全守护。如果您认为程序判断有误，请写信给我们，会由真人查看。',
         ],
       ],
     },
@@ -335,6 +376,11 @@ export const PRIVACY: Doc = {
             ],
           ],
         },
+        [
+          'We give data to the police, a court or the Department of Social Welfare only when the law obliges us to, or when a child has to be protected, and then only what is needed. In Malaysia anybody who knows that a child is being sexually abused must tell the police.',
+          'Kami memberikan data kepada polis, mahkamah atau Jabatan Kebajikan Masyarakat hanya apabila diwajibkan oleh undang-undang, atau apabila seorang kanak-kanak perlu dilindungi, dan hanya apa yang diperlukan. Di Malaysia, sesiapa yang mengetahui seorang kanak-kanak didera secara seksual mesti melaporkannya kepada polis.',
+          '只有在法律要求，或必须保护孩子时，我们才会把资料交给警方、法院或社会福利局，并且只提供必要的部分。在马来西亚，任何人得知有儿童遭受性侵害，都必须向警方举报。',
+        ],
       ],
     },
     {
@@ -345,6 +391,11 @@ export const PRIVACY: Doc = {
           'Only a parent or guardian aged 18 or over can open an account and agree for a child. We never ask children for an email address, a phone number, an address or a photo. In Kids’ corner a child can share a picture and a short line that everybody can read. A filter stops phone numbers, links, addresses and unkind words, and there are no private messages for children.',
           'Hanya ibu bapa atau penjaga berumur 18 tahun ke atas boleh membuka akaun dan memberi persetujuan bagi pihak anak. Kami tidak sekali-kali meminta alamat e-mel, nombor telefon, alamat atau gambar daripada kanak-kanak. Di Sudut kanak-kanak, anak boleh berkongsi gambar dan satu ayat pendek yang boleh dibaca oleh semua orang. Penapis menghalang nombor telefon, pautan, alamat dan perkataan yang tidak baik, dan tiada mesej peribadi untuk kanak-kanak.',
           '只有年满18岁的家长或监护人可以开设账号并代孩子同意。我们从不向孩子索取电邮、电话、住址或照片。孩子可以在儿童角分享一张图片和一句简短的话，所有人都能看到。过滤器会挡住电话号码、链接、住址和不友善的话，孩子之间没有私信。',
+        ],
+        [
+          'Malaysian law asks for the consent of a parent or guardian for everybody under 18. What you tell us about how your child reacts, and what helps, can say something about health. For that the law wants a clear yes, so you tick a box for it when you open the account. When your child turns 18, these rights pass to your child, who can then ask us for the data or delete it.',
+          'Undang-undang Malaysia memerlukan persetujuan ibu bapa atau penjaga bagi sesiapa di bawah 18 tahun. Apa yang anda ceritakan tentang cara anak bertindak balas, dan apa yang membantunya, boleh menggambarkan kesihatan. Untuk itu undang-undang memerlukan persetujuan yang jelas, jadi anda menanda satu kotak semasa membuka akaun. Apabila anak anda berumur 18 tahun, hak ini berpindah kepadanya, dan dia boleh meminta data itu atau memadamnya.',
+          '马来西亚法律规定，未满18岁者须由家长或监护人同意。您告诉我们孩子如何反应、什么能帮到孩子，这些可能透露健康情况。法律要求对此有明确的同意，所以开设账号时请您勾选。孩子满18岁后，这些权利归孩子本人，可以向我们索取或删除资料。',
         ],
         [
           'We built the app to follow the PDPA in Malaysia, and to do what COPPA in the United States and the GDPR in Europe ask for children: a parent agrees first, we collect little, and the parent can see and delete it. No outside body has checked this yet.',
@@ -408,9 +459,9 @@ export const PRIVACY: Doc = {
           ],
         },
         [
-          'No service is completely safe. If your data is ever at risk, we tell the Personal Data Protection Commissioner within 72 hours, and we tell you without delay, as the law asks.',
-          'Tiada perkhidmatan yang selamat sepenuhnya. Jika data anda berisiko, kami memberitahu Pesuruhjaya Perlindungan Data Peribadi dalam 72 jam, dan memberitahu anda tanpa berlengah, seperti yang dikehendaki undang-undang.',
-          '没有任何服务是绝对安全的。如果您的资料有风险，我们会依法在72小时内通知个人资料保护专员，并尽快通知您。',
+          'No service is completely safe. If your data is ever at risk, we tell the Personal Data Protection Commissioner within 72 hours. If it could do real harm to you or your child, we tell you as well, without delay and at the latest seven days after that.',
+          'Tiada perkhidmatan yang selamat sepenuhnya. Jika data anda berisiko, kami memberitahu Pesuruhjaya Perlindungan Data Peribadi dalam 72 jam. Jika ia boleh benar-benar memudaratkan anda atau anak anda, kami memberitahu anda juga, tanpa berlengah dan selewat-lewatnya tujuh hari selepas itu.',
+          '没有任何服务是绝对安全的。如果您的资料有风险，我们会在72小时内通知个人资料保护专员。如果可能对您或孩子造成实际伤害，我们也会尽快通知您，最迟在那之后七天内。',
         ],
       ],
     },
@@ -418,15 +469,36 @@ export const PRIVACY: Doc = {
       id: 'rights',
       h: ['Your rights', 'Hak anda', '您的权利'],
       b: [
+        {
+          list: [
+            ['See your data and get a copy.', 'Melihat data anda dan mendapat salinannya.', '查看您的资料并取得副本。'],
+            ['Correct it, or delete it.', 'Membetulkannya, atau memadamnya.', '更正或删除资料。'],
+            [
+              'Take back your consent at any time. An email is enough. We can then no longer offer the service.',
+              'Menarik balik persetujuan pada bila-bila masa. Satu e-mel sudah cukup. Selepas itu kami tidak dapat lagi memberi perkhidmatan ini.',
+              '随时撤回同意，发一封电邮即可。之后我们将无法继续提供服务。',
+            ],
+            [
+              'Say no to one kind of use, if it would harm or distress you or your child.',
+              'Membantah satu jenis penggunaan, jika ia boleh memudaratkan atau menyusahkan anda atau anak anda.',
+              '如果某种使用方式会伤害您或孩子，或令你们困扰，您可以要求停止。',
+            ],
+            [
+              'Say no to advertising. We send none.',
+              'Menolak iklan. Kami tidak menghantar sebarang iklan.',
+              '拒绝广告。我们不发送任何广告。',
+            ],
+            [
+              'Have your data sent straight to another service, where that is technically possible.',
+              'Meminta data anda dihantar terus ke perkhidmatan lain, jika boleh dilakukan secara teknikal.',
+              '在技术可行时，要求把资料直接传送到其他服务。',
+            ],
+          ],
+        },
         [
-          'You can see your data and get a copy, correct it, delete it, have it moved to another service, and take back your consent. If you take back your consent, we can no longer offer the service.',
-          'Anda boleh melihat data anda dan mendapat salinannya, membetulkannya, memadamnya, memindahkannya ke perkhidmatan lain, dan menarik balik persetujuan. Jika persetujuan ditarik balik, kami tidak dapat lagi memberi perkhidmatan ini.',
-          '您可以查看资料并取得副本、更正、删除、转移到其他服务，以及撤回同意。撤回同意后，我们将无法继续提供服务。',
-        ],
-        [
-          'Most of this is in Settings, under Account. For anything else write to [lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com). We answer within 21 days. If you are not happy with our answer, you can complain to the Personal Data Protection Commissioner of Malaysia ([pdp.gov.my](https://www.pdp.gov.my)).',
-          'Kebanyakannya ada dalam Tetapan, di bawah Akaun. Untuk hal lain, tulis kepada [lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com). Kami membalas dalam 21 hari. Jika tidak berpuas hati, anda boleh membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi Malaysia ([pdp.gov.my](https://www.pdp.gov.my)).',
-          '大部分可以在“设置”的“账号”里完成。其他要求请写信到[lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com)，我们会在21天内回复。如不满意，您可以向马来西亚个人资料保护专员投诉（[pdp.gov.my](https://www.pdp.gov.my)）。',
+          'Most of this is in Settings, under Account. For anything else write to [lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com). We answer within 21 days. If we cannot, we tell you why within that time and answer at most 14 days later. If you are not happy with our answer, you can complain to the Personal Data Protection Commissioner of Malaysia ([pdp.gov.my](https://www.pdp.gov.my)).',
+          'Kebanyakannya ada dalam Tetapan, di bawah Akaun. Untuk hal lain, tulis kepada [lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com). Kami membalas dalam 21 hari. Jika tidak dapat, kami memberitahu sebabnya dalam tempoh itu dan membalas selewat-lewatnya 14 hari kemudian. Jika tidak berpuas hati, anda boleh membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi Malaysia ([pdp.gov.my](https://www.pdp.gov.my)).',
+          '大部分可以在“设置”的“账号”里完成。其他要求请写信到[lahlahlearn@gmail.com](mailto:lahlahlearn@gmail.com)，我们会在21天内回复。如果来不及，我们会在期限内说明原因，并最多再用14天回复。如不满意，您可以向马来西亚个人资料保护专员投诉（[pdp.gov.my](https://www.pdp.gov.my)）。',
         ],
       ],
     },
@@ -435,9 +507,9 @@ export const PRIVACY: Doc = {
       h: ['Data outside Malaysia', 'Data di luar Malaysia', '马来西亚境外的资料'],
       b: [
         [
-          'Our database is in Singapore, and the companies above also work in the United States and other countries. When you open an account you agree to this.',
-          'Pangkalan data kami di Singapura, dan syarikat di atas juga beroperasi di Amerika Syarikat dan negara lain. Apabila anda membuka akaun, anda bersetuju dengan perkara ini.',
-          '我们的数据库在新加坡，上述公司也在美国等国家运作。开设账号即表示您同意。',
+          'Our database is in Singapore, and the companies above also work in the United States and other countries. The law allows this when you agree to it, which you do when you open an account.',
+          'Pangkalan data kami di Singapura, dan syarikat di atas juga beroperasi di Amerika Syarikat dan negara lain. Undang-undang membenarkannya apabila anda bersetuju, dan anda bersetuju semasa membuka akaun.',
+          '我们的数据库在新加坡，上述公司也在美国等国家运作。法律允许在您同意的情况下这样做，开设账号时您已表示同意。',
         ],
       ],
     },
