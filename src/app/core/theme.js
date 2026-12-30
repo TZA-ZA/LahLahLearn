@@ -1,3 +1,4 @@
+import { spotIn } from '../../shared/mouse';
 import { $, $$, FINE, REDUCED, lsGet, lsSet } from './dom.js';
 import { ic } from './icons.js';
 import { P } from './state.js';
@@ -133,9 +134,9 @@ export function init() {
       e => {
         const c = e.target.closest && e.target.closest('.card.glow');
         if (c) {
-          const r = c.getBoundingClientRect();
-          c.style.setProperty('--mx', e.clientX - r.left + 'px');
-          c.style.setProperty('--my', e.clientY - r.top + 'px');
+          const at = spotIn(e, c.getBoundingClientRect());
+          c.style.setProperty('--mx', at.x + 'px');
+          c.style.setProperty('--my', at.y + 'px');
         }
       },
       { passive: true },

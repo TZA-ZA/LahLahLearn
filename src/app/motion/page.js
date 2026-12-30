@@ -81,13 +81,13 @@ export function init() {
       const r = rail.getBoundingClientRect(),
         de = document.documentElement,
         max = de.scrollHeight - innerHeight,
-        h = th.offsetHeight,
+        h = th.getBoundingClientRect().height,
         p = (cy - r.top - (drag ? drag.off : h / 2)) / Math.max(1, r.height - h);
       scrollTo(0, Math.max(0, Math.min(1, p)) * max);
     };
     rail.addEventListener('pointerdown', e => {
       const tr = th.getBoundingClientRect();
-      drag = { off: e.clientY >= tr.top && e.clientY <= tr.bottom ? e.clientY - tr.top : th.offsetHeight / 2 };
+      drag = { off: e.clientY >= tr.top && e.clientY <= tr.bottom ? e.clientY - tr.top : tr.height / 2 };
       rail.classList.add('drag', 'act');
       try {
         rail.setPointerCapture(e.pointerId);

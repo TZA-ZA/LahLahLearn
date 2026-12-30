@@ -1,5 +1,6 @@
 /* The page-turning book of every story and every topic of Our World: a cover, pages that fold at the corner, and a voice
    that reads each page and turns it. The pictures of a story are short films. */
+import { spotIn } from '../../shared/mouse';
 import { calmOpen } from '../calm/state.js';
 import { $, $$, esc } from '../core/dom.js';
 import { ic } from '../core/icons.js';
@@ -211,10 +212,7 @@ export function flipBook(host, cfg) {
     const c = corner(d, size.h);
     run({ dir: d, corner: c, at: { x: c.x - d, y: c.y - 1 } }, { x: c.x - d * 2 * size.w, y: c.y }, true);
   };
-  const loc = e => {
-    const r = B.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
-  };
+  const loc = e => spotIn(e, B.getBoundingClientRect());
   const reach = (p, c) => {
     const within = (p, c2, r) => {
       const dx = p.x - c2.x,

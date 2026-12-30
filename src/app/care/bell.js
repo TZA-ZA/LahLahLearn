@@ -1,3 +1,4 @@
+import { shrink } from '../../shared/mouse';
 import { dateLang } from '../i18n/translate.js';
 import { NFK, nfyAdd, nfyAll, nfyList, nfyUnread } from './alerts.js';
 import { hurtRows, remove as removeHurt } from '../../features/hurt/inbox';
@@ -275,8 +276,9 @@ function nfyPaint() {
     };
     sw.onpointermove = e => {
       if (!dn) return;
-      const dx = e.clientX - dn.x,
-        dy = e.clientY - dn.y;
+      const z = shrink(),
+        dx = (e.clientX - dn.x) / z,
+        dy = (e.clientY - dn.y) / z;
       if (dn.ax === null) {
         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
         dn.ax = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
@@ -299,7 +301,7 @@ function nfyPaint() {
         sw.style.transform = '';
         return;
       }
-      const dx = e.clientX - d.x,
+      const dx = (e.clientX - d.x) / shrink(),
         a = d.s[0],
         b = d.s[d.s.length - 1],
         v = a && b && b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0;

@@ -1,3 +1,4 @@
+import { penCursor } from '../../shared/mouse';
 import { $, $$, esc } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
@@ -160,6 +161,7 @@ export function writeStart(id) {
     return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
   };
   d.cv.style.touchAction = 'none';
+  d.cv.addEventListener('pointerenter', () => (d.cv.style.cursor = penCursor(d.cv.getBoundingClientRect().width * 0.045, '#2f6bd0')));
   d.cv.onpointerdown = e => {
     e.preventDefault();
     d.cv.setPointerCapture(e.pointerId);

@@ -1,3 +1,4 @@
+import { shrink } from '../../shared/mouse';
 import { $, $$, esc } from '../core/dom.js';
 import { calmMotion } from '../core/theme.js';
 import { tr } from '../i18n/translate.js';
@@ -59,7 +60,7 @@ export function scrollVelocity(root, o = {}) {
       };
       const mv = e => {
         if (!o.drag) return;
-        o.x = o.x0 + (e.clientX - o.sx);
+        o.x = o.x0 + (e.clientX - o.sx) / shrink();
         paint();
       };
       const up = () => {

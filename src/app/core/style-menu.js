@@ -1,3 +1,4 @@
+import { shrink } from '../../shared/mouse';
 import { $, $$, toast } from './dom.js';
 import { ic } from './icons.js';
 import { go, kidMode } from './router.js';
@@ -45,8 +46,9 @@ export function init() {
     }
     styleMenu();
     const r = e.currentTarget.getBoundingClientRect();
-    stylePop.style.top = r.bottom + 10 + 'px';
-    stylePop.style.right = Math.max(10, innerWidth - r.right) + 'px';
+    const z = shrink();
+    stylePop.style.top = r.bottom / z + 10 + 'px';
+    stylePop.style.right = Math.max(10, (innerWidth - r.right) / z) + 'px';
     stylePop.hidden = false;
     e.currentTarget.setAttribute('aria-expanded', 'true');
     const f = $('.sopt.on', stylePop);

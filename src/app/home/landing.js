@@ -1,3 +1,4 @@
+import { shrink } from '../../shared/mouse';
 import { buddySVG, sp } from '../core/buddy.js';
 import { $, $$, REDUCED, esc } from '../core/dom.js';
 import { ic } from '../core/icons.js';
@@ -73,18 +74,12 @@ function lpCursor() {
   c.id = 'lpcur';
   c.innerHTML = '<i></i><b></b>';
   document.body.appendChild(c);
-  const ring = $('i', c),
-    dot = $('b', c);
-  let x = 0,
-    y = 0,
-    rx = 0,
-    ry = 0,
-    dead = false,
-    raf = 0;
+  const ring = $('i', c);
+  /* the ring and the dot sit exactly on the mouse, all the time */
   const mv = e => {
-    x = e.clientX;
-    y = e.clientY;
-    ring.classList.add('on');
+    const z = shrink();
+    c.style.transform = `translate(${e.clientX / z}px,${e.clientY / z}px)`;
+    c.classList.add('on');
     const t = e.target.closest && e.target.closest('[data-cur]');
     if (t) {
       ring.classList.add('big');
@@ -94,20 +89,12 @@ function lpCursor() {
       ring.textContent = '';
     }
   };
+  const away = () => c.classList.remove('on');
   window.addEventListener('pointermove', mv, { passive: true });
-  const lp = () => {
-    if (dead) return;
-    rx += (x - rx) * 0.18;
-    ry += (y - ry) * 0.18;
-    ring.style.transform = `translate(${rx}px,${ry}px)`;
-    dot.style.transform = `translate(${x}px,${y}px)`;
-    raf = requestAnimationFrame(lp);
-  };
-  lp();
+  document.documentElement.addEventListener('pointerleave', away);
   return () => {
-    dead = true;
-    cancelAnimationFrame(raf);
     window.removeEventListener('pointermove', mv);
+    document.documentElement.removeEventListener('pointerleave', away);
     c.remove();
   };
 }
@@ -188,7 +175,7 @@ function lpMag(root) {
   };
   const move = e => {
     if (!drag) return;
-    tx = sx0 + (e.clientX - sx) * 1.15;
+    tx = sx0 + (e.clientX - sx) / shrink();
     still = 0;
   };
   const up = e => {

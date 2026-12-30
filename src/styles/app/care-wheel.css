@@ -632,6 +632,11 @@ body.carepro .cc-tabs {
   pointer-events: none;
   width: 0;
   height: 0;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+#lpcur.on {
+  opacity: 1;
 }
 #lpcur i {
   position: absolute;
@@ -651,12 +656,7 @@ body.carepro .cc-tabs {
     width 560ms var(--ease),
     height 560ms var(--ease),
     background 480ms,
-    border-color 480ms,
-    opacity 480ms;
-  opacity: 0;
-}
-#lpcur i.on {
-  opacity: 1;
+    border-color 480ms;
 }
 #lpcur i.big {
   width: 86px;

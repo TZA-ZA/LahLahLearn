@@ -1,3 +1,4 @@
+import { penCursor, shrink, spotIn } from '../../shared/mouse';
 import { $, $$, lsGet, lsSet, pick, toast } from '../core/dom.js';
 import { ic } from '../core/icons.js';
 import { save } from '../core/progress.js';
@@ -82,8 +83,9 @@ function drDock(stage, A) {
     d.appendChild(el);
     const r = b.getBoundingClientRect(),
       dr = d.getBoundingClientRect();
-    if (edge === 'bottom' || edge === 'top') el.style.left = r.left - dr.left + r.width / 2 + 'px';
-    else el.style.top = r.top - dr.top + r.height / 2 + 'px';
+    const z = shrink();
+    if (edge === 'bottom' || edge === 'top') el.style.left = (r.left - dr.left + r.width / 2) / z + 'px';
+    else el.style.top = (r.top - dr.top + r.height / 2) / z + 'px';
     fly = { el, b };
     b.setAttribute('aria-expanded', 'true');
     $$('[data-c]', el).forEach(
@@ -168,8 +170,9 @@ function drDock(stage, A) {
     try {
       grip.setPointerCapture(e.pointerId);
     } catch (_) {}
-    const r = stage.getBoundingClientRect();
-    drag = { dx: e.clientX - r.left - pos.x, dy: e.clientY - r.top - pos.y, r, s: [[e.timeStamp, pos.x, pos.y]] };
+    const r = stage.getBoundingClientRect(),
+      at = spotIn(e, r);
+    drag = { dx: at.x - pos.x, dy: at.y - pos.y, r, s: [[e.timeStamp, pos.x, pos.y]] };
     d.classList.add('drag');
     d.classList.remove('settle');
   };
@@ -179,8 +182,9 @@ function drDock(stage, A) {
       H = stage.clientHeight,
       hw = d.offsetWidth / 2,
       hh = d.offsetHeight / 2;
-    const x = Math.max(hw, Math.min(W - hw, e.clientX - drag.r.left - drag.dx)),
-      y = Math.max(hh, Math.min(H - hh, e.clientY - drag.r.top - drag.dy));
+    const at = spotIn(e, drag.r),
+      x = Math.max(hw, Math.min(W - hw, at.x - drag.dx)),
+      y = Math.max(hh, Math.min(H - hh, at.y - drag.dy));
     place({ x, y });
     drag.s.push([e.timeStamp, x, y]);
     if (drag.s.length > 8) drag.s.shift();
@@ -385,6 +389,12 @@ export function drawStart() {
     drawing = false;
   };
   cv.style.touchAction = 'none';
+  /* the mouse shows the line that will come: its place, its width and its colour */
+  const tip = () => {
+    const k = cv.getBoundingClientRect().width / W || 1;
+    cv.style.cursor = stamp ? 'copy' : penCursor((tool === 'er' ? sz * 2.5 : sz) * k, tool === 'er' ? '#ffffff' : col);
+  };
+  cv.addEventListener('pointerenter', tip);
   drDock($('#drw'), {
     get: () => ({ tool: stamp ? 'stamp' : tool, col, sz, stamp }),
     pen: () => {

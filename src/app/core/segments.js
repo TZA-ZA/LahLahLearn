@@ -1,3 +1,4 @@
+import { shrink } from '../../shared/mouse';
 import { $, $$ } from './dom.js';
 
 export function segPill(seg) {
@@ -16,7 +17,7 @@ export function segPill(seg) {
     if (on && seg.scrollWidth > seg.clientWidth) {
       const a = on.getBoundingClientRect(),
         b = seg.getBoundingClientRect();
-      if (a.left < b.left + 8 || a.right > b.right - 8) seg.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
+      if (a.left < b.left + 8 || a.right > b.right - 8) seg.scrollLeft += (a.left + a.width / 2 - b.left - b.width / 2) / shrink();
     }
   };
   set();
