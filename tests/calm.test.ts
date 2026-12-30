@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Overload } from '../src/features/calm/body';
-import { at, breathOf, hugOf } from '../src/features/calm/pace';
+import { at, breathOf, emptying, filling, hugOf, resting } from '../src/features/calm/pace';
 import { Burst, learn, type Learned, type Level, Loud, type Sign, Signs, Switches, Taps, wasNeeded } from '../src/features/calm/signs';
 import type { Dot } from '../src/features/watch/body';
 
@@ -290,6 +290,25 @@ describe('what the body says', () => {
 });
 
 describe('breathing together', () => {
+  it('moves like a body: quick at first, then slow, with a short rest at each end', () => {
+    for (const f of [filling, (u: number) => 1 - emptying(u)]) {
+      expect(f(0)).toBe(0);
+      expect(f(1)).toBe(1);
+      expect(f(0.95)).toBeGreaterThan(0.995);
+      expect(f(0.4)).toBeGreaterThan(0.4);
+    }
+    // half of the air is gone long before half of the time, and the rest after breathing out is the longer one
+    expect(emptying(0.35)).toBeLessThan(0.5);
+    expect(emptying(0.87)).toBe(0);
+    expect(filling(0.87)).toBeLessThan(1);
+  });
+  it('tells how far along the picture strip it is', () => {
+    const list = [breathOf(0)];
+    expect(at(0, list)).toMatchObject({ part: 'in', u: 0, b: 0 });
+    expect(at(list[0]!.in + 0.001, list)).toMatchObject({ part: 'out' });
+    expect(at(list[0]!.in + 0.001, list).b).toBeGreaterThan(0.99);
+    expect(resting(100).over).toBe(false);
+  });
   it('gets slower breath by breath, with a longer way out', () => {
     const list = Array.from({ length: 5 }, (_, i) => breathOf(i));
     list.forEach((b, i) => {

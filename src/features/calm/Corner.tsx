@@ -10,7 +10,7 @@ import { Icon } from '../kit/ui';
 import type { Reason } from './bridge';
 import { Friend, type Pose } from './Friend';
 import { Lights } from './Lights';
-import { at, type Breath, BREATHS, breathOf, HUGS, hugOf } from './pace';
+import { at, type Breath, BREATHS, breathOf, HUGS, hugOf, resting } from './pace';
 import { WhereHurts } from '../hurt/WhereHurts';
 import { calmSound } from './sound';
 import './calm.css';
@@ -60,7 +60,8 @@ export function Corner({ auto, why, onEnd }: { auto: boolean; why: Reason[]; onE
     [card, setCard] = useState<string | null>(null),
     [begun, setBegun] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null),
-    poseRef = useRef<Pose>({ b: 0, lid: 0, hug: false }),
+    poseRef = useRef<Pose>({ strip: 'in', u: 0.22, blow: 0 }),
+    fullRef = useRef(0),
     breathsRef = useRef(0),
     calmRef = useRef<ReturnType<typeof calmSound>>(null);
   const hug = view === 'hug',
@@ -90,20 +91,19 @@ export function Corner({ auto, why, onEnd }: { auto: boolean; why: Reason[]; onE
     let raf = 0,
       part = '',
       done = 0,
-      lid = poseRef.current.lid,
       last = began,
-      b = poseRef.current.b;
+      b = fullRef.current;
     const step = (now: number): void => {
       raf = requestAnimationFrame(step);
       const dt = Math.min(0.1, (now - last) / 1000),
         s = (now - began) / 1000 - wait;
       last = now;
-      let target = 0,
-        shut = view === 'lights' ? 1 : 0;
+      // before the first breath the friend looks up, with the air already low
+      let n = moving ? null : resting((now - began) / 1000),
+        target = n ? n.b : 0;
       if (moving && s >= 0) {
-        const n = at(s, list);
+        n = at(s, list);
         target = n.b;
-        shut = n.part === 'out' ? 1 : 0;
         if (n.i > done) {
           done = n.i;
           if (!hug) breathsRef.current++;
@@ -125,13 +125,17 @@ export function Corner({ auto, why, onEnd }: { auto: boolean; why: Reason[]; onE
           // the voice helps to start, then the light and the sound are enough
           if (n.i < 2) speak(text);
         }
-      } else if (!moving) target = 0.5 - 0.5 * Math.cos((now - began) / 1500);
+      }
       const old = b;
-      b += (target - b) * Math.min(1, dt * (moving && s >= 0 ? 60 : 2.4));
-      lid += (shut - lid) * Math.min(1, dt * 5);
-      poseRef.current = { b, lid: lid > 0.985 ? 1 : lid < 0.015 ? 0 : lid, hug };
+      b += (target - b) * Math.min(1, dt * (n ? 60 : 2.4));
+      fullRef.current = b;
+      const flow = n ? Math.abs(b - old) / (dt || 1) : 0,
+        out = n?.part === 'out';
+      if (moving && hug) poseRef.current = { strip: 'hug', u: b, blow: 0 };
+      else if (n) poseRef.current = { strip: n.part, u: n.u, blow: out && moving ? Math.min(1, flow * 2.2) : 0 };
+      else poseRef.current = { strip: 'in', u: 0.22, blow: 0 };
       boxRef.current?.style.setProperty('--b', b.toFixed(3));
-      calmRef.current?.breath(b, moving ? Math.abs(b - old) / (dt || 1) : 0);
+      calmRef.current?.breath(b, moving ? flow : 0, out);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);

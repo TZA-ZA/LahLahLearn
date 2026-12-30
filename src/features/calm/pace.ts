@@ -17,11 +17,21 @@ export function breathOf(i: number, rate: number | null = null, n = BREATHS): Br
 export const HUGS = 4;
 export const hugOf = (): Breath => ({ in: 4.5, out: 4 });
 
-const ease = (x: number): number => 0.5 - Math.cos(Math.PI * Math.min(1, Math.max(0, x))) / 2;
+/* A real breath is not a wave. The air comes in quickly and then slower, there is a short moment when it is full, it falls out
+   fast at first and then trickles, and the body rests before the next one. The pictures of the friends were filmed on these curves. */
+const soft = (x: number): number => x * x * (3 - 2 * x),
+  share = (x: number): number => Math.min(1, Math.max(0, x));
+/** how full, for a share `u` of the way in */
+export const filling = (u: number): number => soft(share(u / 0.92) ** 0.8);
+/** how full, for a share `u` of the way out */
+export const emptying = (u: number): number => 1 - soft(share(u / 0.86) ** 0.72);
+
 export interface Now {
   /** which breath, from 0. Equal to the number of breaths when it is over */
   i: number;
   part: 'in' | 'out';
+  /** how much of this part is done, 0 to 1 */
+  u: number;
   /** 0 is out, 1 is in */
   b: number;
   over: boolean;
@@ -30,10 +40,13 @@ export function at(seconds: number, list: Breath[]): Now {
   let t = Math.max(0, seconds);
   for (let i = 0; i < list.length; i++) {
     const x = list[i]!;
-    if (t < x.in) return { i, part: 'in', b: ease(t / x.in), over: false };
+    if (t < x.in) return { i, part: 'in', u: t / x.in, b: filling(t / x.in), over: false };
     t -= x.in;
-    if (t < x.out) return { i, part: 'out', b: 1 - ease(t / x.out), over: false };
+    if (t < x.out) return { i, part: 'out', u: t / x.out, b: emptying(t / x.out), over: false };
     t -= x.out;
   }
-  return { i: list.length, part: 'out', b: 0, over: true };
+  return { i: list.length, part: 'out', u: 1, b: 0, over: true };
 }
+/** between the exercises the friend simply goes on breathing */
+const REST: Breath = { in: 3.2, out: 4.6 };
+export const resting = (seconds: number): Now => at(seconds % (REST.in + REST.out), [REST]);
