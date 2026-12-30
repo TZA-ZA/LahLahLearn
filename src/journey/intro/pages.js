@@ -1,10 +1,12 @@
 /* The introduction film: it plays every time the Journey opens, while the islands load behind it. */
 import { T_ } from '../core/language.js';
 import { S, emit } from '../core/save.js';
-import { auInit, speak } from '../sound/audio.js';
-import { FM_CH, FM_SUB, filmHTML, set_INTRO_DONE } from './film.js';
-import { fmConfetti, fmDrive } from './film-drive.js';
-import { FA, FA_FX, faInit, faSched } from './film-sound.js';
+import { MODE } from '../core/play-styles.js';
+import { auInit } from '../sound/audio.js';
+import { fmConfetti } from './confetti.js';
+import { FM_CH, FM_SUB, filmFile, filmHTML, set_INTRO_DONE, sign } from './film.js';
+import { FA, FA_FX, faInit, faPlace, faSched } from './film-sound.js';
+import { hush, tell, telling, waitTelling } from './narrator.js';
 
 export function introPage() {
   emit('intro', { on: true });
@@ -14,10 +16,11 @@ export function introPage() {
   el.innerHTML = filmHTML();
   document.body.appendChild(el);
   const fm = el.querySelector('#fm'),
-    sc = [...el.querySelectorAll('.fm-sc')],
+    film = el.querySelector('#fmFilm'),
+    still = el.querySelector('#fmStill'),
     seg = [...el.querySelectorAll('.fm-seg')],
-    TOT = FM_CH.reduce((a, c) => a + c[2], 0),
-    starts = FM_CH.map((c, i) => FM_CH.slice(0, i).reduce((a, x) => a + x[2], 0));
+    TOT = FM_CH.reduce((a, c) => a + c[1], 0),
+    starts = FM_CH.map((c, i) => FM_CH.slice(0, i).reduce((a, x) => a + x[1], 0));
   let subP = -1,
     t = 0,
     last = performance.now(),
@@ -25,68 +28,89 @@ export function introPage() {
     cur = -1,
     muted = !!(S.settings && S.settings.muted),
     raf = 0,
-    ended = false;
+    ended = false,
+    waited = 0;
+  /* a child who wants little movement, or a screen reader user who asked for less, sees one picture for every chapter */
+  let runs = !(MODE().fx < 0.2 || matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (runs) {
+    film.addEventListener('error', () => {
+      runs = false;
+      fm.classList.remove('live');
+    });
+    film.addEventListener('playing', () => fm.classList.add('live'));
+    film.src = filmFile(innerWidth * devicePixelRatio < 1000 ? 'opening-small.mp4' : 'opening.mp4');
+  }
+  const seek = () => {
+    waited = 0;
+    if (runs) film.currentTime = t / 1000;
+  };
   const sub = el.querySelector('#fmSub'),
     tm = el.querySelector('#fmTm'),
     pp = el.querySelector('#fmPP');
   const setCh = i => {
     if (i === cur) return;
     cur = i;
-    sc.forEach((e, k) => {
-      e.classList.remove('on');
-      if (k === i) {
-        void e.offsetWidth;
-        e.classList.add('on');
-      }
-    });
+    still.src = filmFile(`film-${i}.webp`);
     seg.forEach((g, k) => g.classList.toggle('done', k < i));
     subP = -1;
     fm.dataset.ch = i;
-    subShow(i, 0);
     /* a small chapter card slides in, like the title of a TV episode */
     {
       const cd = el.querySelector('#fmCard');
       if (cd) {
-        cd.querySelector('i').textContent = FM_CH[i][0];
-        cd.querySelector('b').textContent = T_(FM_CH[i][1]);
+        cd.querySelector('b').textContent = T_(FM_CH[i][0]);
         cd.classList.remove('in');
         void cd.offsetWidth;
         cd.classList.add('in');
       }
     }
-    if (i === FM_CH.length - 1) setTimeout(() => fmConfetti(el), FM_CH[i][2] - 2600);
+    if (i === FM_CH.length - 1) setTimeout(() => fmConfetti(el), FM_CH[i][1] - 2200);
     FA.ch = i;
     FA.fired = {};
     if (FA.lp) FA.lp.frequency.setTargetAtTime(i === 6 ? 900 : 5200, FA.ctx.currentTime, 0.3);
+    faPlace(playing && !muted ? i : -1);
   };
   const subShow = (i, k) => {
-    const raw = typeof FM_SUB[i] === 'function' ? FM_SUB[i]() : FM_SUB[i],
-      tx = Array.isArray(raw) ? raw[k] : raw;
     if (k === subP) return;
     subP = k;
-    sub.textContent = tx;
+    const [, words, name] = FM_SUB[i]()[k];
+    sub.textContent = words;
     sub.classList.remove('in');
     void sub.offsetWidth;
     sub.classList.add('in');
-    if (!muted) {
-      try {
-        speechSynthesis.cancel();
-        speak(tx);
-      } catch (e) {}
-    }
+    if (!muted) tell(words, name);
   };
   const fin = () => {
     ended = true;
     playing = false;
     fm.classList.add('paused', 'ended');
+    fm.classList.remove('loading');
+    film.pause();
+    faPlace(-1);
     el.querySelector('#fmEnd').hidden = false;
-    pp.textContent = '▶';
+    pp.innerHTML = sign('play');
     setTimeout(() => el.querySelector('#fmGo').focus({ preventScroll: true }), 50);
   };
   const tick = now => {
     if (!el.isConnected) return;
     if (playing) {
-      t += now - last;
+      const dt = now - last;
+      /* the video leads. While it is still loading the film waits a little, and then goes on with pictures */
+      if (runs && film.paused && !film.ended) film.play().catch(() => (waited += 50));
+      if (runs && film.readyState > 2 && !film.paused) {
+        t = Math.max(t, film.currentTime * 1000);
+        waited = 0;
+      } else if (runs && waited < 6000) waited += dt;
+      else {
+        if (runs && !film.ended) {
+          runs = false;
+          film.pause();
+          fm.classList.remove('live');
+        }
+        t += dt;
+      }
+      fm.classList.toggle('loading', runs && !film.ended && waited > 700);
+      if (film.ended) t = TOT;
       if (t >= TOT) {
         t = TOT;
         fin();
@@ -96,13 +120,10 @@ export function introPage() {
     let i = 0;
     while (i < FM_CH.length - 1 && t >= starts[i + 1]) i++;
     setCh(i);
-    if (i === 3) fmDrive(el, t - starts[3]);
     {
-      const raw = FM_SUB[i];
-      if (Array.isArray(raw)) {
-        const k = Math.min(raw.length - 1, Math.floor(((t - starts[i]) / FM_CH[i][2]) * raw.length));
-        if (k !== subP) subShow(i, k);
-      }
+      const list = FM_SUB[i](),
+        k = list.filter(x => t - starts[i] >= x[0]).length - 1;
+      if (k >= 0) subShow(i, k);
     }
     if (playing && !muted && FA.on && FA.ctx && FA.ctx.state === 'running') {
       faSched();
@@ -116,7 +137,7 @@ export function introPage() {
         }
       });
     }
-    seg.forEach((g, k) => (g.querySelector('i').style.width = Math.min(1, Math.max(0, (t - starts[k]) / FM_CH[k][2])) * 100 + '%'));
+    seg.forEach((g, k) => (g.querySelector('i').style.width = Math.min(1, Math.max(0, (t - starts[k]) / FM_CH[k][1])) * 100 + '%'));
     const s = Math.floor(t / 1000);
     tm.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} / ${Math.floor(TOT / 60000)}:${String(Math.round(TOT / 1000) % 60).padStart(2, '0')}`;
     raf = requestAnimationFrame(tick);
@@ -126,9 +147,11 @@ export function introPage() {
       faInit();
       FA.next = Math.max(FA.next, FA.ctx.currentTime + 0.05);
     }
-    if (FA.mus) FA.mus.gain.setTargetAtTime(v && !muted ? 0.22 : 0, FA.ctx.currentTime, 0.1);
+    if (FA.mus) FA.mus.gain.setTargetAtTime(v && !muted ? 0.2 : 0, FA.ctx.currentTime, 0.1);
+    faPlace(v && !muted ? cur : -1);
     if (ended && v) {
       t = 0;
+      seek();
       ended = false;
       cur = -1;
       el.querySelector('#fmEnd').hidden = true;
@@ -136,23 +159,20 @@ export function introPage() {
     }
     playing = v;
     fm.classList.toggle('paused', !v);
-    pp.textContent = v ? '❚❚' : '▶';
+    pp.innerHTML = sign(v ? 'pause' : 'play');
     pp.setAttribute('aria-label', v ? 'Pause' : 'Play');
-    if (!v)
-      try {
-        speechSynthesis.cancel();
-      } catch (e) {}
+    if (!v) film.pause();
+    if (!muted) waitTelling(!v);
   };
   pp.onclick = () => play(!playing);
   el.querySelector('#fmMute').onclick = e => {
     muted = !muted;
-    e.currentTarget.textContent = muted ? '🔇' : '🔊';
+    e.currentTarget.innerHTML = sign(muted ? 'quiet' : 'sound');
+    e.currentTarget.setAttribute('aria-pressed', String(!muted));
     faInit();
-    if (FA.mus) FA.mus.gain.setTargetAtTime(muted ? 0 : 0.22, FA.ctx.currentTime, 0.1);
-    if (muted)
-      try {
-        speechSynthesis.cancel();
-      } catch (x) {}
+    if (FA.mus) FA.mus.gain.setTargetAtTime(muted ? 0 : 0.2, FA.ctx.currentTime, 0.1);
+    faPlace(muted || !playing ? -1 : cur);
+    if (muted) hush();
     const tp = el.querySelector('#fmTap');
     if (tp) tp.hidden = true;
   };
@@ -162,6 +182,7 @@ export function introPage() {
         faInit();
         t = starts[k];
         cur = -1;
+        seek();
         if (ended) {
           ended = false;
           el.querySelector('#fmEnd').hidden = true;
@@ -187,12 +208,14 @@ export function introPage() {
                 FA.ctx.close();
               } catch (e) {}
               FA.ctx = null;
+              FA.pl = null;
             }, 800);
           }
         } catch (e) {}
-        try {
-          speechSynthesis.cancel();
-        } catch (e) {}
+        hush();
+        film.pause();
+        film.removeAttribute('src');
+        film.load();
         try {
           auInit();
         } catch (e) {}
@@ -212,7 +235,7 @@ export function introPage() {
       });
     }),
   );
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) fm.classList.add('rm');
+  if (!runs) fm.classList.add('rm');
   /* sound starts straight away when the browser allows it; otherwise the first tap turns it on */
   FA.on = true;
   FA.step = 0;
@@ -222,8 +245,9 @@ export function introPage() {
   const tap = document.createElement('button');
   tap.id = 'fmTap';
   tap.className = 'fm-tap';
-  tap.innerHTML = '🔊 <span>Tap for sound</span>';
+  tap.innerHTML = `${sign('sound')} <span>Tap for sound</span>`;
   el.querySelector('.fm-screen').appendChild(tap);
+  let woke = false;
   const chk = () => {
     tap.hidden = !FA.ctx || FA.ctx.state === 'running' || muted;
   };
@@ -231,6 +255,12 @@ export function introPage() {
   setTimeout(chk, 400);
   const wake = () => {
     faInit();
+    /* the first tap also gives Pip his voice back, when the browser had kept him quiet */
+    if (!telling() && !muted && playing && !woke) {
+      const x = cur >= 0 && FM_SUB[cur]()[Math.max(0, subP)];
+      if (x && t - starts[cur] - x[0] < 2500) tell(x[1], x[2]);
+    }
+    woke = true;
     if (FA.ctx) {
       FA.next = Math.max(FA.next, FA.ctx.currentTime + 0.05);
       FA.ctx

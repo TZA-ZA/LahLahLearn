@@ -21,6 +21,7 @@ export function packOf(path: string): Pack | null {
   const sign = /^signs\/(en|ms|zh|ta)\//.exec(path);
   if (sign) return `signs-${sign[1] as 'en'}`;
   if (/^signs\//.test(path)) return 'learn';
+  if (/^films\/journey\/say\/boy\//.test(path)) return 'voice-boy';
   if (/^films\/.*\.mp4$/.test(path)) return 'films';
   if (/^audio\/voice\/boy\//.test(path)) return 'voice-boy';
   if (/^audio\/voice\//.test(path)) return 'voice';

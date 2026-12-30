@@ -94,6 +94,76 @@ export function faSched() {
   }
 }
 
+/* ---- the sound of the place: the sea, the wind, under water. One noise that never stops, shaped for every chapter ---- */
+const PLACE = {
+  sea: { type: 'lowpass', f: 620, q: 0.4, v: 0.16, swell: 0.6, every: 0.14 },
+  wind: { type: 'bandpass', f: 420, q: 0.5, v: 0.1, swell: 0.35, every: 0.09 },
+  meadow: { type: 'highpass', f: 2600, q: 0.3, v: 0.012, swell: 0.5, every: 0.2 },
+  deep: { type: 'lowpass', f: 210, q: 0.8, v: 0.3, swell: 0.3, every: 0.1 },
+};
+const WHERE = ['sea', 'wind', 'wind', 'meadow', '', 'meadow', 'deep'];
+export function faPlace(i, name = WHERE[i]) {
+  const c = FA.ctx;
+  if (!c) return;
+  if (!FA.pl) {
+    const n = c.createBufferSource(),
+      b = c.createBuffer(1, c.sampleRate * 5, c.sampleRate),
+      a = b.getChannelData(0);
+    let x = 0;
+    for (let k = 0; k < a.length; k++) {
+      x = 0.985 * x + (Math.random() * 2 - 1) * 0.12;
+      a[k] = x * 1.6 + (Math.random() * 2 - 1) * 0.12;
+    }
+    /* the end melts into the start, so nobody hears where it begins again */
+    const m = Math.floor(c.sampleRate / 2);
+    for (let k = 0; k < m; k++) a[k] = (a[k] * k) / m + (a[a.length - m + k] * (m - k)) / m;
+    n.buffer = b;
+    n.loop = true;
+    n.loopEnd = 4.5;
+    const f = c.createBiquadFilter(),
+      g = c.createGain(),
+      all = c.createGain(),
+      o = c.createOscillator(),
+      d = c.createGain();
+    all.gain.value = 0;
+    n.connect(f);
+    f.connect(g);
+    g.connect(all);
+    all.connect(FA.out);
+    o.connect(d);
+    d.connect(g.gain);
+    n.start();
+    o.start();
+    FA.pl = { f, all, o, d };
+  }
+  const p = PLACE[name],
+    t = c.currentTime;
+  FA.pl.all.gain.setTargetAtTime(p ? p.v : 0, t, 0.35);
+  if (!p) return;
+  FA.pl.f.type = p.type;
+  FA.pl.f.frequency.setTargetAtTime(p.f, t, 0.2);
+  FA.pl.f.Q.value = p.q;
+  FA.pl.o.frequency.value = p.every;
+  FA.pl.d.gain.value = p.swell;
+}
+
+/* a horse on wet sand: three beats and a pause */
+function faHooves(n) {
+  const t = faNow();
+  for (let k = 0; k < n; k++)
+    [0, 0.11, 0.23].forEach((d, i) => {
+      const at = t + k * 0.54 + d;
+      faTone(95 - i * 9, at, 0.11, { type: 'sine', glide: 48, v: 0.34, dest: FA.out });
+      faNoise(at, 0.09, 900, 420, 0.1);
+    });
+}
+
+function faCreak() {
+  const t = faNow();
+  faTone(140, t, 0.7, { type: 'sawtooth', glide: 236, v: 0.03, dest: FA.out });
+  faNoise(t, 0.7, 500, 900, 0.05);
+}
+
 const faNow = () => FA.ctx.currentTime;
 
 function faSw(up) {
@@ -124,14 +194,8 @@ function faPaper() {
   setTimeout(() => faTone(392, faNow(), 0.2, { type: 'triangle', v: 0.2, dest: FA.out }), 250);
 }
 
-function faX() {
-  const t = faNow();
-  faTone(196, t, 0.4, { type: 'square', v: 0.08, dest: FA.out });
-  faTone(784, t + 0.05, 0.6, { type: 'triangle', v: 0.25, dest: FA.out });
-}
-
 function faSkid() {
-  faNoise(faNow(), 0.9, 2600, 1800, 0.2);
+  faNoise(faNow(), 0.9, 2600, 1800, 0.12);
 }
 
 function faHonk() {
@@ -185,54 +249,43 @@ function faBubbles() {
 }
 
 export function init() {
+  /* milliseconds from the start of each chapter, on the same beat as the pictures */
   FA_FX = {
-    0: [
-      [300, () => faSw(1)],
-      [1400, () => faChime()],
-    ],
-    1: [
-      [200, () => faSw(1)],
-      ...Array.from({ length: 8 }, (_, k) => [
-        600 + k * 450,
-        () => faTone(523.3 * Math.pow(2, (k / 12) * 2), FA.ctx.currentTime, 0.25, { type: 'sine', v: 0.3, dest: FA.out }),
-      ]),
-    ],
+    0: [[1500, () => faChime()]],
+    1: [[200, () => faSw(1)]],
     2: [
-      [100, () => faSw(1)],
-      [300, () => faEngine(5.5)],
-      [5200, () => faHonk()],
+      [60, () => faEngine(3.1)],
+      [2100, () => faHonk()],
+      [3250, () => faPlace(2, 'sea')],
+      [3300, () => faHooves(6)],
     ],
     3: [
-      [100, () => faSw(1)],
-      [300, () => faDing(660)],
-      [2200, () => faDing(784)],
-      [4000, () => faDing(988)],
-      [6100, () => faKey()],
-      [6600, () => faKey()],
-      [7200, () => faKey()],
-      [7800, () => faKey()],
-      [8300, () => faKey()],
-      [9300, () => faSkid()],
+      [1950, () => faPop()],
+      [2700, () => faChime()],
+      [6200, () => faKey()],
+      [6250, () => faPlace(3, 'none')],
+      [7150, () => faKey()],
+      [7820, () => faKey()],
+      [8400, () => faKey()],
+      [9750, () => faKey()],
+      [9800, () => faSkid()],
     ],
     4: [
-      [100, () => faSw(1)],
-      ...[0, 1, 2, 3].map(k => [400 + k * 800, () => faPaper()]),
-      [4200, () => faDing(523)],
-      [4600, () => faDing(659)],
-      [5000, () => faDing(784)],
-      [7600, () => faX()],
+      ...[1050, 2350, 3650, 4950].map(ms => [ms, () => faPaper()]),
+      [5450, () => faDing(523)],
+      [6650, () => faDing(659)],
+      [7950, () => faDing(784)],
+      [8700, () => faChime()],
     ],
     5: [
-      [100, () => faSw(1)],
-      [400, () => faFanfare()],
+      [300, () => faFanfare()],
       [2600, () => faPop()],
-      [3000, () => faPop()],
       [3400, () => faPop()],
     ],
     6: [
-      [100, () => faSw(0)],
-      [600, () => faBubbles()],
-      [3000, () => faChime()],
+      [100, () => faBubbles()],
+      [1450, () => faCreak()],
+      [2700, () => faChime()],
       [5200, () => faBubbles()],
     ],
   };

@@ -5,7 +5,6 @@ import { ICON, MASCOT_ART } from './art/icons.js';
 import { loadPics, watchPics } from './art/pics';
 import { $, $$, todayStr } from './core/helpers.js';
 import { S, SAVE_KEY, lsSet, needXP, save } from './core/save.js';
-import { fmBuddyShots } from './intro/film-shots.js';
 import { introPage } from './intro/pages.js';
 import { welcome } from './intro/welcome';
 import { setupInput } from './player/input.js';
@@ -275,9 +274,6 @@ export function init() {
   loadThree()
     .then(TH => {
       set_T(TH);
-      try {
-        fmBuddyShots(true);
-      } catch (e) {}
       return fontsReady(2200);
     })
     .then(() => {
