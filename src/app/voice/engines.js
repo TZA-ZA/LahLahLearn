@@ -4,9 +4,10 @@ import { tr } from '../i18n/translate.js';
 import { setPipTalk } from '../pip/config.js';
 import { voxGet } from './config.js';
 import { sayDevice } from './device.js';
-import { sayEnded, sayPace, sayVol } from './moods.js';
+import { sayEnded, sayPace, sayVol, storyVoice } from './moods.js';
 import { haltOut, sayId, setSayAudio, ttsAu } from './playback.js';
 import { setSayStarted } from './say.js';
+import { moodOfAll, orderFor, SPEAK } from '../../features/kit/mood';
 
 const b64blob = (b, t) => {
   const bin = atob(b),
@@ -41,8 +42,30 @@ function pcm2wav(b64, rate) {
 
 const xmlEsc = t => t.replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]);
 
+/* how much an ElevenLabs voice may swing (less steady is more lively) and how strongly it acts */
+const SWING = {
+  wow: [0.3, 0.6],
+  cheer: [0.38, 0.45],
+  ask: [0.45, 0.3],
+  tell: [0.4, 0.35],
+  gentle: [0.6, 0.2],
+  calm: [0.78, 0],
+  plain: [0.5, 0.15],
+};
+/* the names Azure uses. A voice that does not know one speaks as always */
+const STYLE = {
+  wow: 'excited',
+  cheer: 'cheerful',
+  ask: 'friendly',
+  tell: 'friendly',
+  gentle: 'hopeful',
+  calm: 'hopeful',
+  plain: 'friendly',
+};
+const signed = n => (n < 0 ? '' : '+') + Math.round(n) + '%';
+
 const VFETCH = {
-  async eleven(t, c) {
+  async eleven(t, c, mood) {
     if (!c.key) throw new Error('Add your ElevenLabs API key in Settings.');
     const r = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(c.voice) + '?output_format=mp3_44100_64', {
       method: 'POST',
@@ -50,13 +73,18 @@ const VFETCH = {
       body: JSON.stringify({
         text: t,
         model_id: c.model || 'eleven_multilingual_v2',
-        voice_settings: { stability: 0.55, similarity_boost: 0.75, speed: 0.92 },
+        voice_settings: {
+          stability: SWING[mood][0],
+          style: SWING[mood][1],
+          similarity_boost: 0.75,
+          speed: Math.max(0.75, Math.min(1.05, SPEAK[mood].rate * 0.98)),
+        },
       }),
     });
     if (!r.ok) throw new Error('ElevenLabs said ' + r.status);
     return await r.blob();
   },
-  async google(t, c) {
+  async google(t, c, mood) {
     if (!c.key) throw new Error('Add your Google Cloud API key in Settings.');
     const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + encodeURIComponent(c.key), {
       method: 'POST',
@@ -64,20 +92,25 @@ const VFETCH = {
       body: JSON.stringify({
         input: { text: t },
         voice: { languageCode: c.voice.split('-').slice(0, 2).join('-'), name: c.voice },
-        audioConfig: { audioEncoding: 'MP3', speakingRate: 0.92 },
+        audioConfig: {
+          audioEncoding: 'MP3',
+          speakingRate: SPEAK[mood].rate * 0.98,
+          /* only the older kinds of voices can be lifted */
+          ...(/Neural2|Wavenet|Standard/i.test(c.voice) ? { pitch: (SPEAK[mood].pitch - 1.1) * 9 } : {}),
+        },
       }),
     });
     if (!r.ok) throw new Error('Google said ' + r.status);
     const j = await r.json();
     return b64blob(j.audioContent, 'audio/mpeg');
   },
-  async gemini(t, c) {
+  async gemini(t, c, mood) {
     if (!c.key) throw new Error('Add your Gemini API key in Settings.');
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(c.model) + ':generateContent', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': c.key },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: 'Say warmly, slowly and clearly, like a kind teacher talking to a young child: ' + t }] }],
+        contents: [{ parts: [{ text: orderFor(mood, t) }] }],
         generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: c.voice } } } },
       }),
     });
@@ -88,7 +121,7 @@ const VFETCH = {
     const m = /rate=(\d+)/.exec(p.inlineData.mimeType || '');
     return pcm2wav(p.inlineData.data, m ? +m[1] : 24000);
   },
-  async azure(t, c) {
+  async azure(t, c, mood) {
     if (!c.key) throw new Error('Add your Azure Speech key in Settings.');
     const r = await fetch('https://' + encodeURIComponent(c.region || 'eastus') + '.tts.speech.microsoft.com/cognitiveservices/v1', {
       method: 'POST',
@@ -98,11 +131,11 @@ const VFETCH = {
         'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
       },
       body:
-        "<speak version='1.0' xml:lang='en-US'><voice name='" +
+        "<speak version='1.0' xml:lang='en-US' xmlns:mstts='https://www.w3.org/2001/mstts'><voice name='" +
         xmlEsc(c.voice) +
-        "'><prosody rate='-8%'>" +
+        `'><mstts:express-as style='${STYLE[mood]}'><prosody rate='${signed((SPEAK[mood].rate * 0.98 - 1) * 100)}' pitch='${signed((SPEAK[mood].pitch - 1.1) * 40)}'>` +
         xmlEsc(t) +
-        '</prosody></voice></speak>',
+        '</prosody></mstts:express-as></voice></speak>',
     });
     if (!r.ok) throw new Error('Azure said ' + r.status);
     return await r.blob();
@@ -165,10 +198,11 @@ export async function voxSpeak(text, strict, instead) {
   const id = sayId;
   try {
     const c = v[eng],
-      key = [eng, c.voice, c.model || c.region || '', text].join('|');
+      mood = moodOfAll(text, storyVoice()),
+      key = [eng, c.voice, c.model || c.region || '', mood, text].join('|');
     let blob = await vcGet(key);
     if (!blob) {
-      blob = await VFETCH[eng](text, c);
+      blob = await VFETCH[eng](text, c, mood);
       if (!blob || !blob.size) throw new Error('No audio came back');
       vcPut(key, blob);
     }
@@ -188,7 +222,7 @@ export async function voxSpeak(text, strict, instead) {
     };
     au.onerror = () => sayEnded();
     au.src = url;
-    au.volume = sayVol();
+    au.volume = Math.min(1, sayVol() * SPEAK[mood].loud);
     au.playbackRate = au.defaultPlaybackRate = rate;
     await au.play();
   } catch (e) {

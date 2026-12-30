@@ -4,6 +4,10 @@
     VOICE_LINES=/tmp/lines.json npx vitest run tests/voice.test.ts      # writes the list
     python3 record.py /tmp/lines.json MODEL.onnx VOICES.bin CACHE [voice]
 
+A voice in this model has two halves: 128 numbers for how it sounds and 128 for how it moves. FEEL keeps the first half,
+so Pip stays Pip, and takes some of the second half from a livelier or a softer speaker, depending on the mood of the
+sentence (src/features/kit/mood.ts).
+
 Each sentence becomes one mp3 in CACHE/<voice>/<id>.mp3. What is there already is left alone, so it can be stopped and
 started at any time. pack.py puts the files together for the app."""
 import json, os, re, subprocess, sys
@@ -34,6 +38,17 @@ SAY = {
 }  # fmt: skip
 # the long sounds, held like a teacher holds them: cut out of the end of a word (seconds), with or without a tone
 HOLD = {'sss': ('hiss', 0.17, False), 'fff': ('stuff', 0.13, False), 'mmm': ('hum', 0.15, True), 'lll': ('hill', 0.13, True), 'rrr': ('her', 0.16, True)}
+# mood: (whose melody, how much of it, speed, loudness, smile). A smile makes the mouth smaller, so the whole voice sits a little higher
+FEEL = {
+    'af_heart': {
+        'wow': ('af_jessica', 1.0, 0.90, 1.12, 1.075), 'cheer': ('af_jessica', 0.75, 0.88, 1.08, 1.05), 'ask': ('af_jessica', 0.4, 0.88, 1.0),
+        'tell': ('af_sarah', 0.55, 0.80, 1.0), 'gentle': ('af_nicole', 0.42, 0.88, 0.84), 'calm': ('af_nicole', 0.72, 0.90, 0.68),
+    },
+    'am_puck': {
+        'wow': ('am_fenrir', 1.0, 0.95, 1.12), 'cheer': ('am_fenrir', 0.8, 0.92, 1.08), 'ask': ('am_fenrir', 0.45, 0.88, 1.0),
+        'tell': ('am_fenrir', 0.4, 0.80, 1.0), 'gentle': ('af_nicole', 0.3, 0.86, 0.84), 'calm': ('af_nicole', 0.55, 0.88, 0.68),
+    },
+}  # fmt: skip
 KEYS = sorted(SAY, key=len, reverse=True)
 FIND = re.compile(r"(?<![A-Za-z'])((?:" + '|'.join(re.escape(k) for k in KEYS) + r")(?:[’']s)?)(?![A-Za-z])", re.I)
 tok = Tokenizer()
@@ -139,9 +154,19 @@ def letters(k: Kokoro, voice: str, text: str) -> tuple[np.ndarray, int] | None:
     return np.concatenate(parts[:-1]), rate
 
 
-def mp3(a: np.ndarray, rate: int, to: str) -> None:
+def feel(k: Kokoro, voice: str, mood: str):
+    """The voice in a mood, with its speed, loudness and smile. None for a plain sentence."""
+    if mood not in FEEL.get(voice, {}):
+        return None
+    other, part, speed, loud, *smile = FEEL[voice][mood]
+    style = k.get_voice_style(voice).copy()
+    style[..., 128:] += part * (k.get_voice_style(other)[..., 128:] - style[..., 128:])
+    return style, speed, loud, smile[0] if smile else 1.0
+
+
+def mp3(a: np.ndarray, rate: int, to: str, smile: float = 1.0) -> None:
     subprocess.run(
-        ['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '32k',
+        ['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(round(rate * smile)), '-ac', '1', '-i', '-', '-ar', str(rate), '-c:a', 'libmp3lame', '-b:a', '32k',
          '-write_xing', '0', '-id3v2_version', '0', '-f', 'mp3', to + '.part'],
         input=a.tobytes(), check=True)  # fmt: skip
     os.replace(to + '.part', to)
@@ -166,8 +191,13 @@ def main() -> None:
         part = x['in'].split('-')[0]
         # single words clearly, stories slowly, talk with Pip a little livelier
         speed = 0.8 if len(x['text']) < 13 else {'story': 0.78, 'pip': 0.92}.get(part, 0.88)
-        a, rate = k.create(s, voice=voice, speed=speed, lang='en-us', is_phonemes=True)
-        mp3(tidy(a, rate), rate, f"{folder}/{x['id']}.mp3")
+        mood = feel(k, voice, x.get('mood', 'plain'))
+        style, speed, loud, smile = mood or (voice, speed, 1.0, 1.0)
+        if mood and len(x['text']) < 13:
+            speed -= 0.06
+        a, rate = k.create(s, voice=style, speed=speed, lang='en-us', is_phonemes=True)
+        a = tidy(a, rate) * loud
+        mp3(a / max(1.0, float(np.abs(a).max()) / 0.95), rate, f"{folder}/{x['id']}.mp3", smile)
         if i % 50 == 49:
             print(i + 1, flush=True)
     print('done', flush=True)

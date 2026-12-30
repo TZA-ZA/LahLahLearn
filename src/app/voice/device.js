@@ -1,9 +1,10 @@
 import { LANG } from '../i18n/translate.js';
 import { setPipTalk } from '../pip/config.js';
 import { voxGet } from './config.js';
-import { MOODS, sayEnded, sayMood, sayPace, sayVol } from './moods.js';
+import { sayEnded, sayMood, sayPace, sayVol, storyVoice } from './moods.js';
 import { sayId } from './playback.js';
 import { setSayStarted } from './say.js';
+import { moodOf, SPEAK } from '../../features/kit/mood';
 
 /* Malay and Chinese words need a voice that speaks them. Indonesian voices read Malay well when a device has no Malay one. */
 const TONGUE = { ms: [/^ms/i, /^id/i], zh: [/^(zh|cmn)[-_](Hans[-_])?CN/i, /^(zh|cmn)[-_](Hant[-_])?TW/i, /^(zh|cmn|yue)/i] };
@@ -68,10 +69,10 @@ export function sayDevice(text, pref, speak) {
     if (!text) return false;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
-    const md = sayMood || MOODS.plain;
-    u.rate = md.rate * sayPace();
-    u.pitch = md.pitch;
-    u.volume = sayVol();
+    const how = SPEAK[sayMood || moodOf(text, storyVoice())];
+    u.rate = how.rate * sayPace();
+    u.pitch = how.pitch;
+    u.volume = Math.min(1, sayVol() * how.loud);
     const want = pref || voxGet().device.voice;
     const tongue = speak || tongueOf(text);
     let v = want && tongue === 'en' ? speechSynthesis.getVoices().find(x => x.voiceURI === want || x.name === want) : null;

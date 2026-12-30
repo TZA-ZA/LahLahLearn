@@ -12,7 +12,8 @@ describe('a family’s own AI or voice account', () => {
     for (const s of OWN_SERVICES) expect(rule).toContain(s);
     for (const [, , url] of AI_OWN as [string, string, string][]) if (url) expect(rule).toContain(new URL(url).origin);
     const voices = readFileSync('src/app/voice/engines.js', 'utf8').match(/https:\/\/[\w.-]+/g)!;
-    for (const v of voices) if (v.length > 'https://'.length) expect(rule).toContain(v);
+    // w3.org is only a name inside the text that Azure gets, nothing is fetched from there
+    for (const v of voices) if (v.length > 'https://'.length && v !== 'https://www.w3.org') expect(rule).toContain(v);
   });
   it('is never a service that is not on the list', () => {
     expect(ownAllowed('https://api.groq.com/openai/v1/chat/completions')).toBe(true);

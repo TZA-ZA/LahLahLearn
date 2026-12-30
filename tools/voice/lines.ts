@@ -12,6 +12,7 @@ import { LQ_CH, LQ_COL } from '../../src/app/quest/lantern-quest.js';
 import { SDG } from '../../src/app/world/goals.js';
 import { WTOP } from '../../src/app/world/goals-data.js';
 import { type Line, lineOf } from '../../src/features/kit/voice';
+import { type Mood, moodOf } from '../../src/features/kit/mood';
 import { sentences, voiceId } from '../../src/features/kit/sentences';
 import { CLASSES } from '../../src/features/lesson/classes';
 import { numberWord, spoken } from '../../src/features/lesson/numbers';
@@ -27,6 +28,8 @@ export interface Spoken {
   text: string;
   /** which pack it belongs to */
   in: string;
+  /** how it is said */
+  mood: Mood;
 }
 
 const files = (glob: Record<string, unknown>) => Object.keys(glob).map(f => new URL(f, import.meta.url).pathname);
@@ -61,7 +64,7 @@ export async function spokenLines(): Promise<Spoken[]> {
         if (old) {
           // a sentence that several packs need goes to the one that is always there
           if (old.in !== pack && old.in !== 'common') old.in = 'common';
-        } else out.set(id, { id, text: s, in: pack });
+        } else out.set(id, { id, text: s, in: pack, mood: moodOf(s, /^story/.test(pack)) });
       }
   };
   const line = (x: Line | undefined) => (x === undefined ? '' : lineOf(x));

@@ -3,32 +3,15 @@ import { curArg, pipTalk, setPipTalk } from '../pip/config.js';
 import { sayDevice, speakable } from './device.js';
 import { sentences } from '../../features/kit/sentences';
 import { mayTalk, pipHas, say } from './say.js';
+import { moodOf } from '../../features/kit/mood';
 
-/* the voice of the device speaks with feeling: each sentence gets a mood (cheer, gentle, calm, question) that sets its pace and lift */
-export const MOODS = {
-  cheer: { rate: 1.02, pitch: 1.22 },
-  gentle: { rate: 0.86, pitch: 1.05 },
-  calm: { rate: 0.82, pitch: 1.0 },
-  ask: { rate: 0.94, pitch: 1.18 },
-  plain: { rate: 0.94, pitch: 1.12 },
-};
-
-function moodOf(t) {
-  t = String(t || '');
-  const l = t.toLowerCase();
-  if (/breathe|slowly|rest|calm|quiet|take your time|close your eyes/.test(l)) return 'calm';
-  if (/sorry|it is okay|it's okay|that is okay|sad|scared|worried|hard|hurt|tired|upset|not easy/.test(l)) return 'gentle';
-  if (/!|hooray|yay|well done|great|amazing|wonderful|brilliant|love|happy|glad|lovely|fun|super|you did it|proud/.test(l)) return 'cheer';
-  if (/\?$/.test(t.trim())) return 'ask';
-  return 'plain';
-}
-
+/* the voice of the device speaks with feeling: every sentence has a mood that sets its pace, its height and how loud it is */
 export let sayMood = null;
 
 export let sayQ = null;
 
 /* stories are read slower and softer than everyday talk */
-const storyVoice = () => {
+export const storyVoice = () => {
   try {
     return cur === 'learn' && /^(story|make-story|grow-emo|read|world)/.test(curArg || '');
   } catch (e) {
@@ -40,6 +23,9 @@ const storyVoice = () => {
 export const sayVol = () => (storyVoice() ? 0.55 : pipTalk ? 0.6 : 0.85);
 
 export const sayPace = () => (storyVoice() ? 0.8 : 1);
+
+/* a breath after a calm sentence, hardly any after a cheer (milliseconds) */
+const PAUSE = { calm: 480, gentle: 320, ask: 260, cheer: 170, wow: 170 };
 
 function sayChain(parts, done) {
   sayQ = { parts, i: 0 };
@@ -53,8 +39,8 @@ function sayChain(parts, done) {
       return;
     }
     const t = parts[sayQ.i++];
-    sayMood = MOODS[moodOf(t)];
-    sayNext = () => setTimeout(step, moodOf(t) === 'calm' ? 420 : 220);
+    sayMood = moodOf(t, storyVoice());
+    sayNext = () => setTimeout(step, PAUSE[sayMood] || 220);
     if (!mayTalk() || !sayDevice(t)) {
       sayNext = null;
       sayQ = null;
