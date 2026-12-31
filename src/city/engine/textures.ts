@@ -73,6 +73,8 @@ export async function loadStack(
   size: number,
   srgb = false,
   step?: () => void,
+  /** the smallest copy that may be used, for pictures made of many small ones */
+  most?: number,
 ): Promise<DataArrayTexture> {
   const gl = r.getContext() as WebGL2RenderingContext,
     t = new DataArrayTexture(null, size, size, files.length);
@@ -112,6 +114,7 @@ export async function loadStack(
   );
   bind();
   gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+  if (most !== undefined) gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAX_LEVEL, most);
   r.resetState();
   return t;
 }

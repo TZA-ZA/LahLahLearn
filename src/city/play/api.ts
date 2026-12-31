@@ -27,6 +27,8 @@ export interface City {
   /** sits in a car, boat or plane */
   readonly riding: boolean;
   stop(): void;
+  /** starts a skill for real life, or shows the way home first */
+  skill(id: string): void;
   sleep(): void;
   bring(kind: string): boolean;
   bought(what: 'car' | 'boat' | 'home', id: string): void;

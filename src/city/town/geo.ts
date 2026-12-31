@@ -27,6 +27,11 @@ export const MAT = {
   chrome: 29,
   /** the front of a house: 30 + its style */
   front: 30,
+  /** inside a home: wooden floor, tiles on the floor and on the wall, painted wall */
+  parquet: 44,
+  floorTile: 45,
+  tile: 46,
+  wall: 47,
   /** a strip of the trim sheet: 48 + its row */
   trim: 48,
 } as const;

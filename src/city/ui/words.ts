@@ -49,6 +49,25 @@ const W = {
   sit: ['Sit down', 'Duduk', '坐下'],
   standUp: ['Stand up', 'Bangun', '站起来'],
 
+  family: ['My family home', 'Rumah keluarga saya', '我的家'],
+  skills: ['Skills at home', 'Kemahiran di rumah', '生活本领'],
+  skillsNote: [
+    'Do it step by step in your home. Afterwards try it for real, with a grown-up.',
+    'Buat langkah demi langkah di rumah kamu. Selepas itu cuba betul-betul dengan orang dewasa.',
+    '在家里一步一步学。学会后和大人一起真的做一次。',
+  ],
+  learnThis: ['Learn: {x}', 'Belajar: {x}', '学一学：{x}'],
+  doIt: ['Do it', 'Buat', '动手做'],
+  tryReal: [
+    'Try it at home today, together with a grown-up.',
+    'Cuba di rumah hari ini bersama orang dewasa.',
+    '今天和大人一起在家里试一试。',
+  ],
+  goHomeFirst: ['Go home first. The arrow shows the way.', 'Pulang dahulu. Anak panah menunjukkan jalan.', '先回家。箭头会指路。'],
+  grandma: ['Grandma', 'Nenek', '外婆'],
+  gSkill: ['At home: {x}', 'Di rumah: {x}', '在家：{x}'],
+  sleepNow: ['Sleep', 'Tidur', '睡觉'],
+
   school: ['School', 'Sekolah', '学校'],
   driving: ['Driving school', 'Sekolah memandu', '驾校'],
   bank: ['Bank', 'Bank', '银行'],

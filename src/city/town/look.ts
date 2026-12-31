@@ -324,7 +324,19 @@ void main(){
     if(a.a<(k==11||far>16.?ign(gl_FragCoord.xy+fract(uTime)*17.):.5))discard;
     #endif
     s.color=a.rgb*a.rgb*c;s.rough=b.z;s.metal=b.w;s.n=normalize(N+T*(b.x*2.-1.)*1.1+B*(b.y*2.-1.)*1.1);if(k==15)s.leaf=.5;wetten(s,vP,.2,.5);
-  }else if(vM>=30){front(vM-30,c,vC.a,far,s);}
+  }else if(vM==44){
+    /* boards of oak, every one cut from another part of the wood */
+    const float w=.136,l=1.22;vec2 fw=vec2(fwidth(uv.x),fwidth(uv.y));float r=floor(uv.y/w),x=uv.x+h11(r+3.)*l,b=floor(x/l),h=h21(vec2(r,b)+7.),fy=fract(uv.y/w),fx=fract(x/l);
+    vec2 q=vec2(uv.x/3.1+h*7.,(3.04+.92*(floor(h*6.)+.16+.68*fy)/6.)/16.);vec4 a=textureGrad(uTrim,q,vec2(gx.x/3.1,gx.y*.29)*uFine,vec2(gy.x/3.1,gy.y*.29)*uFine),k=textureGrad(uTrimN,q,vec2(gx.x/3.1,gx.y*.29)*uFine,vec2(gy.x/3.1,gy.y*.29)*uFine);
+    float gap=max(smoothstep(.0016+fw.y,.0,min(fy,1.-fy)*w)*min(1.,.003/fw.y),smoothstep(.0016+fw.x,.0,min(fx,1.-fx)*l)*min(1.,.003/fw.x));
+    float g=lum(a.rgb);s.color=mix(vec3(.24,.125,.055),vec3(.62,.41,.22),sat(g*1.25))*(.82+.36*h)*c*(1.-gap*.75);s.rough=.34+.12*h;s.coat=.22*(1.-gap);s.n=normalize(N+T*(k.x*2.-1.)*.25+B*(k.y*2.-1.)*.25);s.ao*=1.-gap*.5;
+  }else if(vM==45||vM==46){
+    float w=vM==45?.6:.15;vec2 q=uv/w,i=floor(q),f=(q-i)*w,e=min(f,w-f),fw=vec2(fwidth(uv.x),fwidth(uv.y));float h=h21(i+3.),j=vM==45?.0022:.0016;
+    vec2 g2=smoothstep(j+fw,vec2(j*.4),e)*min(vec2(1.),j*2./fw);float gap=max(g2.x,g2.y);
+    float n=texture(uNoise,uv*(vM==45?.6:.2)+h*.7).r,m=texture(uNoise,uv*2.3+h).g;s.color=c*(vM==45?.84+.22*n+.06*m:.94+.08*h);s.color=mix(s.color,c*vec3(.5,.49,.47),gap);
+    /* no tile lies perfectly flat */vec2 t=(h22(i+9.)-.5)*(vM==45?.006:.02);s.n=normalize(N+(T*t.x+B*t.y)*(1.-gap));s.rough=mix(vM==45?.16:.1,.8,gap);s.coat=.6*(1.-gap);s.ao*=1.-gap*.35;
+  }else if(vM==47){float n=texture(uNoise,uv*.31+vP.y*.05).r;vec2 e=texture(uNoise,uv*5.3).ga-.5;float k=smoothstep(6.,1.5,far);s.color=c*(.95+.09*n);s.rough=.82;s.n=normalize(N+(T*e.x+B*e.y)*.012*k);
+  }else if(vM>=30&&vM<44){front(vM-30,c,vC.a,far,s);}
   else if(vM==22){s.color=vec3(.02);s.rough=.04;s.coat=2.;s.glow=around(N)*.02*c;}
   else if(vM==23){s.color=c;s.rough=.38;s.coat=.25;}
   else if(vM==24){s.color=c;s.metal=.85;s.rough=.42;}

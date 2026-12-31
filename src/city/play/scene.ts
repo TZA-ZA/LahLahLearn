@@ -12,6 +12,8 @@ import { Sparks } from '../engine/sparks';
 import { MIRROR_LAYER, Stage } from '../engine/stage';
 import { HalfPicture, loadScans, makeNoise } from '../engine/textures';
 import { Grass } from '../land/grass';
+import { Indoors } from '../home/indoors';
+import { Things } from '../home/things';
 import { Ground } from '../land/ground';
 import { Land } from '../land/height';
 import { Trees } from '../land/trees';
@@ -90,6 +92,8 @@ export class CityScene {
   land!: Land;
   stage!: Stage;
   crowd!: Crowd;
+  things!: Things;
+  indoors!: Indoors;
   sparks!: Sparks;
   ripples: Ripples | null = null;
   readonly bodies = {} as Record<CarName, Many>;
@@ -185,10 +189,14 @@ export class CityScene {
     this.props = new Props(this.stage, this.look, this.town.props, q.name === 'light' ? 0.6 : 1);
     const landU = this.ground.mesh.material.uniforms.uLand as Uniform;
     if (q.grass) {
-      this.grass = new Grass(q.grass, landU, this.town.lawns, this.town.solids);
+      this.grass = new Grass(q.grass, landU, this.town.lawns, this.town.solids, this.town.bare);
       for (const m of this.grass.parts) this.stage.add(m as never, null);
     }
-    this.crowd = await Crowd.load(this.stage, r, q.name === 'light' ? 512 : 1024);
+    [this.crowd, this.things] = await Promise.all([
+      Crowd.load(this.stage, r, q.name === 'light' ? 512 : 1024),
+      Things.load(r, q.name === 'light' ? 512 : 1024),
+    ]);
+    this.indoors = new Indoors(this.stage, this.things, this.town.indoors, this.look.fixed);
     step(0.7);
     const fine = q.name !== 'light',
       lods = <T>(f: (l: Lod) => T): T[] => (fine ? ([0, 1, 2] as const) : ([1, 2] as const)).map(f);
@@ -355,6 +363,7 @@ export class CityScene {
     this.ground.update(cam, q.name === 'light' ? 0.5 : q.name === 'cinema' ? 1 : 0.72);
     if (this.grass) this.grass.foot.copy(foot);
     this.view.from(U.uVP.value);
+    this.indoors.update(dt, eye, foot, this.night);
     for (const p of this.stage.picks) p(eye, this.view);
     this.trees.update(eye, this.view);
     this.props.update(eye, this.view);

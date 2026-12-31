@@ -99,6 +99,7 @@ void main(){
   else if(vM==3){float g=abs(L.x)<.35?step(.18,abs(fract(vU.x*9.)-.5))*step(.1,abs(fract(vO.x*18.)-.5)):.4;s.color=vec3(.014)*(.55+.6*g);s.rough=.93;}
   else if(vM==4){s.color=vC.rgb;s.metal=.9;s.rough=.34;}
   else if(vM==5){s.color=vC.rgb;s.rough=.7;}
+  else if(vM==13){s.color=vC.rgb*c;s.rough=.48;s.coat=.25;}
   else if(vM==6){s.color=vC.rgb*.3;s.glow=vC.rgb*(1.+7.*uNight);}
   else if(vM==7){s.color=vec3(.78);s.metal=1.;s.rough=.14;}
   else if(vM==8){s.color=vC.rgb;s.rough=.88;s.leaf=.3;float w=texture(uNoise,vO.xz*1.7).g;s.color*=.85+.3*w;}
@@ -235,7 +236,7 @@ export interface RideLook {
   shade: RawShaderMaterial;
 }
 const shadeOf = (own: Record<string, Uniform>): RawShaderMaterial => {
-  const m = material(VS, 'flat in int vM; void main(){if(vM>10)discard;o0=vec4(1.);}', own);
+  const m = material(VS, 'flat in int vM; void main(){if(vM==11||vM==12)discard;o0=vec4(1.);}', own);
   m.side = 2;
   return m;
 };

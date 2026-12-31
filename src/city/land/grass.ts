@@ -60,7 +60,13 @@ export class Grass {
   /** where the child stands: the blades bend aside */
   readonly foot: Vector3 = new Vector3();
   private readonly own: Record<string, Uniform>;
-  constructor(count: number, land: Uniform, lawns: readonly [number, number, number, number][], solids: readonly Solid[]) {
+  constructor(
+    count: number,
+    land: Uniform,
+    lawns: readonly [number, number, number, number][],
+    solids: readonly Solid[],
+    bare: readonly [number, number, number, number][] = [],
+  ) {
     // a small map of the town: 255 = lawn on the level of the streets, 180 = the park
     const map = new Uint8Array(M * M),
       fill = (x0: number, z0: number, x1: number, z1: number, v: number) => {
@@ -71,6 +77,7 @@ export class Grass {
         for (let j = c; j < e; j++) map.fill(v, j * M + a, j * M + b);
       };
     for (const l of lawns) fill(...l, l[0] < -200 && l[0] > -240 && l[1] < -500 ? 180 : 255);
+    for (const [a, b, c, d] of bare) fill(a, b, c, d, 0);
     for (const s of solids) if (s.y0 < 6) fill(s.x0 - 0.8, s.z0 - 0.8, s.x1 + 0.8, s.z1 + 0.8, 0);
     const lawn = new DataTexture(map, M, M, RedFormat, UnsignedByteType);
     lawn.minFilter = lawn.magFilter = LinearFilter;

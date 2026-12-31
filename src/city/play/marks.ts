@@ -142,9 +142,9 @@ export class Marks {
     this.beam.visible = on;
     this.beamAt.set(x, y, z, 1.1);
   }
-  small(list: readonly { x: number; y: number; z: number }[]): void {
+  small(list: readonly { x: number; y: number; z: number; size?: number }[]): void {
     const a = this.dots.geometry.getAttribute('iAt') as InstancedBufferAttribute;
-    list.slice(0, 16).forEach((q, i) => (a.array as Float32Array).set([q.x, q.y, q.z, 0.55], i * 4));
+    list.slice(0, 16).forEach((q, i) => (a.array as Float32Array).set([q.x, q.y, q.z, q.size ?? 0.55], i * 4));
     a.needsUpdate = true;
     this.dots.geometry.instanceCount = Math.min(16, list.length);
   }

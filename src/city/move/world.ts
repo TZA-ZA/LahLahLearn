@@ -1,7 +1,8 @@
 /* Where one can stand, and what one bumps into. */
 import { clamp, lerp } from '../engine/maths';
 import type { Land } from '../land/height';
-import type { Solid } from '../town/build';
+import { DEEP, HIGH, toHome, WIDE } from '../home/plan';
+import type { Indoor, Solid } from '../town/build';
 import { AIRFIELD, along, BLOCKS, BRIDGES, halfOf, KERB, LEVEL, LOOKOUT, PARK, PIER_Y, PIERS, SCHOOL, TOWN, XS } from '../town/plan';
 
 export type Ground = 'street' | 'walk' | 'grass' | 'sand' | 'wood' | 'water';
@@ -23,6 +24,8 @@ export class World {
     readonly solids: readonly Solid[],
     /** trunks and lamp posts: one walks around them, but the camera looks past */
     posts: readonly Post[] = [],
+    /** homes with a floor of their own */
+    private readonly homes: readonly Indoor[] = [],
   ) {
     for (const p of posts) {
       const k = Math.floor(p.x / 16) * 65536 + Math.floor(p.z / 16);
@@ -42,8 +45,33 @@ export class World {
     return this.grid.get(Math.floor(x / 32) * 4096 + Math.floor(z / 32)) ?? [];
   }
 
+  /** the home that this place lies in */
+  room(x: number, z: number, y: number): Indoor | null {
+    for (const h of this.homes) {
+      if (Math.abs(x - h.x) > 9 || Math.abs(z - h.z) > 9 || y < h.y - 0.5 || y > h.y + HIGH) continue;
+      const [a, b] = toHome(h, x, z);
+      if (Math.abs(a) < WIDE / 2 - 0.2 && Math.abs(b) < DEEP / 2 - 0.2) return h;
+    }
+    return null;
+  }
+  /** how far a line can go inside a home before it leaves it (0 to 1) */
+  within(h: Indoor, x: number, z: number, x2: number, z2: number): number {
+    const [a, b] = toHome(h, x, z),
+      [c, d] = toHome(h, x2, z2),
+      X = WIDE / 2 - 0.4,
+      Z = DEEP / 2 - 0.4,
+      f = (p: number, q: number, m: number) => (Math.abs(q) <= m ? 1 : Math.max(0, (Math.sign(q) * m - p) / (q - p || 1)));
+    return Math.min(1, f(a, c, X), f(b, d, Z));
+  }
+
   /** height of the ground, and what it is made of. `y` tells on which floor one is: under a bridge or on it. */
   floor(x: number, z: number, y = 99): { y: number; what: Ground } {
+    for (const h of this.homes)
+      if (Math.abs(x - h.x) < 9 && Math.abs(z - h.z) < 9 && y > h.y - 1 && y < h.y + HIGH) {
+        const [a, b] = toHome(h, x, z);
+        // the mat in front of the door belongs to it
+        if (Math.abs(a) < WIDE / 2 && b > -DEEP / 2 && b < DEEP / 2 + (Math.abs(a) < 1.6 ? 1.4 : 0)) return { y: h.y, what: 'wood' };
+      }
     const bare = this.land.at(x, z);
     for (const p of PIERS)
       if (Math.abs(x - p.x) < p.half && z > p.z0 && z < p.z1 && y > PIER_Y - 1.2)

@@ -23,6 +23,15 @@ interface Scene {
   low: boolean;
   touch: () => void;
   end: () => void;
+  /** the hands go on working for so many seconds, in small circles */
+  hold?: number;
+  rub?: number;
+  /** the left hand helps */
+  both?: boolean;
+  /** the hand goes to the own mouth or ear */
+  face?: boolean;
+  /** called again and again while the hands work */
+  busy?: (dt: number) => void;
 }
 export class Me {
   readonly m: Move = still(0.3);
@@ -82,7 +91,8 @@ export class Me {
     const s = this.scene!,
       m = this.m,
       hand = s.low ? 0.42 : 0.3,
-      rest = s.low ? 0.5 : 0.28;
+      rest = s.low ? 0.5 : 0.28,
+      long = s.hold ?? 0;
     s.t += dt;
     const a = clamp(s.t / s.walk),
       e = smooth(0, 1, a),
@@ -100,24 +110,49 @@ export class Me {
     const t = s.t - s.walk;
     if (t < 0) return;
     m.speed = 0;
-    const k = t < hand ? smooth(0, hand, t) : 1 - smooth(hand + 0.08, hand + 0.08 + rest, t);
+    const k = t < hand ? smooth(0, hand, t) : 1 - smooth(hand + long + 0.08, hand + long + 0.08 + rest, t);
     m.crouch = s.low ? k : 0;
     m.nod = s.low ? 0.5 * k : 0;
-    if (s.reach && k > 0.02) {
+    const goal2: P3 | null = s.face
+      ? [
+          m.x + Math.sin(m.turn) * 0.15 * high - Math.cos(m.turn) * 0.03,
+          m.y + high * 0.845,
+          m.z + Math.cos(m.turn) * 0.15 * high + Math.sin(m.turn) * 0.03,
+        ]
+      : s.reach;
+    if (goal2 && k > 0.02) {
       const sn = Math.sin(m.turn),
         cs = Math.cos(m.turn),
+        // hands that rub or wipe go round and round
+        w = t > hand && t < hand + long ? (s.rub ?? 0) * smooth(0, 0.25, t - hand) : 0,
+        cx = Math.cos(s.t * 9) * w,
+        cy = Math.sin(s.t * 9) * w,
         // from beside the hip to the thing and back
         h: P3 = [m.x - cs * 0.2 * high + sn * 0.1 * high, m.y + high * (0.52 - 0.2 * m.crouch), m.z + sn * 0.2 * high + cs * 0.1 * high];
-      m.right = [lerp(h[0], s.reach[0], k), lerp(h[1], s.reach[1], k) + Math.sin(k * Math.PI) * 0.04, lerp(h[2], s.reach[2], k)];
+      m.right = [
+        lerp(h[0], goal2[0] + cs * (cx - (s.both ? 0.035 : 0)), k),
+        lerp(h[1], goal2[1] + cy * 0.7, k) + Math.sin(k * Math.PI) * 0.04,
+        lerp(h[2], goal2[2] - sn * (cx - (s.both ? 0.035 : 0)), k),
+      ];
+      if (s.both) {
+        const l: P3 = [m.x + cs * 0.2 * high + sn * 0.1 * high, h[1], m.z - sn * 0.2 * high + cs * 0.1 * high];
+        m.left = [
+          lerp(l[0], goal2[0] + cs * (0.035 - cx), k),
+          lerp(l[1], goal2[1] - cy * 0.7, k) + Math.sin(k * Math.PI) * 0.04,
+          lerp(l[2], goal2[2] - sn * (0.035 - cx), k),
+        ];
+        m.grip = 0.25;
+      }
     }
     if (t >= hand && !s.done) {
       s.done = true;
       s.touch();
     }
-    if (t > hand + 0.08 + rest) {
+    if (t >= hand && t < hand + long) s.busy?.(dt);
+    if (t > hand + long + 0.08 + rest) {
       this.scene = null;
       m.crouch = m.nod = 0;
-      m.right = null;
+      m.right = m.left = null;
       s.end();
     }
   }

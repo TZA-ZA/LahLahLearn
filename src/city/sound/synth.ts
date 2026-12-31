@@ -203,6 +203,25 @@ export class Synth {
     this.tone(392, 0.45, { type: 'square', vol: 0.05, soft: 0.03 });
     this.tone(494, 0.45, { type: 'square', vol: 0.05, soft: 0.03 });
   }
+  /** water from a tap */
+  water(long = 0.5): void {
+    this.puff(long, 2600, 0.05, 0, 'bandpass', 2100);
+    this.puff(long, 900, 0.03, 0.02, 'bandpass', 1100);
+  }
+  sizzle(): void {
+    this.puff(0.5, 5200, 0.035, 0, 'highpass', 4300);
+  }
+  knock(): void {
+    for (const i of [0, 1, 2]) {
+      this.puff(0.06, 420, 0.28, i * 0.22, 'lowpass', 160);
+      this.tone(150, 0.07, { vol: 0.12, at: i * 0.22 });
+    }
+  }
+  /** a smoke alarm, softer than a real one */
+  alarm(): void {
+    if (this.gentle) return this.tone(880, 0.25, { vol: 0.03 });
+    for (const i of [0, 1, 2]) this.tone(2100, 0.12, { type: 'triangle', vol: 0.035, at: i * 0.2 });
+  }
   bump(): void {
     this.puff(0.2, 260, 0.2, 0, 'lowpass', 80);
   }

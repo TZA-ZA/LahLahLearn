@@ -19,6 +19,8 @@ export const PART = {
   tail: 10,
   blur: 11,
   under: 12,
+  /** plain, in the colour that the copy brings along */
+  tinted: 13,
 } as const;
 /** one metre is a thousand steps */
 const K = 10;

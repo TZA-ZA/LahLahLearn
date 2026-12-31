@@ -66,11 +66,13 @@ ${NEXT}
 void main(){
   float d=textureLod(uDepth,vUv,0.).r;if(d>=1.){o=vec4(1.);return;}
   vec3 p=posAt(vUv,d),n=deoct(textureLod(uInfo,vUv,0.).xy);float z=length(p-uEye);
-  float R=mix(.9,2.6,sat(z/60.)),px=clamp(R/z*.62,.004,.16),a=ign(gl_FragCoord.xy+fract(uFrame*.1)*37.)*6.2831,s=0.;
+  float R=mix(.9,2.6,sat(z/60.)),px=clamp(R/z*.62,.004,.16),s=0.;
+  /* sixteen different turns in every field of four by four dots: the step that enlarges the picture takes their mean */
+  ivec2 g=ivec2(gl_FragCoord.xy)&3;float a=(float(((g.x^g.y)&1)*8+(g.y&1)*4+(((g.x^g.y)>>1)&1)*2+((g.y>>1)&1))/16.+fract(uFrame*.618034)*.0625)*6.2831;
   p+=n*z*.0015;vec2 asp=vec2(uSize.y/uSize.x,1.);
   for(int i=0;i<9;i++){float r=(float(i)+.6)/9.;a+=2.39996;vec2 q=vUv+vec2(cos(a),sin(a))*asp*px*r;
     float e=textureLod(uDepth,q,0.).r;vec3 v=posAt(q,e)-p;float l=dot(v,v);s+=max(dot(v,n)-.012*z*.05,0.)/(l+.03)*smoothstep(R*R,0.,l)*sqrt(l+.02);}
-  o=vec4(pow(sat(1.-s*.34),1.35),0.,0.,1.);
+  /* in a room the light comes from everywhere, so corners stay lighter */o=vec4(pow(sat(1.-s*(uHome.z>1.5?.2:.34)),1.35),0.,0.,1.);
 }`;
 
 const SSR = /* glsl */ `
@@ -134,9 +136,12 @@ uniform sampler2D uCol,uAo,uSsrT,uVolT,uDepth,uInfo,uHeat; uniform float uAoOn,u
 /* takes a small picture up to full size without light leaking over edges */
 vec4 up(sampler2D t,float d){vec2 s=vec2(textureSize(t,0)),q=vUv*s-.5,i=floor(q),f=q-i;vec4 a=vec4(0.);float w=0.;
   for(int y=0;y<2;y++)for(int x=0;x<2;x++){vec2 u=(i+vec2(x,y)+.5)/s;float e=textureLod(uDepth,u,0.).r,k=(x==0?1.-f.x:f.x)*(y==0?1.-f.y:f.y);k*=1./(1e-4+abs(1./(1.0001-d)-1./(1.0001-e))*(1.0001-d))+1e-4;a+=textureLod(t,u,0.)*k;w+=k;}return a/w;}
+/* the mean of four by four dots that lie on the same surface */
+float soft(sampler2D t,float d){vec2 s=1./vec2(textureSize(t,0));float z=1./(1.0001-d),a=0.,w=0.;
+  for(int i=0;i<4;i++){vec2 u=vUv+s*vec2((i&1)*2-1,(i>>1)*2-1);float e=textureLod(uDepth,u,0.).r,k=1./(.02+abs(z-1./(1.0001-e))/z)+1e-3;a+=textureLod(t,u,0.).r*k;w+=k;}return a/w;}
 void main(){
   float d=textureLod(uDepth,vUv,0.).r;vec4 c=textureLod(uCol,vUv,0.);
-  if(uAoOn>.5&&d<1.){float a=up(uAo,d).r;c.rgb*=mix(1.,a,.35+.65*c.a);}
+  if(uAoOn>.5&&d<1.){float a=soft(uAo,d);c.rgb*=mix(1.,a,.35+.65*c.a);}
   if(uSsr>.5&&d<1.)c.rgb+=up(uSsrT,d).rgb;
   if(uVolOn>.5){vec4 v=up(uVolT,d);c.rgb=c.rgb*v.a+v.rgb;}
   o=vec4(min(c.rgb,vec3(180.)),1.);

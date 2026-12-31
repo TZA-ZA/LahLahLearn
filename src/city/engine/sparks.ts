@@ -18,7 +18,7 @@ import {
 } from 'three-now';
 import { material, Pass, type Uniform } from './gl';
 
-export const SPARK = { spray: 0, dust: 1, smoke: 2, party: 3, leaf: 4 } as const;
+export const SPARK = { spray: 0, dust: 1, smoke: 2, party: 3, leaf: 4, steam: 5 } as const;
 const MOVE = /* glsl */ `
 uniform sampler2D uA,uB; uniform vec4 uAt[8],uGo[8],uIs[8]; uniform float uStep; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1;
 void main(){
@@ -26,22 +26,22 @@ void main(){
   if(a.w<=0.){a=vec4(0.,-999.,0.,0.);b=vec4(0.);float r=h21(vec2(id,fract(uTime*3.1)*77.)),sum=0.;
     for(int i=0;i<8;i++){if(uIs[i].y<=0.)continue;sum+=uIs[i].y;if(r<sum){float k=uIs[i].x;a=vec4(uAt[i].xyz+(h-.5)*vec3(2.,.4,2.)*uAt[i].w,1.);b=vec4(uGo[i].xyz+(g-.5)*2.*uGo[i].w,k+.1+.8*h.x);break;}}
     o0=a;o1=b;return;}
-  float k=floor(b.w),life=k<.5?1.5:k<1.5?1.6:k<2.5?4.:k<3.5?2.6:6.;a.w-=uStep/life;
+  float k=floor(b.w),life=k<.5?1.5:k<1.5?1.6:k<2.5?4.:k<3.5?2.6:k<4.5?6.:1.5;a.w-=uStep/life;
   vec3 v=b.xyz;if(k<.5)v.y-=9.8*uStep;else if(k<1.5)v=mix(v,vec3(uWind.x,.25,uWind.y)*uWind.z,uStep*1.4);else if(k<2.5)v=mix(v,vec3(uWind.x*1.6,1.1,uWind.y*1.6)*max(uWind.z,.3),uStep*.7);
-  else if(k<3.5){v*=exp(-1.2*uStep);v.y-=3.2*uStep;}else{v=mix(v,vec3(uWind.x*2.,-.7,uWind.y*2.)+vec3(sin(uTime*3.+id),0.,cos(uTime*2.7+id))*.7,uStep*1.8);}
+  else if(k<3.5){v*=exp(-1.2*uStep);v.y-=3.2*uStep;}else if(k>4.5)v=mix(v,vec3(0.,.35,0.),uStep);else{v=mix(v,vec3(uWind.x*2.,-.7,uWind.y*2.)+vec3(sin(uTime*3.+id),0.,cos(uTime*2.7+id))*.7,uStep*1.8);}
   a.xyz+=v*uStep;if(k<.5&&a.y<-.1)a.w=0.;o0=a;o1=vec4(v,b.w);}`;
 const VS = /* glsl */ `
 in vec2 position; in vec2 iId; uniform sampler2D uA,uB; out vec2 vQ; out vec3 vP; flat out vec3 vK;
 void main(){vec4 a=texelFetch(uA,ivec2(iId),0),b=texelFetch(uB,ivec2(iId),0);float k=floor(b.w),h=fract(b.w),t=1.-a.w;vQ=position;vK=vec3(k,a.w,h);
-  float s=k<.5?.018+.034*h+t*.075:k<1.5?.12+t*.55:k<2.5?.25+t*1.5:k<3.5?.048:.07;vec3 to=normalize(uEye-a.xyz+1e-4),X=normalize(cross(vec3(0.,1.,0.),to)),Y=cross(to,X);
+  float s=k<.5?.018+.034*h+t*.075:k<1.5?.12+t*.55:k<2.5?.25+t*1.5:k<3.5?.048:k<4.5?.07:.03+t*.13;vec3 to=normalize(uEye-a.xyz+1e-4),X=normalize(cross(vec3(0.,1.,0.),to)),Y=cross(to,X);
   if(k<.5){vec3 v=normalize(b.xyz-to*dot(b.xyz,to)+1e-4);Y=v;X=normalize(cross(Y,to));vP=a.xyz+(X*position.x+Y*position.y*(1.+length(b.xyz)*.12))*s;}
-  else{float r=h*6.28+(k>3.5?uTime*3.:t);vec2 q=mat2(cos(r),sin(r),-sin(r),cos(r))*position;vP=a.xyz+(X*q.x+Y*q.y)*s;}
+  else{float r=h*6.28+(k>3.5&&k<4.5?uTime*3.:t);vec2 q=mat2(cos(r),sin(r),-sin(r),cos(r))*position;vP=a.xyz+(X*q.x+Y*q.y)*s;}
   if(a.w<=0.)vP=vec3(0.,-9e3,0.);place(vP,vP-b.xyz*uDt);}`;
 const FS = /* glsl */ `
 in vec2 vQ; in vec3 vP; flat in vec3 vK; uniform sampler2D uSceneD;
 void main(){float r=length(vQ);if(r>1.)discard;float a=1.-r*r,k=vK.x,l=vK.y;vec3 c;float d=textureLod(uSceneD,gl_FragCoord.xy/uSize,0.).r;vec4 q=uInvVP*vec4(vec3(gl_FragCoord.xy/uSize,d)*2.-1.,1.);float soft=sat((distance(q.xyz/q.w,uEye)-distance(vP,uEye))/(k<.5?.15:.8));
-  float sh=shadowAt(vP,vec3(0.),0.);vec3 lgt=uSunE*sh/PI+around(vec3(0.,1.,0.))/PI;
-  if(k<.5){c=vec3(.82,.86,.9)*lgt;a*=a*.42*sat(l*2.4);}else if(k<1.5){c=vec3(.42,.36,.28)*lgt;a*=.16*l;}else if(k<2.5){c=vec3(.7)*lgt;a*=.10*sat(l*2.)*sat((1.-l)*5.);}
+  float sh=shadowAt(vP,vec3(0.),0.);vec3 lgt=uSunE*sh/PI+around(vec3(0.,1.,0.))/PI;int room=roomAt(vP);if(room>=0)lgt=indoor(vP,vec3(0.,1.,0.),room)/PI;
+  if(k>4.5){c=vec3(.95)*lgt;a*=.2*sat(l*2.)*sat((1.-l)*6.);}else if(k<.5){c=vec3(.82,.86,.9)*lgt;a*=a*.42*sat(l*2.4);}else if(k<1.5){c=vec3(.42,.36,.28)*lgt;a*=.16*l;}else if(k<2.5){c=vec3(.7)*lgt;a*=.10*sat(l*2.)*sat((1.-l)*5.);}
   else if(k<3.5){c=.5+.5*cos(6.28*(vK.z*1.3+vec3(0.,.33,.67)));c*=3.+9.*uNight;a=smoothstep(1.,.2,r)*sat(l*2.);}else{c=mix(vec3(.20,.30,.05),vec3(.42,.24,.04),vK.z)*lgt;a=step(abs(vQ.y),.45*(1.-vQ.x*vQ.x))*sat(l*4.);}
   a*=soft;Surf s=surf();o0=vec4(through(c,vP),a);o1=vec4(oct(vec3(0.,1.,0.)),1.,0.)*0.;o2=vec4(0.);}`;
 

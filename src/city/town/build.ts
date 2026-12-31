@@ -2,6 +2,8 @@
    (procedural city), so nothing has to be downloaded and every child gets the same town. */
 import { between, clamp, lerp, pick, rng, type Rng } from '../engine/maths';
 import { SCAN } from '../engine/textures';
+import { DEEP, HIGH, toTown, WIDE } from '../home/plan';
+import { outside } from '../home/shell';
 import type { Land } from '../land/height';
 import { FRONTS, type FrontName, frontNo } from './look';
 import { Geo, hex, MAT, type Rgb, type V2, type V3 } from './geo';
@@ -35,6 +37,16 @@ export interface Solid {
   z1: number;
   y0: number;
   y1: number;
+  /** a home with rooms: from afar it is a house like all others, but one can walk into it */
+  hollow?: boolean;
+}
+/** a home one can walk into: its middle, its floor, and where its door looks */
+export interface Indoor {
+  id: string;
+  x: number;
+  y: number;
+  z: number;
+  turn: number;
 }
 /** a thing that stands somewhere many times */
 export interface Put {
@@ -95,11 +107,14 @@ export interface Town {
   plants: Map<PlantName, Put[]>;
   places: Place[];
   homes: Home[];
+  indoors: Indoor[];
   /** cars that stand at the side of the street */
   parked: { x: number; z: number; turn: number; seed: number }[];
   /** grass, for the blades: x0, z0, x1, z1 */
   lawns: [number, number, number, number][];
   lamps: V2[];
+  /** paths and porches in the grass: x0, z0, x1, z1 */
+  bare: [number, number, number, number][];
 }
 
 /** Puts neighbours together: a computer draws one large piece quicker than twenty small ones. */
@@ -137,9 +152,11 @@ class Builder {
     plants: new Map(),
     places: [],
     homes: [],
+    indoors: [],
     parked: [],
     lawns: [],
     lamps: [],
+    bare: [],
   };
   private b!: Geo;
   private d!: Geo;
@@ -162,6 +179,24 @@ class Builder {
   }
   private solid(x0: number, z0: number, x1: number, z1: number, y0: number, y1: number): void {
     this.town.solids.push({ x0, z0, x1, z1, y0, y1 });
+  }
+  /** a home with rooms; `only` = just its front is seen, because it lies inside a larger house */
+  private indoor(id: string, x: number, y: number, z: number, turn: number, c: Rgb, high: number, only: boolean): Indoor {
+    const h = { id, x, y, z, turn };
+    this.town.indoors.push(h);
+    outside(this.b, this.d, h, c, high, only);
+    const [ax, az] = toTown(h, -WIDE / 2, -DEEP / 2),
+      [bx, bz] = toTown(h, WIDE / 2, DEEP / 2);
+    this.town.solids.push({
+      x0: Math.min(ax, bx),
+      x1: Math.max(ax, bx),
+      z0: Math.min(az, bz),
+      z1: Math.max(az, bz),
+      y0: y - 0.2,
+      y1: y + HIGH + 0.3,
+      hollow: true,
+    });
+    return h;
   }
 
   /** a shop sign on a wall; `turn` tells which way it looks */
@@ -217,6 +252,8 @@ class Builder {
     c: Rgb,
     seed: number,
     blind = '',
+    /** these windows of the ground floor are left out, because a home with a real front stands there */
+    gap?: { side: string; from: number; to: number },
   ): number {
     const f = FRONTS[st],
       h = floors * f.floor,
@@ -224,12 +261,21 @@ class Builder {
       side = (a: V2, b: V2, name: string) => {
         const l = Math.hypot(b[0] - a[0], b[1] - a[1]),
           n = Math.max(1, Math.round(l / f.bay));
-        this.b.wall(a, b, y0, y0 + h, blind.includes(name) ? MAT.front + frontNo('blank') : m, c, {
-          u: n,
-          v: floors,
-          seed,
-          ao0: y0 < LEVEL + 1 ? 0.75 : 1,
-        });
+        const part = (i: number, k: number, up: number): void => {
+          if (k - i < 0.01 || up >= floors) return;
+          const P = (t: number): V2 => [lerp(a[0], b[0], t / n), lerp(a[1], b[1], t / n)];
+          this.b.wall(P(i), P(k), y0 + up * f.floor, y0 + h, blind.includes(name) ? MAT.front + frontNo('blank') : m, c, {
+            u: k - i,
+            v: floors - up,
+            v0: up,
+            seed,
+            ao0: y0 < LEVEL + 1 && !up ? 0.75 : 1,
+          });
+        };
+        if (gap?.side !== name) return part(0, n, 0);
+        part(0, gap.from, 0);
+        part(gap.from, gap.to, 1);
+        part(gap.to, n, 0);
       };
     side([x0, z1], [x1, z1], 's');
     side([x1, z1], [x1, z0], 'e');
@@ -330,7 +376,18 @@ class Builder {
   }
 
   /** a house of many floors */
-  tower(x0: number, z0: number, x1: number, z1: number, floors: number, st: FrontName, c: Rgb, r: Rng, shops = true): void {
+  tower(
+    x0: number,
+    z0: number,
+    x1: number,
+    z1: number,
+    floors: number,
+    st: FrontName,
+    c: Rgb,
+    r: Rng,
+    shops = true,
+    own?: string,
+  ): V2 | null {
     const y = LEVEL + KERB,
       seed = r(),
       base = shops ? this.walls(x0, z0, x1, z1, y, 1, 'shop', [0.5, 0.5, 0.5], seed) : 0,
@@ -344,10 +401,26 @@ class Builder {
         top: SCAN.concrete,
       });
     const steps = floors > 24 ? 3 : floors > 14 ? 2 : 1;
+    let door: V2 | null = null;
     for (let s = 0; s < steps; s++) {
       const n = s === steps - 1 ? left : Math.round(left * between(r, 0.5, 0.66));
-      this.walls(a, b, e, g, lo, n, st, c, seed);
-      this.solid(a, b, e, g, s ? lo : y, lo + n * f.floor);
+      const live = !s && own ? own : null,
+        bays = Math.max(1, Math.round((e - a) / f.bay)),
+        first = Math.floor((bays - 3) / 2),
+        mid = a + ((first + 1.5) * (e - a)) / bays;
+      this.walls(a, b, e, g, lo, n, st, c, seed, '', live ? { side: 's', from: first, to: first + 3 } : undefined);
+      if (live) {
+        // three windows of the ground floor make room for a home with a real front
+        const X = WIDE / 2,
+          top = lo + n * f.floor;
+        this.indoor(live, mid, y + 0.03, g + 0.04 - DEEP / 2, 0, c, f.floor - 0.03, true);
+        for (const k of [-1, 1]) this.d.box([mid + k * X, y, g], [0.7, f.floor - 0.1, 0.3], SCAN.plaster, c);
+        this.solid(a, b, mid - X, g, y, top);
+        this.solid(mid + X, b, e, g, y, top);
+        this.solid(mid - X, b, mid + X, g + 0.04 - DEEP, y, top);
+        this.solid(mid - X, g + 0.04 - DEEP, mid + X, g, y + HIGH + 0.3, top);
+        door = [mid, g + 0.04];
+      } else this.solid(a, b, e, g, s ? lo : y, lo + n * f.floor);
       if (st === 'glass' || st === 'bronze') {
         // thin fins catch the light
         const every = f.bay * 3;
@@ -358,7 +431,7 @@ class Builder {
           for (const x of [a - 0.12, e + 0.12])
             this.d.box([x, lo, z], [0.3, n * f.floor, 0.14], MAT.metal, [0.5, 0.52, 0.55], { noBottom: true });
       } else
-        for (let i = 0; i <= n; i += st === 'grid' ? 1 : st === 'ribbon' ? 2 : 3)
+        for (let i = live ? 3 : 0; i <= n; i += st === 'grid' ? 1 : st === 'ribbon' ? 2 : 3)
           this.d.box([(a + e) / 2, lo + i * f.floor - 0.12, (b + g) / 2], [e - a + 0.5, 0.24, g - b + 0.5], T('ledge'), c, { row: true });
       if (st === 'terrace') {
         for (let i = 0; i < n; i++)
@@ -367,28 +440,37 @@ class Builder {
             [b, -1],
           ] as const) {
             const fy = lo + i * f.floor;
-            this.d.box([(a + e) / 2, fy - 0.14, z + sg * 0.75], [e - a - 0.6, 0.18, 1.5], SCAN.plaster, c);
-            const zz = z + sg * 1.46,
-              q = [
-                [a + 0.3, fy, zz],
-                [e - 0.3, fy, zz],
-                [e - 0.3, fy + 1.08, zz],
-                [a + 0.3, fy + 1.08, zz],
-              ] as [[number, number, number], [number, number, number], [number, number, number], [number, number, number]];
-            this.d.quad(
-              q,
-              [
-                [0, 0],
-                [e - a, 0],
-                [e - a, 1],
-                [0, 1],
-              ],
-              T(i % 5 === 0 ? 'railing' : 'glassrail'),
-              WHITE,
-              1,
-              1,
-              [0, 0, sg],
-            );
+            const X = WIDE / 2 + 0.35,
+              parts: V2[] =
+                live && !i && sg > 0
+                  ? [
+                      [a + 0.3, mid - X],
+                      [mid + X, e - 0.3],
+                    ]
+                  : [[a + 0.3, e - 0.3]];
+            for (const [u, v] of parts) {
+              this.d.box([(u + v) / 2, fy - 0.14, z + sg * 0.75], [v - u, 0.18, 1.5], SCAN.plaster, c);
+              const zz = z + sg * 1.46;
+              this.d.quad(
+                [
+                  [u, fy, zz],
+                  [v, fy, zz],
+                  [v, fy + 1.08, zz],
+                  [u, fy + 1.08, zz],
+                ],
+                [
+                  [0, 0],
+                  [v - u, 0],
+                  [v - u, 1],
+                  [0, 1],
+                ],
+                T(i % 5 === 0 ? 'railing' : 'glassrail'),
+                WHITE,
+                1,
+                1,
+                [0, 0, sg],
+              );
+            }
           }
       }
       lo += n * f.floor;
@@ -407,10 +489,11 @@ class Builder {
       this.b.pole([X, lo + 7, Z], [X, lo + 30, Z], 0.5, 0.08, MAT.metal, [0.8, 0.8, 0.8], 8);
       this.b.box([X, lo + 30, Z], [0.5, 0.5, 0.5], MAT.lamp, [1, 0.06, 0.03], { a: 1 });
     }
+    return door;
   }
 
   /** old shop houses, wall to wall, with a covered walk in front */
-  row(x0: number, x1: number, front: number, dir: 1 | -1, r: Rng, corner?: Shop): void {
+  row(x0: number, x1: number, front: number, dir: 1 | -1, r: Rng, corner?: Shop, own?: string): V2 | null {
     const y = LEVEL + KERB,
       n = Math.round((x1 - x0) / 6.4),
       w = (x1 - x0) / n,
@@ -428,9 +511,12 @@ class Builder {
         z1 = Math.max(inner, back),
         s = r(),
         turn = dir > 0 ? 0 : Math.PI,
-        shop = i === 0 && corner ? shopNo(corner) : Math.floor(r() * SHOPS.length);
+        shop = i === 0 && corner ? shopNo(corner) : Math.floor(r() * SHOPS.length),
+        // the last two houses share one home on the ground floor
+        live = own && dir > 0 && i >= n - 2;
       // ground floor, set back; the floors above stand on two pillars
-      if (dir > 0) this.b.wall([a, inner], [b, inner], y, y + 4, MAT.front + frontNo('shop'), c, { u: 2, v: 1, seed: s, ao0: 0.6 });
+      if (live) void 0;
+      else if (dir > 0) this.b.wall([a, inner], [b, inner], y, y + 4, MAT.front + frontNo('shop'), c, { u: 2, v: 1, seed: s, ao0: 0.6 });
       else this.b.wall([b, inner], [a, inner], y, y + 4, MAT.front + frontNo('shop'), c, { u: 2, v: 1, seed: s, ao0: 0.6 });
       const up = (p: V2, q: V2, u: number, st: FrontName) =>
         this.b.wall(p, q, y + 4, top, MAT.front + frontNo(st), c, { u, v: floors, seed: s });
@@ -478,8 +564,8 @@ class Builder {
       f(y + 4 - 0.05, 0.5, 0.16, 'tiles', WHITE);
       f(y + 4 + F - 0.2, 0.34, 0.24, 'cornice', [0.95, 0.94, 0.9]);
       f(top - 0.1, 0.6, 0.42, 'cornice', [0.95, 0.94, 0.9]);
-      this.sign((a + b) / 2, y + 3.55, front, Math.min(4.6, w - 1), turn, shop);
-      if (r() > 0.45) {
+      if (!live) this.sign((a + b) / 2, y + 3.55, front, Math.min(4.6, w - 1), turn, shop);
+      if (r() > 0.45 && !live) {
         const az = front + dir * 1.5,
           col = pick(r, BRIGHT),
           P: [number, number, number][] = [
@@ -538,18 +624,37 @@ class Builder {
       slope(Math.max(front, back), false);
       slope(Math.min(front, back), true);
       this.b.box([a + 0.12, top, mid], [0.24, 3.9, 6], SCAN.plaster, c, { noBottom: true });
-      this.solid(a, Math.min(inner, back), b, Math.max(inner, back), y, top + 3);
+      if (live) {
+        this.solid(a, back, b, inner, y + HIGH + 0.3, top + 3);
+        this.solid(a, back, b, inner - DEEP, y, top + 3);
+      } else this.solid(a, Math.min(inner, back), b, Math.max(inner, back), y, top + 3);
     }
+    if (!own) return null;
+    const mid = x1 - w - 0.58,
+      inner = front - 2.6,
+      X = WIDE / 2,
+      c = BRIGHT[7]!;
+    this.indoor(own, mid, y + 0.13, inner - DEEP / 2, 0, c, 3.87, true);
+    for (const [u, v] of [
+      [x1 - w * 2, mid - X],
+      [mid + X, x1],
+    ] as const) {
+      this.b.wall([u, inner], [v, inner], y, y + 4, SCAN.plaster, c);
+      this.solid(u, inner - DEEP, v, inner, y, y + 4);
+    }
+    return [mid, inner];
   }
 
   /** a family house with a garden */
-  house(x0: number, z0: number, x1: number, z1: number, dir: 1 | -1, r: Rng): { x: number; z: number; car: V2 } {
+  house(x0: number, z0: number, x1: number, z1: number, dir: 1 | -1, r: Rng, own?: string): { x: number; z: number; car: V2 } {
     const y = LEVEL + KERB,
       front = dir > 0 ? z1 : z0,
       c = pick(r, PAINT),
       two = r() > 0.35 ? 2 : 1,
-      w = between(r, 10.5, 12.5),
-      d = between(r, 9.5, 11.5),
+      w0 = between(r, 10.5, 12.5),
+      d0 = between(r, 9.5, 11.5),
+      w = own ? WIDE : w0,
+      d = own ? DEEP : d0,
       left = r() > 0.5,
       hx = left ? x0 + 1.8 + w / 2 : x1 - 1.8 - w / 2,
       hz = front - dir * (9.5 + d / 2),
@@ -557,17 +662,24 @@ class Builder {
       rc: Rgb = roof === SCAN.clayroof ? [1, 1, 1] : [1.3, 1.3, 1.35];
     this.b.floor(x0, z0, x1, z1, y, SCAN.lawn, [0.95, 1, 0.9]);
     this.town.lawns.push([x0, z0, x1, z1]);
-    const h = this.walls(hx - w / 2, hz - d / 2, hx + w / 2, hz + d / 2, y + 0.25, two, 'home', c, r());
-    this.b.box([hx, y, hz], [w + 0.4, 0.26, d + 0.4], SCAN.concrete, [0.8, 0.8, 0.8], { noBottom: true });
-    this.hip(hx - w / 2, hz - d / 2, hx + w / 2, hz + d / 2, y + 0.25 + h, 2.6, roof, rc);
-    this.solid(hx - w / 2, hz - d / 2, hx + w / 2, hz + d / 2, y, y + h + 2.5);
+    if (own) {
+      r();
+      this.indoor(own, hx, y + 0.03, hz, dir > 0 ? 0 : Math.PI, c, HIGH + 0.3, false);
+      this.hip(hx - w / 2, hz - d / 2, hx + w / 2, hz + d / 2, y + HIGH + 0.33, 2.7, roof, rc);
+    } else {
+      const h = this.walls(hx - w / 2, hz - d / 2, hx + w / 2, hz + d / 2, y + 0.25, two, 'home', c, r());
+      this.b.box([hx, y, hz], [w + 0.4, 0.26, d + 0.4], SCAN.concrete, [0.8, 0.8, 0.8], { noBottom: true });
+      this.hip(hx - w / 2, hz - d / 2, hx + w / 2, hz + d / 2, y + 0.25 + h, 2.6, roof, rc);
+      this.solid(hx - w / 2, hz - d / 2, hx + w / 2, hz + d / 2, y, y + h + 2.5);
+    }
     // porch, door and drive
-    const px = hx + (left ? w / 2 - 2.6 : -w / 2 + 2.6),
+    const px = own ? hx : hx + (left ? w / 2 - 2.6 : -w / 2 + 2.6),
       pz = hz + dir * (d / 2 + 1.6);
-    this.b.box([px, y + 2.95, pz], [4.4, 0.24, 3.4], SCAN.plaster, c);
-    for (const s of [-1, 1]) this.d.box([px + s * 1.95, y, pz + dir * 1.45], [0.28, 2.95, 0.28], SCAN.plaster, [0.95, 0.95, 0.93]);
-    this.b.floor(px - 2.2, Math.min(pz - 1.7, pz + 1.7), px + 2.2, Math.max(pz - 1.7, pz + 1.7), y + 0.12, SCAN.terracotta);
-    this.d.box([px, y + 0.3, hz + dir * (d / 2 + 0.03)], [1.15, 2.2, 0.1], T('planks'), [0.8, 0.55, 0.4], { row: true });
+    this.b.box([px, y + (own ? 2.62 : 2.95), pz], [own ? 3.4 : 4.4, 0.2, 3.4], SCAN.plaster, c);
+    for (const s of [-1, 1])
+      this.d.box([px + s * (own ? 1.5 : 1.95), y, pz + dir * 1.45], [0.24, own ? 2.62 : 2.95, 0.24], SCAN.plaster, [0.95, 0.95, 0.93]);
+    this.b.floor(px - 2.2, Math.min(pz - 1.7, pz + 1.7), px + 2.2, Math.max(pz - 1.7, pz + 1.7), y + (own ? 0.025 : 0.12), SCAN.terracotta);
+    if (!own) this.d.box([px, y + 0.3, hz + dir * (d / 2 + 0.03)], [1.15, 2.2, 0.1], T('planks'), [0.8, 0.55, 0.4], { row: true });
     const cx = left ? x1 - 3.4 : x0 + 3.4;
     this.b.floor(
       cx - 1.7,
@@ -579,6 +691,11 @@ class Builder {
       [0.9, 0.9, 0.9],
     );
     this.b.floor(px - 0.7, Math.min(front, pz + dir), px + 0.7, Math.max(front, pz + dir), y + 0.021, SCAN.paving, [0.9, 0.9, 0.9]);
+    this.town.bare.push(
+      [px - 2.3, Math.min(pz - 1.8, pz + 1.8), px + 2.3, Math.max(pz - 1.8, pz + 1.8)],
+      [px - 0.75, Math.min(front, pz), px + 0.75, Math.max(front, pz)],
+      [cx - 1.75, Math.min(front, front - dir * 13), cx + 1.75, Math.max(front, front - dir * 13)],
+    );
     // low wall and hedge towards the street
     const gate = [cx - 1.9, cx + 1.9, px - 0.9, px + 0.9].sort((p, q) => p - q);
     let from = x0;
@@ -596,7 +713,7 @@ class Builder {
     }
     for (const x of [x0, x1]) this.d.box([x, y, (z0 + z1) / 2], [0.22, 1.5, z1 - z0], SCAN.plaster, [0.9, 0.9, 0.88], { noBottom: true });
     this.plant(r() > 0.5 ? 'round' : 'palm', left ? x1 - 7 : x0 + 7, front - dir * between(r, 3, 6), r, y, 0.7);
-    if (r() > 0.4) this.plant('bush', hx, hz + dir * (d / 2 + 1), r, y, 0.8);
+    if (r() > 0.4) this.plant('bush', own ? hx + dir * 3.2 : hx, hz + dir * (d / 2 + 1), r, y, own ? 0.45 : 0.8);
     for (let i = 0; i < 3; i++)
       this.plant(
         pick(r, ['bush', 'round', 'palm'] as const),
@@ -1189,9 +1306,9 @@ class Builder {
       for (let k = 0; k < n; k++) {
         const a = x0 + (w * k) / n,
           e = x0 + (w * (k + 1)) / n;
-        const h1 = this.house(a, cz, e, z1, 1, r),
-          h2 = this.house(a, z0, e, cz, -1, r),
-          sell = HOMES.find(q => q.at === at && q.k === k);
+        const sell = HOMES.find(q => q.at === at && q.k === k),
+          h1 = this.house(a, cz, e, z1, 1, r, sell?.south ? sell.id : undefined),
+          h2 = this.house(a, z0, e, cz, -1, r, sell && !sell.south ? sell.id : undefined);
         if (sell) {
           const h = sell.south ? h1 : h2;
           this.town.homes.push({
@@ -1209,16 +1326,16 @@ class Builder {
     }
     if (i < 4 && j >= 4 && j < 8) {
       ground(SCAN.concrete, [0.8, 0.8, 0.8]);
-      this.row(x0, x1, z1, 1, r, at === '3,7' ? 'KEDAI ROTI SURIA' : undefined);
+      const sell = HOMES.find(q => q.at === at),
+        door = this.row(x0, x1, z1, 1, r, at === '3,7' ? 'KEDAI ROTI SURIA' : undefined, sell?.id);
       this.row(x0, x1, z0, -1, r);
       if (at === '3,7') this.town.places.push({ id: 'bakery', name: 'Bakery', x: x0 + 3.2, z: z1 + 1.6, turn: 0 });
-      const sell = HOMES.find(q => q.at === at);
-      if (sell)
+      if (sell && door)
         this.town.homes.push({
           id: sell.id,
           name: sell.name,
           price: sell.price,
-          x: x1 - 9,
+          x: door[0],
           z: z1 + 1.6,
           turn: 0,
           car: [x1 - 9, b.z1 + 2.2],
@@ -1228,9 +1345,10 @@ class Builder {
     if ((i === 3 && j < 2) || (i >= 10 && j < 3)) {
       ground(SCAN.lawn);
       this.town.lawns.push([x0, z0, x1, z1]);
-      const c = pick(r, PAINT);
+      const c = pick(r, PAINT),
+        sell = HOMES.find(q => q.at === at);
       this.tower(x0 + 6, z0 + 6, x1 - 6, z0 + 20, 9 + Math.floor(r() * 9), 'terrace', c, r, false);
-      this.tower(x0 + 6, z1 - 20, x1 - 6, z1 - 6, 7 + Math.floor(r() * 7), 'terrace', c, r, false);
+      const door = this.tower(x0 + 6, z1 - 20, x1 - 6, z1 - 6, 7 + Math.floor(r() * 7), 'terrace', c, r, false, sell?.id);
       this.b.floor(cx - 14, cz - 7, cx + 14, cz + 7, y + 0.01, SCAN.terracotta);
       for (let k = 0; k < 14; k++)
         this.plant(
@@ -1241,9 +1359,16 @@ class Builder {
           y,
           0.75,
         );
-      const sell = HOMES.find(q => q.at === at);
-      if (sell)
-        this.town.homes.push({ id: sell.id, name: sell.name, price: sell.price, x: cx, z: z1 - 4.6, turn: 0, car: [cx + 8, z1 - 3] });
+      if (sell && door)
+        this.town.homes.push({
+          id: sell.id,
+          name: sell.name,
+          price: sell.price,
+          x: door[0],
+          z: z1 - 4.6,
+          turn: 0,
+          car: [cx + 8, z1 - 3],
+        });
       return;
     }
     if (i >= 10) {
@@ -1437,17 +1562,22 @@ class Builder {
       hy = Math.max(top, this.land.at(hx, hz) + 0.2);
     this.piece(hx, hz);
     this.b.box([hx, hy - 7, hz], [30, 7.1, 20], SCAN.concrete, [0.9, 0.9, 0.88], { top: SCAN.granite, topColor: [1.6, 1.6, 1.6] });
-    this.walls(hx - 11, hz - 7, hx + 9, hz + 5, hy + 0.1, 2, 'hall', [0.96, 0.95, 0.93], 0.6);
+    const hc: Rgb = [0.96, 0.95, 0.93],
+      in0 = hx + 9.04 - DEEP;
+    this.walls(hx - 11, hz - 7, hx + 9, hz + 5, hy + 0.1, 2, 'hall', hc, 0.6, '', { side: 'e', from: 0, to: 4 });
+    this.indoor(HILL_HOME.id, hx + 9.04 - DEEP / 2, hy + 0.13, hz - 1, Math.PI / 2, hc, 4.57, true);
+    for (const s of [-1, 1]) this.d.box([hx + 9, hy + 0.1, hz - 1 + s * 5.85], [0.3, 4.6, 0.7], SCAN.plaster, hc);
     this.b.box([hx - 1, hy + 9.3, hz], [25, 0.5, 17], SCAN.plaster, [0.95, 0.95, 0.94]);
     this.b.box([hx - 1, hy + 4.6, hz + 6], [24, 0.35, 5], SCAN.plaster, [0.95, 0.95, 0.94]);
-    this.solid(hx - 11, hz - 7, hx + 9, hz + 5, hy, hy + 9.5);
+    this.solid(hx - 11, hz - 7, in0, hz + 5, hy, hy + 9.5);
+    this.solid(in0, hz - 7, hx + 9, hz + 5, hy + HIGH + 0.4, hy + 9.5);
     for (let i = 0; i < 6; i++) this.plant(pick(r, ['palm', 'bush', 'cypress'] as const), hx + 13, hz - 8 + i * 3, r, hy, 0.7);
     this.town.homes.push({
       id: HILL_HOME.id,
       name: HILL_HOME.name,
       price: HILL_HOME.price,
       x: hx + 11.5,
-      z: hz + 1,
+      z: hz - 1,
       turn: Math.PI / 2,
       car: [x - 8, z + 4],
     });
@@ -1578,6 +1708,8 @@ const SPECIAL: Record<string, SpecialAt> = {
 };
 /** homes that can be bought; k is the garden in its row */
 const HOMES = [
+  // where the child lives with the family: nobody has to buy it
+  { id: 'family', name: 'My family home', price: 0, at: '1,3', k: 3, south: true },
   { id: 'flat', name: 'Flat near the park', price: 1200, at: '3,1', k: 0, south: true },
   { id: 'shophouse', name: 'Old town shop house', price: 2400, at: '2,6', k: 0, south: true },
   { id: 'terrace', name: 'Garden house', price: 3800, at: '1,3', k: 1, south: true },

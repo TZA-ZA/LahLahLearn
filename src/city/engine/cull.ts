@@ -23,7 +23,7 @@ export class Occlusion {
       const dx = Math.max(s.x0 - eye.x, 0, eye.x - s.x1),
         dz = Math.max(s.z0 - eye.z, 0, eye.z - s.z1),
         d = Math.hypot(dx, dz);
-      if (d > 650 || s.y1 - s.y0 < 5) continue;
+      if (d > 650 || s.hollow || s.y1 - s.y0 < 5) continue;
       list.push({ s, d: d / (s.y1 - s.y0 + 10) });
     }
     list.sort((a, b) => a.d - b.d);

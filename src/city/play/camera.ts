@@ -16,6 +16,9 @@ export class Eye {
   private free = 1;
   private shake = 0;
   private rear = 0;
+  /** the way the child looks while its hands work at home: the camera goes to the side, so one sees what they do */
+  work: number | null = null;
+  private side = 0;
   constructor(
     readonly cam: PerspectiveCamera,
     private readonly world: World,
@@ -69,9 +72,42 @@ export class Eye {
       const d = way(this.yaw, t.turn);
       if (Math.abs(d) < 2.3) this.yaw += d * (1 - Math.exp(-dt * 0.55));
     }
-    const base = v === 'foot' ? 3.7 : v === 'car' ? t.long * 0.95 + 1.9 : v === 'boat' ? t.long * 1.25 + 2.4 : v === 'plane' ? 12.5 : 2.6,
+    const home = v === 'foot' ? this.world.room(t.x, t.z, t.y + 0.5) : null;
+    if (home && this.work !== null && i.still > 0.6) {
+      const room = (s: number): number => {
+        const a = this.work! + s * 0.95;
+        return Math.min(
+          this.world.free(t.x, t.y + t.high, t.z, t.x - Math.sin(a) * 1.7, t.y + t.high + 0.6, t.z - Math.cos(a) * 1.7),
+          this.world.within(home, t.x, t.z, t.x - Math.sin(a) * 1.7, t.z - Math.cos(a) * 1.7),
+        );
+      };
+      if (!this.side) this.side = room(1) > room(-1) + 0.05 ? 1 : room(-1) > room(1) + 0.05 ? -1 : way(this.work, this.yaw) < 0 ? -1 : 1;
+      this.yaw += way(this.yaw, this.work + this.side * 0.95) * (1 - Math.exp(-dt * 3.2));
+      this.tip = damp(this.tip, 0.42, 3, dt);
+    } else this.side = 0;
+    const base = home
+        ? this.side
+          ? 1.55
+          : 2.5
+        : v === 'foot'
+          ? 3.7
+          : v === 'car'
+            ? t.long * 0.95 + 1.9
+            : v === 'boat'
+              ? t.long * 1.25 + 2.4
+              : v === 'plane'
+                ? 12.5
+                : 2.6,
       want = base * this.zoom * (1 + (v === 'foot' || v === 'face' ? 0 : clamp(speed / 60) * 0.3)),
-      eyeY = v === 'foot' ? t.high * 0.86 : v === 'face' ? t.high * 0.72 : v === 'plane' ? 1.4 : t.high * 0.72 + 0.35;
+      eyeY = home
+        ? t.high * 0.98
+        : v === 'foot'
+          ? t.high * 0.86
+          : v === 'face'
+            ? t.high * 0.72
+            : v === 'plane'
+              ? 1.4
+              : t.high * 0.72 + 0.35;
     this.far = this.first ? want : damp(this.far, want, 5, dt);
     const goal = new Vector3(t.x, t.y + eyeY, t.z);
     if (this.first) this.at.copy(goal);
@@ -85,7 +121,11 @@ export class Eye {
       dz = -Math.cos(this.yaw) * cy,
       dy = Math.sin(this.tip),
       a = this.at,
-      free = this.world.free(a.x, a.y, a.z, a.x + dx * this.far, a.y + dy * this.far, a.z + dz * this.far);
+      free = Math.min(
+        this.world.free(a.x, a.y, a.z, a.x + dx * this.far, a.y + dy * this.far, a.z + dz * this.far),
+        // the camera stays in the room and does not slip out through an open door
+        home ? this.world.within(home, a.x, a.z, a.x + dx * this.far, a.z + dz * this.far) + 0.25 / this.far : 1,
+      );
     this.free = free < this.free || this.first ? free : damp(this.free, free, 3, dt);
     const d = Math.max(0.5, this.far * this.free - (this.free < 1 ? 0.25 : 0)),
       c = this.cam.position.set(a.x + dx * d, a.y + dy * d, a.z + dz * d),
@@ -100,7 +140,7 @@ export class Eye {
       this.cam.rotateZ(Math.sin(this.shake) * k);
       this.cam.rotateX(Math.sin(this.shake * 1.37) * k);
     }
-    const fov = v === 'foot' ? 58 : v === 'face' ? 34 : lerp(56, calm ? 58 : 70, clamp(speed / 55));
+    const fov = home ? 68 : v === 'foot' ? 58 : v === 'face' ? 34 : lerp(56, calm ? 58 : 70, clamp(speed / 55));
     this.cam.fov = this.first ? fov : damp(this.cam.fov, fov, 3, dt);
     // far things need fine numbers when flying high
     this.cam.near = clamp((c.y - 30) / 90, 0.18, 1.6);

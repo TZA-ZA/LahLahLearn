@@ -5,6 +5,7 @@ import { h, pic } from './dom';
 import { PLACE_ICON } from './icons';
 import { big, css, row, swatch, word } from './places';
 import type { Build, Sheet } from './sheet';
+import { skillList } from './skills';
 import { SCALE, VIEW } from './townmap';
 import { t, type Word } from './words';
 
@@ -28,13 +29,14 @@ export const phone =
         ...(
           [
             ['map', 'map', () => s.go(mapSheet(c))],
+            ['hands', 'skills', () => s.go(skillList(c))],
             ['bag', 'things', () => s.go(things(c))],
             ['shirt', 'clothes', () => s.go(clothes(c))],
             ['gear', 'settings', () => s.go(settings(c))],
             ['help', 'help', () => s.go(help())],
           ] as const
         )
-          .filter(([, n]) => n !== 'clothes' || !c.riding)
+          .filter(([, n]) => (n !== 'clothes' && n !== 'skills') || !c.riding)
           .map(([i, n, on]) => h('button', { on, 'data-k': n }, pic(i, 34), h('span', {}, t(n)))),
       ),
       h('p', { class: 'small' }, t('realLife')),
@@ -49,7 +51,7 @@ export function mapSheet(c: City): Build {
       Z = (z: number) => ((z - VIEW.z0) / (VIEW.z1 - VIEW.z0)) * 100,
       spots = [
         ...c.town.places.map(p => ({ id: p.id, icon: PLACE_ICON[p.id]!, x: p.x, z: p.z })),
-        ...c.town.homes.filter(p => p.id === c.save.home).map(p => ({ id: 'home:' + p.id, icon: 'home', x: p.x, z: p.z })),
+        ...c.town.homes.filter(p => !p.price || p.id === c.save.home).map(p => ({ id: 'home:' + p.id, icon: 'home', x: p.x, z: p.z })),
       ],
       name = (id: string) => word(id.replace('home:', '')),
       pics = h('canvas', { width: c.map.width, height: c.map.height, 'aria-hidden': 'true' });
@@ -138,8 +140,17 @@ const things =
         ),
       );
     for (const b of S.boats) out.push(row('boat', word(b), t('atPier'), t('showWay'), () => (c.way('harbour'), s.close()), 'boat' + b));
-    for (const o of S.homes)
-      out.push(row('home', word(o), S.home === o ? t('liveHere') : '', t('showWay'), () => (c.way('home:' + o), s.close()), 'home' + o));
+    for (const o of ['family', ...S.homes])
+      out.push(
+        row(
+          'home',
+          word(o),
+          (S.home || 'family') === o ? t('liveHere') : '',
+          t('showWay'),
+          () => (c.way('home:' + o), s.close()),
+          'home' + o,
+        ),
+      );
     return { title: t('things'), icon: 'bag', body: out.length ? out : [h('p', { class: 'lead' }, t('noThings'))] };
   };
 

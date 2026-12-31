@@ -70,6 +70,13 @@ export const U = {
   uSsr: u(0),
   /** size of a photographed surface in metres, how rough it is, how deep */
   uIs: u(new Float32Array(3)),
+  /** the home that is near: floor, ceiling, 0 no home / 1 near / 2 the child is in it, light of the lamps */
+  uHome: u(new Vector4()),
+  uRoom: u(Array.from({ length: 4 }, () => new Vector4())),
+  /** its windows: place and room, then which way they look, how large they are, how much light they really give */
+  uPaneA: u(Array.from({ length: 7 }, () => new Vector4())),
+  uPaneB: u(Array.from({ length: 7 }, () => new Vector4())),
+  uBulb: u(Array.from({ length: 5 }, () => new Vector4())),
   /** size of the drawn picture as a part of the finished one */
   uFine: u(1),
 };
@@ -83,7 +90,7 @@ uniform float uTime,uDt,uNight,uWet,uRain,uShadowOn,uProbeOn,uClip,uSsr,uFine;
 uniform vec3 uEye,uSun,uSunE; uniform vec2 uSunFlat,uSize; uniform vec4 uAir,uWind,uCloud,uCascN,uBakeAt;
 uniform mat4 uVP,uPrevVP,uInvVP,uCasc[4]; uniform vec3 uSH[9];
 uniform sampler2D uSky,uNoise,uBake; uniform sampler2DArrayShadow uShadow; uniform samplerCube uProbe;
-uniform vec4 uLampPos[2]; uniform vec3 uLampDir[2];
+uniform vec4 uLampPos[2]; uniform vec3 uLampDir[2]; uniform vec4 uHome,uRoom[4],uPaneA[7],uPaneB[7],uBulb[5];
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec2 h22(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
@@ -152,12 +159,26 @@ vec3 envAt(vec3 r,float rough,float open){
   if(uProbeOn>.5)far=textureLod(uProbe,r,rough*5.).rgb;
   return far*open;
 }
+/* in which room of the home that is near lies this dot? */
+int roomAt(vec3 p){if(uHome.z<.5||p.y<uHome.x-.2||p.y>uHome.y+.05)return -1;for(int i=0;i<4;i++){vec4 b=uRoom[i];if(p.x>b.x&&p.z>b.y&&p.x<b.z&&p.z<b.w)return i;}return -1;}
+/* light in a room: from its windows, from the lamps in the evening, and from wall to wall */
+vec3 indoor(vec3 p,vec3 n,int room){
+  vec3 E=vec3(0.),sum=vec3(0.);
+  for(int i=0;i<7;i++){if(int(uPaneA[i].w+.5)!=room)continue;vec3 d=uPaneA[i].xyz-p,o=vec3(uPaneB[i].x,0.,uPaneB[i].y);float A=uPaneB[i].z,d2=dot(d,d);vec3 w=d*inversesqrt(max(d2,1e-4));
+    vec3 L=around(normalize(o+vec3(0.,.35,0.)))/PI*uPaneB[i].w*A;L=mix(L,vec3(lum(L)),.6)*vec3(1.07,1.,.92);E+=L*sat(dot(w,o)+.12)*sat(dot(n,w)*.86+.14)/(d2+A*.4);sum+=L+uSunE*max(dot(uSun,o),0.)*A*uPaneB[i].w*.09;}
+  E=E*6.4+sum*(room==0?.55:1.05)*(1.-.12*n.y)*vec3(1.05,1.,.93);
+  /* a bathroom has its light on whenever somebody is there */
+  float on=room==3?max(uHome.w,.95):uHome.w;
+  if(on>0.)for(int i=0;i<5;i++){if(int(uBulb[i].w+.5)!=room)continue;vec3 d=uBulb[i].xyz-p;float d2=dot(d,d);E+=vec3(1.,.78,.52)*on*1.5*(sat(dot(n,d*inversesqrt(max(d2,1e-4)))*.8+.2)/(d2+.5)+.05);}
+  return E;
+}
 /* all light on one dot. open: how much of the sky it sees; .a tells how much of it is light from all sides (for soft corners) */
 vec4 lit(Surf s,vec3 p,float shade){
   vec3 v=normalize(uEye-p),n=s.n;float nv=max(dot(n,v),1e-3);
   vec4 bk=bakeAt(p);
   float under=sat((p.y-4.)/max(bk.z*90.,4.)),open=s.ao*mix(bk.x,1.,under*under);
   if(n.y<.5)open*=mix(.72,1.,sat((p.y-3.8)/5.));
+  int room=roomAt(p+n*.07);bool in1=room>=0;if(in1)open=s.ao;
   vec3 f0=mix(vec3(.04),s.color,s.metal),dif=s.color*(1.-s.metal);
   float a=max(s.rough*s.rough,.002),nl=dot(n,uSun);
   vec3 sunny=uSunE*shade;
@@ -168,15 +189,15 @@ vec4 lit(Surf s,vec3 p,float shade){
   if(s.leaf>0.)direct+=dif/PI*vec3(1.25,1.35,.55)*s.leaf*(max(-nl,0.)*.75+.9*pow(sat(dot(-v,uSun)),6.));
   if(s.coat>0.){float dc=D_ggx(nh,.0025*4.)*V_smith(nv,max(nl,1e-3),.01);direct+=vec3(min(dc,60.))*s.coat*(.04+.96*pow(1.-vh,5.))*max(nl,0.);}
   vec3 col=direct*sunny;
-  vec3 E=around(n)*open*1.3;
+  vec3 E=in1?indoor(p,n,room)*s.ao:around(n)*open*1.3;bool dull=in1&&(uProbeOn<.5||uHome.z<1.5);
   vec2 ab=dfg(nv,s.rough);
   vec3 r=reflect(-v,n);
   float so=sat(pow(nv+open,exp2(-16.*s.rough-1.))-1.+open);
   vec3 soft=dif/PI*E;
-  vec3 glossy=envAt(r,s.rough,so)*(f0*ab.x+ab.y)*(1.-uSsr*step(.02,s.mirror));
-  if(s.coat>0.){float fc=min((.04+.96*pow(1.-nv,5.))*max(s.coat,1.)*min(s.coat,1.),1.);glossy=glossy*(1.-fc)+envAt(r,.03,so)*fc;}
+  vec3 glossy=(dull?E*.32:envAt(r,s.rough,so))*(f0*ab.x+ab.y)*(1.-uSsr*step(.02,s.mirror));
+  if(s.coat>0.){float fc=min((.04+.96*pow(1.-nv,5.))*max(s.coat,1.)*min(s.coat,1.),1.);glossy=glossy*(1.-fc)+(dull?E*.32:envAt(r,.03,so))*fc;}
   /* street lamps at night, and the lamps of the car */
-  vec3 lamp=vec3(1.,.72,.42)*bk.y*uNight*4.6*exp(-max(p.y-4.,0.)*.2)*(.35+.65*max(n.y,0.)+.3*(1.-abs(n.y)));
+  vec3 lamp=in1?vec3(0.):vec3(1.,.72,.42)*bk.y*uNight*4.6*exp(-max(p.y-4.,0.)*.2)*(.35+.65*max(n.y,0.)+.3*(1.-abs(n.y)));
   soft+=dif/PI*lamp;
   for(int i=0;i<2;i++){vec3 L=uLampPos[i].xyz-p;float d2=dot(L,L);if(uLampPos[i].w>0.&&d2<4900.){L*=inversesqrt(d2);
     float c=smoothstep(.86,.97,dot(-L,uLampDir[i]));soft+=dif/PI*vec3(1.,.94,.82)*uLampPos[i].w*c*max(dot(n,L),0.)/(1.+d2*.09);}}

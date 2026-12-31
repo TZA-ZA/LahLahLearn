@@ -10,6 +10,8 @@ export interface CitySave {
   bankDay: string;
   /** lesson → best stars, 1 to 3 */
   lessons: Record<string, number>;
+  /** skill for real life → best stars, 1 to 3 */
+  skills: Record<string, number>;
   homes: string[];
   home: string;
   cars: { kind: string; paint: number }[];
@@ -36,6 +38,7 @@ export const fresh = (): CitySave => ({
   bank: 0,
   bankDay: '',
   lessons: {},
+  skills: {},
   homes: [],
   home: '',
   cars: [],
@@ -68,6 +71,7 @@ export function read(text: string | null): CitySave {
     s.bank = Math.round(num(o.bank, 0));
     s.bankDay = typeof o.bankDay === 'string' ? o.bankDay.slice(0, 10) : '';
     s.lessons = counts(o.lessons, 3);
+    s.skills = counts(o.skills, 3);
     s.jobs = counts(o.jobs, 1e5);
     s.homes = words(o.homes);
     s.boats = words(o.boats);

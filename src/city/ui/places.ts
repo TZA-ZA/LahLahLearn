@@ -29,7 +29,7 @@ const row = (icon: string, name: string, note: string, right: Node | string | nu
     h('span', {}, h('b', {}, name), note ? h('small', {}, note) : null),
     right ? h('span', { class: 'end' }, right) : null,
   );
-const listen = (c: City, text: string): HTMLButtonElement =>
+export const listen = (c: City, text: string): HTMLButtonElement =>
   h('button', { class: 'round listen', 'aria-label': t('listen'), on: () => c.hear(text) }, pic('ear', 22));
 const swatch = (n: string, col: string, on: boolean, pickIt: () => void, k: string): HTMLButtonElement =>
   h('button', { class: 'dot', style: `--c:${col}`, 'aria-label': n, 'aria-pressed': on ? 'true' : 'false', on: pickIt, 'data-k': k });
@@ -238,8 +238,8 @@ export function homeSheet(c: City, id: string): Build {
   c.show({ what: 'home', id });
   return s => {
     const p = c.town.homes.find(q => q.id === id)!,
-      own = c.save.homes.includes(id),
-      live = c.save.home === id,
+      own = !p.price || c.save.homes.includes(id),
+      live = (c.save.home || 'family') === id,
       left = p.price - c.save.coins;
     return {
       title: word(id),
@@ -578,7 +578,7 @@ export function placeSheet(c: City, id: string): Build {
     if (id === 'airport') body.push(drive('plane', 'fly', 'flyCourse', PAY.fly));
     if (id === 'cars') body.push(row('car', t('buyCar'), '', pic('next'), () => s.go(garage(c, 'car'))));
     if (id === 'homes')
-      for (const p of [...c.town.homes].sort((a, b) => a.price - b.price))
+      for (const p of c.town.homes.filter(q => q.price > 0).sort((a, b) => a.price - b.price))
         body.push(
           row(
             'home',
@@ -604,4 +604,4 @@ function reader(c: City, l: Lesson): Build {
   });
 }
 export const openPlace = (c: City, s: Sheet, id: string): void => s.start(id === 'bank' ? bank(c) : placeSheet(c, id));
-export { big, clear, css, lesson, listen, row, swatch, word };
+export { big, clear, css, lesson, row, swatch, word };
