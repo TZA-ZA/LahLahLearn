@@ -110,7 +110,7 @@ void main(){
   #ifdef TURNS
   else if(vM==11){float r=vU.x;if(ign(gl_FragCoord.xy+fract(uTime*3.)*37.)>.16*smoothstep(1.,.96,r)*smoothstep(.1,.3,r)+.1*step(.93,r))discard;s.color=mix(vec3(.05),vec3(.7,.6,.1),step(.93,r));}
   #endif
-  float shade=shadowAt(vP,N,ign(gl_FragCoord.xy)*6.28)*cloudShade(vP);
+  float shade=sunOn(vP,N,ign(gl_FragCoord.xy)*6.28,s.leaf);
   if(uRain>.05){vec2 q=vO.xz*60.;s.n=normalize(s.n+(vec3(h22(floor(q)),h21(floor(q)+3.))-.5)*.25*step(.86,h21(floor(q)+7.))*uRain);}
   vec4 col=lit(s,vP,shade);col.rgb=through(col.rgb,vP);give(col,s);
 }`;

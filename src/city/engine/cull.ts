@@ -2,6 +2,7 @@
    library with the size of every piece). Then the big houses near the eye are painted into a tiny picture that only
    knows distances, and whatever lies completely behind them is left out too (occlusion culling). */
 import type { Matrix4, Vector3 } from 'three-now';
+import { clamp } from './maths';
 import type { Solid } from '../town/build';
 
 export const CW = 160,
@@ -13,6 +14,16 @@ export class Occlusion {
   private readonly m = new Float32Array(16);
   drawn = 0;
 
+  /** From inside a home one only sees what lies behind its windows and its open door.
+      @param holes the corners of every opening */
+  room(vp: Matrix4, holes: readonly (readonly number[])[]): void {
+    this.m.set(vp.elements);
+    this.near.fill(1e6);
+    this.clear = true;
+    for (const h of holes) this.face(...h);
+    this.clear = false;
+  }
+  private clear = false;
   /** @param solids big boxes nobody can look through */
   paint(vp: Matrix4, eye: Vector3, solids: readonly Solid[], most = 90): void {
     this.near.fill(0);
@@ -76,8 +87,10 @@ export class Occlusion {
       lo = Math.min(lo, q[1]);
       hi = Math.max(hi, q[1]);
     }
-    for (let y = Math.max(0, Math.ceil(lo - 0.5)); y < Math.min(CH, hi - 0.5); y++) {
-      const yy = y + 0.5;
+    // an opening is drawn a little larger, a wall a little smaller: in doubt a thing is drawn
+    const more = this.clear ? 1.5 : 0;
+    for (let y = Math.max(0, Math.ceil(lo - 0.5 - more)); y < Math.min(CH, hi - 0.5 + more); y++) {
+      const yy = clamp(y + 0.5, lo + 1e-3, hi - 1e-3);
       let l = 1e9,
         r = -1e9;
       for (let i = 0; i < poly.length; i++) {
@@ -88,7 +101,11 @@ export class Occlusion {
         l = Math.min(l, x);
         r = Math.max(r, x);
       }
-      for (let x = Math.max(0, Math.ceil(l)); x < Math.min(CW, Math.floor(r)); x++) {
+      for (let x = Math.max(0, Math.ceil(l - more)); x < Math.min(CW, Math.floor(r + more)); x++) {
+        if (this.clear) {
+          this.near[y * CW + x] = 0;
+          continue;
+        }
         const d = a[2] + gx * (x + 0.5 - a[0]) + gy * (yy - a[1]),
           k = y * CW + x;
         if (d > this.near[k]!) this.near[k] = d;

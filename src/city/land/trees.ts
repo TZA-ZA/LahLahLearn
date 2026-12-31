@@ -270,7 +270,7 @@ void main(){
   #ifdef BAKE
   o0=vec4(sqrt(s.color),1.);o1=vec4(oct(s.n),s.ao,s.leaf);
   #else
-  float sh=shadowAt(vP,s.n*.4,ign(gl_FragCoord.xy)*6.28)*cloudShade(vP);vec4 col=lit(s,vP,sh);col.rgb=through(col.rgb,vP);give(col,s);
+  float sh=sunOn(vP,s.n*.4,ign(gl_FragCoord.xy)*6.28,1.);vec4 col=lit(s,vP,sh);col.rgb=through(col.rgb,vP);give(col,s);
   #endif
 }`;
 const SHADE = /* glsl */ `
@@ -309,7 +309,7 @@ void main(){
   vec4 m=texture(uImpN,q);vec3 n=deoct(m.xy);float s=sin(vTurn),k=cos(vTurn);n=vec3(n.x*k+n.z*s,n.y,-n.x*s+n.z*k);
   Surf f=surf();f.color=c.rgb*c.rgb/max(c.a*c.a,.2)*mix(vec3(.82,.95,.8),vec3(1.2,1.08,.9),vK);f.n=n;f.ao=m.z;f.leaf=m.w;f.rough=.75;
   /* the picture is flat, the crown is not */vec3 p=vP;p+=vec3(n.x,0.,n.z)*vI.w*.18;
-  float sh=shadowAt(p+uSun*1.2,n,j*6.28)*cloudShade(vP);vec4 col=lit(f,vP,sh);col.rgb=through(col.rgb,vP);give(col,f);
+  float sh=sunOn(p+uSun*1.2,n,j*6.28,1.);vec4 col=lit(f,vP,sh);col.rgb=through(col.rgb,vP);give(col,f);
   #endif
 }`;
 

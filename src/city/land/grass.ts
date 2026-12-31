@@ -52,7 +52,7 @@ void main(){
 const FS = /* glsl */ `
 in vec3 vP,vN,vC; in float vT;
 void main(){Surf s=surf();s.color=vC;s.n=normalize(vN);s.rough=.7;s.leaf=.7*vT;s.ao=mix(.45,1.,vT);
-  float sh=shadowAt(vP,vec3(0.,1.,0.),ign(gl_FragCoord.xy)*6.28)*cloudShade(vP);vec4 c=lit(s,vP,sh);c.rgb=through(c.rgb,vP);give(c,s);}`;
+  float sh=sunOn(vP,vec3(0.,1.,0.),ign(gl_FragCoord.xy)*6.28,1.);vec4 c=lit(s,vP,sh);c.rgb=through(c.rgb,vP);give(c,s);}`;
 
 export class Grass {
   readonly parts: Mesh[] = [];

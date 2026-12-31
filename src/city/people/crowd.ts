@@ -139,7 +139,7 @@ void main(){
   }
   s.ao*=mix(.7,1.,smoothstep(-.35,.25,N.y+.3));
   /* fingers are thinner than one dot of the shadow map, so they do not ask about themselves */
-  float sh=shadowAt(vP+uSun*.055,N*.35,ign(gl_FragCoord.xy)*6.28)*cloudShade(vP);
+  float sh=sunOn(vP+uSun*.055,N*.35,ign(gl_FragCoord.xy)*6.28,s.leaf);
   /* light goes a little way into skin and comes out red */
   if(skin>.5){float nl=dot(N,uSun);s.glow+=s.color*vec3(1.,.3,.16)*uSunE*sh*(smoothstep(-.45,.3,nl)-max(nl,0.))*.08;}
   vec4 col=lit(s,vP,sh);col.rgb=through(col.rgb,vP);give(col,s);

@@ -72,7 +72,7 @@ void main(){
   s.n=normalize(n+t*a.n.x+b*-a.n.y);
   if(rock<.5)s.n=normalize(n+vec3(a.n.x,0.,-a.n.y));
   s.ao=mix(.65,1.,a.h);
-  float sh=shadowAt(vP,n,ign(gl_FragCoord.xy)*6.28)*cloudShade(vP);
+  float sh=sunOn(vP,n,ign(gl_FragCoord.xy)*6.28,0.);
   vec4 col=lit(s,vP,sh);col.rgb=through(col.rgb,vP);give(col,s);
 }`;
 

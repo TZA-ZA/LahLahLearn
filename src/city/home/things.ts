@@ -77,7 +77,7 @@ void main(){
   /* light and dark in the picture are also high and low */
   float k=smoothstep(9.,3.,far);
   if(k>.01){vec3 a=dFdx(vP),b=dFdy(vP),A=cross(b,N),B=cross(N,a);float h=lum(t.rgb)*.0035,d=dot(a,A);vec3 g=sign(d)*(dFdx(h)*A+dFdy(h)*B);vec3 m=abs(d)*N-g*k;float l=dot(m,m);if(l>1e-24)s.n=m*inversesqrt(l);}
-  float shade=shadowAt(vP,N,ign(gl_FragCoord.xy)*6.28)*cloudShade(vP);
+  float shade=sunOn(vP,N,ign(gl_FragCoord.xy)*6.28,s.leaf);
   vec4 col=lit(s,vP,shade);col.rgb=through(col.rgb,vP);give(col,s);
 }`;
 

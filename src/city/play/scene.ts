@@ -357,7 +357,11 @@ export class CityScene {
     cam.layers.set(0);
     frame.begin(cam);
     const eye = U.uEye.value;
-    this.occ.paint(U.uVP.value, eye, this.town.solids);
+    // from a room one only sees the street through its windows
+    const room = this.indoors.now && this.indoors.at(eye.x, eye.z, eye.y, -0.3) === this.indoors.now ? this.indoors.now : null;
+    if (room) this.occ.room(U.uVP.value, this.indoors.openings());
+    else this.occ.paint(U.uVP.value, eye, this.town.solids);
+    this.view.behind = room ? { sees: (a, b) => this.occ.sees(a, b), x: room.x, z: room.z, r: 8.5 } : null;
     for (const { m, lo, hi, far } of this.pieces) {
       const dx = Math.max(lo[0]! - eye.x, 0, eye.x - hi[0]!),
         dz = Math.max(lo[2]! - eye.z, 0, eye.z - hi[2]!);
@@ -405,8 +409,8 @@ export class CityScene {
       level,
       this.ripples,
     );
-    // the little world in paint and glass changes slowly: one of its six sides for every second picture
-    if (this.count++ % 2 === 0) this.probe?.draw(frame, this.stage.scene, new Vector3(focus.x, focus.y + 1.6, focus.z));
+    // the little world in paint and glass changes slowly: one of its six sides for every third picture
+    if (this.count++ % 3 === 0) this.probe?.draw(frame, this.stage.scene, new Vector3(focus.x, focus.y + 1.6, focus.z));
     frame.draw(this.stage.scene, this.stage, cam);
   }
   /** steps of the weather towards what is wanted */

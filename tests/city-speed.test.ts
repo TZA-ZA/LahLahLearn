@@ -2,6 +2,7 @@
 import { BufferAttribute, BufferGeometry, Matrix4, PerspectiveCamera, RawShaderMaterial, Vector3 } from 'three-now';
 import { describe, expect, it } from 'vitest';
 import { type Copy, Herd, View } from '../src/city/engine/herd';
+import { Occlusion } from '../src/city/engine/cull';
 import { get } from '../src/city/engine/load';
 import { Governor, LEVELS } from '../src/city/engine/quality';
 import { Stage } from '../src/city/engine/stage';
@@ -162,5 +163,25 @@ describe('the speed control', () => {
   });
   it('draws less than half of the dots at every level', () => {
     for (const l of LEVELS) expect(l.inner ** 2).toBeLessThan(0.5);
+  });
+});
+
+describe('from inside a home', () => {
+  it('only what lies behind an opening is drawn', () => {
+    const occ = new Occlusion(),
+      cam = new PerspectiveCamera(60, 16 / 9, 0.2, 2000);
+    cam.position.set(0, 1.5, 0);
+    cam.lookAt(0, 1.5, 10);
+    cam.updateMatrixWorld();
+    const vp = new Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    // a window three metres away, one metre wide
+    occ.room(vp, [[-0.5, 1, 3, 0.5, 1, 3, 0.5, 2, 3, -0.5, 2, 3]]);
+    const box = (x: number, z: number) => occ.sees([x - 0.5, 1, z - 0.5], [x + 0.5, 2, z + 0.5]);
+    expect(box(0, 30)).toBe(true);
+    expect(box(4, 30)).toBe(true);
+    expect(box(12, 30)).toBe(false);
+    expect(box(-12, 30)).toBe(false);
+    occ.room(vp, []);
+    expect(box(0, 30)).toBe(false);
   });
 });

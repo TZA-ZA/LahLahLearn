@@ -73,10 +73,14 @@ export const U = {
   /** the home that is near: floor, ceiling, 0 no home / 1 near / 2 the child is in it, light of the lamps */
   uHome: u(new Vector4()),
   uRoom: u(Array.from({ length: 4 }, () => new Vector4())),
-  /** its windows: place and room, then which way they look, how large they are, how much light they really give */
-  uPaneA: u(Array.from({ length: 7 }, () => new Vector4())),
-  uPaneB: u(Array.from({ length: 7 }, () => new Vector4())),
-  uBulb: u(Array.from({ length: 5 }, () => new Vector4())),
+  /** light that goes from wall to wall in every room, and how bright its lamps are */
+  uRoomL: u(Array.from({ length: 4 }, () => new Vector4())),
+  /** its windows, three for every room: place, then which way they look and how large they are, and their light */
+  uPaneA: u(Array.from({ length: 12 }, () => new Vector4())),
+  uPaneB: u(Array.from({ length: 12 }, () => new Vector4())),
+  uPaneL: u(Array.from({ length: 12 }, () => new Vector3())),
+  /** lamps, two for every room; the last number says whether there is one */
+  uBulb: u(Array.from({ length: 8 }, () => new Vector4())),
   /** size of the drawn picture as a part of the finished one */
   uFine: u(1),
 };
@@ -90,7 +94,7 @@ uniform float uTime,uDt,uNight,uWet,uRain,uShadowOn,uProbeOn,uClip,uSsr,uFine;
 uniform vec3 uEye,uSun,uSunE; uniform vec2 uSunFlat,uSize; uniform vec4 uAir,uWind,uCloud,uCascN,uBakeAt;
 uniform mat4 uVP,uPrevVP,uInvVP,uCasc[4]; uniform vec3 uSH[9];
 uniform sampler2D uSky,uNoise,uBake; uniform sampler2DArrayShadow uShadow; uniform samplerCube uProbe;
-uniform vec4 uLampPos[2]; uniform vec3 uLampDir[2]; uniform vec4 uHome,uRoom[4],uPaneA[7],uPaneB[7],uBulb[5];
+uniform vec4 uLampPos[2]; uniform vec3 uLampDir[2]; uniform vec4 uHome,uRoom[4],uRoomL[4],uPaneA[12],uPaneB[12],uBulb[8]; uniform vec3 uPaneL[12];
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec2 h22(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
@@ -130,17 +134,24 @@ float shadowAt(vec3 p,vec3 n,float turn){
     if(q.x>.012&&q.x<.988&&q.y>.012&&q.y<.988&&q.z>0.&&q.z<1.){
       float px=1./float(textureSize(uShadow,0).x),s=0.,w=i==0?2.3:1.5,c=float(i);
       float ca=cos(turn),sa=sin(turn);mat2 R=mat2(ca,sa,-sa,ca)*px*w;
-      s+=texture(uShadow,vec4(q.xy+R*vec2(-.33,-.74),c,q.z));s+=texture(uShadow,vec4(q.xy+R*vec2(.71,-.35),c,q.z));
-      s+=texture(uShadow,vec4(q.xy+R*vec2(.28,.62),c,q.z));s+=texture(uShadow,vec4(q.xy+R*vec2(-.8,.3),c,q.z));
-      s+=texture(uShadow,vec4(q.xy+R*vec2(.05,-.1),c,q.z));s+=texture(uShadow,vec4(q.xy+R*vec2(.95,.55),c,q.z));
-      return s/6.;
+      s+=texture(uShadow,vec4(q.xy+R*vec2(-.38,-.78),c,q.z));s+=texture(uShadow,vec4(q.xy+R*vec2(.76,-.3),c,q.z));
+      s+=texture(uShadow,vec4(q.xy+R*vec2(.34,.7),c,q.z));s+=texture(uShadow,vec4(q.xy+R*vec2(-.7,.28),c,q.z));
+      return s*.25;
     }
   }
   return 1.;
 }
+/* the sun on a surface: what looks away from it, or stands in the shade, needs no second question */
+float sunOn(vec3 p,vec3 n,float turn,float leaf){
+  if(leaf<=0.&&dot(n,uSun)<-.03)return 0.;
+  float s=shadowAt(p,n,turn);return s>0.?s*cloudShade(p):0.;
+}
 /* the air between the eye and a thing: far away things turn into the colour of the sky */
 vec3 through(vec3 col,vec3 p){
-  vec3 d=p-uEye;float l=length(d);d/=max(l,1e-3);
+  vec3 d=p-uEye;float l=length(d);
+  /* a few steps away there is no haze yet */
+  if(l<26.&&uAir.w<2e-4)return col;
+  d/=max(l,1e-3);
   float k=max(1e-4,abs(d.y)*l/900.),thick=l*exp(-max(uEye.y,0.)/900.)*(d.y>0.?(1.-exp(-k))/k:(exp(k)-1.)/k);
   thick=min(thick,l*2.5);
   vec3 T=exp(-(uAir.xyz+uAir.w)*thick);
@@ -154,22 +165,20 @@ vec2 dfg(float nv,float r){vec4 c0=vec4(-1.,-.0275,-.572,.022),c1=vec4(1.,.0425,
 struct Surf{vec3 color,n,glow;float rough,metal,ao,mirror,coat,leaf;};
 Surf surf(){return Surf(vec3(.5),vec3(0.,1.,0.),vec3(0.),.8,0.,1.,0.,0.,0.);}
 vec3 envAt(vec3 r,float rough,float open){
+  if(uProbeOn>.5)return textureLod(uProbe,r,rough*5.).rgb*open;
   vec3 far=mix(skyAt(normalize(vec3(r.x,abs(r.y)+.01,r.z))),around(r)/PI,rough*rough);
   if(r.y<0.)far=mix(far,around(vec3(0.,-1.,0.))/PI,sat(-r.y*6.));
-  if(uProbeOn>.5)far=textureLod(uProbe,r,rough*5.).rgb;
   return far*open;
 }
 /* in which room of the home that is near lies this dot? */
 int roomAt(vec3 p){if(uHome.z<.5||p.y<uHome.x-.2||p.y>uHome.y+.05)return -1;for(int i=0;i<4;i++){vec4 b=uRoom[i];if(p.x>b.x&&p.z>b.y&&p.x<b.z&&p.z<b.w)return i;}return -1;}
 /* light in a room: from its windows, from the lamps in the evening, and from wall to wall */
 vec3 indoor(vec3 p,vec3 n,int room){
-  vec3 E=vec3(0.),sum=vec3(0.);
-  for(int i=0;i<7;i++){if(int(uPaneA[i].w+.5)!=room)continue;vec3 d=uPaneA[i].xyz-p,o=vec3(uPaneB[i].x,0.,uPaneB[i].y);float A=uPaneB[i].z,d2=dot(d,d);vec3 w=d*inversesqrt(max(d2,1e-4));
-    vec3 L=around(normalize(o+vec3(0.,.35,0.)))/PI*uPaneB[i].w*A;L=mix(L,vec3(lum(L)),.6)*vec3(1.07,1.,.92);E+=L*sat(dot(w,o)+.12)*sat(dot(n,w)*.86+.14)/(d2+A*.4);sum+=L+uSunE*max(dot(uSun,o),0.)*A*uPaneB[i].w*.09;}
-  E=E*6.4+sum*(room==0?.55:1.05)*(1.-.12*n.y)*vec3(1.05,1.,.93);
-  /* a bathroom has its light on whenever somebody is there */
-  float on=room==3?max(uHome.w,.95):uHome.w;
-  if(on>0.)for(int i=0;i<5;i++){if(int(uBulb[i].w+.5)!=room)continue;vec3 d=uBulb[i].xyz-p;float d2=dot(d,d);E+=vec3(1.,.78,.52)*on*1.5*(sat(dot(n,d*inversesqrt(max(d2,1e-4)))*.8+.2)/(d2+.5)+.05);}
+  vec3 E=uRoomL[room].rgb*(1.-.12*n.y);
+  /* three windows and two lamps at most in every room; what they give is worked out once for the whole picture */
+  for(int i=room*3;i<room*3+3;i++){vec4 b=uPaneB[i];if(b.z<=0.)break;vec3 d=uPaneA[i].xyz-p;float d2=dot(d,d);vec3 w=d*inversesqrt(max(d2,1e-4));
+    E+=uPaneL[i]*sat(dot(w.xz,b.xy)+.12)*sat(dot(n,w)*.86+.14)/(d2+b.z*.4);}
+  if(uRoomL[room].w>0.)for(int i=room*2;i<room*2+2;i++){vec4 b=uBulb[i];if(b.w<=0.)break;vec3 d=b.xyz-p;float d2=dot(d,d);E+=vec3(1.,.78,.52)*uRoomL[room].w*(sat(dot(n,d*inversesqrt(max(d2,1e-4)))*.8+.2)/(d2+.5)+.05);}
   return E;
 }
 /* all light on one dot. open: how much of the sky it sees; .a tells how much of it is light from all sides (for soft corners) */

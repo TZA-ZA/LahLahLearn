@@ -346,7 +346,7 @@ void main(){
   else if(vM==27){s.color=c;s.rough=.92;s.leaf=.25;}
   else if(vM==29){s.color=vec3(.75);s.metal=1.;s.rough=.12;}
   else{s.color=c;s.rough=.85;s.leaf=.8;}
-  float shade=shadowAt(vP,N,ign(gl_FragCoord.xy)*6.28)*cloudShade(vP);
+  float shade=sunOn(vP,N,ign(gl_FragCoord.xy)*6.28,s.leaf);
   vec4 col=lit(s,vP,shade);col.rgb=through(col.rgb,vP);give(col,s);
 }`;
 const SHADE = /* glsl */ `

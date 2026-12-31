@@ -59,11 +59,14 @@ export class View {
     });
     return this;
   }
+  /** set while the eye is in a home: what lies behind its walls is not seen. The home itself is this ball. */
+  behind: { sees(lo: ArrayLike<number>, hi: ArrayLike<number>): boolean; x: number; z: number; r: number } | null = null;
   /** is any part of this ball in the picture? */
   ball(x: number, y: number, z: number, r: number): boolean {
-    const p = this.p;
+    const p = this.p,
+      b = this.behind;
     for (let i = 0; i < 16; i += 4) if (p[i]! * x + p[i + 1]! * y + p[i + 2]! * z + p[i + 3]! < -r) return false;
-    return true;
+    return !b || Math.hypot(x - b.x, z - b.z) < b.r || b.sees([x - r, y - r, z - r], [x + r, y + r, z + r]);
   }
 }
 

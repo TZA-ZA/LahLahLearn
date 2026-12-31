@@ -30,7 +30,8 @@ export interface Style {
   rug: Rgb;
   door: Rgb;
 }
-const W: Rgb = [1, 1, 1];
+const W: Rgb = [1, 1, 1],
+  ZERO = new Vector3();
 export const STYLES: Readonly<Record<string, Style>> = {
   family: { sofa: [0.62, 0.82, 0.86], curtain: [1.1, 0.95, 0.72], rug: W, door: hex(0x9c3f2b) },
   flat: { sofa: [0.95, 0.72, 0.5], curtain: [0.75, 0.95, 0.85], rug: [0.8, 1, 1.2], door: hex(0x2f5d62) },
@@ -88,6 +89,8 @@ export function homeSolids(h: Indoor, things: Pick<Things, 'room'>): Solid[] {
 interface Kept {
   shell: Mesh;
   things: Mesh;
+  /** the same furniture in simple shapes, for shadows and for what shines */
+  plain: Mesh;
   pane: Mesh;
 }
 export class Indoors {
@@ -155,17 +158,20 @@ export class Indoors {
       list: Put3[] = FURNITURE.map(f => ({ ...f, tint: f.tint ?? tint[f.t] })),
       shell = new Mesh(this.shape, this.look.main),
       things = new Mesh(this.things.geometry(list), this.things.looks.still.main),
+      plain = new Mesh(this.things.geometry(list, true), this.things.looks.still.main),
       pane = new Mesh(this.pane, this.paneLook);
-    for (const m of [shell, things, pane]) {
+    for (const m of [shell, things, plain, pane]) {
       this.lay(m, h);
       m.frustumCulled = false;
     }
     this.stage.add(shell, this.look.shade, true);
-    this.stage.add(things, this.things.looks.still.shade, true);
+    this.stage.add(things, null);
+    this.stage.add(plain, this.things.looks.still.shade, true);
+    plain.layers.disable(0);
     pane.renderOrder = 2;
     pane.matrixAutoUpdate = false;
     this.stage.clear.add(pane);
-    k = { shell, things, pane };
+    k = { shell, things, plain, pane };
     this.kept.set(h.id, k);
     return k;
   }
@@ -199,12 +205,13 @@ export class Indoors {
       if (near) this.light(near);
     }
     this.within = !!near && this.at(me.x, me.z, me.y) === near;
-    for (const [id, k] of this.kept) for (const m of [k.shell, k.things, k.pane]) m.visible = id === near?.id;
+    for (const [id, k] of this.kept) for (const m of [k.shell, k.things, k.plain, k.pane]) m.visible = id === near?.id;
     if (near) for (const m of Object.values(this.get(near))) m.visible = true;
     for (const { h, m } of this.dark) m.visible = h !== near && Math.hypot(h.x - eye.x, h.z - eye.z) < 420;
     const want = this.lamps ?? clamp(night * 1.4 - 0.1);
     this.bulb = damp(this.bulb, want, 9, dt);
-    U.uHome.value.set(near?.y ?? 0, (near?.y ?? 0) + HIGH, near ? (this.within ? 2 : 1) : 0, this.bulb < 0.01 ? 0 : this.bulb * 1.15);
+    U.uHome.value.set(near?.y ?? 0, (near?.y ?? 0) + HIGH, near ? (this.within ? 2 : 1) : 0, 0);
+    if (near) this.shine(this.bulb < 0.01 ? 0 : this.bulb * 1.7);
 
     for (const k of [this.leaf, this.leafIn, ...this.cover, this.pillow]) k.begin();
     for (const h of this.homes) {
@@ -246,21 +253,84 @@ export class Indoors {
     many.put(this.m, was, c, [0, 0, 0, 0]);
     this.was.set(key, was.copy(this.m));
   }
+  private order: number[] = [];
+  /** light of the sky on a surface that looks this way; the same rule as around() in the shader */
+  private static sky(x: number, y: number, z: number, out: Vector3): Vector3 {
+    const f = U.uSunFlat.value,
+      s = U.uSH.value,
+      a = x * f.x + z * f.y,
+      b = x * -f.y + z * f.x;
+    out.copy(s[0]!).addScaledVector(s[1]!, y).addScaledVector(s[2]!, b).addScaledVector(s[3]!, a);
+    out
+      .addScaledVector(s[4]!, a * y)
+      .addScaledVector(s[5]!, y * b)
+      .addScaledVector(s[6]!, 3 * b * b - 1);
+    out.addScaledVector(s[7]!, a * b).addScaledVector(s[8]!, a * a - y * y);
+    return out.max(ZERO);
+  }
+  /** what every window and every lamp gives in this picture */
+  private shine(lamps: number): void {
+    const sum = [0, 1, 2, 3].map(() => new Vector3()),
+      sun = U.uSun.value;
+    PANES.forEach((p, j) => {
+      const i = this.order[j]!,
+        b = U.uPaneB.value[i]!,
+        l = Math.hypot(1, 0.35),
+        L = Indoors.sky(b.x / l, 0.35 / l, b.y / l, U.uPaneL.value[i]!).multiplyScalar((p.part * p.w * p.h) / Math.PI),
+        grey = L.x * 0.2126 + L.y * 0.7152 + L.z * 0.0722;
+      // the eye takes the blue of the sky for white
+      L.set((L.x * 0.4 + grey * 0.6) * 1.07, L.y * 0.4 + grey * 0.6, (L.z * 0.4 + grey * 0.6) * 0.92);
+      sum[p.room]!.add(L).addScaledVector(U.uSunE.value, Math.max(0, sun.x * b.x + sun.z * b.y) * p.w * p.h * p.part * 0.09);
+      L.multiplyScalar(6.4);
+    });
+    sum.forEach((s, r) => {
+      const k = r ? 1.05 : 0.55;
+      // a bathroom has its light on whenever somebody is there
+      U.uRoomL.value[r]!.set(s.x * k * 1.05, s.y * k, s.z * k * 0.93, r === 3 ? Math.max(lamps, 1.45) : lamps);
+    });
+  }
+  /** corners of all openings in the outer walls of the home that is near */
+  openings(): number[][] {
+    const h = this.now;
+    if (!h) return [];
+    const out: number[][] = [];
+    for (const w of WALLS) {
+      if (!w.outer) continue;
+      const long = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]),
+        dx = (w.b[0] - w.a[0]) / long,
+        dz = (w.b[1] - w.a[1]) / long;
+      for (const q of w.holes) {
+        if (q.kind === 'door' && this.open[0]! < 0.02) continue;
+        const P = (t: number, y: number): [number, number, number] => {
+          const [x, z] = toTown(h, w.a[0] + dx * t, w.a[1] + dz * t);
+          return [x, h.y + y, z];
+        };
+        out.push([...P(q.at - q.w / 2, q.y0), ...P(q.at + q.w / 2, q.y0), ...P(q.at + q.w / 2, q.y1), ...P(q.at - q.w / 2, q.y1)]);
+      }
+    }
+    return out;
+  }
   private light(h: Indoor): void {
     BOXES.forEach((b, i) => {
       const [x0, z0] = toTown(h, b.x0, b.z0),
         [x1, z1] = toTown(h, b.x1, b.z1);
       U.uRoom.value[i]!.set(Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1), Math.max(z0, z1));
     });
-    PANES.forEach((p, i) => {
+    for (const v of U.uPaneB.value) v.set(0, 0, 0, 0);
+    for (const v of U.uBulb.value) v.set(0, 0, 0, 0);
+    const next = [0, 1, 2, 3].map(r => r * 3),
+      lamp = [0, 1, 2, 3].map(r => r * 2);
+    this.order = PANES.map(p => next[p.room]!++);
+    PANES.forEach((p, j) => {
+      const i = this.order[j]!;
       const [x, z] = toTown(h, p.x, p.z),
         [ox, oz] = toTown({ x: 0, z: 0, turn: h.turn }, p.nx, p.nz);
       U.uPaneA.value[i]!.set(x, h.y + p.y, z, p.room);
-      U.uPaneB.value[i]!.set(ox, oz, p.w * p.h, p.part);
+      U.uPaneB.value[i]!.set(ox, oz, p.w * p.h, 0);
     });
-    BULBS.forEach((b, i) => {
+    BULBS.forEach(b => {
       const [x, z] = toTown(h, b.x, b.z);
-      U.uBulb.value[i]!.set(x, h.y + b.y, z, b.room);
+      U.uBulb.value[lamp[b.room]!++]!.set(x, h.y + b.y, z, 1);
     });
   }
 }

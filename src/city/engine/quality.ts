@@ -74,8 +74,8 @@ export const LEVELS: readonly Quality[] = [
   },
   {
     name: 'beautiful',
-    scale: 1.25,
-    inner: 0.66,
+    scale: 1.15,
+    inner: 0.7,
     scans: 1024,
     shadow: 1536,
     ao: true,
