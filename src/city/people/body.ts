@@ -42,6 +42,9 @@ export interface Foot {
 }
 const foot = (): Foot => ({ how: 'other', x: 0, z: 0, turn: 0, step: 0, from: [0, 0, 0], last: [0, 0, 0], off: [0, 0, 0] });
 
+/** how long the old movement can still be felt after a change, in seconds */
+const FADE = 0.36;
+
 export class Body {
   readonly feet: [Foot, Foot] = [foot(), foot()];
   /** lean forward and to the side */
@@ -56,6 +59,7 @@ export class Body {
   readonly hand = [new Spring(15, 0.38), new Spring(15, 0.38)] as const;
   readonly twist = new Spring(13, 0.6);
   readonly wave = [new Spring(12, 0.8), new Spring(9, 0.7), new Spring(8, 0.6)] as const;
+  readonly grip = [new Spring(16, 0.9), new Spring(16, 0.9)] as const;
   /** hair, a scarf and a school bag */
   readonly hairX = new Spring(10, 0.22);
   readonly hairZ = new Spring(10, 0.22);
@@ -68,11 +72,23 @@ export class Body {
   private speed = 0;
   private key = '';
   private readonly was = new Map<number, M3>();
-  private readonly off = new Map<number, P3>();
+  /** how fast each bone turned from the last picture to this one */
+  private readonly fast = new Map<number, P3>();
+  /** at the last change: how far off each bone was, and how fast it went away from the new pose */
+  private readonly off = new Map<number, readonly [P3, P3]>();
   private lastRoot: P3 = [0, 0, 0];
-  private rootOff: P3 = [0, 0, 0];
+  private rootFast: P3 = [0, 0, 0];
+  private rootOff: readonly [P3, P3] = [
+    [0, 0, 0],
+    [0, 0, 0],
+  ];
+  /** the new pose at the change, before anything was added */
+  private readonly raw = new Map<number, M3>();
+  private rawRoot: P3 = [0, 0, 0];
+  private dt = 1 / 60;
   private changed = false;
-  private fade = 0;
+  private second = false;
+  private fade = 1;
 
   /** speed of turning and of getting faster, both smooth */
   motion(turn: number, speed: number, dt: number): { spin: number; push: number } {
@@ -80,6 +96,7 @@ export class Body {
       this.turn = turn;
       this.speed = speed;
     }
+    this.dt = Math.max(dt, 1e-3);
     const s = clamp(way(this.turn, turn) / Math.max(dt, 1e-3), -8, 8),
       push = clamp((speed - this.speed) / Math.max(dt, 1e-3), -14, 14);
     this.turn = turn;
@@ -87,57 +104,105 @@ export class Body {
     this.spin = damp(this.spin, s, 14, dt);
     return { spin: this.spin, push };
   }
-  /** Inertialization: when a new movement begins, the difference to the last picture is kept and fades away, so nothing
-      jumps and nothing has to be mixed. `key` names the movement. */
+  /** Inertialization: when a new movement begins, the body keeps the difference to the last picture and also the speed
+      it had, and both fade away: nothing jumps, nothing stops dead, and no two poses have to be mixed. In the first
+      picture everything goes on as it did; in the second one the speed of the new movement is known too, and the fading
+      begins. `key` names the movement. */
   begin(key: string, dt: number): void {
     this.changed = !this.fresh && key !== this.key;
     this.key = key;
-    if (this.changed) this.fade = 0;
-    this.fade += dt;
+    this.second = !this.changed && this.fade === 0;
+    this.fade = this.changed ? 0 : this.fade + dt;
   }
-  private left(): number {
-    // fast in the beginning, soft at the end, over after a third of a second
-    const t = clamp(this.fade / 0.36);
-    return (1 - t) ** 3 * (1 + 3 * t);
+  /** what is left of the difference and of the speed: a curve that begins with exactly that speed and ends at rest */
+  private left([d, v]: readonly [P3, P3]): P3 {
+    const t = clamp(this.fade / FADE),
+      a = (1 - t) ** 3 * (1 + 3 * t),
+      b = (1 - t) ** 3 * this.fade;
+    return [d[0] * a + v[0] * b, d[1] * a + v[1] * b, d[2] * a + v[2] * b];
   }
   soft(bone: number, r: M3): M3 {
-    const last = this.was.get(bone);
+    const last = this.was.get(bone),
+      v = this.fast.get(bone);
+    if (this.changed && last && v) {
+      const k = this.dt * Math.min(1, 0.4 / (Math.hypot(...v) * this.dt || 1)),
+        on = mul(byAxis([v[0] * k, v[1] * k, v[2] * k]), last);
+      this.raw.set(bone, r);
+      this.off.delete(bone);
+      this.seen(bone, on);
+      return on;
+    }
+    const raw = this.raw.get(bone);
+    if (this.second && raw && last && v) {
+      // the speed of the difference: where both would be a hundredth of a second later
+      const h = 0.01,
+        own = between3(raw, r),
+        n = h / this.dt,
+        d = between3(raw, last),
+        d2 = between3(mul(byAxis([own[0] * n, own[1] * n, own[2] * n]), raw), mul(byAxis([v[0] * h, v[1] * h, v[2] * h]), last)),
+        w = [0, 1, 2].map(i => (d2[i]! - d[i]!) / h) as P3;
+      this.off.set(bone, [d, Math.hypot(...w) < 40 ? w : [0, 0, 0]]);
+    }
     let out = r;
-    if (this.changed && last) this.off.set(bone, between3(r, last));
     const o = this.off.get(bone);
     if (o) {
-      const k = this.changed ? 1 : this.left();
-      if (k < 1e-3) this.off.delete(bone);
-      else out = mul(byAxis([o[0] * k, o[1] * k, o[2] * k]), r);
+      if (this.fade >= FADE) this.off.delete(bone);
+      else out = mul(byAxis(this.left(o)), r);
     }
-    this.was.set(bone, out);
+    this.seen(bone, out);
     return out;
   }
   softRoot(p: P3): P3 {
+    const { dt, rootFast: v, lastRoot: last } = this;
     if (this.changed) {
-      const d: P3 = [this.lastRoot[0] - p[0], this.lastRoot[1] - p[1], this.lastRoot[2] - p[2]];
+      const on = [0, 1, 2].map(i => last[i]! + v[i]! * dt) as P3,
+        far = Math.hypot(on[0] - p[0], on[1] - p[1], on[2] - p[2]) > 2.6;
+      this.rawRoot = p;
+      this.rootOff = [
+        [0, 0, 0],
+        [0, 0, 0],
+      ];
       // a jump across the town is no movement
-      this.rootOff = Math.hypot(...d) < 2.6 ? d : [0, 0, 0];
+      this.seenRoot(far ? p : on);
+      return far ? p : on;
     }
-    const k = this.changed ? 1 : this.left(),
-      o: P3 = [p[0] + this.rootOff[0] * k, p[1] + this.rootOff[1] * k, p[2] + this.rootOff[2] * k];
-    this.lastRoot = o;
+    if (this.second)
+      this.rootOff = [
+        [0, 1, 2].map(i => last[i]! - this.rawRoot[i]!) as P3,
+        [0, 1, 2].map(i => clamp(v[i]! - (p[i]! - this.rawRoot[i]!) / dt, -3, 3)) as P3,
+      ];
+    const k = this.left(this.rootOff),
+      o: P3 = [p[0] + k[0], p[1] + k[1], p[2] + k[2]];
+    this.seenRoot(o);
     return o;
   }
   /** the last turn of a bone, for the ragdoll to begin with */
   forget(): void {
     this.fresh = true;
     this.was.clear();
+    this.fast.clear();
     this.off.clear();
+    this.raw.clear();
+    this.fade = 1;
     for (const f of this.feet) f.how = 'other';
-    this.rootOff = [0, 0, 0];
+    this.rootFast = [0, 0, 0];
+    this.rootOff = [
+      [0, 0, 0],
+      [0, 0, 0],
+    ];
     this.drop = 0;
   }
   /** lets the difference from now on count from this bone */
   seen(bone: number, r: M3): void {
+    const last = this.was.get(bone);
+    if (last) {
+      const v = between3(last, r);
+      this.fast.set(bone, [v[0] / this.dt, v[1] / this.dt, v[2] / this.dt]);
+    }
     this.was.set(bone, r);
   }
   seenRoot(p: P3): void {
+    this.rootFast = this.fresh ? [0, 0, 0] : ([0, 1, 2].map(i => (p[i]! - this.lastRoot[i]!) / this.dt) as P3);
     this.lastRoot = p;
   }
   /** Foot locking: gives the place of a foot and hides the change between standing and swinging. */

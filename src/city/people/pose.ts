@@ -3,7 +3,7 @@
    where to be, and elbows and knees follow (inverse kinematics). */
 import { clamp, damp, lerp, smooth, TAU, turn as way } from '../engine/maths';
 import type { Body } from './body';
-import { add, aim, go, knee, type M3, mul, type P3, rx, ry, rz, sub } from './turns';
+import { add, aim, byAxis, dot, go, knee, type M3, mul, type P3, rx, ry, rz, sub, unit } from './turns';
 
 export { knee } from './turns';
 export type { M3, P3 } from './turns';
@@ -54,6 +54,11 @@ export interface Move {
   /** places in the world that the hands hold */
   left?: P3 | null;
   right?: P3 | null;
+  /** which way a bar goes that the hand holds: the palm turns to it */
+  barL?: P3 | null;
+  barR?: P3 | null;
+  /** how far the fingers close around the thing: 0 flat, 1 a fist */
+  grip: number;
   wave: number;
   /** head to the side and up */
   look: number;
@@ -77,6 +82,7 @@ export const still = (seed = 0): Move => ({
   vy: 0,
   crouch: 0,
   arms: 0,
+  grip: 0.7,
   wave: 0,
   look: 0,
   nod: 0,
@@ -105,6 +111,20 @@ export function walkOn(m: Move, dt: number, high: number): void {
   m.time += dt;
   if (Math.abs(m.speed) > 0.05) m.step = (m.step + (m.speed * dt) / gait(m.speed, high).long + 1) % 1;
 }
+
+/** The hand in the rest pose: down along the fingers, and out of the palm. Numbers for the left one. */
+const HAND = { long: 0.0955, down: [0.19, -0.98, 0.05] as P3, palm: [-0.98, -0.19, 0] as P3 } as const;
+/** the middle of what a hand can close around, seen from its wrist (rest pose) */
+function hollow(h: number, side: number, grip: number, roll: number): P3 {
+  const out = lerp(0.1, 0.19, grip) * HAND.long * h,
+    far = 0.52 * HAND.long * h,
+    f: P3 = [HAND.down[0] * side, HAND.down[1], HAND.down[2]],
+    p = go(turnBy(f, roll), [HAND.palm[0] * side, HAND.palm[1], HAND.palm[2]]);
+  return [f[0] * far + p[0] * out, f[1] * far + p[1] * out, f[2] * far + p[2] * out];
+}
+const turnBy = (axis: P3, a: number): M3 => byAxis([axis[0] * a, axis[1] * a, axis[2] * a]);
+/** the same for a whole person: `k` is 0 for the left hand and 1 for the right one */
+export const palm = (rig: Rig, k: 0 | 1, grip: number): P3 => add(rig.joints[6 + k * 3]!, hollow(rig.high, k ? -1 : 1, grip, 0));
 
 /** Writes sixteen bones as three rows of four numbers each. `floor` gives the height of the ground under a foot.
     @param near feet follow the slope of the ground, and all small swings are worked out */
@@ -358,15 +378,43 @@ export function pose(
       low = sub(J[a + 2]!, J[a + 1]!),
       hold = k ? m.right : m.left;
     if (hold) {
-      // Hand IK: the hand is where it holds something, the elbow hangs
-      const e = knee(p, hold, Math.hypot(...up), Math.hypot(...low), go(T, [side * 0.6, -1, -0.35])),
-        bendTo = sub(e.mid, add(p, sub(e.end, p), 0.5)),
-        R1 = b.soft(a, aim(up, [0, 0, -1], sub(e.mid, p), bendTo)),
-        R2 = b.soft(a + 1, aim(low, [0, 0, 1], sub(e.end, e.mid), go(T, [0, 0.6, 1]))),
+      // Hand IK: the palm is where it holds something, the elbow hangs, and the hand turns to a bar
+      const bar = k ? m.barR : m.barL,
+        f: P3 = [HAND.down[0] * side, HAND.down[1], HAND.down[2]],
+        reach = (roll: number): { mid: P3; R1: M3; R2: M3 } => {
+          const l2 = add(low, hollow(h, side, m.grip, roll)),
+            e = knee(p, hold, Math.hypot(...up), Math.hypot(...l2), go(T, [side * 0.6, -1, -0.35])),
+            bendTo = sub(e.mid, add(p, sub(e.end, p), 0.5));
+          return {
+            mid: e.mid,
+            R1: aim(up, [0, 0, -1], sub(e.mid, p), bendTo),
+            // the elbow is a hinge: the forearm keeps to the same plane
+            R2: aim(l2, [0, 0, -1], sub(e.end, e.mid), bendTo),
+          };
+        };
+      let w = reach(0),
+        roll = 0;
+      if (bar) {
+        // the line around which the fingers bend, and the bar as the forearm sees it
+        const F = go(w.R2, f),
+          z = go(w.R2, [0, 0, 1]),
+          Z = unit(sub(z, [F[0] * dot(z, F), F[1] * dot(z, F), F[2] * dot(z, F)])),
+          b1 = unit(sub(bar, [F[0] * dot(bar, F), F[1] * dot(bar, F), F[2] * dot(bar, F)])),
+          x = dot(b1, Z),
+          y = dot([Z[1] * b1[2] - Z[2] * b1[1], Z[2] * b1[0] - Z[0] * b1[2], Z[0] * b1[1] - Z[1] * b1[0]], F);
+        // a bar has no front: the shorter way; when both are as long, the palm goes down
+        roll = Math.atan2(y, x);
+        const inward = -side * 0.25;
+        if (Math.abs(way(inward, roll)) > Math.PI / 2) roll = way(0, roll + Math.PI);
+        w = reach(roll);
+      }
+      const R1 = b.soft(a, w.R1),
+        R2 = b.soft(a + 1, w.R2),
+        R3 = b.soft(a + 2, roll ? mul(w.R2, turnBy(f, roll)) : w.R2),
         q = add(p, go(R1, up));
       set(a, R1, p);
       set(a + 1, R2, q);
-      set(a + 2, R2, add(q, go(R2, low)));
+      set(a + 2, R3, add(q, go(R2, low)));
       continue;
     }
     const close = 0.3 - 0.08 * run,
@@ -451,5 +499,9 @@ export function pose(
     );
     out[o + 2] = Math.cos(ph * 2 + 0.6) * (0.004 + 0.012 * run) * walk;
   } else out[o] = out[o + 1] = out[o + 2] = 0;
+  // fingers: closed around a thing, a loose fist when running, open when waving, a little bent at rest
+  const loose = 0.2 + 0.3 * run;
+  out[o + 3] = near ? clamp(b.grip[0].to(m.left ? m.grip : loose, dt)) : loose;
+  out[o + 4] = near ? clamp(b.grip[1].to(m.right ? m.grip : loose * (1 - w2), dt)) : loose;
   b.fresh = false;
 }

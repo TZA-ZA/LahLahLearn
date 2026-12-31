@@ -15,7 +15,7 @@ import { Ground } from '../land/ground';
 import { Land } from '../land/height';
 import { Trees } from '../land/trees';
 import { carLook, Many, plainLook } from '../move/look';
-import { BOATS, type BoatName, boatBody, carBody, CARS, type CarName, planeBody, propeller, wheel } from '../move/shapes';
+import { BOATS, type BoatName, boatBody, carBody, CARS, type CarName, helmWheel, planeBody, propeller, stick, wheel } from '../move/shapes';
 import { Crowd } from '../people/crowd';
 import { Ripples } from '../sea/ripples';
 import { quiet } from '../sea/spectrum';
@@ -73,6 +73,9 @@ export class CityScene {
   wheels!: Many;
   plane!: Many;
   prop!: Many;
+  /** what boats are steered with */
+  helm!: Many;
+  sticks!: Many;
   readonly lightning = new Lightning();
   calm = false;
   private waves!: Waves;
@@ -159,6 +162,8 @@ export class CityScene {
     const wing = plainLook([1.0, 0.09, -9]);
     this.plane = new Many(this.stage, planeBody(fine), wing.main, wing.shade, 6);
     this.prop = new Many(this.stage, propeller(), plain.main, plain.shade, 6);
+    this.helm = new Many(this.stage, helmWheel(), plain.main, plain.shade, 12);
+    this.sticks = new Many(this.stage, stick(), plain.main, plain.shade, 24);
     for (const [k, b] of Object.entries(BOATS)) {
       const l = plainLook([b.sail ? 0.8 : 0.66, 0.05, 0.12], [0.86, 0.86, 0.84], [0.04, 0.09, 0.16]);
       this.boats[k] = new Many(this.stage, boatBody(b, fine), l.main, l.shade, 12);

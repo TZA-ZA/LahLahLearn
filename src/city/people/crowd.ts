@@ -68,15 +68,25 @@ export function anyone(seed: number, child = false): Dress {
 
 const VS = /* glsl */ `
 in vec3 aPos,aNor; in float aPart,aWeight,aA,aB; in vec4 iId,iSkin,iHair,iShirt,iPants;
-uniform highp sampler2D uBones; uniform vec4 uHead; out vec3 vP,vN,vR; flat out int vM; out vec4 vSkin,vHair,vShirt,vPants; flat out float vSeed;
+uniform highp sampler2D uBones; uniform vec4 uHead,uHand; out vec3 vP,vN,vR; flat out int vM; out vec4 vSkin,vHair,vShirt,vPants; flat out float vSeed;
 mat4x3 bone(int b,int row){vec4 x=texelFetch(uBones,ivec2(b*3,row),0),y=texelFetch(uBones,ivec2(b*3+1,row),0),z=texelFetch(uBones,ivec2(b*3+2,row),0);return mat4x3(vec3(x.x,y.x,z.x),vec3(x.y,y.y,z.y),vec3(x.z,y.z,z.z),vec3(x.w,y.w,z.w));}
+/* fingers close: past the knuckles the hand is rolled up like a sheet, the thumb only half */
+void fingers(inout vec3 p,inout vec3 n,float side,float grip){
+  float L=uHand.w;vec3 F=normalize(vec3(.19*side,-.98,.05)),P=normalize(vec3(-.98*side,-.19,0.)),q=p-vec3(uHand.x*side,uHand.yz);
+  float s=dot(q,F)-.42*L;if(s<=0.||grip<.01)return;
+  float h=dot(q,P);vec3 z=q-F*(s+.42*L)-P*h;h+=.061*L;
+  float k=grip*2.7/(.58*L)*(1.-.5*smoothstep(.29,.38,z.z/L)),t=k*s,c=cos(t),d=sin(t);
+  p=vec3(uHand.x*side,uHand.yz)+F*(.42*L+d/k-h*d)+P*(-.061*L+(1.-c)/k+h*c)+z;
+  float a=dot(n,F),b=dot(n,P);n+=F*(a*c-b*d-a)+P*(a*d+b*c-b);
+}
 void main(){
-  int id=int(iId.x+.5),a=int(aA+.5),b=int(aB+.5);vM=int(aPart+.5);vec3 p=aPos*.0001;vR=p;
+  int id=int(iId.x+.5),a=int(aA+.5),b=int(aB+.5);vM=int(aPart+.5);vec3 p=aPos*.0001,nor=aNor;vR=p;
+  if(a==6||b==6)fingers(p,nor,1.,texelFetch(uBones,ivec2(48,id*2),0).w);else if(a==9||b==9)fingers(p,nor,-1.,texelFetch(uBones,ivec2(49,id*2),0).x);
   mat4x3 m=bone(a,id*2)*aWeight+bone(b,id*2)*(1.-aWeight),o=bone(a,id*2+1)*aWeight+bone(b,id*2+1)*(1.-aWeight);
   /* hair, a scarf and the bag swing after the body */
   vec3 pw=p;if(vM==11||vM==12||vM==13||vM==15||vM==6){vec3 e=texelFetch(uBones,ivec2(48,id*2),0).xyz,f=texelFetch(uBones,ivec2(48,id*2+1),0).xyz;
     if(vM==6){p.y+=e.z;pw.y+=f.z;}else{float k=smoothstep(uHead.y+uHead.w*.7,uHead.y-uHead.w*1.7,p.y)*(vM==11?1.:vM==12?.42:.24)*uHead.w*2.2*smoothstep(.5,-.4,p.z/uHead.w);p.xz+=e.xy*k;p.y+=abs(e.y)*k*.35;pw.xz+=f.xy*k;pw.y+=abs(f.y)*k*.35;}}
-  vP=m*vec4(p,1.);vec3 was=o*vec4(pw,1.);vN=mat3(m)*aNor;vSkin=iSkin;vHair=iHair;vShirt=iShirt;vPants=iPants;vSeed=iId.y;
+  vP=m*vec4(p,1.);vec3 was=o*vec4(pw,1.);vN=mat3(m)*nor;vSkin=iSkin;vHair=iHair;vShirt=iShirt;vPants=iPants;vSeed=iId.y;
   if((vM>=10&&vM!=int(iId.z+.5))||(vM==6&&iId.w<.5))vP=was=vec3(0.,-9e3,0.);
   place(vP,was);
 }`;
@@ -149,7 +159,11 @@ export class Crowd {
     this.tex.needsUpdate = true;
     for (const i of info) {
       this.rigs[i.name] = { joints: i.joints, high: i.high };
-      const own = { uBones: { value: this.tex }, uHead: { value: new Vector4(...i.head, i.r) } },
+      const own = {
+          uBones: { value: this.tex },
+          uHead: { value: new Vector4(...i.head, i.r) },
+          uHand: { value: new Vector4(...i.joints[6]!, i.high * 0.0955) },
+        },
         main = material(VS, FS, own),
         shade = material(VS, 'void main(){o0=vec4(1.);}', own);
       main.side = shade.side = 2;

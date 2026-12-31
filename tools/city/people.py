@@ -157,7 +157,9 @@ class Person:
             d = (e - a) / np.linalg.norm(e - a)
             cut = (p - a) @ d - np.linalg.norm(e - a) * (.55 if s.girl else .66)
             side = p[..., 0] * (1 if n == 'L' else -1)
-            f = np.where(side > s.sw * .8, smax(f, cut, .006 * h), f)
+            # only the sleeve is cut, not the side of the body below it
+            sleeve = cap(p, a, e + (e - a) * .8, .062 * h)
+            f = np.where((side > s.sw * .8) & (sleeve < 0), smax(f, cut, .006 * h), f)
         return f
 
     def trousers(s, p):
@@ -245,13 +247,40 @@ class Person:
 
     def bag(s, p):
         J, h = s.J, s.H
-        m = J['chest'] + v(0, -.03 * h, -.125 * h)
+        # the bag touches the back
+        z = np.linspace(-.2 * h, 0, 200)
+        back = min(z[np.argmax(s.shirt(np.stack([np.full(200, x * h), np.full(200, J['chest'][1] + y * h), z], -1)) < 0)] for x in (0, .05) for y in (.03, -.03, -.08))
+        m = v(0, J['chest'][1] - .03 * h, back - .046 * h)
         f = rbox(p, m, (.09 * h, .115 * h, .045 * h), .035 * h)
         f = smin(f, rbox(p, m + v(0, -.045 * h, -.045 * h), (.065 * h, .055 * h, .022 * h), .02 * h), .008 * h)
+        # the straps lie on the shirt: over the shoulder, down the chest and back under the arm
+        on = np.abs(s.shirt(p) - .0045 * h) - .0055 * h
         for x in (-1, 1):
-            a, b, c, d = v(x * .055 * h, m[1] + .09 * h, m[2] + .03 * h), J['chest'] + v(x * .066 * h, .098 * h, .0), J['chest'] + v(x * .07 * h, .02 * h, .085 * h), v(x * .085 * h, m[1] - .075 * h, m[2] + .045 * h)
-            for u, w in ((a, b), (b, c), (c, d)):
-                f = np.minimum(f, cap(p, u, w, .0125 * h, None, (1.3, 1, .9)))
+            way = np.array([v(x * .05 * h, m[1] + .09 * h, m[2] + .03 * h), v(x * .062 * h, J['chest'][1] + .094 * h, J['chest'][2] - .012 * h),
+                            v(x * .064 * h, J['chest'][1] + .07 * h, J['chest'][2] + .052 * h), v(x * .06 * h, J['chest'][1] + .015 * h, J['chest'][2] + .072 * h),
+                            v(x * .07 * h, J['chest'][1] - .04 * h, J['chest'][2] + .058 * h), v(x * .092 * h, J['chest'][1] - .075 * h, J['chest'][2]),
+                            v(x * .08 * h, m[1] - .07 * h, m[2] + .04 * h)])
+            q = np.concatenate([way[:1], way, way[-1:]])
+            line = []
+            for k in range(len(way) - 1):
+                a, b, c, d = q[k:k + 4]
+                for t in np.arange(0, 1, .25):
+                    line.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+            line.append(way[-1])
+            # each point of it goes to the nearest place on the shirt
+            q = np.array(line)
+            for _ in range(12):
+                d = s.shirt(q) - .0045 * h
+                e = np.eye(3) * .002 * h
+                g = np.stack([s.shirt(q + k) - s.shirt(q - k) for k in e], -1)
+                q = q - (d / np.maximum(length(g), 1e-9))[:, None] * g * .8
+            keep = np.clip(np.minimum(np.arange(len(q)), np.arange(len(q))[::-1]) / 3., 0, 1)[:, None]
+            line = list(np.array(line) * (1 - keep) + q * keep)
+            near = np.min([cap(p, u, w, 0) for u, w in zip(line, line[1:])], 0)
+            f = np.minimum(f, smax(on, near - .019 * h, .004 * h))
+            # and is sewn to the bag at both ends
+            for u, w in list(zip(line, line[1:]))[:4] + list(zip(line, line[1:]))[-4:]:
+                f = np.minimum(f, cap(p, u, w, .0105 * h, None, (1.4, 1, 1)))
         return f
 
 

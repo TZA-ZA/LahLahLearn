@@ -548,7 +548,7 @@ export class Game implements City {
     if (sheet) Object.assign(w, { x: 0, y: 0, run: false, jump: false, brake: false });
     const m = this.me3.m,
       high = s.crowd.high(this.kid);
-    for (const k of [...Object.values(s.bodies), ...Object.values(s.boats), s.wheels, s.plane, s.prop]) k.begin();
+    for (const k of [...Object.values(s.bodies), ...Object.values(s.boats), s.wheels, s.plane, s.prop, s.helm, s.sticks]) k.begin();
     this.kind = Math.max(0, this.kind - dt);
     m.wave = clamp(m.wave + (this.kind > 0.4 ? dt * 5 : -dt * 4));
     const wind = new Vector3(U.uWind.value.x, 0, U.uWind.value.y).multiplyScalar(2 + s.weather.wind * 9);
@@ -580,7 +580,7 @@ export class Game implements City {
       if (this.using.what !== 'boat' && (this.seen -= dt) < 0) this.kid.shown = false;
       m.time += dt;
     }
-    for (const k of [...Object.values(s.bodies), ...Object.values(s.boats), s.wheels, s.plane, s.prop]) k.end();
+    for (const k of [...Object.values(s.bodies), ...Object.values(s.boats), s.wheels, s.plane, s.prop, s.helm, s.sticks]) k.end();
     this.carry(high);
     s.crowd.update(dt, s.cam.position, (x, z, y) => this.world.floor(x, z, y + 0.4).y);
     if (this.me3.landed > 8.2)
@@ -764,8 +764,10 @@ export class Game implements City {
       hand = { x: c[0], y: c[1], z: c[2], turn: m.turn, what: 'box' };
       m.left = side(1);
       if (!m.right) m.right = side(-1);
+      // flat hands on both sides of the box
+      m.grip = 0.12;
     } else if (j?.got !== null && j?.got !== undefined && m.right)
-      hand = { x: m.right[0], y: m.right[1] - 0.06, z: m.right[2], turn: m.turn, what: j.got };
+      hand = { x: m.right[0], y: m.right[1] - 0.015, z: m.right[2], turn: m.turn, what: j.got };
     this.goods.draw(j?.litter ?? [], hand);
     this.marks.small((j?.litter ?? []).map(l => ({ x: l.x, y: l.y, z: l.z })));
   }

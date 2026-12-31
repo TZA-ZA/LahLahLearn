@@ -567,6 +567,24 @@ export function propeller(): BufferGeometry {
   return g.build();
 }
 
+/** the wheel that a boat is steered with, one metre in radius 0.17; it looks along z */
+export function helmWheel(): BufferGeometry {
+  const g = new Geo([0, 0, 0], true),
+    n = 28,
+    at = (i: number, r = 0.17): V3 => [Math.cos((i / n) * Math.PI * 2) * r * K, Math.sin((i / n) * Math.PI * 2) * r * K, 0];
+  for (let i = 0; i < n; i++) g.pole(at(i - 0.08), at(i + 1.08), 0.0135 * K, 0.0135 * K, PART.black, [0.03, 0.03, 0.032], 8);
+  for (const i of [n * 0.25, n * 0.58, n * 0.92])
+    g.pole([0, 0, 0.012 * K], at(i, 0.165), 0.011 * K, 0.008 * K, PART.metal, [0.62, 0.63, 0.65], 8);
+  g.pole([0, 0, 0.03 * K], [0, 0, -0.012 * K], 0.032 * K, 0.026 * K, PART.metal, [0.6, 0.61, 0.63], 14, true);
+  return g.build();
+}
+/** a round stick: one metre long, one metre thick, to be made the right size */
+export function stick(): BufferGeometry {
+  const g = new Geo([0, 0, 0], true);
+  g.pole([0, 0, 0], [0, 0, K], K, K, PART.wood, [0.75, 0.55, 0.36], 10, true);
+  return g.build();
+}
+
 export interface BoatPlan {
   name: string;
   long: number;
@@ -693,6 +711,16 @@ export function boatBody(b: BoatPlan, fine: boolean): BufferGeometry {
     );
     g.sheet(ws, PART.glass, white, {});
     box(0.42, 0.22, zo - 0.35, 0.5, 0.62, 0.32, PART.black, [0.03, 0.03, 0.035]);
+    // the column of the wheel
+    g.pole(
+      [0.42 * K, 0.8 * K, (zo - 0.4) * K],
+      [0.42 * K, 0.98 * K, (zo - 0.53) * K],
+      0.03 * K,
+      0.022 * K,
+      PART.metal,
+      [0.5, 0.5, 0.52],
+      10,
+    );
     for (const x of [-0.42, 0.42]) {
       box(x, 0.22, zo - 1.05, 0.56, 0.38, 0.56, PART.cloth, seat);
       box(x, 0.56, zo - 1.32, 0.56, 0.5, 0.13, PART.cloth, seat);

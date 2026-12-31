@@ -6,11 +6,13 @@ import { Car } from '../move/car';
 import { Cloth } from '../move/cloth';
 import { Plane } from '../move/plane';
 import { BOATS, type BoatName, CARS, type CarName, MAST, PLANE } from '../move/shapes';
+import type { Many } from '../move/look';
 import { PAINTS, putWheels } from '../move/traffic';
 import type { World } from '../move/world';
 import type { M3, Move, P3 } from '../people/pose';
 import { hex, type Rgb } from '../town/geo';
 import { halfOf, PIERS, PIER_Y, ROADS } from '../town/plan';
+import { helm } from './helm';
 import type { CityScene } from './scene';
 
 export type Kind = 'car' | 'boat' | 'plane';
@@ -41,6 +43,7 @@ const BERTH: Record<string, { x: number; z: number; turn: number }> = {
   sail: { x: 601, z: 388, turn: 0 },
   speed: { x: 557, z: 390, turn: 0 },
 };
+const UP = new Vector3(0, 1, 0);
 const A = new Matrix4(),
   B = new Matrix4();
 
@@ -238,17 +241,19 @@ export class Rides {
     if (r.what === 'boat') {
       const b = r.body as Boat,
         L = b.plan.long / 2;
-      if (b.plan.sail) {
-        s = [0.8, 0.63, -2.3];
-        right = at(0.1 - b.rudder * 0.32, 0.97, -2.62);
-      } else {
-        const z = 0.16 * L;
-        s = [0.42, 0.6, z - 0.98];
-        const g = b.rudder * 1.3,
-          hand = (k: number) => at(0.42 + Math.cos(g + k) * 0.17, 0.99 + Math.sin(g + k) * 0.15, z - 0.55 - Math.sin(g + k) * 0.05);
-        left = hand(0.35);
-        right = hand(Math.PI - 0.35);
-      }
+      s = b.plan.sail ? [0.8, 0.63, -2.3] : [0.42, 0.6, 0.16 * L - 0.98];
+      const h = helm(b.plan, b.rudder),
+        way3 = (v: P3 | null): P3 | null =>
+          v && [
+            e[0]! * v[0] + e[4]! * v[1] + e[8]! * v[2],
+            e[1]! * v[0] + e[5]! * v[1] + e[9]! * v[2],
+            e[2]! * v[0] + e[6]! * v[1] + e[10]! * v[2],
+          ];
+      left = h.left && at(...h.left);
+      right = at(...h.right);
+      m.barL = way3(h.barL);
+      m.barR = way3(h.barR);
+      m.grip = 1;
     } else if (r.what === 'plane') s = PLANE.seat as unknown as P3;
     else s = [-0.38, 0.45, 0.1];
     const p = at(...s);
@@ -290,8 +295,32 @@ export class Rides {
           0.37,
         ]);
         putWheels(s.wheels, r.m, r.was, c.plan, c.wheel, c.steer, this.tmp);
-      } else if (r.what === 'boat') s.boats[r.kind]!.put(r.m, r.was, r.paint, [0, 0, 0, 0]);
-      else {
+      } else if (r.what === 'boat') {
+        s.boats[r.kind]!.put(r.m, r.was, r.paint, [0, 0, 0, 0]);
+        const h = helm((b as Boat).plan, (b as Boat).rudder),
+          part = (to: Many, own: Matrix4): void => to.put(r.m.clone().multiply(own), r.was.clone().multiply(own), [1, 1, 1], [0, 0, 0, 0]);
+        if (h.wheel)
+          part(
+            s.helm,
+            new Matrix4()
+              .makeTranslation(...h.wheel.at)
+              .multiply(A.makeRotationX(h.wheel.tilt))
+              .multiply(B.makeRotationZ(h.wheel.spin)),
+          );
+        h.sticks.forEach(([a, c], i) => {
+          // from one end to the other, thick or thin
+          const from = new Vector3(...a),
+            to = new Vector3(...c),
+            thick = i ? 0.011 : 0.024;
+          part(
+            s.sticks,
+            new Matrix4()
+              .lookAt(to, from, UP)
+              .setPosition(from)
+              .scale(new Vector3(thick, thick, from.distanceTo(to))),
+          );
+        });
+      } else {
         const p = b as Plane;
         s.plane.put(r.m, r.was, r.paint, [0, 0, 0, 0]);
         const spin = new Matrix4().makeTranslation(...PLANE.prop).multiply(new Matrix4().makeRotationZ(p.prop)),

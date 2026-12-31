@@ -59,6 +59,8 @@ export class Me {
       tilt: null,
       left: null,
       right: null,
+      barL: null,
+      barR: null,
     });
     this.up = this.ready = this.dip = this.dipV = 0;
     this.flying = false;
@@ -135,7 +137,8 @@ export class Me {
     this.stepped = false;
     this.landed = 0;
     m.sit = 0;
-    m.tilt = m.left = m.right = null;
+    m.tilt = m.left = m.right = m.barL = m.barR = null;
+    m.grip = 0.7;
     if (this.scene) {
       this.act(dt, (x, z) => world.floor(x, z, m.y + 0.4).y, high);
       walkOn(m, dt, high);
