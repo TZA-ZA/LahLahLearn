@@ -297,6 +297,9 @@ void main(){
   #endif
   N=normalize(vN);if(!gl_FrontFacing)N=-N;T=abs(N.y)<.999?normalize(vec3(N.z,0.,-N.x)):vec3(1.,0.,0.);B=cross(N,T);
   float far=distance(vP,uEye);Surf s=surf();s.n=N;s.ao=vAo;vec2 uv=vU;vec2 gx=dFdx(uv),gy=dFdy(uv);vec3 c=vC.rgb;
+  /* Three small drawing rules instead of one large one: a graphics chip keeps room for the largest part of a rule in every
+     dot, also where that part is never used. Without GROUND, FRONTS or REST all of them are in. */
+  #if !defined(FRONTS)&&!defined(REST)
   if(vM<20){
     float sh=1.;if(uDeep>0.&&far<13.&&IS[vM].z>.005){vec3 v=normalize(uEye-vP);vec3 q=vec3(dot(v,T),dot(v,B),dot(v,N));float soft=smoothstep(9.,13.,far);uv=mix(deeper(vM,uv,q,uDeep,gx,gy,sh),uv,soft);sh=mix(sh,1.,soft);}
     Leaf l=scan(vM,uv,gx,gy);float big=texture(uNoise,vP.xz*.007+vP.y*.013).r;
@@ -318,7 +321,13 @@ void main(){
     /* wheels polish and darken two tracks in every lane */
     float lane=kind>=.2&&kind<.6?hw*.25:hw*.5,tr=abs(abs(mod(x,lane*2.)-lane)-.85);a*=mix(.84,1.,smoothstep(.1,.6,tr));
     s.color=mix(a,vec3(.72),sat(line));s.color=mix(s.color,vec3(.72,.46,.05),sat(yel));s.rough=mix(l.r,.62,sat(line+yel));s.n=normalize(N+(T*l.n.x+B*l.n.y)*(1.-.6*sat(line+yel)));s.ao*=mix(.8,1.,l.h);wetten(s,vP,1.,l.h);
-  }else if(vM>=48){
+  }
+  #ifndef GROUND
+  else
+  #endif
+  #endif
+  #if !defined(GROUND)&&!defined(FRONTS)
+  if(vM>=48){
     int k=vM-48;vec2 q=vec2(uv.x/LONG[k],(float(k)+.04+.92*clamp(uv.y,.004,.996))/16.),dx=vec2(gx.x/LONG[k],gx.y/17.4)*uFine,dy=vec2(gy.x/LONG[k],gy.y/17.4)*uFine;
     vec4 a=textureGrad(uTrim,q,dx,dy),b=textureGrad(uTrimN,q,dx,dy);
     #ifdef HOLES
@@ -337,7 +346,7 @@ void main(){
     float n=texture(uNoise,uv*(vM==45?.6:.2)+h*.7).r,m=texture(uNoise,uv*2.3+h).g;s.color=c*(vM==45?.84+.22*n+.06*m:.94+.08*h);s.color=mix(s.color,c*vec3(.5,.49,.47),gap);
     /* no tile lies perfectly flat */vec2 t=(h22(i+9.)-.5)*(vM==45?.006:.02);s.n=normalize(N+(T*t.x+B*t.y)*(1.-gap));s.rough=mix(vM==45?.16:.1,.8,gap);s.coat=.6*(1.-gap);s.ao*=1.-gap*.35;
   }else if(vM==47){float n=texture(uNoise,uv*.31+vP.y*.05).r;vec2 e=texture(uNoise,uv*5.3).ga-.5;float k=smoothstep(6.,1.5,far);s.color=c*(.95+.09*n);s.rough=.82;s.n=normalize(N+(T*e.x+B*e.y)*.012*k);
-  }else if(vM>=30&&vM<44){front(vM-30,c,vC.a,far,s);}
+  }
   else if(vM==22){s.color=vec3(.02);s.rough=.04;s.coat=2.;s.glow=around(N)*.02*c;}
   else if(vM==23){s.color=c;s.rough=.38;s.coat=.25;}
   else if(vM==24){s.color=c;s.metal=.85;s.rough=.42;}
@@ -345,7 +354,14 @@ void main(){
   else if(vM==26){vec4 a=textureGrad(uSigns,uv*.01,gx*.01*uFine,gy*.01*uFine);s.color=a.rgb*c;s.rough=.45;s.coat=.4;s.glow=a.rgb*c*uNight*.85*vC.a;}
   else if(vM==27){s.color=c;s.rough=.92;s.leaf=.25;}
   else if(vM==29){s.color=vec3(.75);s.metal=1.;s.rough=.12;}
-  else{s.color=c;s.rough=.85;s.leaf=.8;}
+  else if(vM<30){s.color=c;s.rough=.85;s.leaf=.8;}
+  #ifndef REST
+  else
+  #endif
+  #endif
+  #if !defined(GROUND)&&!defined(REST)
+  front(vM-30,c,vC.a,far,s);
+  #endif
   float shade=sunOn(vP,N,ign(gl_FragCoord.xy)*6.28,s.leaf);
   vec4 col=lit(s,vP,shade);col.rgb=through(col.rgb,vP);give(col,s);
 }`;
@@ -358,6 +374,13 @@ void main(){
   #endif
   o0=vec4(1.);}`;
 
+/** which of the three drawing rules a surface belongs to: 0 ground, roofs and walls; 1 house fronts; 2 all small parts */
+export const ruleOf = (mat: number): 0 | 1 | 2 => (mat < 22 ? 0 : mat >= MAT.front && mat < MAT.parquet ? 1 : 2);
+/** a material for every rule, and one for shadows */
+export interface Split {
+  main: RawShaderMaterial[];
+  shade: RawShaderMaterial;
+}
 export interface Look {
   main: RawShaderMaterial;
   shade: RawShaderMaterial;
@@ -372,7 +395,7 @@ export function townLook(
   /** pictures of furnished rooms; they are taken later, when the furniture is there */
   rooms: Uniform<Texture | null>,
   steps: number,
-): { fixed: Look; holes: Look; many: Look; manyHoles: Look; mirror: RawShaderMaterial } {
+): { fixed: Split; holes: Look; many: Look; manyHoles: Look; mirror: RawShaderMaterial } {
   const own: Record<string, Uniform> = { ...TABLE, uSigns: { value: signs }, uRooms: rooms, uDeep: { value: steps } },
     make = (...is: string[]): Look => {
       const main = material(VS, FS, own),
@@ -383,7 +406,7 @@ export function townLook(
       return { main, shade };
     };
   return {
-    fixed: make(),
+    fixed: { main: ['GROUND', 'FRONTS', 'REST'].map(k => make(k).main), shade: make().shade },
     holes: make('HOLES'),
     many: make('INST'),
     manyHoles: make('INST', 'HOLES'),

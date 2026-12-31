@@ -45,7 +45,7 @@ import { buildTown, join, type Town } from '../town/build';
 import { LAKE, LEVEL, PARK } from '../town/plan';
 import { Props } from '../town/props';
 import { photograph } from '../town/display';
-import { HOLES, townLook } from '../town/look';
+import { HOLES, ruleOf, townLook } from '../town/look';
 import { paintSigns } from '../town/signs';
 import { makeTrim } from '../town/trim';
 
@@ -163,7 +163,7 @@ export class CityScene {
         [holes, (m: number) => HOLES.has(m)],
       ] as const)
         for (const g of join(this.town.pieces, what, cell, want)) {
-          const m = new Mesh(g.build(), look.main);
+          const m = new Mesh(look === fixed ? g.build(ruleOf) : g.build(), look.main);
           m.position.set(...g.o);
           if (look === holes) m.renderOrder = 1;
           this.stage.add(m, look.shade);

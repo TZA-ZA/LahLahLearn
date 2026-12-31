@@ -7,7 +7,7 @@ import type { Stage } from '../engine/stage';
 import { Many, plainLook } from '../move/look';
 import type { Indoor, Solid } from '../town/build';
 import { hex, type Rgb } from '../town/geo';
-import type { Look } from '../town/look';
+import { ruleOf, type Split } from '../town/look';
 import { BLOCKED, BOXES, BULBS, DEEP, DOORS, FURNITURE, HIGH, PANES, segments, toHome, toTown, WALLS, WIDE } from './plan';
 import { blanket, doorLeaf, glass, inside, pillow } from './shell';
 import type { Put3, Things } from './things';
@@ -109,7 +109,7 @@ export class Indoors {
   neat = true;
   private readonly kept = new Map<string, Kept>();
   private readonly dark: { h: Indoor; m: Mesh }[];
-  private readonly shape = inside().build();
+  private readonly shape = inside().build(ruleOf);
   private readonly pane = glass().build();
   private readonly paneLook: RawShaderMaterial;
   private readonly leaf: Many;
@@ -126,13 +126,13 @@ export class Indoors {
     private readonly stage: Stage,
     private readonly things: Things,
     readonly homes: readonly Indoor[],
-    private readonly look: Look,
+    private readonly look: Split,
   ) {
     this.solids = homes.flatMap(h => homeSolids(h, things));
     this.paneLook = material(GLASS_V, GLASS_F, {}, { transparent: true, depthWrite: false, side: 2 });
     // from far away a window is just dark glass
     this.dark = homes.map(h => {
-      const m = new Mesh(this.pane, look.main);
+      const m = new Mesh(this.pane, look.main[2]);
       this.lay(m, h);
       stage.add(m, null, true);
       return { h, m };

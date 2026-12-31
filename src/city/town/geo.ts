@@ -292,9 +292,21 @@ export class Geo {
     }
     return true;
   }
-  build(): BufferGeometry {
+  /** @param rule sorts the faces into groups, so that every group can be drawn by a rule of its own */
+  build(rule?: (mat: number) => number): BufferGeometry {
     const g = new BufferGeometry(),
       count = this.corners;
+    if (rule) {
+      const sets: number[][] = [];
+      for (let i = 0; i < this.ix.length; i += 3)
+        (sets[rule(this.p[this.ix[i]! * 4 + 3]!)] ??= []).push(this.ix[i]!, this.ix[i + 1]!, this.ix[i + 2]!);
+      let at = 0;
+      sets.forEach((s, i) => {
+        g.addGroup(at, s.length, i);
+        at += s.length;
+      });
+      this.ix = sets.flat();
+    }
     g.setAttribute('aPos', new Int16BufferAttribute(new Int16Array(this.p), 4));
     g.setAttribute(
       'aNor',

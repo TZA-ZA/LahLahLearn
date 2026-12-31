@@ -6,8 +6,8 @@ import { SHADOW_LAYER } from './shadows';
 
 export const MIRROR_LAYER = 1;
 interface Item {
-  mesh: Mesh<BufferGeometry | InstancedBufferGeometry, Material>;
-  main: Material;
+  mesh: Mesh<BufferGeometry | InstancedBufferGeometry, Material | Material[]>;
+  main: Material | Material[];
   shade: Material | null;
 }
 export class Stage {
@@ -23,7 +23,7 @@ export class Stage {
   constructor() {
     for (const s of [this.scene, this.clear]) s.matrixWorldAutoUpdate = false;
   }
-  add(mesh: Mesh<BufferGeometry | InstancedBufferGeometry, Material>, shade: Material | null, mirror = false): void {
+  add(mesh: Mesh<BufferGeometry | InstancedBufferGeometry, Material | Material[]>, shade: Material | null, mirror = false): void {
     mesh.updateMatrixWorld();
     mesh.matrixAutoUpdate = false;
     if (mirror) mesh.layers.enable(MIRROR_LAYER);
