@@ -16,8 +16,7 @@ import { Geo } from '../src/city/town/geo';
 const file = readFileSync('public/city/things/shapes.bin'),
   data = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer,
   { info } = Things.read(data),
-  // the shapes alone, without pictures and without a graphics chip
-  things = Object.assign(Object.create(Things.prototype) as Things, { data, info, from: Things.read(data).from }),
+  things = Things.bare(data),
   land = new Land(),
   town = buildTown(land),
   world = new World(land, [...town.solids.filter(s => !s.hollow), ...town.indoors.flatMap(h => homeSolids(h, things))], [], town.indoors),
@@ -42,7 +41,8 @@ function reachable(): (x: number, z: number) => boolean {
     todo.push([i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]);
   }
   return (x, z) => {
-    for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) if (seen.has(`${Math.round(x / S) + i},${Math.round(z / S) + j}`)) return true;
+    for (let i = -3; i <= 3; i++)
+      for (let j = -3; j <= 3; j++) if (seen.has(`${Math.round(x / S) + i},${Math.round(z / S) + j}`)) return true;
     return false;
   };
 }
@@ -98,7 +98,10 @@ describe('homes one can walk into', () => {
   });
   it('gives every room a window and light', () => {
     BOXES.forEach((b, i) => {
-      expect(PANES.some(p => p.room === i && p.x >= b.x0 && p.x <= b.x1 && p.z >= b.z0 && p.z <= b.z1), b.name).toBe(true);
+      expect(
+        PANES.some(p => p.room === i && p.x >= b.x0 && p.x <= b.x1 && p.z >= b.z0 && p.z <= b.z1),
+        b.name,
+      ).toBe(true);
     });
   });
   it('draws walls that look outside and inside', () => {

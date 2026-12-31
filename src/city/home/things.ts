@@ -57,6 +57,8 @@ void main(){
   float s=sin(iAt.w),c=cos(iAt.w);p*=iIs.xyz;p=vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c)+iAt.xyz;n=normalize(n/iIs.xyz);n=vec3(n.x*c+n.z*s,n.y,-n.x*s+n.z*c);vC.rgb*=iCol.rgb;
   #endif
   #ifdef LOOSE
+  /* an animal that walks: the legs swing, front and back against each other */
+  if(iMore.z>0.){float k=smoothstep(iMore.z,iMore.z*.2,p.y),f=iMore.x+(p.z>0.?0.:3.1416)+(p.x>0.?3.1416:0.);p.z+=sin(f)*iMore.y*k;p.y+=max(cos(f),0.)*iMore.y*.5*k;}
   vec4 q=vec4(p,1.);vP=vec3(dot(iM0,q),dot(iM1,q),dot(iM2,q));was=vec3(dot(iP0,q),dot(iP1,q),dot(iP2,q));vN=vec3(dot(iM0.xyz,n),dot(iM1.xyz,n),dot(iM2.xyz,n));vC.rgb*=iCol.rgb;
   #else
   vP=(modelMatrix*vec4(p,1.)).xyz;vN=mat3(modelMatrix)*n;was=vP;
@@ -94,16 +96,22 @@ export class Things {
     readonly info: Readonly<Record<ThingName, Info>>,
     private readonly from: number,
     readonly looks: ThingLooks,
+    readonly pictures: Uniform<DataArrayTexture>,
   ) {}
 
-  /** reads the list of things without any picture; the tests use it too */
+  /** the shapes alone, for the tests */
+  static bare(data: ArrayBuffer): Things {
+    const { info, from } = Things.read(data);
+    return new Things(data, info, from, null as never, null as never);
+  }
+  /** reads the list of things without any picture */
   static read(data: ArrayBuffer): { info: Record<ThingName, Info>; from: number; layers: number } {
     const n = new DataView(data).getUint32(0, true),
       top = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, n))) as { layers: number; things: Record<ThingName, Info> };
     return { info: top.things, from: 4 + n, layers: top.layers };
   }
-  static looks(pictures: DataArrayTexture): ThingLooks {
-    const own: Record<string, Uniform> = { uGoods: { value: pictures } },
+  static looks(pictures: Uniform<DataArrayTexture>): ThingLooks {
+    const own: Record<string, Uniform> = { uGoods: pictures },
       make = (is?: string): Look => {
         const main = material(VS, FS, own),
           shade = material(VS, 'void main(){o0=vec4(1.);}', own);
@@ -126,7 +134,8 @@ export class Things {
         undefined,
         size === 1024 ? 4 : 3,
       );
-    return new Things(data, info, from, Things.looks(stack));
+    const pictures = { value: stack };
+    return new Things(data, info, from, Things.looks(pictures), pictures);
   }
 
   /** how much room a thing takes on the floor, turned by quarters */

@@ -68,6 +68,8 @@ export const THINGS = [
   'fork',
   'orange',
   'pan',
+  'aircon',
+  'hydrant',
   'bollard',
   'bench',
   'cone',

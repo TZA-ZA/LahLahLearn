@@ -231,7 +231,7 @@ void main(){
 
 const FS = /* glsl */ `
 in vec3 vP,vN; in vec2 vU; in vec4 vC; in float vAo; flat in int vM; flat in float vSeed;
-uniform sampler2D uTrim,uTrimN,uSigns; uniform float uDeep;
+uniform sampler2D uTrim,uTrimN,uSigns,uRooms; uniform float uDeep;
 ${SCANS}
 uniform vec2 uBay[${list.length}];uniform vec4 uWin[${list.length}],uFra[${list.length}],uGla[${list.length}],uBar[${list.length}];uniform int uWal[${list.length}];uniform float uLong[16];
 #define BAY uBay
@@ -244,13 +244,14 @@ uniform vec2 uBay[${list.length}];uniform vec4 uWin[${list.length}],uFra[${list.
 float box(vec2 p,vec4 r,vec2 w){vec2 a=smoothstep(r.xz-w,r.xz+w,p),b=smoothstep(r.yw+w,r.yw-w,p);return a.x*a.y*b.x*b.y;}
 vec3 T,B,N;
 /* a room behind the glass: three walls, a floor, a ceiling and things that stand in it */
-vec3 room(vec2 cell,vec2 at,vec3 d,vec2 bay,float seed,float share){
+vec3 room(vec2 cell,vec2 at,vec3 d,vec2 bay,float seed,float share,float dot1){
   float h=h21(cell+seed*37.),far=3.2+h*2.;vec3 p=vec3(at*bay,0.),size=vec3(bay,far),t=(mix(-p,size-p,step(0.,d)))/(d+sign(d)*1e-5);
   float m=min(t.x,min(t.y,t.z));vec3 q=p+d*m;vec3 tone=mix(vec3(.62,.58,.5),vec3(.5,.56,.6),step(.5,fract(h*7.)));vec3 c=tone;
   if(m==t.y)c=d.y>0.?vec3(.8):vec3(.32,.25,.19);
   else if(m==t.z){vec2 w=q.xy/bay;c*=.92+.12*step(.5,fract(w.x*2.));float a=h21(cell+3.);if(a>.45)c=mix(c,vec3(h11(a*9.),h11(a*17.),h11(a*31.))*.6+.1,box(w,vec4(.3,.62,.42,.72),vec2(.01)));}
-  /* table, shelf or bed as a dark block near the back */
-  float k=(far*.62-p.z)/max(d.z,1e-3);vec3 e=p+d*k;if(k<m&&e.y<bay.y*.3&&fract(e.x/bay.x*1.3+h)>.25)c=vec3(.2,.15,.11)*(.6+h);
+  /* photographed furniture near the back: shelves in a shop, a sofa or a table in a home */
+  float k=(far*.62-p.z)/max(d.z,1e-3);vec3 e=p+d*k;if(k<m&&e.y>0.&&e.y<2.75){float u=(e.x-bay.x*.5)/3.+.5,n=floor(h*3.99)+(share>.9?0.:4.);
+    if(u>.004&&u<.996){vec4 g=textureLod(uRooms,vec2((mod(n,4.)+u)*.25,(floor(n*.25)+min(e.y/2.75,.99))*.5),clamp(log2(dot1*256.),0.,5.));if(g.a>.45){c=g.rgb*g.rgb*1.25/max(g.a*g.a,.2);q.z=e.z;}}}
   float day=(1.-.75*q.z/far)*.5,on=step(fract(h*13.7+seed),share)*uNight;
   vec3 warm=mix(vec3(1.,.72,.42),vec3(.85,.92,1.),step(.72,fract(h*5.3)));
   vec3 L=around(vec3(-d.x,.3,0.)+N)*.24*day+warm*(on*(.8+.7*h)+step(.9,share)*.55*(1.-uNight))*(1.-.3*q.z/far);
@@ -273,7 +274,7 @@ void front(int st,vec3 tint,float seed,float far,inout Surf s){
     vec2 a=f+d.xy/d.z*rec/bay;vec2 e=min(w,.02)*.7+.002;float in2=box(a,r,e);vec3 gl=GLA[st].rgb;
     vec2 u=(a-r.xz)/(r.yw-r.xz);vec2 sz=(r.yw-r.xz)*bay;vec2 k=abs(fract(u*bar.xy+.5)-.5)/bar.xy*sz;float fr=1.-smoothstep(.022,.03+w.x*bay.x*.5,min(k.x,k.y));
     float lod=1.-blur;
-    vec3 inner=room(cell,sat(u),d,bay,seed,bar.w);
+    vec3 inner=room(cell,sat(u),d,bay,seed,bar.w,max(w.x*bay.x/3.,w.y*bay.y/2.75));
     Surf q=s;
     if(in2<.5&&lod>.5){/* the side of the hole in the wall */vec2 o=step(a,r.xz)-step(r.yw,a);q.color=wc*.85;q.n=normalize(T*o.x+B*o.y+N*.15);q.ao*=.6;}
     else{q.color=vec3(.012,.016,.018)*gl;q.n=N;q.rough=.05;q.coat=GLA[st].w;q.metal=0.;q.glow=inner*gl;q.ao=mix(.8,1.,vAo);
@@ -368,9 +369,11 @@ export const HOLES: ReadonlySet<number> = new Set([MAT.trim + TRIM.railing, MAT.
     can have holes. So walls and streets get a material without holes, and the few railings one of their own. */
 export function townLook(
   signs: Texture,
+  /** pictures of furnished rooms; they are taken later, when the furniture is there */
+  rooms: Uniform<Texture | null>,
   steps: number,
 ): { fixed: Look; holes: Look; many: Look; manyHoles: Look; mirror: RawShaderMaterial } {
-  const own: Record<string, Uniform> = { ...TABLE, uSigns: { value: signs }, uDeep: { value: steps } },
+  const own: Record<string, Uniform> = { ...TABLE, uSigns: { value: signs }, uRooms: rooms, uDeep: { value: steps } },
     make = (...is: string[]): Look => {
       const main = material(VS, FS, own),
         shade = material(VS, SHADE, own, { side: DoubleSide });

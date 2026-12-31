@@ -40,6 +40,7 @@ T = dict(
     shoes=('pair_of_shoes', 'z', .22, 700, 110, 128, {}), basket=('wicker_basket_01', 'x', .5, 7000, 2600, 256, {}), bookcase=('wooden_bookshelf_worn', 'y', 1.7, 700, 200, 256, {}), rubbish=('trashbag', 'y', .4, 900, 160, 128, {}),
     kettle=('vintage_electric_kettle', 'y', .27, 900, 160, 128, {}), fork=('stainless_steel_dinner_fork', 'y', .19, 300, 50, 64, {}), orange=('navel_orange', 'x', .08, 400, 60, 64, {}), pan=('brass_pan_01', 'x', .42, 700, 120, 128, {}),
     # out in the streets
+    aircon=('exterior_aircon_unit', 'x', .95, 700, 120, 256, {}), hydrant=('fire_hydrant', 'y', .72, 900, 160, 128, {}),
     bollard=('steel_street_bollard', 'y', .9, 300, 80, 64, {}),
     bench=('park_bench', 'x', 1.6, 2000, 648, 256, {}), cone=('traffic_cone', 'y', .72, 500, 144, 256, {}), cafe=('outdoor_table_chair_set_01', 'y', .86, 2800, 864, 256, {}), parasol=('patio_umbrella', 'y', 2.5, 1300, 468, 256, {}),
     planter=('planter_box_02', 'x', 1.5, 700, 288, 256, {}), scooter=('modern_commuter_scooter', 'z', 1.8, 3000, 1008, 256, {}), bike=('roadster_bicycle', 'z', 1.75, 3400, 1080, 256, {}), foodcart=('street_food_cart', 'y', 2.35, 3000, 1008, 512, {}),

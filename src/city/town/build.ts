@@ -73,7 +73,38 @@ export type PropName =
   | 'aircon'
   | 'goal'
   | 'windsock'
-  | 'table';
+  | 'table'
+  | 'scooter'
+  | 'bike'
+  | 'planter'
+  | 'hydrant'
+  | 'clock'
+  | 'cart'
+  | 'stall'
+  | 'fountain'
+  | 'slide'
+  | 'picnic'
+  | 'ring';
+/** how much room things on the pavement take: one walks around them */
+export const ROUND: Partial<Record<PropName, number>> = {
+  lamp: 0.13,
+  signal: 0.13,
+  bollard: 0.16,
+  umbrella: 0.13,
+  bench: 0.45,
+  bin: 0.5,
+  table: 0.7,
+  scooter: 0.45,
+  bike: 0.3,
+  planter: 0.5,
+  hydrant: 0.2,
+  clock: 0.3,
+  cart: 0.85,
+  stall: 1.15,
+  fountain: 1.15,
+  slide: 0.9,
+  picnic: 0.8,
+};
 export type PlantName = 'palm' | 'rain' | 'round' | 'bush' | 'cypress';
 export interface Piece {
   near: Geo;
@@ -676,8 +707,17 @@ class Builder {
     const px = own ? hx : hx + (left ? w / 2 - 2.6 : -w / 2 + 2.6),
       pz = hz + dir * (d / 2 + 1.6);
     this.b.box([px, y + (own ? 2.62 : 2.95), pz], [own ? 3.4 : 4.4, 0.2, 3.4], SCAN.plaster, c);
-    for (const s of [-1, 1])
+    for (const s of [-1, 1]) {
       this.d.box([px + s * (own ? 1.5 : 1.95), y, pz + dir * 1.45], [0.24, own ? 2.62 : 2.95, 0.24], SCAN.plaster, [0.95, 0.95, 0.93]);
+      this.solid(
+        px + s * (own ? 1.5 : 1.95) - 0.13,
+        pz + dir * 1.45 - 0.13,
+        px + s * (own ? 1.5 : 1.95) + 0.13,
+        pz + dir * 1.45 + 0.13,
+        y,
+        y + 2.7,
+      );
+    }
     this.b.floor(px - 2.2, Math.min(pz - 1.7, pz + 1.7), px + 2.2, Math.max(pz - 1.7, pz + 1.7), y + (own ? 0.025 : 0.12), SCAN.terracotta);
     if (!own) this.d.box([px, y + 0.3, hz + dir * (d / 2 + 0.03)], [1.15, 2.2, 0.1], T('planks'), [0.8, 0.55, 0.4], { row: true });
     const cx = left ? x1 - 3.4 : x0 + 3.4;
@@ -693,7 +733,7 @@ class Builder {
     this.b.floor(px - 0.7, Math.min(front, pz + dir), px + 0.7, Math.max(front, pz + dir), y + 0.021, SCAN.paving, [0.9, 0.9, 0.9]);
     this.town.bare.push(
       [px - 2.3, Math.min(pz - 1.8, pz + 1.8), px + 2.3, Math.max(pz - 1.8, pz + 1.8)],
-      [px - 0.75, Math.min(front, pz), px + 0.75, Math.max(front, pz)],
+      [px - 1.5, Math.min(front, pz), px + 1.5, Math.max(front, pz)],
       [cx - 1.75, Math.min(front, front - dir * 13), cx + 1.75, Math.max(front, front - dir * 13)],
     );
     // low wall and hedge towards the street
@@ -1584,6 +1624,86 @@ class Builder {
     this.town.places.push({ id: 'lookout', name: 'Lookout', x: x + 4, z: z + 10, turn: 0 });
   }
 
+  /** what people left standing in the streets: motor scooters, bicycles, plants, a cart with food */
+  private life(r: Rng): void {
+    const y = LEVEL + KERB,
+      PAINTS: readonly Rgb[] = [0xd8453a, 0x3b7fb5, 0xf2efe6, 0x4c9a78, 0x2a2d33, 0xe8b13a].map(hex);
+    for (const b of BLOCKS) {
+      if (b.x1 - b.x0 < 60) continue;
+      const old = b.i < 4 && b.j >= 4 && b.j < 8,
+        mid = b.i >= 4 && b.i < 10;
+      this.prop('hydrant', b.x1 - 5.2, b.z1 - 0.7, 0, y, 1, r());
+      // between the second and the third tree there is room
+      const at = b.x0 + 16 + 13 + 3;
+      if (at + 6 > b.x1 - 10) continue;
+      if (old || (mid && r() > 0.45))
+        for (const [z, t] of [
+          [b.z1 - 1.5, 0],
+          [b.z0 + 1.5, Math.PI],
+        ] as const)
+          for (let k = 0, n = 2 + Math.floor(r() * 4); k < n; k++)
+            this.prop('scooter', at + k * 0.95, z, t + between(r, 0.15, 0.4), y, 1, r(), pick(r, PAINTS));
+      else if (r() > 0.4)
+        for (let k = 0; k < 3; k++) this.prop('bike', at + k * 0.6, b.z1 - 1.2, 0.2, y, 1, r(), pick(r, PAINTS.slice(0, 5)));
+      if (mid)
+        for (const dx of [26, 28.4, 30.8]) if (b.x0 + 16 + dx + 9 < b.x1 - 10) this.prop('planter', b.x0 + 16 + dx + 9, b.z1 - 1, 0, y);
+    }
+    // the park: a playground, a fountain, tables for a picnic
+    const px = PARK.x0 + 34,
+      pz = PARK.z1 - 26,
+      P = (k: PropName, x: number, z: number, t = 0, s = 1): void => this.prop(k, x, z, t, this.land.at(x, z), s, r());
+    P('slide', px - 6, pz, 0.6, 1.1);
+    P('slide', px + 3, pz - 5, -0.9);
+    for (const [dx, dz, t] of [
+      [14, 3, 0.2],
+      [18, -4, 1.4],
+      [11, -9, 0.8],
+    ] as const)
+      P('picnic', px + dx, pz + dz, t);
+    P('fountain', PARK.x1 - 42, PARK.z1 - 24, 0, 1.25);
+    for (const g of [0.8, 2.3, 3.9, 5.4]) P('bench', PARK.x1 - 42 + Math.sin(g) * 5.4, PARK.z1 - 24 + Math.cos(g) * 5.4, g + Math.PI);
+    for (const k of [0, 1, 2]) P('bike', px + 24 + k * 0.6, PARK.z1 - 11.5, 0.15);
+    // carts with ice and drinks at the beach and at the park
+    for (const [x, z, t] of [
+      [66, 303.4, Math.PI],
+      [-210, 303.4, Math.PI],
+      [262, 303.4, Math.PI],
+    ] as const)
+      this.prop('cart', x, z, t, y, 1, r());
+    this.prop('cart', PARK.x1 - 58, PARK.z1 - 5, 0, y, 1, r());
+    for (const p of PIERS)
+      for (let z = p.z0 + 14; z < p.z1; z += 27) this.prop('ring', p.x + p.half - 0.18, z, -Math.PI / 2, PIER_Y + 0.5, 1, r());
+    for (const [id, dx] of [
+      ['bakery', 5.5],
+      ['bank', 7],
+      ['library', 7],
+    ] as const) {
+      const p = this.town.places.find(q => q.id === id);
+      if (p)
+        this.prop(
+          'clock',
+          p.x + Math.cos(p.turn) * dx + Math.sin(p.turn) * 1.6,
+          p.z - Math.sin(p.turn) * dx + Math.cos(p.turn) * 1.6,
+          p.turn,
+          y,
+          1,
+          r(),
+        );
+    }
+    const m = this.town.places.find(q => q.id === 'market');
+    if (m)
+      for (const k of [-3, -2, 2, 3])
+        this.prop(
+          'stall',
+          m.x + Math.cos(m.turn) * k * 3.1 + Math.sin(m.turn) * 1.5,
+          m.z - Math.sin(m.turn) * k * 3.1 + Math.cos(m.turn) * 1.5,
+          m.turn,
+          y,
+          1,
+          r(),
+        );
+  }
+
   all(): Town {
     this.streets();
     for (const b of BLOCKS) this.block(b);
@@ -1592,6 +1712,7 @@ class Builder {
     this.shore(rng(47));
     this.airport(rng(53));
     this.country(rng(57));
+    this.life(rng(61));
     // cars at the side of quieter streets
     const r = rng(59);
     for (const s of ROADS) {

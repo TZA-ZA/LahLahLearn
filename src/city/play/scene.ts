@@ -1,6 +1,6 @@
 /* Puts the whole city on the screen: builds it once, then draws it again and again for the hour, the weather and the
    place where the child is. */
-import { Matrix4, Mesh, PerspectiveCamera, Vector3, WebGLRenderer } from 'three-now';
+import { Matrix4, Mesh, PerspectiveCamera, type Texture, Vector3, WebGLRenderer } from 'three-now';
 import { Occlusion } from '../engine/cull';
 import { Frame } from '../engine/frame';
 import { U, type Uniform } from '../engine/gl';
@@ -44,6 +44,7 @@ import { bakeTown } from '../town/bake';
 import { buildTown, join, type Town } from '../town/build';
 import { LAKE, LEVEL, PARK } from '../town/plan';
 import { Props } from '../town/props';
+import { photograph } from '../town/display';
 import { HOLES, townLook } from '../town/look';
 import { paintSigns } from '../town/signs';
 import { makeTrim } from '../town/trim';
@@ -115,6 +116,7 @@ export class CityScene {
   private probe: Probe | null = null;
   private rainMesh!: Mesh;
   private look!: ReturnType<typeof townLook>;
+  private readonly rooms: Uniform<Texture | null> = { value: null };
   private readonly air = new Atmosphere();
   private readonly sky = new HalfPicture(SKY_W, SKY_H);
   private readonly occ = new Occlusion();
@@ -148,7 +150,7 @@ export class CityScene {
     this.ground.add(this.stage);
     await pause();
     this.town = buildTown(this.land);
-    this.look = townLook(paintSigns(), q.parallax);
+    this.look = townLook(paintSigns(), this.rooms, q.parallax);
     await scans;
     step(0.45);
     const { fixed, holes, mirror } = this.look;
@@ -186,7 +188,6 @@ export class CityScene {
     );
     step(0.6);
     await pause();
-    this.props = new Props(this.stage, this.look, this.town.props, q.name === 'light' ? 0.6 : 1);
     const landU = this.ground.mesh.material.uniforms.uLand as Uniform;
     if (q.grass) {
       this.grass = new Grass(q.grass, landU, this.town.lawns, this.town.solids, this.town.bare);
@@ -196,6 +197,8 @@ export class CityScene {
       Crowd.load(this.stage, r, q.name === 'light' ? 512 : 1024),
       Things.load(r, q.name === 'light' ? 512 : 1024),
     ]);
+    this.rooms.value = photograph(r, this.things);
+    this.props = new Props(this.stage, this.look, this.things, this.town.props, q.name === 'light' ? 0.6 : 1);
     this.indoors = new Indoors(this.stage, this.things, this.town.indoors, this.look.fixed);
     step(0.7);
     const fine = q.name !== 'light',

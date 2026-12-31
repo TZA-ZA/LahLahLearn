@@ -11,13 +11,14 @@ import { type Body as Block3, CYCLE, Traffic } from '../move/traffic';
 import { World } from '../move/world';
 import { anyone, type Dress, type Someone } from '../people/crowd';
 import { type P3, still } from '../people/pose';
-import { toHome, toTown } from '../home/plan';
+import { DEEP, toHome, toTown } from '../home/plan';
 import { type Ask, type Run, type Skill, skill as skillOf, SKILLS } from '../home/skills';
+import { Animals } from '../people/animals';
 import { Walkers } from '../people/walkers';
 import { Synth } from '../sound/synth';
 import { hex } from '../town/geo';
-import type { Home, Indoor, Place } from '../town/build';
-import { LAKE, LEVEL, SCHOOL } from '../town/plan';
+import { type Home, type Indoor, type Place, ROUND } from '../town/build';
+import { LAKE, LEVEL, PARK, SCHOOL } from '../town/plan';
 import { Hud } from '../ui/hud';
 import { askStep, learntSheet } from '../ui/skills';
 import { clothes, openPhone, mapSheet } from '../ui/phone';
@@ -109,6 +110,7 @@ export class Game implements City {
   private lever = 0;
   private hide = 0;
   private seen = 0;
+  private readonly animals: Animals;
   private readonly chores: Chores;
   /** a skill that starts as soon as the child is at home */
   private wish: string | null = null;
@@ -135,8 +137,8 @@ export class Game implements City {
           y1: LEVEL + 1.5,
         };
       });
-    const posts = (['lamp', 'signal', 'bollard', 'umbrella'] as const).flatMap(k =>
-      (s.town.props.get(k) ?? []).map(p => ({ x: p.x, y: p.y, z: p.z, r: 0.13 })),
+    const posts = Object.entries(ROUND).flatMap(([k, r]) =>
+      (s.town.props.get(k as keyof typeof ROUND) ?? []).map(p => ({ x: p.x, y: p.y, z: p.z, r })),
     );
     this.world = new World(
       s.land,
@@ -148,6 +150,16 @@ export class Game implements City {
     this.eye = new Eye(s.cam, this.world);
     this.traffic = new Traffic(s.q.cars);
     this.walkers = new Walkers(s.crowd, s.q.people);
+    const den = s.town.indoors.find(h => h.id === 'family')!,
+      [dx, dz] = toTown(den, -1.5, 8.6);
+    this.animals = new Animals(
+      s.stage,
+      s.things,
+      this.world,
+      { x: dx, z: dz, r: 4 },
+      { x: PARK.x1 - 42, z: PARK.z1 - 24, r: 6.5 },
+      s.q.name === 'light' ? 6 : 14,
+    );
     this.marks = new Marks(s.stage.clear, s.town.props.get('signal') ?? []);
     this.goods = new Goods(s);
     this.blocks = FOAM.map(([x, z], i) => new Block(s.stage, x, z, hex([0xe8743b, 0x2f8fc4, 0xf0b429, 0x4a9d62][i % 4]!), 90 + i));
@@ -198,13 +210,10 @@ export class Game implements City {
     this.hour = this.save.hour;
     for (const b of this.save.boats) this.rides.boat(b);
     const home = s.town.homes.find(h => h.id === (this.save.home || 'family')),
-      at = home
-        ? {
-            // in front of the own door, looking at it
-            ...this.world.foot(home.x + Math.sin(home.turn) * 4.5, home.z + Math.cos(home.turn) * 4.5),
-            turn: home.turn + Math.PI,
-          }
-        : START.foot,
+      den2 = s.town.indoors.find(h => h.id === home?.id),
+      // on the path in front of the own door, looking at it
+      [hx, hz] = den2 ? toTown(den2, 0, DEEP / 2 + 5) : [0, 0],
+      at = den2 ? { ...this.world.foot(hx, hz), turn: den2.turn + Math.PI } : START.foot,
       car = this.save.cars[0];
     this.me3.place(at.x, this.world.floor(at.x, at.z).y, at.z, at.turn);
     if (car)
@@ -660,6 +669,8 @@ export class Game implements City {
       if (this.using.what !== 'boat' && (this.seen -= dt) < 0) this.kid.shown = false;
       m.time += dt;
     }
+    this.animals.update(dt, m, !this.using && !s.indoors.within && !sheet);
+    this.animals.draw(s.cam.position);
     this.carry(high);
     s.crowd.update(dt, s.cam.position, (x, z, y) => this.world.floor(x, z, y + 0.4).y);
     if (this.me3.landed > 8.2)
@@ -750,6 +761,9 @@ export class Game implements City {
       else if (k) this.offer = { text: t('learnThis', { x: say3(k.name) }), icon: k.icon, go: () => this.begin(k, home) };
       else if (is(4.02, 2.2)) this.offer = { text: t('sleepNow'), icon: 'moon', go: () => this.sleep() };
     }
+    const dog = this.animals.dog;
+    if (!this.offer && !home && !ch.run && !s.indoors.within && near(dog) < 1.75 && dog.v < 0.6)
+      this.offer = { text: t('stroke'), icon: 'heart', go: () => this.stroke() };
     if (!this.offer && !home && !ch.run) {
       const doors = [
         ...this.town.places.map(p => ({
@@ -793,6 +807,25 @@ export class Game implements City {
       this.open(id);
     };
     this.me3.play({ ...q, turn: p.turn + Math.PI, reach: null, low: false, touch: () => this.sound.door(), end: open });
+  }
+  private stroke(): void {
+    const m = this.me3.m,
+      d = this.animals.dog,
+      a = Math.atan2(d.x - m.x, d.z - m.z),
+      far = Math.hypot(d.x - m.x, d.z - m.z),
+      k = Math.max(0, far - 0.75);
+    d.goal = null;
+    this.me3.play({
+      x: m.x + Math.sin(a) * k,
+      z: m.z + Math.cos(a) * k,
+      turn: a,
+      reach: [d.x - Math.sin(a) * 0.2, d.y + 0.6, d.z - Math.cos(a) * 0.2],
+      low: true,
+      hold: 1.6,
+      rub: 0.05,
+      touch: () => this.sound.bark(),
+      end: () => this.hint('dogRule', {}, 60),
+    });
   }
   private deliver(p: Spot): void {
     const m = this.me3.m,

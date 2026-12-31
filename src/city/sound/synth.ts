@@ -203,6 +203,13 @@ export class Synth {
     this.tone(392, 0.45, { type: 'square', vol: 0.05, soft: 0.03 });
     this.tone(494, 0.45, { type: 'square', vol: 0.05, soft: 0.03 });
   }
+  /** a friendly dog */
+  bark(): void {
+    for (const i of [0, 1]) {
+      this.tone(420, 0.13, { type: 'sawtooth', vol: 0.05, at: i * 0.24, to: 210, soft: 0.02 });
+      this.puff(0.12, 900, 0.07, i * 0.24, 'bandpass', 500);
+    }
+  }
   /** water from a tap */
   water(long = 0.5): void {
     this.puff(long, 2600, 0.05, 0, 'bandpass', 2100);

@@ -8,9 +8,9 @@ const W = {
   loadSea: ['Filling the sea', 'Mengisi laut', '正在注满大海'],
   loadReady: ['Almost ready', 'Hampir siap', '快好了'],
   realLife: [
-    'In the city you play a grown-up. In real life only grown-ups with a licence drive.',
-    'Di bandar ini kamu berlakon sebagai orang dewasa. Dalam kehidupan sebenar, hanya orang dewasa yang ada lesen boleh memandu.',
-    '在这座城市里，你扮演大人。现实中，只有拿到执照的大人才能开车。',
+    'In the city you may do what grown-ups do. In real life only grown-ups with a licence drive.',
+    'Di bandar ini kamu boleh buat perkara yang orang dewasa buat. Dalam kehidupan sebenar, hanya orang dewasa yang ada lesen boleh memandu.',
+    '在这座城市里，你可以做大人做的事。现实中，只有拿到执照的大人才能开车。',
   ],
   noGl: [
     'This device cannot draw the city. Try a newer phone, tablet or computer.',
@@ -66,6 +66,12 @@ const W = {
   goHomeFirst: ['Go home first. The arrow shows the way.', 'Pulang dahulu. Anak panah menunjukkan jalan.', '先回家。箭头会指路。'],
   grandma: ['Grandma', 'Nenek', '外婆'],
   gSkill: ['At home: {x}', 'Di rumah: {x}', '在家：{x}'],
+  stroke: ['Stroke the dog', 'Usap anjing', '摸摸小狗'],
+  dogRule: [
+    'This dog knows you. With a strange dog, always ask the owner first.',
+    'Anjing ini kenal kamu. Dengan anjing lain, sentiasa tanya tuannya dahulu.',
+    '这只狗认识你。遇到陌生的狗，一定要先问主人。',
+  ],
   sleepNow: ['Sleep', 'Tidur', '睡觉'],
 
   school: ['School', 'Sekolah', '学校'],
