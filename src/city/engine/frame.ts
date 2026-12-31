@@ -260,6 +260,8 @@ export class Frame {
   private asked = false;
   bright = 0;
   open = 1;
+  /** a new place: the eye is used to the light at the first measurement after it */
+  private blink = false;
 
   constructor(
     readonly r: WebGLRenderer,
@@ -497,19 +499,24 @@ export class Frame {
       pass.up.run(r, this.glow[i - 1]!);
     }
     set(pass.finish, 'uCol', out.texture);
-    if (this.n % 9 === 0 && !this.asked) {
+    if (this.cut) this.blink = true;
+    if ((this.blink || this.n % 9 === 0) && !this.asked) {
+      const now = this.blink;
+      this.blink = false;
       this.asked = true;
       set(pass.meter, 'uCol', out.texture);
       pass.meter.run(r, this.small);
       // the answer comes some pictures later, so nothing has to wait
       r.readRenderTargetPixelsAsync(this.small, 0, 0, 1, 1, this.one)
-        .then(() => (this.bright = 2 ** ((this.one[0]! / 255) * 20 - 14)))
+        .then(() => {
+          this.bright = 2 ** ((this.one[0]! / 255) * 20 - 14);
+          if (now) this.open = this.wide(look);
+        })
         .catch(() => undefined)
         .finally(() => (this.asked = false));
     }
     if (this.bright > 0) {
-      const want = Math.min(look.widest, Math.max(0.8, (look.key / (this.bright * look.expose)) ** 0.75));
-      this.open += (want - this.open) * (this.cut ? 1 : 1 - Math.exp(-U.uDt.value * 1.6));
+      this.open += (this.wide(look) - this.open) * (1 - Math.exp(-U.uDt.value * 1.6));
     }
     set(pass.finish, 'uExpose', look.expose * this.open);
     set(pass.finish, 'uFade', look.fade);
@@ -518,6 +525,10 @@ export class Frame {
     this.cut = false;
   }
 
+  /** how far the eye opens for the brightness it sees */
+  private wide(look: Frame['look']): number {
+    return Math.min(look.widest, Math.max(0.8, (look.key / (this.bright * look.expose)) ** 0.75));
+  }
   /** the world upside down, for the sea and the lake (planar reflection) */
   drawMirror(scene: Scene, from: Camera, level: number): void {
     if (!this.mirror) return;

@@ -133,6 +133,20 @@ export class World {
       }
     return hit;
   }
+  /** the nearest spot where a person can stand: off the road, and not in a wall or a lamp post */
+  foot(x: number, z: number): { x: number; z: number } {
+    const fits = (q: { x: number; z: number }): boolean => {
+      const f = this.floor(q.x, q.z);
+      return f.what !== 'street' && f.what !== 'water' && !this.push({ ...q }, 0.4, f.y, f.y + 1.5);
+    };
+    for (let d = 0; d < 14; d += 0.4)
+      for (let i = 0, n = Math.max(1, Math.ceil(d * 8)); i < n; i++) {
+        const a = (i / n) * Math.PI * 2,
+          q = { x: x + Math.sin(a) * d, z: z + Math.cos(a) * d };
+        if (fits(q)) return q;
+      }
+    return { x, z };
+  }
   /** how far a line can go before it meets a house (0 to 1) */
   free(x: number, y: number, z: number, x2: number, y2: number, z2: number): number {
     let best = 1;

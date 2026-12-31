@@ -33,7 +33,9 @@ export const phone =
             ['gear', 'settings', () => s.go(settings(c))],
             ['help', 'help', () => s.go(help())],
           ] as const
-        ).map(([i, n, on]) => h('button', { on, 'data-k': n }, pic(i, 34), h('span', {}, t(n)))),
+        )
+          .filter(([, n]) => n !== 'clothes' || !c.riding)
+          .map(([i, n, on]) => h('button', { on, 'data-k': n }, pic(i, 34), h('span', {}, t(n)))),
       ),
       h('p', { class: 'small' }, t('realLife')),
     ],

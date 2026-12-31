@@ -327,6 +327,9 @@ b {
   line-height: 1.1;
   touch-action: none;
 }
+.keys span {
+  max-width: 60px;
+}
 .keys .wide {
   width: 84px;
   height: 84px;
@@ -350,10 +353,13 @@ b {
   padding: 3px;
 }
 .touch .gauge {
-  top: calc(146px + var(--safe-t));
-  right: calc(16px + var(--safe-r));
+  top: calc(138px + var(--safe-t));
+  right: calc(14px + var(--safe-r));
   bottom: auto;
   gap: 2px 8px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: rgb(12 24 46 / 0.62);
 }
 .touch .speed b {
   font-size: 38px;
@@ -1011,9 +1017,6 @@ input[type='range'] {
   .note {
     top: calc(172px + var(--safe-t));
   }
-  .touch[data-mode]:not([data-mode='foot']) .note {
-    top: calc(232px + var(--safe-t));
-  }
 }
 @media (max-width: 640px) {
   .sheet {
@@ -1043,7 +1046,7 @@ input[type='range'] {
     bottom: calc(24px + var(--safe-b));
   }
   .touch .gauge {
-    top: calc(12px + var(--safe-t));
+    top: calc(8px + var(--safe-t));
     right: auto;
     left: 50%;
     transform: translateX(-50%);
@@ -1063,5 +1066,12 @@ input[type='range'] {
 @media (prefers-reduced-motion: reduce) {
   .load {
     transition: none;
+  }
+}
+
+/* upright phone: the speed stands under the task, so a note goes below both */
+@media (max-width: 640px) {
+  .touch[data-mode]:not([data-mode='foot']) .note {
+    top: calc(236px + var(--safe-t));
   }
 }

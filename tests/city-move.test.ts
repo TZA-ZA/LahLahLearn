@@ -6,11 +6,13 @@ import { Car } from '../src/city/move/car';
 import { Plane } from '../src/city/move/plane';
 import { BOATS, CARS } from '../src/city/move/shapes';
 import { World } from '../src/city/move/world';
+import { START } from '../src/city/play/rides';
 import { Spectrum } from '../src/city/sea/spectrum';
 import { buildTown } from '../src/city/town/build';
 import { RUNWAY } from '../src/city/town/plan';
 
 let world: World;
+let town: ReturnType<typeof buildTown>;
 const flat = {
   floor: () => ({ y: 4, what: 'street' as const }),
   push: () => false,
@@ -19,7 +21,8 @@ const flat = {
 } as unknown as World;
 beforeAll(() => {
   const land = new Land();
-  world = new World(land, buildTown(land).solids);
+  town = buildTown(land);
+  world = new World(land, town.solids);
 });
 const drive = (c: Car, s: number, p: Partial<Parameters<Car['update']>[1]>, w = flat) => {
   for (let t = 0; t < s; t += 1 / 60) c.update(1 / 60, { go: 0, brake: 0, steer: 0, hand: false, ...p }, w);
@@ -155,5 +158,26 @@ describe('the plane', () => {
     fly(p, 25, { power: 0 });
     expect(p.y).toBeLessThan(high);
     expect(p.v).toBeGreaterThan(12);
+  });
+});
+
+describe('where a person stands', () => {
+  it('is never on the road: not in front of a door, not at the start', () => {
+    const at: [string, { x: number; z: number; turn: number }][] = [
+      ...town.places.map(p => [p.id, p] as [string, typeof p]),
+      ...town.homes.map(p => [p.id, p] as [string, typeof p]),
+    ];
+    expect(at.length).toBeGreaterThan(15);
+    for (const [id, p] of at) {
+      // the airfield is one big apron without a kerb
+      if (id === 'airport') continue;
+      const q = world.foot(p.x + Math.sin(p.turn) * 2.6, p.z + Math.cos(p.turn) * 2.6);
+      expect(world.floor(q.x, q.z).what, id).not.toBe('street');
+      expect(Math.hypot(q.x - p.x, q.z - p.z), id).toBeLessThan(5);
+      const w = { x: q.x, z: q.z };
+      world.push(w, 0.35, 4.2, 5.6);
+      expect(Math.hypot(w.x - q.x, w.z - q.z), id).toBeLessThan(0.01);
+    }
+    expect(world.floor(START.foot.x, START.foot.z).what).toBe('walk');
   });
 });

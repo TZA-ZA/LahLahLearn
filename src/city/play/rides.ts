@@ -30,6 +30,8 @@ export const BOAT_PAINT: Record<string, Rgb> = { dinghy: hex(0xd9822b), sail: he
 const PRACTICE = hex(0xffc915);
 /** where the borrowed ones stand */
 export const START = {
+  /** a new child: on the pavement near the school */
+  foot: { x: -336, z: -190.3, turn: Math.PI / 2 },
   car: { x: -276, z: -206.8, turn: Math.PI / 2 },
   boat: { x: 665.4, z: 392, turn: 0 },
   plane: { x: -985, z: 70, turn: -Math.PI / 2 },

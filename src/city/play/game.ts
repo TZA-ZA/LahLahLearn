@@ -166,9 +166,11 @@ export class Game implements City {
     this.hour = this.save.hour;
     for (const b of this.save.boats) this.rides.boat(b);
     const home = s.town.homes.find(h => h.id === this.save.home),
-      at = home ?? { x: SCHOOL.x1 + 22, z: -196 + 1.2, turn: Math.PI / 2 },
+      at = home
+        ? { ...this.world.foot(home.x + Math.sin(home.turn) * 1.2, home.z + Math.cos(home.turn) * 1.2), turn: home.turn }
+        : START.foot,
       car = this.save.cars[0];
-    this.me3.place(at.x + Math.sin(at.turn) * 1.2, this.world.floor(at.x, at.z).y, at.z + Math.cos(at.turn) * 1.2, at.turn);
+    this.me3.place(at.x, this.world.floor(at.x, at.z).y, at.z, at.turn);
     if (car)
       this.carTo(
         car.kind,
@@ -244,9 +246,11 @@ export class Game implements City {
   }
   /** a place in front of a door, looking at it */
   private stand(p: { x: number; z: number; turn: number }): { x: number; z: number; turn: number } {
-    const q = { x: p.x + Math.sin(p.turn) * 2.6, z: p.z + Math.cos(p.turn) * 2.6 };
-    this.world.push(q, 0.4, LEVEL, LEVEL + 1.5);
-    return { ...q, turn: p.turn + Math.PI };
+    const x = p.x + Math.sin(p.turn) * 2.6,
+      z = p.z + Math.cos(p.turn) * 2.6,
+      q = this.world.foot(x, z);
+    // the airfield is one big apron: there one stands where one is
+    return { ...(Math.hypot(q.x - x, q.z - z) < 5 ? q : { x, z }), turn: p.turn + Math.PI };
   }
   course(name: CourseName): void {
     this.stop();
@@ -290,6 +294,9 @@ export class Game implements City {
       this.round = { name, list: [], i: 0, litter, all: 8, got: null };
     }
     this.hud.tell(this.busy!);
+  }
+  get riding(): boolean {
+    return !!this.using;
   }
   get busy(): string | null {
     const r = this.round,

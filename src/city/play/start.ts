@@ -84,7 +84,8 @@ export async function start(): Promise<void> {
   };
   const save: CitySave = read(store.get(KEY));
   // a child who needs calm pictures in the app gets them here from the start, and a quiet app stays quiet
-  if (!save.dress && (matchMedia('(prefers-reduced-motion: reduce)').matches || app?.document.body.classList.contains('noanim'))) save.set.calm = true;
+  if (!save.dress && (matchMedia('(prefers-reduced-motion: reduce)').matches || app?.document.body.classList.contains('noanim')))
+    save.set.calm = true;
   let r: WebGLRenderer;
   try {
     r = new WebGLRenderer({ canvas: view, powerPreference: 'high-performance', antialias: false, alpha: false });

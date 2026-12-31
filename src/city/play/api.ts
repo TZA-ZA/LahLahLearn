@@ -24,6 +24,8 @@ export interface City {
   job(name: 'post' | 'park'): void;
   /** the job or course that runs now */
   readonly busy: string | null;
+  /** sits in a car, boat or plane */
+  readonly riding: boolean;
   stop(): void;
   sleep(): void;
   bring(kind: string): boolean;
