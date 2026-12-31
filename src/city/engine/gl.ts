@@ -68,6 +68,8 @@ export const U = {
   /** 1 = the drawing is for a mirror: nothing below the water */
   uClip: u(-1e6),
   uSsr: u(0),
+  /** size of the drawn picture as a part of the finished one */
+  uFine: u(1),
 };
 
 /** numbers and noise */
@@ -75,7 +77,7 @@ export const BASE = /* glsl */ `
 precision highp float; precision highp int; precision highp sampler3D; precision highp sampler2DArray; precision highp sampler2DShadow;
 #define PI 3.14159265
 #define sat(x) clamp(x,0.,1.)
-uniform float uTime,uDt,uNight,uWet,uRain,uShadowOn,uProbeOn,uClip,uSsr;
+uniform float uTime,uDt,uNight,uWet,uRain,uShadowOn,uProbeOn,uClip,uSsr,uFine;
 uniform vec3 uEye,uSun,uSunE; uniform vec2 uSunFlat,uSize; uniform vec4 uAir,uWind,uCloud,uCascN,uBakeAt;
 uniform mat4 uVP,uPrevVP,uInvVP,uCasc[4]; uniform vec3 uSH[9];
 uniform sampler2D uSky,uNoise,uBake; uniform sampler2DShadow uShadow; uniform samplerCube uProbe;

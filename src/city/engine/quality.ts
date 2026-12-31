@@ -3,8 +3,10 @@
 
 export interface Quality {
   name: 'light' | 'normal' | 'beautiful' | 'cinema';
-  /** dots drawn for every dot of the page */
+  /** dots of the finished picture for every dot of the page */
   scale: number;
+  /** the part of these dots (along one side) that is really drawn; the rest comes from the last pictures */
+  inner: number;
   scans: 512 | 1024;
   shadow: number;
   ao: boolean;
@@ -28,7 +30,8 @@ export interface Quality {
 export const LEVELS: readonly Quality[] = [
   {
     name: 'light',
-    scale: 0.8,
+    scale: 1,
+    inner: 0.7,
     scans: 512,
     shadow: 768,
     ao: false,
@@ -49,7 +52,8 @@ export const LEVELS: readonly Quality[] = [
   },
   {
     name: 'normal',
-    scale: 1,
+    scale: 1.2,
+    inner: 0.7,
     scans: 512,
     shadow: 1024,
     ao: true,
@@ -70,7 +74,8 @@ export const LEVELS: readonly Quality[] = [
   },
   {
     name: 'beautiful',
-    scale: 1.25,
+    scale: 1.4,
+    inner: 0.62,
     scans: 1024,
     shadow: 1536,
     ao: true,
@@ -91,7 +96,8 @@ export const LEVELS: readonly Quality[] = [
   },
   {
     name: 'cinema',
-    scale: 1.6,
+    scale: 2,
+    inner: 0.67,
     scans: 1024,
     shadow: 2048,
     ao: true,
@@ -129,9 +135,12 @@ export class Governor {
   private mean = 0;
   private n = 0;
   private calm = 0;
+  /** how many pictures in a row have to be quick before more dots are tried; longer after every failed try */
+  private wait = 240;
+  private tried = false;
   constructor(
-    private readonly goal = 1000 / 50,
-    private readonly low = 0.55,
+    private readonly goal = 1000 / 58,
+    private readonly low = 0.72,
   ) {}
   tick(ms: number): number | null {
     if (ms > 400) return null; // the page was in the background, or something was loading
@@ -140,15 +149,18 @@ export class Governor {
     if (this.mean > this.goal * 1.12) {
       this.n = 0;
       this.calm = 0;
+      if (this.tried) this.wait = Math.min(this.wait * 2, 7680);
+      this.tried = false;
       if (this.size <= this.low + 0.01) return -1;
       this.size = Math.max(this.low, this.size * (this.mean > this.goal * 1.8 ? 0.75 : 0.88));
       return this.size;
     }
-    if (this.mean < this.goal * 0.8 && this.size < 1) {
-      // only after a good while, or the picture would keep jumping between two sizes
-      if (++this.calm < 260) return null;
+    // a screen never shows more than 60 (or 120) pictures a second, so "in time" is all that can be measured
+    if (this.mean < this.goal && this.size < 1) {
+      if (++this.calm < this.wait) return null;
       this.calm = this.n = 0;
-      this.size = Math.min(1, this.size * 1.1);
+      this.tried = true;
+      this.size = Math.min(1, this.size * 1.12);
       return this.size;
     }
     return null;
@@ -156,5 +168,7 @@ export class Governor {
   fresh(): void {
     this.n = this.calm = this.mean = 0;
     this.size = 1;
+    this.wait = 240;
+    this.tried = false;
   }
 }

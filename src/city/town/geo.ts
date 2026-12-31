@@ -257,6 +257,22 @@ export class Geo {
         else this.ix.push(k, k + 1, k + W, k + 1, k + W + 1, k + W);
       }
   }
+  /** takes over another piece; false when it lies too far away for the small numbers in here */
+  take(b: Geo): boolean {
+    if (b.fine !== this.fine) return false;
+    const d = [0, 1, 2].map(k => Math.round((b.o[k]! - this.o[k]!) / UNIT));
+    for (let i = 0; i < b.p.length; i += 4) for (let k = 0; k < 3; k++) if (Math.abs(b.p[i + k]! + d[k]!) > 32767) return false;
+    const first = this.corners;
+    for (let i = 0; i < b.p.length; i += 4) this.p.push(b.p[i]! + d[0]!, b.p[i + 1]! + d[1]!, b.p[i + 2]! + d[2]!, b.p[i + 3]!);
+    for (const [to, from] of [
+      [this.n, b.n],
+      [this.u, b.u],
+      [this.c, b.c],
+    ] as const)
+      for (const x of from) to.push(x);
+    for (const i of b.ix) this.ix.push(i + first);
+    return true;
+  }
   build(): BufferGeometry {
     const g = new BufferGeometry(),
       count = this.corners;

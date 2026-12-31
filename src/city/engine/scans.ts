@@ -9,7 +9,7 @@ ${names.map(n => `#define ${n.toUpperCase()} ${SCAN[n]}`).join('\n')}
 const vec3 IS[${names.length}]=vec3[](${names.map(n => `vec3(${SCAN_IS[n].map(f).join()})`).join()});
 struct Leaf{vec3 c;vec3 n;float h,r;};
 Leaf scan(int i,vec2 m,vec2 gx,vec2 gy){
-  vec3 is=IS[i];float k=1./is.x;vec3 q=vec3(m*k,i);
+  vec3 is=IS[i];float k=1./is.x;vec3 q=vec3(m*k,i);gx*=uFine;gy*=uFine;
   vec4 s=textureGrad(uShape,q,gx*k,gy*k);Leaf l;l.c=textureGrad(uScan,q,gx*k,gy*k).rgb;l.n=vec3(s.xy*2.-1.,1.);l.h=s.z;l.r=clamp(is.y+(.5-s.z)*.12,.05,1.);return l;}
 /* the same surface twice, small and large: from far away nobody sees it repeat */
 Leaf scan2(int i,vec2 m,vec2 gx,vec2 gy,float far){Leaf a=scan(i,m,gx,gy);float k=smoothstep(20.,160.,far);if(k<.01)return a;vec2 q=mat2(.8,.6,-.6,.8)*m*.137;Leaf b=scan(i,q+.37,mat2(.8,.6,-.6,.8)*gx*.137,mat2(.8,.6,-.6,.8)*gy*.137);

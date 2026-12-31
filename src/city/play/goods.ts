@@ -16,7 +16,7 @@ export class Goods {
       mk = (draw: (g: Geo) => void, n: number) => {
         const g = new Geo([0, 0, 0], true);
         draw(g);
-        return new Many(s.stage, g.build(), look.main, look.shade, n);
+        return new Many(s.stage, [g.build()], look.main, look.shade, n, 0.5);
       };
     this.box = mk(g => {
       g.box(v(0, -0.12, 0), v(0.34, 0.24, 0.26), PART.black, hex(0xb98a55));
@@ -54,6 +54,5 @@ export class Goods {
       this.m.makeRotationY(hand.turn).setPosition(hand.x, hand.y, hand.z);
       (hand.what === 'box' ? this.box : this.bits[hand.what % 3]!).put(this.m, this.m, [1, 1, 1], [0, 0, 0, 0]);
     }
-    for (const b of [this.box, ...this.bits]) b.end();
   }
 }

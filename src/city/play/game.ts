@@ -580,7 +580,6 @@ export class Game implements City {
       if (this.using.what !== 'boat' && (this.seen -= dt) < 0) this.kid.shown = false;
       m.time += dt;
     }
-    for (const k of [...Object.values(s.bodies), ...Object.values(s.boats), s.wheels, s.plane, s.prop, s.helm, s.sticks]) k.end();
     this.carry(high);
     s.crowd.update(dt, s.cam.position, (x, z, y) => this.world.floor(x, z, y + 0.4).y);
     if (this.me3.landed > 8.2)

@@ -2,8 +2,9 @@
    the thin lines of doors and lamps, drawn exactly where a designer would put them. */
 import {
   type BufferGeometry,
-  InstancedBufferAttribute,
   InstancedBufferGeometry,
+  InstancedInterleavedBuffer,
+  InterleavedBufferAttribute,
   type Matrix4,
   Mesh,
   type RawShaderMaterial,
@@ -12,7 +13,8 @@ import {
   Vector4,
 } from 'three-now';
 import { material, type Uniform } from '../engine/gl';
-import type { Stage } from '../engine/stage';
+import { REACH, SHADOW_LAYER } from '../engine/shadows';
+import { MIRROR_LAYER, type Stage } from '../engine/stage';
 import type { Rgb } from '../town/geo';
 import { TRIM } from '../town/trim';
 import type { CarPlan } from './shapes';
@@ -110,52 +112,107 @@ void main(){
 
 const ROWS = ['iM0', 'iM1', 'iM2', 'iP0', 'iP1', 'iP2', 'iCol', 'iMore'] as const;
 
-/** one shape that is drawn for many rides at once */
+/** up to how many metres a ride keeps all its parts, and half of them */
+const CLOSE = [15, 52] as const,
+  STRIDE = 32;
+
+/** one shape that is drawn for many rides at once: with all parts close by, simpler further away */
 export class Many {
-  private readonly buf: InstancedBufferAttribute[];
-  private readonly g: InstancedBufferGeometry;
+  private readonly all: Float32Array;
+  private readonly sets: { mesh: Mesh; g: InstancedBufferGeometry; buf: InstancedInterleavedBuffer; n: number }[];
+  private readonly count = REACH.map(() => 0);
   private n = 0;
+  /** @param shapes from all parts to the simplest shape */
   constructor(
     stage: Stage,
-    shape: BufferGeometry,
+    shapes: readonly BufferGeometry[],
     main: RawShaderMaterial,
     shade: RawShaderMaterial,
     private readonly max: number,
+    private readonly wide = 3,
   ) {
-    this.g = new InstancedBufferGeometry();
-    for (const a of ['aPos', 'aNor', 'aUv', 'aCol']) this.g.setAttribute(a, shape.getAttribute(a));
-    this.g.setIndex(shape.index);
-    this.buf = ROWS.map(r => {
-      const a = new InstancedBufferAttribute(new Float32Array(max * 4), 4);
-      this.g.setAttribute(r, a);
-      return a;
+    this.all = new Float32Array(max * STRIDE);
+    const make = (
+      shape: BufferGeometry,
+      mat: RawShaderMaterial,
+      buf = new InstancedInterleavedBuffer(new Float32Array(max * STRIDE), STRIDE),
+    ) => {
+      const g = new InstancedBufferGeometry();
+      for (const a of ['aPos', 'aNor', 'aUv', 'aCol']) g.setAttribute(a, shape.getAttribute(a));
+      g.setIndex(shape.index);
+      ROWS.forEach((r, i) => g.setAttribute(r, new InterleavedBufferAttribute(buf, 4, i * 4)));
+      g.instanceCount = 0;
+      g.boundingSphere = new Sphere(new Vector3(), 1e5);
+      const mesh = new Mesh(g, mat);
+      mesh.frustumCulled = false;
+      mesh.visible = false;
+      stage.add(mesh, null);
+      return { mesh, g, buf, n: 0 };
+    };
+    this.sets = shapes.map(g => make(g, main));
+    // shadows and mirrors see all of them, also those behind the camera, in a simple shape
+    const rough = shapes[Math.min(1, shapes.length - 1)]!,
+      dark = make(rough, shade),
+      glass = make(shapes[shapes.length - 1]!, main, dark.buf);
+    dark.mesh.layers.set(SHADOW_LAYER);
+    glass.mesh.layers.set(MIRROR_LAYER);
+    stage.aims.push(i => {
+      if (i < 0) return;
+      dark.g.instanceCount = this.count[i]!;
+      dark.mesh.visible = this.count[i]! > 0;
     });
-    this.g.instanceCount = 0;
-    this.g.boundingSphere = new Sphere(new Vector3(), 1e5);
-    const m = new Mesh(this.g, main);
-    m.frustumCulled = false;
-    stage.add(m, shade, true);
+    stage.picks.push((eye, view) => {
+      const a = this.all,
+        L = this.sets.length;
+      for (const q of this.sets) q.n = 0;
+      const order = Array.from({ length: this.n }, (_, i) => {
+        const o = i * STRIDE;
+        return { o, d: Math.hypot(a[o + 3]! - eye.x, a[o + 7]! - eye.y, a[o + 11]! - eye.z) };
+      }).sort((x, y) => x.d - y.d);
+      order.forEach(({ o, d }, i) => {
+        const row = a.subarray(o, o + STRIDE);
+        dark.buf.array.set(row, i * STRIDE);
+        if (!view.ball(row[3]!, row[7]!, row[11]!, this.wide)) return;
+        const q = this.sets[Math.min(L - 1, d < CLOSE[0] ? 0 : d < CLOSE[1] ? 1 : 2)]!;
+        q.buf.array.set(row, q.n++ * STRIDE);
+      });
+      REACH.forEach((r, i) => {
+        const k = i === 3 ? 0 : order.findIndex(q => q.d > r * 1.6 + this.wide * 6);
+        this.count[i] = k < 0 ? order.length : k;
+      });
+      const far = order.findIndex(q => q.d > 160);
+      glass.g.instanceCount = far < 0 ? order.length : far;
+      glass.mesh.visible = glass.g.instanceCount > 0;
+      const send = (buf: InstancedInterleavedBuffer, n: number): void => {
+        if (!n) return;
+        buf.clearUpdateRanges();
+        buf.addUpdateRange(0, n * STRIDE);
+        buf.needsUpdate = true;
+      };
+      send(dark.buf, order.length);
+      for (const q of this.sets) {
+        q.g.instanceCount = q.n;
+        q.mesh.visible = q.n > 0;
+        send(q.buf, q.n);
+      }
+    });
   }
   begin(): void {
     this.n = 0;
   }
   put(m: Matrix4, was: Matrix4, c: Rgb, more: readonly [number, number, number, number]): void {
     if (this.n >= this.max) return;
-    const k = this.n++ * 4;
-    [m, was].forEach((x, i) => {
-      const e = x.elements;
-      for (let r = 0; r < 3; r++) (this.buf[i * 3 + r]!.array as Float32Array).set([e[r]!, e[r + 4]!, e[r + 8]!, e[r + 12]!], k);
-    });
-    (this.buf[6]!.array as Float32Array).set([...c, 1], k);
-    (this.buf[7]!.array as Float32Array).set(more, k);
-  }
-  end(): void {
-    this.g.instanceCount = this.n;
-    for (const b of this.buf) {
-      b.clearUpdateRanges();
-      b.addUpdateRange(0, this.n * 4);
-      b.needsUpdate = true;
+    const a = this.all,
+      k = this.n++ * STRIDE;
+    for (let i = 0; i < 2; i++) {
+      const e = (i ? was : m).elements;
+      for (let r = 0; r < 3; r++) for (let j = 0; j < 4; j++) a[k + i * 12 + r * 4 + j] = e[r + j * 4]!;
     }
+    a[k + 24] = c[0];
+    a[k + 25] = c[1];
+    a[k + 26] = c[2];
+    a[k + 27] = 1;
+    for (let j = 0; j < 4; j++) a[k + 28 + j] = more[j]!;
   }
 }
 

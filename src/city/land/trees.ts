@@ -23,6 +23,7 @@ import {
 } from 'three-now';
 import { material, U } from '../engine/gl';
 import { between, clamp, noise, rng, type Rng } from '../engine/maths';
+import { Herd, type View } from '../engine/herd';
 import type { Stage } from '../engine/stage';
 import { SCANS } from '../engine/scans';
 import { SCAN } from '../engine/textures';
@@ -248,7 +249,13 @@ in vec3 vP,vN; in vec2 vU; in vec3 vC; in float vAo; flat in int vM; in float vF
 ${SCANS}
 void main(){
   #ifndef BAKE
-  if(ign(gl_FragCoord.xy+fract(uTime*.7)*31.)<smoothstep(uNear.x*.86,uNear.x,vFade))discard;
+  float dots=ign(gl_FragCoord.xy+fract(uTime*.7)*31.),less=smoothstep(uNear.z*.86,uNear.z,vFade);if(dots<smoothstep(uNear.x*.86,uNear.x,vFade))discard;
+  /* two shapes of the same tree take turns, dot by dot, where one becomes the other */
+  #ifdef FINE
+  if(dots<less)discard;
+  #else
+  if(dots>=less)discard;
+  #endif
   #endif
   vec3 n=normalize(vN);Surf s=surf();s.ao=vAo;
   if(vM==28){vec4 l=texture(uLeaf,vU*.01);
@@ -307,54 +314,65 @@ void main(){
 }`;
 
 export class Trees {
-  private readonly near: { kind: PlantName; fine: InstancedBufferGeometry; at: InstancedBufferAttribute; is: InstancedBufferAttribute }[] =
-    [];
-  private readonly cells = new Map<string, { kind: number; p: Put }[]>();
+  private readonly near: Herd[] = [];
   private readonly nearU = new Vector4(80, 2600, 0, 0);
+  private readonly trunk: { x: number; y: number; z: number; r: number }[] = [];
   readonly count: number;
-  private last = new Vector3(1e9, 0, 0);
   constructor(r: WebGLRenderer, stage: Stage, land: Land, town: Map<PlantName, Put[]>, detail: number, far: number, dense = 1) {
-    this.nearU.set(detail * 0.55, far, 0, 0);
+    // all parts, then half of them, then a flat picture
+    this.nearU.set(detail * 0.55, far, detail * 0.18, 0);
     const leaf = { value: paintLeaves() },
       nearU = { value: this.nearU },
       main = material(VS, FS, { uLeaf: leaf, uNear: nearU }),
       shade = material(VS, SHADE, { uLeaf: leaf, uNear: nearU }),
+      fine = material(VS, FS, { uLeaf: leaf, uNear: nearU }),
       bake = material(VS, FS, { uLeaf: leaf, uNear: nearU });
     bake.defines = { BAKE: 1 };
     for (const m of [main, shade, bake]) m.side = 2;
+    fine.defines = { FINE: 1 };
+    fine.side = 2;
     const geo = KINDS.map(k => grow(k, true)),
       imp = this.pictures(r, geo, bake);
-    KINDS.forEach((kind, i) => {
-      const g = new InstancedBufferGeometry(),
-        src = geo[i]!,
-        max = 420,
-        at = new InstancedBufferAttribute(new Float32Array(max * 4), 4),
-        is = new InstancedBufferAttribute(new Float32Array(max * 4), 4);
-      for (const n of ['aPos', 'aNor', 'aUv', 'aCol']) g.setAttribute(n, src.getAttribute(n));
-      g.setIndex(src.index);
-      g.setAttribute('iAt', at);
-      g.setAttribute('iIs', is);
-      g.boundingSphere = new Sphere(new Vector3(), 1e5);
-      g.instanceCount = 0;
-      const m = new Mesh(g, main);
-      m.frustumCulled = false;
-      stage.add(m, shade);
-      this.near.push({ kind, fine: g, at, is });
-    });
     // every tree of the town and of the hills, in squares
     const all: { kind: number; p: Put }[] = [];
     for (const [k, list] of town) for (const p of list) all.push({ kind: KINDS.indexOf(k), p });
     this.wild(land, all, dense);
     this.count = all.length;
-    const S = 260,
+    const thick = [0.2, 0.46, 0.24, 0, 0.32];
+    KINDS.forEach((kind, i) => {
+      const mine = all.filter(t => t.kind === i).map(t => t.p),
+        [w, high] = SIZE[kind];
+      this.near.push(
+        new Herd(
+          stage,
+          {
+            rows: ['iAt', 'iIs'],
+            shapes: [
+              { geo: geo[i]!, until: this.nearU.z, main: fine },
+              { geo: grow(kind, false), until: this.nearU.x + 3 },
+            ],
+            soft: 0.16,
+            main,
+            shade,
+            max: 420,
+          },
+          mine.map(p => ({
+            x: p.x,
+            y: p.y + (high / 2) * p.size,
+            z: p.z,
+            r: Math.hypot(w, high / 2) * p.size,
+            data: [p.x, p.y, p.z, p.turn, p.size, p.seed, i, 0],
+          })),
+        ),
+      );
+      if (thick[i]) for (const p of mine) this.trunk.push({ x: p.x, y: p.y, z: p.z, r: thick[i]! * p.size });
+    });
+    const S = 640,
       big = new Map<string, { kind: number; p: Put }[]>();
     for (const t of all) {
-      const key = `${Math.floor(t.p.x / S)},${Math.floor(t.p.z / S)}`,
-        small = `${Math.floor(t.p.x / 40)},${Math.floor(t.p.z / 40)}`;
+      const key = `${Math.floor(t.p.x / S)},${Math.floor(t.p.z / S)}`;
       if (!big.has(key)) big.set(key, []);
       big.get(key)!.push(t);
-      if (!this.cells.has(small)) this.cells.set(small, []);
-      this.cells.get(small)!.push(t);
     }
     const quad = new BufferAttribute(new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]), 2),
       ix = new BufferAttribute(new Uint16Array([0, 1, 2, 0, 2, 3]), 1),
@@ -384,7 +402,10 @@ export class Trees {
       g.setAttribute('iIs', new InstancedBufferAttribute(b, 4));
       g.instanceCount = list.length;
       g.boundingSphere = new Sphere(mid, Math.max(...list.map(({ p }) => mid.distanceTo(new Vector3(p.x, p.y + 5, p.z)))) + 14);
-      stage.add(new Mesh(g, im), is, true);
+      const m = new Mesh(g, im);
+      stage.add(m, is, true);
+      // close shadows come from the real shapes
+      stage.aims.push(c => (m.visible = c < 0 || c > 1));
     }
   }
 
@@ -484,39 +505,11 @@ export class Trees {
 
   /** what one bumps into: the trunks */
   trunks(): { x: number; y: number; z: number; r: number }[] {
-    const thick = [0.2, 0.46, 0.24, 0, 0.32];
-    return [...this.cells.values()].flatMap(c =>
-      c.filter(t => thick[t.kind]).map(({ kind, p }) => ({ x: p.x, y: p.y, z: p.z, r: thick[kind]! * p.size })),
-    );
+    return this.trunk;
   }
 
   /** the trees close to the eye get their real shape */
-  update(eye: Vector3): void {
-    if (this.last.distanceToSquared(eye) < 4) return;
-    this.last.copy(eye);
-    const n = KINDS.map(() => 0),
-      R = this.nearU.x + 3,
-      c = Math.ceil(R / 40),
-      X = Math.floor(eye.x / 40),
-      Z = Math.floor(eye.z / 40);
-    for (let j = -c; j <= c; j++)
-      for (let i = -c; i <= c; i++)
-        for (const { kind, p } of this.cells.get(`${X + i},${Z + j}`) ?? []) {
-          if (Math.hypot(p.x - eye.x, p.z - eye.z) > R) continue;
-          const t = this.near[kind]!,
-            k = n[kind]!;
-          if (k >= 420) continue;
-          (t.at.array as Float32Array).set([p.x, p.y, p.z, p.turn], k * 4);
-          (t.is.array as Float32Array).set([p.size, p.seed, kind, 0], k * 4);
-          n[kind]!++;
-        }
-    this.near.forEach((t, i) => {
-      t.fine.instanceCount = n[i]!;
-      for (const a of [t.at, t.is]) {
-        a.clearUpdateRanges();
-        a.addUpdateRange(0, n[i]! * 4);
-        a.needsUpdate = true;
-      }
-    });
+  update(eye: Vector3, view: View): void {
+    for (const h of this.near) h.update(eye, view);
   }
 }

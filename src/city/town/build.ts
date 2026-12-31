@@ -102,6 +102,27 @@ export interface Town {
   lamps: V2[];
 }
 
+/** Puts neighbours together: a computer draws one large piece quicker than twenty small ones. */
+export function join(pieces: readonly Piece[], what: 'base' | 'near', cell: number): Geo[] {
+  const big = new Map<string, Geo>(),
+    out: Geo[] = [];
+  for (const p of pieces) {
+    const g = p[what];
+    if (g.empty) continue;
+    const i = Math.floor(p.x / cell),
+      j = Math.floor(p.z / cell),
+      key = `${i},${j}`;
+    let to = big.get(key);
+    if (!to) {
+      to = new Geo([(i + 0.5) * cell, 0, (j + 0.5) * cell]);
+      big.set(key, to);
+      out.push(to);
+    }
+    if (!to.take(g)) out.push(g);
+  }
+  return out.filter(g => !g.empty);
+}
+
 const PAINT: readonly Rgb[] = [0xf3efe6, 0xe9dcc3, 0xcfd8dc, 0xdfe7df, 0xe8d3c4, 0xd8cfe0, 0xf0e2b6, 0xc9d9e8].map(hex),
   BRIGHT: readonly Rgb[] = [0xdcbf86, 0x8fb8b0, 0xd3a08e, 0x9db7cf, 0xe6dcc4, 0xb1c4a4, 0xdcb3b8, 0xefece2, 0xbfb0c9, 0x9fc3c4].map(hex),
   WHITE: Rgb = [1, 1, 1],

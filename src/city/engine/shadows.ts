@@ -38,7 +38,15 @@ export class Shadows {
   }
 
   /** @param swap hands every drawing its shadow material, and back */
-  draw(r: WebGLRenderer, scene: Scene, eye: PerspectiveCamera, focus: Vector3, sun: Vector3, swap: (on: boolean) => void): void {
+  draw(
+    r: WebGLRenderer,
+    scene: Scene,
+    eye: PerspectiveCamera,
+    focus: Vector3,
+    sun: Vector3,
+    swap: (on: boolean) => void,
+    aim: (cascade: number) => void,
+  ): void {
     this.n++;
     const moved = this.sun.distanceToSquared(sun) > 1e-5,
       look = eye.getWorldDirection(new Vector3());
@@ -77,6 +85,7 @@ export class Shadows {
         swap(true);
         open = true;
       }
+      aim(i);
       const s = this.size;
       this.target.viewport.set((i & 1) * s, (i >> 1) * s, s, s);
       this.target.scissor.copy(this.target.viewport);
@@ -85,7 +94,9 @@ export class Shadows {
       r.clear(true, true, false);
       r.render(scene, cam);
     });
-    if (open) swap(false);
+    if (!open) return;
+    swap(false);
+    aim(-1);
   }
   dispose(): void {
     this.target.depthTexture?.dispose();

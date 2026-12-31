@@ -4,6 +4,7 @@ import { Matrix4, Mesh, PerspectiveCamera, Vector3, WebGLRenderer } from 'three-
 import { Occlusion } from '../engine/cull';
 import { Frame } from '../engine/frame';
 import { U, type Uniform } from '../engine/gl';
+import { View } from '../engine/herd';
 import { clamp, damp, lerp, smooth } from '../engine/maths';
 import { Probe } from '../engine/probe';
 import type { Quality } from '../engine/quality';
@@ -15,7 +16,20 @@ import { Ground } from '../land/ground';
 import { Land } from '../land/height';
 import { Trees } from '../land/trees';
 import { carLook, Many, plainLook } from '../move/look';
-import { BOATS, type BoatName, boatBody, carBody, CARS, type CarName, helmWheel, planeBody, propeller, stick, wheel } from '../move/shapes';
+import {
+  BOATS,
+  type BoatName,
+  boatBody,
+  carBody,
+  CARS,
+  type CarName,
+  helmWheel,
+  type Lod,
+  planeBody,
+  propeller,
+  stick,
+  wheel,
+} from '../move/shapes';
 import { Crowd } from '../people/crowd';
 import { Ripples } from '../sea/ripples';
 import { quiet } from '../sea/spectrum';
@@ -25,7 +39,7 @@ import { Waves } from '../sea/waves';
 import { Atmosphere, SKY_H, SKY_W, sunAt } from '../sky/atmosphere';
 import { Lightning, rain } from '../sky/weather';
 import { bakeTown } from '../town/bake';
-import { buildTown, type Town } from '../town/build';
+import { buildTown, join, type Town } from '../town/build';
 import { LAKE, LEVEL, PARK } from '../town/plan';
 import { Props } from '../town/props';
 import { type Look, townLook } from '../town/look';
@@ -54,6 +68,16 @@ const BAND = [
   (Math.PI / 4) * 1.092548,
   (Math.PI / 4) * 0.546274,
 ];
+
+/** the open sea as one flat box */
+const SEA = [
+    [-9000, -2, 300],
+    [9000, 4, 9000],
+  ] as const,
+  RIVER = [
+    [370, -2, -1200],
+    [500, 4, 320],
+  ] as const;
 
 export class CityScene {
   readonly cam = new PerspectiveCamera(58, 1, 0.2, 9000);
@@ -90,12 +114,14 @@ export class CityScene {
   private readonly air = new Atmosphere();
   private readonly sky = new HalfPicture(SKY_W, SKY_H);
   private readonly occ = new Occlusion();
+  private readonly view = new View();
   private readonly flip = new PerspectiveCamera();
-  private pieces: { base: Mesh | null; near: Mesh | null; x: number; z: number }[] = [];
+  private readonly pieces: { m: Mesh; lo: number[]; hi: number[]; far: number }[] = [];
   private grade = new Vector3(1, 0, 0);
   private cloudX = 0;
   private cloudZ = 0;
   private sunKey = -1;
+  private count = 0;
 
   constructor(
     readonly r: WebGLRenderer,
@@ -115,22 +141,23 @@ export class CityScene {
     await pause();
     this.stage = new Stage();
     this.ground = new Ground(this.land);
-    this.stage.add(this.ground.mesh, this.ground.depth, true);
+    this.ground.add(this.stage);
     await pause();
     this.town = buildTown(this.land);
     this.look = townLook(paintSigns(), q.parallax);
     await scans;
     step(0.45);
-    this.pieces = this.town.pieces.map(p => {
-      const mk = (g: typeof p.base, mirror: boolean): Mesh | null => {
-        if (g.empty) return null;
+    for (const [what, cell] of [
+      ['base', 240],
+      ['near', 130],
+    ] as const)
+      for (const g of join(this.town.pieces, what, cell)) {
         const m = new Mesh(g.build(), this.look.fixed.main);
-        m.position.set(p.x, 0, p.z);
-        this.stage.add(m, this.look.fixed.shade, mirror);
-        return m;
-      };
-      return { base: mk(p.base, true), near: mk(p.near, false), x: p.x, z: p.z };
-    });
+        m.position.set(...g.o);
+        this.stage.add(m, this.look.fixed.shade, what === 'base');
+        const { lo, hi } = m.geometry.userData as { lo: number[]; hi: number[] };
+        this.pieces.push({ m, lo, hi, far: what === 'near' ? q.detail : q.name === 'light' ? 1600 : 1e9 });
+      }
     await pause();
     bakeTown(r, this.town);
     this.trees = new Trees(
@@ -148,25 +175,40 @@ export class CityScene {
     const landU = this.ground.mesh.material.uniforms.uLand as Uniform;
     if (q.grass) {
       this.grass = new Grass(q.grass, landU, this.town.lawns, this.town.solids);
-      this.stage.add(this.grass.mesh as never, null);
+      for (const m of this.grass.parts) this.stage.add(m as never, null);
     }
     this.crowd = await Crowd.load(this.stage);
     step(0.7);
-    const fine = q.name !== 'light';
+    const fine = q.name !== 'light',
+      lods = <T>(f: (l: Lod) => T): T[] => (fine ? ([0, 1, 2] as const) : ([1, 2] as const)).map(f);
     for (const [k, c] of Object.entries(CARS)) {
       const l = carLook(c);
-      this.bodies[k] = new Many(this.stage, carBody(c, fine), l.main, l.shade, 90);
+      this.bodies[k] = new Many(
+        this.stage,
+        lods(d => carBody(c, d)),
+        l.main,
+        l.shade,
+        90,
+        c.long / 2,
+      );
     }
     const plain = plainLook();
-    this.wheels = new Many(this.stage, wheel(fine), plain.main, plain.shade, 420);
+    this.wheels = new Many(this.stage, lods(wheel), plain.main, plain.shade, 420, 0.6);
     const wing = plainLook([1.0, 0.09, -9]);
-    this.plane = new Many(this.stage, planeBody(fine), wing.main, wing.shade, 6);
-    this.prop = new Many(this.stage, propeller(), plain.main, plain.shade, 6);
-    this.helm = new Many(this.stage, helmWheel(), plain.main, plain.shade, 12);
-    this.sticks = new Many(this.stage, stick(), plain.main, plain.shade, 24);
+    this.plane = new Many(this.stage, fine ? [planeBody(true), planeBody(false)] : [planeBody(false)], wing.main, wing.shade, 6, 6.5);
+    this.prop = new Many(this.stage, [propeller()], plain.main, plain.shade, 6, 1);
+    this.helm = new Many(this.stage, [helmWheel()], plain.main, plain.shade, 12, 0.3);
+    this.sticks = new Many(this.stage, [stick()], plain.main, plain.shade, 24, 1.5);
     for (const [k, b] of Object.entries(BOATS)) {
       const l = plainLook([b.sail ? 0.8 : 0.66, 0.05, 0.12], [0.86, 0.86, 0.84], [0.04, 0.09, 0.16]);
-      this.boats[k] = new Many(this.stage, boatBody(b, fine), l.main, l.shade, 12);
+      this.boats[k] = new Many(
+        this.stage,
+        fine ? [boatBody(b, true), boatBody(b, false)] : [boatBody(b, false)],
+        l.main,
+        l.shade,
+        12,
+        b.long,
+      );
     }
     await pause();
     this.frame = new Frame(r, q);
@@ -293,28 +335,30 @@ export class CityScene {
     frame.begin(cam);
     const eye = U.uEye.value;
     this.occ.paint(U.uVP.value, eye, this.town.solids);
-    for (const c of this.pieces) {
-      const d = Math.hypot(c.x - eye.x, c.z - eye.z),
-        on = (m: Mesh | null, far: number) => {
-          if (!m) return;
-          const { lo, hi } = m.geometry.userData as { lo: number[]; hi: number[] };
-          Stage.show(m, d < far && this.occ.sees(lo, hi));
-        };
-      on(c.base, q.name === 'light' ? 1600 : 1e9);
-      on(c.near, q.detail + 70);
+    for (const { m, lo, hi, far } of this.pieces) {
+      const dx = Math.max(lo[0]! - eye.x, 0, eye.x - hi[0]!),
+        dz = Math.max(lo[2]! - eye.z, 0, eye.z - hi[2]!);
+      Stage.show(m, Math.hypot(dx, dz) < far && this.occ.sees(lo, hi));
     }
-    this.ground.update(cam, q.name === 'light' ? 0.6 : 1);
-    this.trees.update(eye);
-    this.props.update(eye);
+    this.ground.update(cam, q.name === 'light' ? 0.5 : q.name === 'cinema' ? 1 : 0.72);
     if (this.grass) this.grass.foot.copy(foot);
-    this.waves.update(this.time % 3600);
+    this.view.from(U.uVP.value);
+    for (const p of this.stage.picks) p(eye, this.view);
+    this.trees.update(eye, this.view);
+    this.props.update(eye, this.view);
+    this.grass?.update(eye, this.view);
     this.ripples?.update(focus.x, focus.z, dt);
     this.sparks.update(dt, frame.solid.depthTexture);
-    frame.shadows.draw(r, this.stage.scene, cam, focus, U.uSun.value, this.stage.swap);
+    frame.shadows.draw(r, this.stage.scene, cam, focus, U.uSun.value, this.stage.swap, this.stage.aim);
     // the sea or the lake, whichever is near, shows the world upside down
     const lake = eye.x > PARK.x0 - 60 && eye.x < PARK.x1 + 60 && eye.z < PARK.z1 + 60 && eye.y < 60,
       level = lake ? LAKE.y : 0,
       sees = eye.y > level && (lake || eye.z > 120 || eye.y > 40 || Math.abs(eye.x - 435) < 160 || Math.abs(eye.x) > 700);
+    // waves that nobody sees do not have to be worked out sixty times a second
+    const deep = Math.abs(eye.x) < 760 && eye.z > -600 && eye.z < 290 && eye.y < 60,
+      wet = !deep || this.occ.sees(...SEA) || this.occ.sees(...RIVER);
+    this.water.sea.visible = wet;
+    if (wet || this.count % 8 === 0) this.waves.update(this.time % 3600);
     if (frame.mirror && sees) {
       const f = this.flip;
       f.projectionMatrix.copy(cam.projectionMatrix);
@@ -335,7 +379,8 @@ export class CityScene {
       level,
       this.ripples,
     );
-    this.probe?.draw(frame, this.stage.scene, new Vector3(focus.x, focus.y + 1.6, focus.z));
+    // the little world in paint and glass changes slowly: one of its six sides for every second picture
+    if (this.count++ % 2 === 0) this.probe?.draw(frame, this.stage.scene, new Vector3(focus.x, focus.y + 1.6, focus.z));
     frame.draw(this.stage.scene, this.stage, cam);
   }
   /** steps of the weather towards what is wanted */

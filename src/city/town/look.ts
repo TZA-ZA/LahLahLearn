@@ -326,7 +326,7 @@ void main(){
     float lane=kind>=.2&&kind<.6?hw*.25:hw*.5,tr=abs(abs(mod(x,lane*2.)-lane)-.85);a*=mix(.84,1.,smoothstep(.1,.6,tr));
     s.color=mix(a,vec3(.72),sat(line));s.color=mix(s.color,vec3(.72,.46,.05),sat(yel));s.rough=mix(l.r,.62,sat(line+yel));s.n=normalize(N+(T*l.n.x+B*l.n.y)*(1.-.6*sat(line+yel)));s.ao*=mix(.8,1.,l.h);wetten(s,vP,1.,l.h);
   }else if(vM>=48){
-    int k=vM-48;vec2 q=vec2(uv.x/LONG[k],(float(k)+.04+.92*clamp(uv.y,.004,.996))/16.),dx=vec2(gx.x/LONG[k],gx.y/17.4),dy=vec2(gy.x/LONG[k],gy.y/17.4);
+    int k=vM-48;vec2 q=vec2(uv.x/LONG[k],(float(k)+.04+.92*clamp(uv.y,.004,.996))/16.),dx=vec2(gx.x/LONG[k],gx.y/17.4)*uFine,dy=vec2(gy.x/LONG[k],gy.y/17.4)*uFine;
     vec4 a=textureGrad(uTrim,q,dx,dy),b=textureGrad(uTrimN,q,dx,dy);if(a.a<(k==11||far>16.?ign(gl_FragCoord.xy+fract(uTime)*17.):.5))discard;
     s.color=a.rgb*a.rgb*c;s.rough=b.z;s.metal=b.w;s.n=normalize(N+T*(b.x*2.-1.)*1.1+B*(b.y*2.-1.)*1.1);if(k==15)s.leaf=.5;wetten(s,vP,.2,.5);
   }else if(vM>=30){front(vM-30,c,vC.a,far,s);}
@@ -334,7 +334,7 @@ void main(){
   else if(vM==23){s.color=c;s.rough=.38;s.coat=.25;}
   else if(vM==24){s.color=c;s.metal=.85;s.rough=.42;}
   else if(vM==25){s.color=c*.5;s.glow=c*mix(.15,9.,uNight)*vC.a;}
-  else if(vM==26){vec4 a=textureGrad(uSigns,uv*.01,gx*.01,gy*.01);s.color=a.rgb*c;s.rough=.45;s.coat=.4;s.glow=a.rgb*c*uNight*.85*vC.a;}
+  else if(vM==26){vec4 a=textureGrad(uSigns,uv*.01,gx*.01*uFine,gy*.01*uFine);s.color=a.rgb*c;s.rough=.45;s.coat=.4;s.glow=a.rgb*c*uNight*.85*vC.a;}
   else if(vM==27){s.color=c;s.rough=.92;s.leaf=.25;}
   else if(vM==29){s.color=vec3(.75);s.metal=1.;s.rough=.12;}
   else{s.color=c;s.rough=.85;s.leaf=.8;}

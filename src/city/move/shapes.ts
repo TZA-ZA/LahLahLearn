@@ -197,6 +197,9 @@ export const CARS: Record<string, CarPlan> = {
 };
 export type CarName = keyof typeof CARS;
 
+/** 0 = all parts, for close by; 1 = the shape without its small parts; 2 = for far away */
+export type Lod = 0 | 1 | 2;
+
 /** height of the top line of a car at a place between back and front */
 export function topLine(c: CarPlan, z: number): number {
   const F = c.long / 2,
@@ -216,11 +219,12 @@ export function topLine(c: CarPlan, z: number): number {
   return boot;
 }
 
-export function carBody(c: CarPlan, fine: boolean): BufferGeometry {
-  const g = new Geo([0, 0, 0], true),
+export function carBody(c: CarPlan, lod: Lod): BufferGeometry {
+  const fine = lod === 0,
+    g = new Geo([0, 0, 0], true),
     F = c.long / 2,
     rows: V3[][] = [],
-    n = fine ? 74 : 26,
+    n = [74, 30, 13][lod]!,
     end = c.box ? 0.22 : 0.62,
     stations: number[] = [];
   // more lines where the shape changes: at both ends and at the windows
@@ -229,7 +233,7 @@ export function carBody(c: CarPlan, fine: boolean): BufferGeometry {
       e = t - Math.sin(t * Math.PI * 2) / (Math.PI * 2) / 1.35;
     stations.push(-F + e * c.long);
   }
-  if (fine) stations.push(c.bonnet, c.screen, c.roof, c.back);
+  stations.push(c.bonnet, c.screen, c.roof, c.back);
   stations.sort((a, b) => a - b);
   for (const z of stations) {
     const d = F - Math.abs(z),
@@ -335,11 +339,12 @@ export function carBody(c: CarPlan, fine: boolean): BufferGeometry {
       [0.006, 0.006, 0.006],
     );
   }
-  if (fine) {
+  if (lod < 2) {
     for (const s of [-1, 1]) {
       const x = s * (c.wide / 2 + 0.07),
         z = c.box ? c.screen + 0.1 : lerp(c.bonnet, c.screen, 0.42);
       box(x, c.belt + 0.03, z, 0.2, 0.13, 0.11, PART.body, [1, 1, 1]);
+      if (!fine) continue;
       box(x, c.belt + 0.045, z - 0.06, 0.16, 0.1, 0.01, PART.chrome, [1, 1, 1]);
       box(s * (c.wide / 2 - 0.05), c.belt + 0.05, z, 0.14, 0.04, 0.05, PART.black, [0.02, 0.02, 0.02]);
       if (!c.box)
@@ -359,6 +364,7 @@ export function carBody(c: CarPlan, fine: boolean): BufferGeometry {
       box(0, c.tail + 0.13, -F + 0.18, c.wide * 0.82, 0.03, 0.24, PART.body, [1, 1, 1]);
       for (const s of [-0.5, 0.5]) box(s, c.tail - 0.02, -F + 0.2, 0.04, 0.16, 0.14, PART.black, [0.02, 0.02, 0.02]);
     }
+    if (!fine) return g.build();
     for (const s of [-0.42, 0.42])
       g.pole(
         [s * K, (c.floor + 0.06) * K, (-F + 0.1) * K],
@@ -374,10 +380,11 @@ export function carBody(c: CarPlan, fine: boolean): BufferGeometry {
 }
 
 /** a wheel with its tyre; its axis is x */
-export function wheel(fine: boolean): BufferGeometry {
-  const g = new Geo([0, 0, 0], true),
-    n = fine ? 28 : 12,
-    prof: [number, number, number][] = [
+export function wheel(lod: Lod): BufferGeometry {
+  const fine = lod === 0,
+    g = new Geo([0, 0, 0], true),
+    n = [28, 14, 9][lod]!,
+    whole: [number, number, number][] = [
       // width, radius, part
       [-0.33, 0.62, PART.chrome],
       [-0.36, 0.66, PART.rubber],
@@ -392,6 +399,8 @@ export function wheel(fine: boolean): BufferGeometry {
       [0.2, 0.6, PART.chrome],
       [0.12, 0.2, PART.black],
     ],
+    // from far away a wheel is a dark ring with a bright middle
+    prof = lod < 2 ? whole : whole.filter((_, i) => [1, 3, 6, 8, 11].includes(i)),
     rows = prof.map(([x, r]) =>
       Array.from(
         { length: n + 1 },
@@ -421,7 +430,7 @@ export function wheel(fine: boolean): BufferGeometry {
           [0.55, 0.56, 0.58],
         );
       }
-  for (const s of [-1, 1]) g.pole([0, 0, 0], [s * 3, 0, 0], 1.3, 1.1, PART.metal, [0.5, 0.5, 0.52], 12, true);
+  for (const s of [-1, 1]) g.pole([0, 0, 0], [s * 3, 0, 0], 1.3, 1.1, PART.metal, [0.5, 0.5, 0.52], [12, 8, 4][lod]!, true);
   return g.build();
 }
 

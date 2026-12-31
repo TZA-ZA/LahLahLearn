@@ -1,6 +1,7 @@
 /* Small things that stand in the streets. Each shape exists once and is drawn hundreds of times (GPU instancing); only
    the ones near the child are handed over. */
-import { InstancedBufferAttribute, InstancedBufferGeometry, Mesh, Sphere, Vector3 } from 'three-now';
+import type { Vector3 } from 'three-now';
+import { Herd, type View } from '../engine/herd';
 import type { Stage } from '../engine/stage';
 import { SCAN } from '../engine/textures';
 import type { PropName, Put } from './build';
@@ -187,63 +188,35 @@ const FAR: Record<PropName, number> = {
 };
 
 export class Props {
-  private readonly kinds: {
-    all: Put[];
-    far: number;
-    g: InstancedBufferGeometry;
-    at: InstancedBufferAttribute;
-    is: InstancedBufferAttribute;
-    col: InstancedBufferAttribute;
-  }[] = [];
-  private readonly last = new Vector3(1e9, 0, 0);
-  constructor(
-    stage: Stage,
-    look: Look,
-    props: Map<PropName, Put[]>,
-    private readonly sharp: number,
-  ) {
+  private readonly kinds: Herd[] = [];
+  constructor(stage: Stage, look: Look, props: Map<PropName, Put[]>, sharp: number) {
     for (const [name, all] of props) {
       const s = new Geo();
       SHAPES[name](s);
       const src = s.build(),
-        g = new InstancedBufferGeometry(),
-        n = Math.min(all.length, 700),
-        mk = () => new InstancedBufferAttribute(new Float32Array(n * 4), 4);
-      for (const a of ['aPos', 'aNor', 'aUv', 'aCol']) g.setAttribute(a, src.getAttribute(a));
-      g.setIndex(src.index);
-      const at = mk(),
-        is = mk(),
-        col = mk();
-      g.setAttribute('iAt', at);
-      g.setAttribute('iIs', is);
-      g.setAttribute('iCol', col);
-      g.boundingSphere = new Sphere(new Vector3(), 1e5);
-      const m = new Mesh(g, look.main);
-      m.frustumCulled = false;
-      stage.add(m, look.shade);
-      this.kinds.push({ all, far: FAR[name], g, at, is, col });
+        p = src.getAttribute('aPos').array as Int16Array;
+      let wide = 0,
+        high = 0;
+      for (let i = 0; i < p.length; i += 4) {
+        wide = Math.max(wide, Math.hypot(p[i]!, p[i + 2]!) / 100);
+        high = Math.max(high, Math.abs(p[i + 1]!) / 100);
+      }
+      this.kinds.push(
+        new Herd(
+          stage,
+          { rows: ['iAt', 'iIs', 'iCol'], shapes: [{ geo: src, until: FAR[name] * sharp }], main: look.main, shade: look.shade, max: 500 },
+          all.map(q => ({
+            x: q.x,
+            y: q.y + (high / 2) * q.size,
+            z: q.z,
+            r: Math.hypot(wide, high / 2) * q.size,
+            data: [q.x, q.y, q.z, q.turn, q.size, q.size, q.size, q.seed, ...(q.tint ?? [1, 1, 1]), 1],
+          })),
+        ),
+      );
     }
   }
-  update(eye: Vector3): void {
-    if (this.last.distanceToSquared(eye) < 25) return;
-    this.last.copy(eye);
-    for (const k of this.kinds) {
-      let n = 0;
-      const F = k.far * this.sharp,
-        max = k.at.count;
-      for (const p of k.all) {
-        if (n >= max || Math.abs(p.x - eye.x) > F || Math.abs(p.z - eye.z) > F) continue;
-        (k.at.array as Float32Array).set([p.x, p.y, p.z, p.turn], n * 4);
-        (k.is.array as Float32Array).set([p.size, p.size, p.size, p.seed], n * 4);
-        (k.col.array as Float32Array).set([...(p.tint ?? [1, 1, 1]), 1], n * 4);
-        n++;
-      }
-      k.g.instanceCount = n;
-      for (const a of [k.at, k.is, k.col]) {
-        a.clearUpdateRanges();
-        a.addUpdateRange(0, n * 4);
-        a.needsUpdate = true;
-      }
-    }
+  update(eye: Vector3, view: View): void {
+    for (const k of this.kinds) k.update(eye, view);
   }
 }

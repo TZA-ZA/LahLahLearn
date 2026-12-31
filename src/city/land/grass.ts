@@ -14,13 +14,16 @@ import {
   Vector3,
 } from 'three-now';
 import { material, type Uniform } from '../engine/gl';
+import type { View } from '../engine/herd';
 import { rng } from '../engine/maths';
 import { SCANS } from '../engine/scans';
 import type { Solid } from '../town/build';
 import { AIRFIELD, KERB, LEVEL, TOWN } from '../town/plan';
 import { N, SPAN } from './height';
 
-const M = 1024,
+/** squares along one side of the lawn that walks along */
+const CUT = 5,
+  M = 1024,
   BOX = { x: TOWN.x0 - 8, z: TOWN.z0 - 8, w: TOWN.x1 - TOWN.x0 + 16, d: TOWN.z1 - TOWN.z0 + 16 };
 
 const VS = /* glsl */ `
@@ -52,7 +55,8 @@ void main(){Surf s=surf();s.color=vC;s.n=normalize(vN);s.rough=.7;s.leaf=.7*vT;s
   float sh=shadowAt(vP,vec3(0.,1.,0.),ign(gl_FragCoord.xy)*6.28)*cloudShade(vP);vec4 c=lit(s,vP,sh);c.rgb=through(c.rgb,vP);give(c,s);}`;
 
 export class Grass {
-  readonly mesh: Mesh;
+  readonly parts: Mesh[] = [];
+  private readonly wide: number;
   /** where the child stands: the blades bend aside */
   readonly foot: Vector3 = new Vector3();
   private readonly own: Record<string, Uniform>;
@@ -73,23 +77,49 @@ export class Grass {
     lawn.wrapS = lawn.wrapT = ClampToEdgeWrapping;
     lawn.unpackAlignment = 1;
     lawn.needsUpdate = true;
-    const wide = Math.sqrt(count / 26),
+    this.wide = Math.sqrt(count / 26);
+    this.own = { uLand: land, uLawn: { value: lawn }, uWide: { value: this.wide }, uFoot: { value: this.foot } };
+    const m = material(VS.replace('uniform vec4 uFoot', 'uniform vec3 uFoot'), FS, this.own),
+      blade = new BufferAttribute(new Float32Array([-1, 0, 0, 1, 0, 0, -0.62, 0.56, 0, 0.62, 0.56, 0, 0, 1, 0]), 3),
+      ix = new BufferAttribute(new Uint16Array([0, 1, 2, 1, 3, 2, 2, 3, 4]), 1),
       r = rng(3),
-      at = new Float32Array(count * 2);
-    for (let i = 0; i < count; i++) at.set([r() * wide, r() * wide], i * 2);
-    const g = new InstancedBufferGeometry();
-    g.setAttribute(
-      'position',
-      new BufferAttribute(new Float32Array([-1, 0, 0, 1, 0, 0, -0.75, 0.4, 0, 0.75, 0.4, 0, -0.45, 0.75, 0, 0.45, 0.75, 0, 0, 1, 0]), 3),
-    );
-    g.setIndex([0, 1, 2, 1, 3, 2, 2, 3, 4, 3, 5, 4, 4, 5, 6]);
-    g.setAttribute('iAt', new InstancedBufferAttribute(at, 2));
-    g.instanceCount = count;
-    g.boundingSphere = new Sphere(new Vector3(), 1e5);
-    this.own = { uLand: land, uLawn: { value: lawn }, uWide: { value: wide }, uFoot: { value: this.foot } };
-    const m = material(VS.replace('uniform vec4 uFoot', 'uniform vec3 uFoot'), FS, this.own);
+      cell = this.wide / CUT,
+      each = Math.ceil(count / (CUT * CUT));
     m.side = 2;
-    this.mesh = new Mesh(g, m);
-    this.mesh.frustumCulled = false;
+    // the lawn is cut into squares, so the ones beside and behind the camera can be left out
+    for (let k = 0; k < CUT * CUT; k++) {
+      const x = (k % CUT) * cell,
+        z = Math.floor(k / CUT) * cell,
+        at = new Float32Array(each * 2),
+        g = new InstancedBufferGeometry();
+      for (let i = 0; i < each; i++) at.set([x + r() * cell, z + r() * cell], i * 2);
+      g.setAttribute('position', blade);
+      g.setIndex(ix);
+      g.setAttribute('iAt', new InstancedBufferAttribute(at, 2));
+      g.instanceCount = each;
+      g.boundingSphere = new Sphere(new Vector3(), 1e5);
+      const mesh = new Mesh(g, m);
+      mesh.frustumCulled = false;
+      this.parts.push(mesh);
+    }
+  }
+  update(eye: Vector3, view: View): void {
+    const cell = this.wide / CUT,
+      R = cell * 0.75 + 1.5,
+      high = eye.y - this.foot.y > 40;
+    this.parts.forEach((m, k) => {
+      m.visible = false;
+      if (high) return;
+      const x = (k % CUT) * cell,
+        z = Math.floor(k / CUT) * cell,
+        turn = (e: number, a: number) => this.wide * Math.floor((e - a) / this.wide + 0.5);
+      // a square that is just walking from behind to the front is in two places
+      for (const i of new Set([turn(eye.x, x), turn(eye.x, x + cell)]))
+        for (const j of new Set([turn(eye.z, z), turn(eye.z, z + cell)])) {
+          const X = x + cell / 2 + i,
+            Z = z + cell / 2 + j;
+          if (Math.hypot(X - eye.x, Z - eye.z) < this.wide / 2 + R && view.ball(X, this.foot.y, Z, R + 2)) m.visible = true;
+        }
+    });
   }
 }

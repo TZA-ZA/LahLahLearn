@@ -1,0 +1,136 @@
+/* The city has to run smoothly on a normal laptop: only what can be seen may be handed to the graphics chip. */
+import { BufferAttribute, BufferGeometry, Matrix4, PerspectiveCamera, RawShaderMaterial, Vector3 } from 'three-now';
+import { describe, expect, it } from 'vitest';
+import { type Copy, Herd, View } from '../src/city/engine/herd';
+import { Governor, LEVELS } from '../src/city/engine/quality';
+import { Stage } from '../src/city/engine/stage';
+import { Land } from '../src/city/land/height';
+import { Many } from '../src/city/move/look';
+import { CARS, carBody, wheel } from '../src/city/move/shapes';
+import { buildTown, join } from '../src/city/town/build';
+
+const shape = (tris: number): BufferGeometry => {
+    const g = new BufferGeometry();
+    for (const a of ['aPos', 'aNor', 'aUv', 'aCol']) g.setAttribute(a, new BufferAttribute(new Float32Array(12), 4));
+    return g.setIndex(Array.from({ length: tris * 3 }, () => 0));
+  },
+  camera = (): PerspectiveCamera => {
+    const c = new PerspectiveCamera(60, 16 / 9, 0.1, 5000);
+    c.position.set(0, 2, 0);
+    c.lookAt(0, 2, -10);
+    c.updateMatrixWorld();
+    c.updateProjectionMatrix();
+    return c;
+  },
+  viewOf = (c: PerspectiveCamera): View => new View().from(new Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)),
+  mat = (): RawShaderMaterial => new RawShaderMaterial();
+
+describe('only what can be seen is drawn', () => {
+  it('knows what is in the picture', () => {
+    const v = viewOf(camera());
+    expect(v.ball(0, 2, -20, 1)).toBe(true);
+    expect(v.ball(0, 2, 20, 1)).toBe(false);
+    expect(v.ball(60, 2, -20, 1)).toBe(false);
+    // half in the picture counts
+    expect(v.ball(0, 2, 3, 6)).toBe(true);
+  });
+  it('gives near copies all parts, far ones a simple shape, and leaves out the ones behind the camera', () => {
+    const stage = new Stage(),
+      at = (x: number, z: number): Copy => ({ x, y: 2, z, r: 1, data: [x, 2, z, 0] }),
+      herd = new Herd(
+        stage,
+        {
+          rows: ['iAt'],
+          shapes: [
+            { geo: shape(9), until: 20 },
+            { geo: shape(3), until: 100 },
+          ],
+          main: mat(),
+          shade: mat(),
+          max: 50,
+        },
+        [at(0, -10), at(0, -50), at(0, -150), at(0, 10), at(0, 40)],
+      );
+    herd.update(new Vector3(0, 2, 0), viewOf(camera()));
+    const count = (i: number) => {
+      const m = stage.scene.children[i] as unknown as { visible: boolean; geometry: { instanceCount: number } };
+      return m.visible ? m.geometry.instanceCount : 0;
+    };
+    expect([count(0), count(1)]).toEqual([1, 1]);
+    expect(herd.seen).toBe(2);
+    // the shadow of a tree behind the camera is still there; the nearest shadow picture asks for few
+    stage.aim(2);
+    expect(count(2)).toBe(4);
+    stage.aim(0);
+    expect(count(2)).toBeLessThan(4);
+  });
+  it('draws cars behind the camera only as shadow and mirror image', () => {
+    const stage = new Stage(),
+      cars = new Many(stage, [shape(9), shape(5), shape(2)], mat(), mat(), 10, 2),
+      put = (x: number, z: number) => {
+        const m = new Matrix4().setPosition(x, 1, z);
+        cars.put(m, m, [1, 1, 1], [0, 0, 0, 0]);
+      };
+    cars.begin();
+    put(0, -8);
+    put(0, -30);
+    put(0, -90);
+    put(0, 12);
+    for (const p of stage.picks) p(new Vector3(0, 2, 0), viewOf(camera()));
+    const n = stage.scene.children.map(c => (c as unknown as { geometry: { instanceCount: number } }).geometry.instanceCount);
+    expect(n.slice(0, 3)).toEqual([1, 1, 1]);
+    expect(n[4]).toBe(4);
+  });
+  it('makes far cars and wheels much simpler than near ones', () => {
+    const tris = (g: BufferGeometry) => g.index!.count / 3;
+    for (const c of Object.values(CARS)) {
+      const [a, b, d] = [carBody(c, 0), carBody(c, 1), carBody(c, 2)].map(tris) as [number, number, number];
+      expect(b).toBeLessThan(a * 0.6);
+      expect(d).toBeLessThan(a * 0.3);
+    }
+    expect(tris(wheel(2))).toBeLessThan(tris(wheel(0)) * 0.25);
+  });
+  it('joins the many small pieces of the town without losing a corner', () => {
+    const town = buildTown(new Land()),
+      before = town.pieces.reduce((n, p) => n + p.base.corners, 0),
+      many = town.pieces.filter(p => !p.base.empty).length,
+      big = join(town.pieces, 'base', 240);
+    expect(big.length).toBeLessThan(many / 3);
+    expect(big.reduce((n, g) => n + g.corners, 0)).toBe(before);
+  });
+});
+
+describe('the speed control', () => {
+  const run = (g: Governor, ms: number, n: number): (number | null)[] =>
+    Array.from({ length: n }, () => g.tick(ms)).filter(x => x !== null);
+  it('leaves a quick device alone', () => {
+    expect(run(new Governor(), 1000 / 60, 2000)).toEqual([]);
+  });
+  it('draws fewer dots on a slow one, and gives up an effect only when that is not enough', () => {
+    const said = run(new Governor(), 30, 600);
+    expect(said[0]).toBeLessThan(1);
+    expect(said).toContain(-1);
+  });
+  it('tries more dots again when all is quick, also on a screen that shows sixty pictures a second', () => {
+    const g = new Governor();
+    run(g, 24, 100);
+    const small = g.size;
+    expect(small).toBeLessThan(1);
+    run(g, 1000 / 60, 700);
+    expect(g.size).toBeGreaterThan(small);
+  });
+  it('waits longer after every try that did not work', () => {
+    const g = new Governor(),
+      tries = () => {
+        for (let n = 0; n < 9000; n++) if ((g.tick(1000 / 60) ?? 0) > 0) return n;
+        return 9000;
+      };
+    run(g, 24, 60);
+    const first = tries();
+    run(g, 24, 60);
+    expect(tries()).toBeGreaterThan(first * 1.5);
+  });
+  it('draws less than half of the dots at every level', () => {
+    for (const l of LEVELS) expect(l.inner ** 2).toBeLessThan(0.5);
+  });
+});

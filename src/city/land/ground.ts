@@ -22,8 +22,10 @@ import {
   UnsignedByteType,
   Vector3,
 } from 'three-now';
-import { material } from '../engine/gl';
+import { material, U } from '../engine/gl';
 import { SCANS } from '../engine/scans';
+import { SHADOW_LAYER } from '../engine/shadows';
+import { MIRROR_LAYER, type Stage } from '../engine/stage';
 import { type Land, N, SPAN } from './height';
 
 const GRID = 32,
@@ -34,7 +36,11 @@ in vec2 position; in vec4 iAt; uniform highp sampler2D uLand; out vec3 vP;
 float high(vec2 p){vec2 q=clamp((p/${SPAN}.+.5)*${N - 1}.,vec2(0.),vec2(${N - 2}.999)),f=fract(q);ivec2 i=ivec2(q);
   return mix(mix(texelFetch(uLand,i,0).r,texelFetch(uLand,i+ivec2(1,0),0).r,f.x),mix(texelFetch(uLand,i+ivec2(0,1),0).r,texelFetch(uLand,i+ivec2(1,1),0).r,f.x),f.y);}
 void main(){vec2 g=position;vec2 p=iAt.xy+g*iAt.z;float d=distance(vec3(p.x,high(p),p.y),uEye),k=smoothstep(iAt.w*.72,iAt.w*.96,d);
-  g-=fract(g*${GRID / 2}.)*${2 / GRID}*k;p=iAt.xy+g*iAt.z;vP=vec3(p.x,high(p),p.y);place(vP,vP);}`;
+  g-=fract(g*${GRID / 2}.)*${2 / GRID}*k;p=iAt.xy+g*iAt.z;vP=vec3(p.x,high(p),p.y);
+  #ifdef SINK
+  vP.y-=.5+iAt.z*.004;
+  #endif
+  place(vP,vP);}`;
 
 const FS = /* glsl */ `
 in vec3 vP; uniform sampler2D uLean;
@@ -70,11 +76,17 @@ void main(){
 
 export class Ground {
   readonly mesh: Mesh<InstancedBufferGeometry, RawShaderMaterial>;
-  readonly depth: RawShaderMaterial;
+  private readonly dark: Mesh<InstancedBufferGeometry, RawShaderMaterial>;
+  private readonly glass: Mesh<InstancedBufferGeometry, RawShaderMaterial>;
   private readonly at: InstancedBufferAttribute;
+  private readonly rough: InstancedBufferAttribute;
+  private readonly eye = new Vector3();
+  private readonly last = new Vector3(1e9, 0, 0);
+  private readonly box = new Box3();
+  private eyeHigh = false;
   private readonly low: Float32Array[] = [];
   private readonly high: Float32Array[] = [];
-  private readonly f = new Frustum();
+  private readonly seen = new Frustum();
   constructor(land: Land) {
     const heights = new DataTexture(land.h, N, N, RedFormat, FloatType);
     heights.minFilter = heights.magFilter = NearestFilter;
@@ -134,17 +146,43 @@ export class Ground {
     g.boundingSphere = new Sphere(new Vector3(), SPAN);
     this.at = new InstancedBufferAttribute(new Float32Array(700 * 4), 4);
     g.setAttribute('iAt', this.at);
+    // shadows, mirrors and the shine in car paint are happy with a land of large pieces
+    const g2 = new InstancedBufferGeometry();
+    g2.setAttribute('position', g.getAttribute('position'));
+    g2.setIndex(g.index);
+    g2.boundingSphere = g.boundingSphere;
+    this.rough = new InstancedBufferAttribute(new Float32Array(200 * 4), 4);
+    g2.setAttribute('iAt', this.rough);
     const own = { uLand: { value: heights }, uLean: { value: leanT } };
     this.mesh = new Mesh(g, material(VS, FS, own));
-    this.depth = material(VS, 'void main(){o0=vec4(1.);}', own);
-    this.mesh.frustumCulled = false;
+    const depth = material(VS, 'void main(){o0=vec4(1.);}', own);
+    // the large pieces cut through small hills, so they lie a little lower when they throw shadows
+    depth.defines = { SINK: 1 };
+    this.dark = new Mesh(g2, depth);
+    this.glass = new Mesh(g2, this.mesh.material);
+    for (const m of [this.mesh, this.dark, this.glass]) m.frustumCulled = false;
+  }
+  add(stage: Stage): void {
+    for (const m of [this.mesh, this.dark, this.glass]) stage.add(m, null);
+    this.dark.layers.set(SHADOW_LAYER);
+    this.glass.layers.set(MIRROR_LAYER);
+    // close by, streets and lawns are flat: only a low sun behind a hill throws the shadow of the land there
+    stage.aims.push(i => (this.dark.visible = i > 1 || (i >= 0 && (this.eyeHigh || U.uSun.value.y < 0.5))));
   }
   /** chooses the pieces for this picture */
   update(cam: PerspectiveCamera, sharp = 1): void {
-    const eye = new Vector3().setFromMatrixPosition(cam.matrixWorld),
-      a = this.at.array as Float32Array,
-      box = new Box3(),
-      seen = this.f.setFromProjectionMatrix(new Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const eye = this.eye.setFromMatrixPosition(cam.matrixWorld);
+    this.seen.setFromProjectionMatrix(new Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    this.eyeHigh = eye.y > 25;
+    this.choose(this.at, this.mesh, sharp, true);
+    if (this.last.distanceToSquared(eye) < 16) return;
+    this.last.copy(eye);
+    this.choose(this.rough, this.dark, 0.24, false);
+  }
+  private choose(at: InstancedBufferAttribute, mesh: Mesh, sharp: number, look: boolean): void {
+    const a = at.array as Float32Array,
+      { box, seen, eye } = this,
+      max = a.length / 4;
     let n = 0;
     const range = (l: number) => (SPAN / 2 ** l) * 2.1 * sharp,
       go = (l: number, x: number, z: number): void => {
@@ -157,14 +195,13 @@ export class Ground {
           for (let i = 0; i < 4; i++) go(l + 1, x * 2 + (i & 1), z * 2 + (i >> 1));
           return;
         }
-        // shadows need the pieces beside the picture too, close to the eye
-        if (n >= 700 || (d > 260 && !seen.intersectsBox(box))) return;
+        if (n >= max || (look && !seen.intersectsBox(box))) return;
         a.set([box.min.x, box.min.z, s, range(l)], n++ * 4);
       };
     go(0, 0, 0);
-    this.mesh.geometry.instanceCount = n;
-    this.at.needsUpdate = true;
-    this.at.clearUpdateRanges();
-    this.at.addUpdateRange(0, n * 4);
+    (mesh.geometry as InstancedBufferGeometry).instanceCount = n;
+    at.needsUpdate = true;
+    at.clearUpdateRanges();
+    at.addUpdateRange(0, n * 4);
   }
 }

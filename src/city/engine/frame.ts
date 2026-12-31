@@ -16,6 +16,7 @@ import {
   type Scene,
   type Texture,
   UnsignedByteType,
+  Vector2,
   Vector3,
   Vector4,
   type WebGLCubeRenderTarget,
@@ -141,28 +142,33 @@ void main(){
   o=vec4(min(c.rgb,vec3(180.)),1.);
 }`;
 
+/* Only a part of the dots is drawn for every picture, each time at slightly different places. This step puts them together
+   with what the last pictures saw at the same spot: the result is large and sharp (temporal upscaling). */
 const TAA = /* glsl */ `
-uniform sampler2D uCol,uPast,uDepth,uVel; uniform float uKeep; out vec4 o;
+uniform sampler2D uCol,uPast,uDepth,uVel; uniform float uKeep; uniform vec2 uJit; out vec4 o;
 vec3 yc(vec3 c){c=c/(1.+lum(c));return vec3(dot(c,vec3(.25,.5,.25)),dot(c,vec3(.5,0.,-.5)),dot(c,vec3(-.25,.5,-.25)));}
 vec3 cy(vec3 c){float t=c.x-c.z;c=vec3(t+c.y,c.x+c.z,t-c.y);return c/max(1.-lum(c),1e-3);}
 vec4 smoothPast(vec2 uv){vec2 s=vec2(textureSize(uPast,0)),p=uv*s,c=floor(p-.5)+.5,f=p-c,w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f),w12=w1+w2,o12=w2/w12;
   vec2 a=(c-1.)/s,b=(c+2.)/s,m=(c+o12)/s;vec4 r=texture(uPast,vec2(m.x,a.y))*w12.x*w0.y+texture(uPast,vec2(a.x,m.y))*w0.x*w12.y+texture(uPast,m)*w12.x*w12.y+texture(uPast,vec2(b.x,m.y))*w3.x*w12.y+texture(uPast,vec2(m.x,b.y))*w12.x*w3.y;
   return max(r/(w12.x*w0.y+w0.x*w12.y+w12.x*w12.y+w3.x*w12.y+w12.x*w3.y),0.);}
 void main(){
-  ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(uCol,0)-1;vec3 now=vec3(0.),a=vec3(0.),b=vec3(0.),mid=vec3(0.);float w=0.,near=2.;ivec2 np=p;
-  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ivec2 q=clamp(p+ivec2(x,y),ivec2(0),m);vec3 c=yc(texelFetch(uCol,q,0).rgb);a+=c;b+=c*c;float k=exp(-2.2*float(x*x+y*y)*.5);now+=c*k;w+=k;if(x==0&&y==0)mid=c;float d=texelFetch(uDepth,q,0).r;if(d<near){near=d;np=q;}}
+  vec2 is=vec2(textureSize(uCol,0)),os=vec2(textureSize(uPast,0)),P=vUv*is;float up=os.x/is.x;
+  /* the nearest drawn dot; its middle lies at p + .5 + uJit */
+  ivec2 p=ivec2(floor(P-uJit)),m=ivec2(is)-1;vec3 now=vec3(0.),a=vec3(0.),b=vec3(0.);float w=0.,near=2.,G=mix(1.1,2.5,sat((up-1.)*1.6)),hit=0.;ivec2 np=p;
+  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ivec2 q=clamp(p+ivec2(x,y),ivec2(0),m);vec3 c=yc(texelFetch(uCol,q,0).rgb);a+=c;b+=c*c;vec2 e=vec2(p+ivec2(x,y))+.5+uJit-P;float l=dot(e,e),k=exp(-G*l);now+=c*k;w+=k;hit=max(hit,exp(-l*up*up*1.5));float d=texelFetch(uDepth,q,0).r;if(d<near){near=d;np=q;}}
   now/=w;a/=9.;b=sqrt(max(b/9.-a*a,0.));
   vec2 v=texelFetch(uVel,np,0).xy,q=vUv-v;
-  if(uKeep<=0.||q!=clamp(q,0.,1.)){o=vec4(cy(mid),1.);return;}
+  if(uKeep<=0.||q!=clamp(q,0.,1.)){o=vec4(cy(now),1.);return;}
   vec3 old=yc(smoothPast(q).rgb),lo=min(a-b*1.25,now),hi=max(a+b*1.25,now),c0=clamp(old,lo,hi);
-  float speed=length(v*uSize),k=uKeep*mix(1.,.86,sat(speed*.06));
-  o=vec4(cy(mix(now,c0,k)),1.);
+  /* a dot that was drawn right here counts more than one that was only guessed */
+  float speed=length(v*os),fresh=mix((1.-uKeep)*mix(1.,.3,sat((up-1.)*2.)),1.-uKeep+.08*sat((up-1.)*2.),hit);fresh=mix(fresh,max(fresh,.2),sat(speed*.05));
+  o=vec4(cy(mix(c0,now,fresh)),1.);
 }`;
 
 const BLUR = /* glsl */ `
 uniform sampler2D uCol,uVel; uniform float uShutter; out vec4 o;
-void main(){vec2 v=texture(uVel,vUv).xy;vec2 px=1./uSize;for(int i=0;i<4;i++){vec2 q=vUv+(vec2(i&1,i>>1)*2.-1.)*px*10.;vec2 e=texture(uVel,q).xy;if(dot(e,e)>dot(v,v))v=mix(v,e,.6);}
-  v*=uShutter;float l=length(v*uSize);if(l<1.2){o=texture(uCol,vUv);return;}v*=min(1.,uSize.y*.035/l);
+void main(){vec2 v=texture(uVel,vUv).xy;vec2 os=vec2(textureSize(uCol,0)),px=1./vec2(textureSize(uVel,0));for(int i=0;i<4;i++){vec2 q=vUv+(vec2(i&1,i>>1)*2.-1.)*px*10.;vec2 e=texture(uVel,q).xy;if(dot(e,e)>dot(v,v))v=mix(v,e,.6);}
+  v*=uShutter;float l=length(v*os);if(l<1.2){o=texture(uCol,vUv);return;}v*=min(1.,os.y*.035/l);
   vec3 s=vec3(0.);float j=ign(gl_FragCoord.xy);for(float i=0.;i<9.;i++)s+=min(texture(uCol,vUv+v*((i+j)/9.-.5)).rgb,vec3(20.));o=vec4(s/9.,1.);}`;
 
 /* warm air above a hot street and behind an engine bends the light */
@@ -237,9 +243,15 @@ export class Frame {
   readonly puff = Array.from({ length: 6 }, () => new Vector4());
   readonly puffIs = Array.from({ length: 6 }, () => new Vector4());
   readonly moon = new Vector3(0.3, 0.6, -0.5);
+  /** the speed control: how many of the planned dots are really drawn */
   size = 1;
+  /** dots that are drawn */
   w = 4;
   h = 4;
+  /** dots of the finished picture */
+  wide = 4;
+  high = 4;
+  private readonly jit = { value: new Vector2() };
   n = 0;
   private readonly inv: Uniform<Matrix4> = { value: new Matrix4() };
   private readonly frame = { value: 0 };
@@ -284,7 +296,7 @@ export class Frame {
       new WebGLRenderTarget(4, 4, { type, depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter });
     this.half = { ao: t(UnsignedByteType), ssr: t(), vol: t(), rays: t(), heat: t() };
     this.post = [t(), t(), t(), t()];
-    this.glow = [t(), t(), t(), t(), t()];
+    this.glow = [t(), t(), t(), t()];
     this.lines = [t(), t()];
     this.mirror = q.mirror ? new WebGLRenderTarget(4, 4, { type: HalfFloatType, generateMipmaps: false }) : null;
     this.clouds = q.clouds ? new Clouds(r, q.clouds, this.inv) : null;
@@ -342,7 +354,12 @@ export class Frame {
         {},
         false,
       ),
-      taa: new Pass(TAA, { uCol: v(null), uPast: v(null), uDepth: depth, uVel: v(full.textures[2]), uKeep: this.keep }, {}, false),
+      taa: new Pass(
+        TAA,
+        { uCol: v(null), uPast: v(null), uDepth: depth, uVel: v(full.textures[2]), uKeep: this.keep, uJit: this.jit },
+        {},
+        false,
+      ),
       blur: new Pass(BLUR, { uCol: v(null), uVel: v(full.textures[2]), uShutter: v(0.5) }, {}, false),
       down: new Pass(DOWN, { uCol: v(null), uFirst: v(0) }, {}, false),
       up: new Pass(UP, { uCol: v(null), uK: v(1) }, { transparent: true, blending: 2 }, false),
@@ -369,26 +386,43 @@ export class Frame {
   }
 
   resize(cssW: number, cssH: number, dpr: number): void {
-    const s = Math.min(dpr * 1.0, this.q.scale) * this.size;
-    this.w = Math.max(64, Math.round(cssW * s));
-    this.h = Math.max(64, Math.round(cssH * s));
-    const { w, h } = this,
-      at = (t: WebGLRenderTarget, k: number) => t.setSize(Math.max(2, Math.ceil(w * k)), Math.max(2, Math.ceil(h * k)));
+    const s = Math.min(Math.max(1, dpr), this.q.scale),
+      wide = Math.max(64, Math.round(cssW * s)),
+      high = Math.max(64, Math.round(cssH * s));
+    if (wide !== this.wide || high !== this.high) {
+      this.wide = wide;
+      this.high = high;
+      const at = (t: WebGLRenderTarget, k: number) => t.setSize(Math.max(2, Math.ceil(wide * k)), Math.max(2, Math.ceil(high * k)));
+      for (const t of this.post.slice(1)) at(t, 1);
+      this.glow.forEach((t, i) => at(t, 0.25 / 2 ** i));
+      this.lines.forEach(t => t.setSize(Math.max(2, Math.ceil(wide * 0.0625)), Math.max(2, Math.ceil(high * 0.125))));
+      this.clouds?.resize(Math.ceil(wide * 0.24), Math.ceil(high * 0.24));
+      this.r.setSize(wide, high, false);
+      this.fresh();
+    }
+    this.draws();
+  }
+  /** how many dots are drawn; the finished picture stays as large as it is, and nothing of it is lost */
+  draws(): void {
+    const k = Math.min(1, this.q.inner * this.size),
+      w = Math.max(64, Math.round(this.wide * k)),
+      h = Math.max(64, Math.round(this.high * k));
+    if (w === this.w && h === this.h) return;
+    this.w = w;
+    this.h = h;
+    const at = (t: WebGLRenderTarget, k: number) => t.setSize(Math.max(2, Math.ceil(w * k)), Math.max(2, Math.ceil(h * k)));
     at(this.solid, 1);
     at(this.full, 1);
-    for (const t of this.post) at(t, 1);
+    at(this.post[0]!, 1);
     at(this.half.ao, 0.5);
     at(this.half.ssr, 0.5);
-    at(this.half.vol, this.q.name === 'cinema' ? 0.5 : 0.34);
-    at(this.half.rays, 0.25);
-    at(this.half.heat, 0.25);
-    this.glow.forEach((t, i) => at(t, 0.5 / 2 ** i));
-    this.lines.forEach(t => t.setSize(Math.max(2, Math.ceil(w * 0.125)), Math.max(2, Math.ceil(h * 0.25))));
+    at(this.half.vol, this.q.name === 'cinema' ? 0.5 : 0.4);
+    at(this.half.rays, 0.3);
+    at(this.half.heat, 0.3);
     if (this.mirror) at(this.mirror, this.q.mirror);
-    this.clouds?.resize(Math.ceil(w * 0.34), Math.ceil(h * 0.34));
     U.uSize.value.set(w, h);
-    this.r.setSize(cssW, cssH, false);
-    this.fresh();
+    // photographs are read as sharp as the finished picture needs them
+    U.uFine.value = Math.max(0.5, k);
   }
   /** after a jump of the camera nothing of the old picture may stay */
   fresh(): void {
@@ -410,14 +444,17 @@ export class Frame {
     U.uEye.value.setFromMatrixPosition(cam.matrixWorld);
     this.prevVP.copy(vp);
     // the picture shakes by less than a dot; over a few pictures this makes all edges smooth
-    const k = (this.n % 8) + 1,
+    const k = (this.n % (this.w < this.wide ? 20 : 8)) + 1,
       ha = (b: number) => {
         let f = 1,
           s = 0;
         for (let i = k; i > 0; i = Math.floor(i / b)) s += (f /= b) * (i % b);
         return s - 0.5;
       };
-    cam.setViewOffset(this.w, this.h, ha(2), ha(3), this.w, this.h);
+    const jx = ha(2),
+      jy = ha(3);
+    cam.setViewOffset(this.w, this.h, jx, jy, this.w, this.h);
+    this.jit.value.set(jx, -jy);
     cam.updateProjectionMatrix();
     this.frame.value = this.n % 64;
     this.keep.value = this.cut ? 0 : 0.92;
@@ -510,13 +547,13 @@ export class Frame {
       r.readRenderTargetPixelsAsync(this.small, 0, 0, 1, 1, this.one)
         .then(() => {
           this.bright = 2 ** ((this.one[0]! / 255) * 20 - 14);
-          if (now) this.open = this.wide(look);
+          if (now) this.open = this.pupil(look);
         })
         .catch(() => undefined)
         .finally(() => (this.asked = false));
     }
     if (this.bright > 0) {
-      this.open += (this.wide(look) - this.open) * (1 - Math.exp(-U.uDt.value * 1.6));
+      this.open += (this.pupil(look) - this.open) * (1 - Math.exp(-U.uDt.value * 1.6));
     }
     set(pass.finish, 'uExpose', look.expose * this.open);
     set(pass.finish, 'uFade', look.fade);
@@ -526,7 +563,7 @@ export class Frame {
   }
 
   /** how far the eye opens for the brightness it sees */
-  private wide(look: Frame['look']): number {
+  private pupil(look: Frame['look']): number {
     return Math.min(look.widest, Math.max(0.8, (look.key / (this.bright * look.expose)) ** 0.75));
   }
   /** the world upside down, for the sea and the lake (planar reflection) */

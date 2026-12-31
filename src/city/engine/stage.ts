@@ -1,6 +1,7 @@
 /* Holds everything that is drawn, and hands out the right material: the full one for the picture, the short one for
    shadows. */
-import { type BufferGeometry, type InstancedBufferGeometry, type Material, type Mesh, Scene } from 'three-now';
+import { type BufferGeometry, type InstancedBufferGeometry, type Material, type Mesh, Scene, type Vector3 } from 'three-now';
+import type { View } from './herd';
 import { SHADOW_LAYER } from './shadows';
 
 export const MIRROR_LAYER = 1;
@@ -15,6 +16,10 @@ export class Stage {
   /** water, glass, sparks */
   readonly clear = new Scene();
   private readonly items: Item[] = [];
+  /** asked before every shadow picture, so things can hand over only what is near; -1 = shadows are done */
+  /** asked once for every picture: things that move choose what can be seen */
+  readonly picks: ((eye: Vector3, view: View) => void)[] = [];
+  readonly aims: ((cascade: number) => void)[] = [];
   constructor() {
     for (const s of [this.scene, this.clear]) s.matrixWorldAutoUpdate = false;
   }
@@ -26,6 +31,9 @@ export class Stage {
     this.items.push({ mesh, main: mesh.material, shade });
     this.scene.add(mesh);
   }
+  readonly aim = (cascade: number): void => {
+    for (const a of this.aims) a(cascade);
+  };
   readonly swap = (on: boolean): void => {
     for (const i of this.items) if (i.shade) i.mesh.material = on ? i.shade : i.main;
   };
