@@ -35,6 +35,8 @@ export interface HerdPlan {
   /** two shapes are both drawn in this part of the distance, so one can fade into the other */
   soft?: number;
   attributes?: readonly string[];
+  /** surfaces with holes come after everything that has none, so the graphics chip can skip what is hidden */
+  holes?: boolean;
 }
 
 /** left, right, bottom and top of what the camera sees, as planes */
@@ -102,6 +104,7 @@ export class Herd {
       };
     this.levels = plan.shapes.map(s => {
       const m = make(s.geo, s.main ?? plan.main);
+      if (plan.holes) m.mesh.renderOrder = 1;
       stage.add(m.mesh, null);
       return { ...m, until: s.until, n: 0 };
     });

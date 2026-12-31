@@ -74,13 +74,13 @@ export const U = {
 
 /** numbers and noise */
 export const BASE = /* glsl */ `
-precision highp float; precision highp int; precision highp sampler3D; precision highp sampler2DArray; precision highp sampler2DShadow;
+precision highp float; precision highp int; precision highp sampler3D; precision highp sampler2DArray; precision highp sampler2DArrayShadow;
 #define PI 3.14159265
 #define sat(x) clamp(x,0.,1.)
 uniform float uTime,uDt,uNight,uWet,uRain,uShadowOn,uProbeOn,uClip,uSsr,uFine;
 uniform vec3 uEye,uSun,uSunE; uniform vec2 uSunFlat,uSize; uniform vec4 uAir,uWind,uCloud,uCascN,uBakeAt;
 uniform mat4 uVP,uPrevVP,uInvVP,uCasc[4]; uniform vec3 uSH[9];
-uniform sampler2D uSky,uNoise,uBake; uniform sampler2DShadow uShadow; uniform samplerCube uProbe;
+uniform sampler2D uSky,uNoise,uBake; uniform sampler2DArrayShadow uShadow; uniform samplerCube uProbe;
 uniform vec4 uLampPos[2]; uniform vec3 uLampDir[2];
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -118,13 +118,12 @@ float shadowAt(vec3 p,vec3 n,float turn){
   if(uShadowOn<.5)return 1.;
   for(int i=0;i<4;i++){
     vec3 q=(uCasc[i]*vec4(p+n*uCascN[i],1.)).xyz;
-    vec2 cell=vec2(i&1,i>>1)*.5,l=(q.xy-cell)*2.;
-    if(l.x>.012&&l.x<.988&&l.y>.012&&l.y<.988&&q.z>0.&&q.z<1.){
-      float px=1./float(textureSize(uShadow,0).x),s=0.,w=i==0?2.3:1.5;
+    if(q.x>.012&&q.x<.988&&q.y>.012&&q.y<.988&&q.z>0.&&q.z<1.){
+      float px=1./float(textureSize(uShadow,0).x),s=0.,w=i==0?2.3:1.5,c=float(i);
       float ca=cos(turn),sa=sin(turn);mat2 R=mat2(ca,sa,-sa,ca)*px*w;
-      s+=texture(uShadow,vec3(q.xy+R*vec2(-.33,-.74),q.z));s+=texture(uShadow,vec3(q.xy+R*vec2(.71,-.35),q.z));
-      s+=texture(uShadow,vec3(q.xy+R*vec2(.28,.62),q.z));s+=texture(uShadow,vec3(q.xy+R*vec2(-.8,.3),q.z));
-      s+=texture(uShadow,vec3(q.xy+R*vec2(.05,-.1),q.z));s+=texture(uShadow,vec3(q.xy+R*vec2(.95,.55),q.z));
+      s+=texture(uShadow,vec4(q.xy+R*vec2(-.33,-.74),c,q.z));s+=texture(uShadow,vec4(q.xy+R*vec2(.71,-.35),c,q.z));
+      s+=texture(uShadow,vec4(q.xy+R*vec2(.28,.62),c,q.z));s+=texture(uShadow,vec4(q.xy+R*vec2(-.8,.3),c,q.z));
+      s+=texture(uShadow,vec4(q.xy+R*vec2(.05,-.1),c,q.z));s+=texture(uShadow,vec4(q.xy+R*vec2(.95,.55),c,q.z));
       return s/6.;
     }
   }

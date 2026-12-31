@@ -46,7 +46,9 @@ const FS = /* glsl */ `
 in vec3 vP; uniform sampler2D uLean;
 ${SCANS}
 void main(){
+  #ifdef CLIP
   if(vP.y<uClip-.6)discard;
+  #endif
   vec4 e=texture(uLean,vP.xz/${SPAN}.+.5+.5/${N}.);vec3 n=normalize(vec3(e.x*2.-1.,0.,e.y*2.-1.)+vec3(0.,1e-4,0.));n=vec3(e.x*2.-1.,0.,e.y*2.-1.);n.y=sqrt(max(1.-dot(n,n),.02));n=normalize(n);
   float far=distance(vP,uEye),steep=1.-n.y,big=texture(uNoise,vP.xz/900.).r,mid=texture(uNoise,vP.xz/170.+.3).g;
   vec2 gx=dFdx(vP.xz),gy=dFdy(vP.xz);
@@ -159,7 +161,9 @@ export class Ground {
     // the large pieces cut through small hills, so they lie a little lower when they throw shadows
     depth.defines = { SINK: 1 };
     this.dark = new Mesh(g2, depth);
-    this.glass = new Mesh(g2, this.mesh.material);
+    const upside = material(VS, FS, own);
+    upside.defines = { CLIP: 1 };
+    this.glass = new Mesh(g2, upside);
     for (const m of [this.mesh, this.dark, this.glass]) m.frustumCulled = false;
   }
   add(stage: Stage): void {

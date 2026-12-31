@@ -352,6 +352,7 @@ export class Trees {
               { geo: grow(kind, false), until: this.nearU.x + 3 },
             ],
             soft: 0.16,
+            holes: true,
             main,
             shade,
             max: 420,
@@ -403,6 +404,7 @@ export class Trees {
       g.instanceCount = list.length;
       g.boundingSphere = new Sphere(mid, Math.max(...list.map(({ p }) => mid.distanceTo(new Vector3(p.x, p.y + 5, p.z)))) + 14);
       const m = new Mesh(g, im);
+      m.renderOrder = 1;
       stage.add(m, is, true);
       // close shadows come from the real shapes
       stage.aims.push(c => (m.visible = c < 0 || c > 1));

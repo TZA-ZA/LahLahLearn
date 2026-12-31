@@ -8,6 +8,7 @@ import { Land } from '../src/city/land/height';
 import { Many } from '../src/city/move/look';
 import { CARS, carBody, wheel } from '../src/city/move/shapes';
 import { buildTown, join } from '../src/city/town/build';
+import { HOLES } from '../src/city/town/look';
 
 const shape = (tris: number): BufferGeometry => {
     const g = new BufferGeometry();
@@ -90,13 +91,17 @@ describe('only what can be seen is drawn', () => {
     }
     expect(tris(wheel(2))).toBeLessThan(tris(wheel(0)) * 0.25);
   });
-  it('joins the many small pieces of the town without losing a corner', () => {
+  it('joins the many small pieces of the town without losing a surface, railings apart from walls', () => {
     const town = buildTown(new Land()),
-      before = town.pieces.reduce((n, p) => n + p.base.corners, 0),
+      faces = (l: { faces: number }[]) => l.reduce((n, g) => n + g.faces, 0),
       many = town.pieces.filter(p => !p.base.empty).length,
-      big = join(town.pieces, 'base', 240);
-    expect(big.length).toBeLessThan(many / 3);
-    expect(big.reduce((n, g) => n + g.corners, 0)).toBe(before);
+      walls = join(town.pieces, 'near', 130, m => !HOLES.has(m)),
+      rails = join(town.pieces, 'near', 130, m => HOLES.has(m)),
+      before = faces(town.pieces.map(p => p.near));
+    expect(join(town.pieces, 'base', 240).length).toBeLessThan(many / 3);
+    expect(faces(rails)).toBeGreaterThan(0);
+    expect(faces(walls) + faces(rails)).toBe(before);
+    expect(walls.some(g => g.has(HOLES))).toBe(false);
   });
 });
 

@@ -42,7 +42,7 @@ import { bakeTown } from '../town/bake';
 import { buildTown, join, type Town } from '../town/build';
 import { LAKE, LEVEL, PARK } from '../town/plan';
 import { Props } from '../town/props';
-import { type Look, townLook } from '../town/look';
+import { HOLES, townLook } from '../town/look';
 import { paintSigns } from '../town/signs';
 import { makeTrim } from '../town/trim';
 
@@ -110,7 +110,7 @@ export class CityScene {
   private grass: Grass | null = null;
   private probe: Probe | null = null;
   private rainMesh!: Mesh;
-  private look!: { fixed: Look; many: Look };
+  private look!: ReturnType<typeof townLook>;
   private readonly air = new Atmosphere();
   private readonly sky = new HalfPicture(SKY_W, SKY_H);
   private readonly occ = new Occlusion();
@@ -147,17 +147,28 @@ export class CityScene {
     this.look = townLook(paintSigns(), q.parallax);
     await scans;
     step(0.45);
+    const { fixed, holes, mirror } = this.look;
     for (const [what, cell] of [
       ['base', 240],
       ['near', 130],
     ] as const)
-      for (const g of join(this.town.pieces, what, cell)) {
-        const m = new Mesh(g.build(), this.look.fixed.main);
-        m.position.set(...g.o);
-        this.stage.add(m, this.look.fixed.shade, what === 'base');
-        const { lo, hi } = m.geometry.userData as { lo: number[]; hi: number[] };
-        this.pieces.push({ m, lo, hi, far: what === 'near' ? q.detail : q.name === 'light' ? 1600 : 1e9 });
-      }
+      for (const [look, want] of [
+        [fixed, (m: number) => !HOLES.has(m)],
+        [holes, (m: number) => HOLES.has(m)],
+      ] as const)
+        for (const g of join(this.town.pieces, what, cell, want)) {
+          const m = new Mesh(g.build(), look.main);
+          m.position.set(...g.o);
+          if (look === holes) m.renderOrder = 1;
+          this.stage.add(m, look.shade);
+          const { lo, hi } = m.geometry.userData as { lo: number[]; hi: number[] };
+          this.pieces.push({ m, lo, hi, far: what === 'near' ? q.detail : q.name === 'light' ? 1600 : 1e9 });
+          if (what === 'near') continue;
+          const m2 = new Mesh(m.geometry, mirror);
+          m2.position.copy(m.position);
+          this.stage.add(m2, null);
+          m2.layers.set(MIRROR_LAYER);
+        }
     await pause();
     bakeTown(r, this.town);
     this.trees = new Trees(
@@ -171,7 +182,7 @@ export class CityScene {
     );
     step(0.6);
     await pause();
-    this.props = new Props(this.stage, this.look.many, this.town.props, q.name === 'light' ? 0.6 : 1);
+    this.props = new Props(this.stage, this.look, this.town.props, q.name === 'light' ? 0.6 : 1);
     const landU = this.ground.mesh.material.uniforms.uLand as Uniform;
     if (q.grass) {
       this.grass = new Grass(q.grass, landU, this.town.lawns, this.town.solids);
@@ -196,7 +207,8 @@ export class CityScene {
     this.wheels = new Many(this.stage, lods(wheel), plain.main, plain.shade, 420, 0.6);
     const wing = plainLook([1.0, 0.09, -9]);
     this.plane = new Many(this.stage, fine ? [planeBody(true), planeBody(false)] : [planeBody(false)], wing.main, wing.shade, 6, 6.5);
-    this.prop = new Many(this.stage, [propeller()], plain.main, plain.shade, 6, 1);
+    const blur = plainLook(undefined, undefined, undefined, true);
+    this.prop = new Many(this.stage, [propeller()], blur.main, blur.shade, 6, 1);
     this.helm = new Many(this.stage, [helmWheel()], plain.main, plain.shade, 12, 0.3);
     this.sticks = new Many(this.stage, [stick()], plain.main, plain.shade, 24, 1.5);
     for (const [k, b] of Object.entries(BOATS)) {

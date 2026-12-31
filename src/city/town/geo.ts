@@ -52,6 +52,13 @@ export class Geo {
   get corners(): number {
     return this.p.length / 4;
   }
+  /** does any of its surfaces belong to these? */
+  has(mats: ReadonlySet<number>): boolean {
+    return this.p.some((m, i) => i % 4 === 3 && mats.has(m));
+  }
+  get faces(): number {
+    return this.ix.length / 3;
+  }
   get empty(): boolean {
     return !this.ix.length;
   }
@@ -258,19 +265,26 @@ export class Geo {
       }
   }
   /** takes over another piece; false when it lies too far away for the small numbers in here */
-  take(b: Geo): boolean {
+  take(b: Geo, want?: (mat: number) => boolean): boolean {
     if (b.fine !== this.fine) return false;
     const d = [0, 1, 2].map(k => Math.round((b.o[k]! - this.o[k]!) / UNIT));
     for (let i = 0; i < b.p.length; i += 4) for (let k = 0; k < 3; k++) if (Math.abs(b.p[i + k]! + d[k]!) > 32767) return false;
-    const first = this.corners;
-    for (let i = 0; i < b.p.length; i += 4) this.p.push(b.p[i]! + d[0]!, b.p[i + 1]! + d[1]!, b.p[i + 2]! + d[2]!, b.p[i + 3]!);
-    for (const [to, from] of [
-      [this.n, b.n],
-      [this.u, b.u],
-      [this.c, b.c],
-    ] as const)
-      for (const x of from) to.push(x);
-    for (const i of b.ix) this.ix.push(i + first);
+    const at = new Map<number, number>();
+    for (const i of b.ix) {
+      if (want && !want(b.p[i * 4 + 3]!)) continue;
+      let k = at.get(i);
+      if (k === undefined) {
+        k = this.corners;
+        at.set(i, k);
+        this.p.push(b.p[i * 4]! + d[0]!, b.p[i * 4 + 1]! + d[1]!, b.p[i * 4 + 2]! + d[2]!, b.p[i * 4 + 3]!);
+        for (let j = 0; j < 4; j++) {
+          this.n.push(b.n[i * 4 + j]!);
+          this.c.push(b.c[i * 4 + j]!);
+        }
+        this.u.push(b.u[i * 2]!, b.u[i * 2 + 1]!);
+      }
+      this.ix.push(k);
+    }
     return true;
   }
   build(): BufferGeometry {

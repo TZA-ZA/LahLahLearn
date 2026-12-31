@@ -282,7 +282,7 @@ export class Frame {
     readonly r: WebGLRenderer,
     readonly q: Quality,
   ) {
-    this.shadows = new Shadows(q.shadow);
+    this.shadows = new Shadows(r, q.shadow);
     const big = () => {
       const depth = new DepthTexture(4, 4, FloatType);
       depth.minFilter = depth.magFilter = NearestFilter;
@@ -310,7 +310,7 @@ export class Frame {
       info = v(full.textures[1]);
     this.pass = {
       sky: new Pass(
-        SKY.replace('void main(){', 'void main(){gl_FragDepth=1.;'),
+        SKY,
         {
           uClouds: v(null),
           uCloudsOn: v(this.clouds ? 1 : 0),
@@ -387,6 +387,8 @@ export class Frame {
         false,
       ),
     };
+    // the sky lies behind everything, so only dots without a house or a tree in front of it are worked out
+    this.pass.sky.mat.vertexShader = this.pass.sky.mat.vertexShader.replace('vec4(position.xy,0.,1.)', 'vec4(position.xy,1.,1.)');
   }
 
   resize(cssW: number, cssH: number, dpr: number): void {

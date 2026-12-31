@@ -6,7 +6,7 @@ import type { Stage } from '../engine/stage';
 import { SCAN } from '../engine/textures';
 import type { PropName, Put } from './build';
 import { Geo, hex, MAT, type Rgb } from './geo';
-import type { Look } from './look';
+import { HOLES, type Look } from './look';
 import { TRIM } from './trim';
 
 const W: Rgb = [1, 1, 1],
@@ -189,10 +189,11 @@ const FAR: Record<PropName, number> = {
 
 export class Props {
   private readonly kinds: Herd[] = [];
-  constructor(stage: Stage, look: Look, props: Map<PropName, Put[]>, sharp: number) {
+  constructor(stage: Stage, looks: { many: Look; manyHoles: Look }, props: Map<PropName, Put[]>, sharp: number) {
     for (const [name, all] of props) {
       const s = new Geo();
       SHAPES[name](s);
+      const look = s.has(HOLES) ? looks.manyHoles : looks.many;
       const src = s.build(),
         p = src.getAttribute('aPos').array as Int16Array;
       let wide = 0,
@@ -204,7 +205,14 @@ export class Props {
       this.kinds.push(
         new Herd(
           stage,
-          { rows: ['iAt', 'iIs', 'iCol'], shapes: [{ geo: src, until: FAR[name] * sharp }], main: look.main, shade: look.shade, max: 500 },
+          {
+            rows: ['iAt', 'iIs', 'iCol'],
+            shapes: [{ geo: src, until: FAR[name] * sharp }],
+            main: look.main,
+            shade: look.shade,
+            max: 500,
+            holes: look === looks.manyHoles,
+          },
           all.map(q => ({
             x: q.x,
             y: q.y + (high / 2) * q.size,

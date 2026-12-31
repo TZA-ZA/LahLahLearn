@@ -4,7 +4,7 @@ import { between, clamp, lerp, pick, rng, type Rng } from '../engine/maths';
 import { SCAN } from '../engine/textures';
 import type { Land } from '../land/height';
 import { FRONTS, type FrontName, frontNo } from './look';
-import { Geo, hex, MAT, type Rgb, type V2 } from './geo';
+import { Geo, hex, MAT, type Rgb, type V2, type V3 } from './geo';
 import {
   AIRFIELD,
   type Block,
@@ -103,22 +103,22 @@ export interface Town {
 }
 
 /** Puts neighbours together: a computer draws one large piece quicker than twenty small ones. */
-export function join(pieces: readonly Piece[], what: 'base' | 'near', cell: number): Geo[] {
+export function join(pieces: readonly Piece[], what: 'base' | 'near', cell: number, want?: (mat: number) => boolean): Geo[] {
   const big = new Map<string, Geo>(),
-    out: Geo[] = [];
+    out: Geo[] = [],
+    open = (o: V3): Geo => {
+      const g = new Geo(o);
+      out.push(g);
+      return g;
+    };
   for (const p of pieces) {
     const g = p[what];
     if (g.empty) continue;
     const i = Math.floor(p.x / cell),
       j = Math.floor(p.z / cell),
       key = `${i},${j}`;
-    let to = big.get(key);
-    if (!to) {
-      to = new Geo([(i + 0.5) * cell, 0, (j + 0.5) * cell]);
-      big.set(key, to);
-      out.push(to);
-    }
-    if (!to.take(g)) out.push(g);
+    if (!big.has(key)) big.set(key, open([(i + 0.5) * cell, 0, (j + 0.5) * cell]));
+    if (!big.get(key)!.take(g, want)) open(g.o).take(g, want);
   }
   return out.filter(g => !g.empty);
 }

@@ -3,7 +3,8 @@
 import { DoubleSide, type RawShaderMaterial, type Texture } from 'three-now';
 import { material, type Uniform } from '../engine/gl';
 import { SCANS } from '../engine/scans';
-import { TRIM_LONG } from './trim';
+import { MAT } from './geo';
+import { TRIM, TRIM_LONG } from './trim';
 
 interface Front {
   /** metres of one window and one floor */
@@ -301,7 +302,9 @@ void wetten(inout Surf s,vec3 p,float flatness,float h){
   s.mirror=mix(.12*uWet,.95,pud);s.ao=mix(s.ao,1.,pud);
 }
 void main(){
+  #ifdef CLIP
   if(vP.y<uClip-.05)discard;
+  #endif
   N=normalize(vN);if(!gl_FrontFacing)N=-N;T=abs(N.y)<.999?normalize(vec3(N.z,0.,-N.x)):vec3(1.,0.,0.);B=cross(N,T);
   float far=distance(vP,uEye);Surf s=surf();s.n=N;s.ao=vAo;vec2 uv=vU;vec2 gx=dFdx(uv),gy=dFdy(uv);vec3 c=vC.rgb;
   if(vM<20){
@@ -327,7 +330,10 @@ void main(){
     s.color=mix(a,vec3(.72),sat(line));s.color=mix(s.color,vec3(.72,.46,.05),sat(yel));s.rough=mix(l.r,.62,sat(line+yel));s.n=normalize(N+(T*l.n.x+B*l.n.y)*(1.-.6*sat(line+yel)));s.ao*=mix(.8,1.,l.h);wetten(s,vP,1.,l.h);
   }else if(vM>=48){
     int k=vM-48;vec2 q=vec2(uv.x/LONG[k],(float(k)+.04+.92*clamp(uv.y,.004,.996))/16.),dx=vec2(gx.x/LONG[k],gx.y/17.4)*uFine,dy=vec2(gy.x/LONG[k],gy.y/17.4)*uFine;
-    vec4 a=textureGrad(uTrim,q,dx,dy),b=textureGrad(uTrimN,q,dx,dy);if(a.a<(k==11||far>16.?ign(gl_FragCoord.xy+fract(uTime)*17.):.5))discard;
+    vec4 a=textureGrad(uTrim,q,dx,dy),b=textureGrad(uTrimN,q,dx,dy);
+    #ifdef HOLES
+    if(a.a<(k==11||far>16.?ign(gl_FragCoord.xy+fract(uTime)*17.):.5))discard;
+    #endif
     s.color=a.rgb*a.rgb*c;s.rough=b.z;s.metal=b.w;s.n=normalize(N+T*(b.x*2.-1.)*1.1+B*(b.y*2.-1.)*1.1);if(k==15)s.leaf=.5;wetten(s,vP,.2,.5);
   }else if(vM>=30){front(vM-30,c,vC.a,far,s);}
   else if(vM==22){s.color=vec3(.02);s.rough=.04;s.coat=2.;s.glow=around(N)*.02*c;}
@@ -343,20 +349,38 @@ void main(){
 }`;
 const SHADE = /* glsl */ `
 in vec2 vU; flat in int vM; uniform sampler2D uTrim; const float LONG[16]=float[](${TRIM_LONG.map(g).join()});
-void main(){if(vM>=48){int k=vM-48;if(texture(uTrim,vec2(vU.x/LONG[k],(float(k)+.04+.92*clamp(vU.y,.004,.996))/16.)).a<.5)discard;}o0=vec4(1.);}`;
+void main(){
+  #ifdef HOLES
+  if(vM>=48){int k=vM-48;if(texture(uTrim,vec2(vU.x/LONG[k],(float(k)+.04+.92*clamp(vU.y,.004,.996))/16.)).a<.5)discard;}
+  #endif
+  o0=vec4(1.);}`;
 
 export interface Look {
   main: RawShaderMaterial;
   shade: RawShaderMaterial;
 }
-export function townLook(signs: Texture, steps: number): { fixed: Look; many: Look } {
+/** surfaces with holes to look through: railings, and the glass of balconies */
+export const HOLES: ReadonlySet<number> = new Set([MAT.trim + TRIM.railing, MAT.trim + TRIM.glassrail]);
+
+/** A graphics chip that works in tiles skips everything that is hidden behind something else, but only when no drawing
+    can have holes. So walls and streets get a material without holes, and the few railings one of their own. */
+export function townLook(
+  signs: Texture,
+  steps: number,
+): { fixed: Look; holes: Look; many: Look; manyHoles: Look; mirror: RawShaderMaterial } {
   const own: Record<string, Uniform> = { uSigns: { value: signs }, uDeep: { value: steps } },
-    make = (inst: boolean): Look => {
+    make = (...is: string[]): Look => {
       const main = material(VS, FS, own),
         shade = material(VS, SHADE, own, { side: DoubleSide });
       main.side = DoubleSide;
-      if (inst) main.defines = shade.defines = { INST: 1 };
+      if (is.length) main.defines = shade.defines = Object.fromEntries(is.map(d => [d, 1]));
       return { main, shade };
     };
-  return { fixed: make(false), many: make(true) };
+  return {
+    fixed: make(),
+    holes: make('HOLES'),
+    many: make('INST'),
+    manyHoles: make('INST', 'HOLES'),
+    mirror: make('CLIP', 'HOLES').main,
+  };
 }

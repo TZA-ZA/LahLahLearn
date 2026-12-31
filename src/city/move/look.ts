@@ -7,7 +7,7 @@ import {
   InterleavedBufferAttribute,
   type Matrix4,
   Mesh,
-  type RawShaderMaterial,
+  RawShaderMaterial,
   Sphere,
   Vector3,
   Vector4,
@@ -39,7 +39,9 @@ void paint(inout Surf s,vec3 c,vec3 N,float far){
 }
 void main(){
   vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 L=normalize(vL);float far=distance(vP,uEye);Surf s=surf();s.n=N;s.ao=vAo;vec3 c=vI.rgb;
+  #ifdef CLIP
   if(vP.y<uClip-.05)discard;
+  #endif
   #ifdef CAR
   if(vM==0){
     float bonnet=uPlan[0].x,screen=uPlan[0].y,roof=uPlan[0].z,back=uPlan[0].w,belt=uPlan[1].x,flr=uPlan[1].y,high=uPlan[1].z,F=uPlan[1].w*.5,wr=uPlan[2].z,hw=uPlan[2].w*.5,doors=uPlan[3].x,bx=uPlan[3].y,nose=uPlan[3].z,tail=uPlan[3].w;
@@ -104,7 +106,9 @@ void main(){
   #ifdef CAR
   else if(vM==12){vec2 q=abs(vO.xz)-vec2(uPlan[2].w*.5-.12,uPlan[1].w*.5-.16);float d=length(max(q,0.))+min(max(q.x,q.y),0.);if(ign(gl_FragCoord.xy+fract(uTime*7.)*61.)>.86*smoothstep(.42,-.22,d))discard;s.color=vec3(.004);s.rough=1.;s.ao=.2;}
   #endif
+  #ifdef TURNS
   else if(vM==11){float r=vU.x;if(ign(gl_FragCoord.xy+fract(uTime*3.)*37.)>.16*smoothstep(1.,.96,r)*smoothstep(.1,.3,r)+.1*step(.93,r))discard;s.color=mix(vec3(.05),vec3(.7,.6,.1),step(.93,r));}
+  #endif
   float shade=shadowAt(vP,N,ign(gl_FragCoord.xy)*6.28)*cloudShade(vP);
   if(uRain>.05){vec2 q=vO.xz*60.;s.n=normalize(s.n+(vec3(h22(floor(q)),h21(floor(q)+3.))-.5)*.25*step(.86,h21(floor(q)+7.))*uRain);}
   vec4 col=lit(s,vP,shade);col.rgb=through(col.rgb,vP);give(col,s);
@@ -150,10 +154,20 @@ export class Many {
       return { mesh, g, buf, n: 0 };
     };
     this.sets = shapes.map(g => make(g, main));
+    // wheel arches are holes: drawn after everything that has none
+    if (main.defines?.CAR) for (const q of this.sets) q.mesh.renderOrder = 1;
     // shadows and mirrors see all of them, also those behind the camera, in a simple shape
     const rough = shapes[Math.min(1, shapes.length - 1)]!,
       dark = make(rough, shade),
-      glass = make(shapes[shapes.length - 1]!, main, dark.buf);
+      upside = new RawShaderMaterial({
+        glslVersion: main.glslVersion,
+        vertexShader: main.vertexShader,
+        fragmentShader: main.fragmentShader,
+        uniforms: main.uniforms,
+        side: main.side,
+        defines: { ...main.defines, CLIP: 1 },
+      }),
+      glass = make(shapes[shapes.length - 1]!, upside, dark.buf);
     dark.mesh.layers.set(SHADOW_LAYER);
     glass.mesh.layers.set(MIRROR_LAYER);
     stage.aims.push(i => {
@@ -242,12 +256,17 @@ export function carLook(c: CarPlan): RideLook {
   return { main, shade: shadeOf(own) };
 }
 /** @param line height of the coloured line, half its width, height below which the hull has another colour */
-export function plainLook(line?: [number, number, number], base: Rgb = [0.86, 0.86, 0.84], below: Rgb = [0.05, 0.08, 0.12]): RideLook {
+export function plainLook(
+  line?: [number, number, number],
+  base: Rgb = [0.86, 0.86, 0.84],
+  below: Rgb = [0.05, 0.08, 0.12],
+  turns = false,
+): RideLook {
   const own = {
       uPlan: { value: [new Vector4(...(line ?? [0, 0, -9]), 0), new Vector4(...base, 0), new Vector4(...below, 0), new Vector4()] },
     },
     main = material(VS, FS, own);
-  if (line) main.defines = { STRIPE: 1 };
+  main.defines = { ...(line && { STRIPE: 1 }), ...(turns && { TURNS: 1 }) };
   main.side = 2;
   return { main, shade: shadeOf(own) };
 }
