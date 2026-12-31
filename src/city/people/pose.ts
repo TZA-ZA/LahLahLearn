@@ -339,14 +339,17 @@ export function pose(
     ),
     S = b.soft(
       1,
-      mul(H, mul(rx((m.sit ? 0.06 : 0) + breath + bend * 0.3), mul(ry(cr0 * 1.1 + twist), rz(-sin * 0.03 * walk - w1 * 0.05)))),
+      mul(
+        H,
+        mul(rx((m.sit ? 0.06 : 0) + breath + bend * 0.3 + b.lean * 0.55), mul(ry(cr0 * 1.1 + twist), rz(-sin * 0.03 * walk - w1 * 0.05))),
+      ),
     ),
     C = b.soft(
       2,
       mul(
         S,
         mul(
-          rx(0.02 + breath + bend * 0.12 + 0.03 * run),
+          rx(0.02 + breath + bend * 0.12 + 0.03 * run + b.lean * 0.45),
           mul(ry(cr0 * 1.15 + twist * 1.2), rz(-sin * 0.03 * walk - w1 * 0.06 + Math.sin(beat + 0.9) * 0.02 * w1)),
         ),
       ),
@@ -357,7 +360,10 @@ export function pose(
         C,
         mul(
           ry(m.look - cr0 * 1.15 - twist * 1.2 + clamp(spin * 0.13, -0.5, 0.5)),
-          mul(rx(m.nod - 0.04 * walk - ahead * 0.75 - 0.1 * run - bend * 0.62 - 1.05 * m.swim), rz(aside * 0.55 + w2 * 0.06)),
+          mul(
+            rx(m.nod - 0.04 * walk - ahead * 0.75 - 0.1 * run - bend * 0.62 - b.lean * 0.7 - 1.05 * m.swim),
+            rz(aside * 0.55 + w2 * 0.06),
+          ),
         ),
       ),
     ),
@@ -370,6 +376,7 @@ export function pose(
   set(3, N, pN);
 
   // ---- arms
+  let short = -1;
   for (const k of [0, 1] as const) {
     const side = k ? -1 : 1,
       a = 4 + k * 3,
@@ -394,6 +401,10 @@ export function pose(
         };
       let w = reach(0),
         roll = 0;
+      short = Math.max(
+        short,
+        Math.hypot(...sub(hold, p)) - (Math.hypot(...up) + Math.hypot(...add(low, hollow(h, side, m.grip, 0)))) * 0.985,
+      );
       if (bar) {
         // the line around which the fingers bend, and the bar as the forearm sees it
         const F = go(w.R2, f),
@@ -450,6 +461,8 @@ export function pose(
     set(a + 1, R2, q);
     set(a + 2, R3, e);
   }
+  // what is too far for the arms is reached with the back: a little more or less for every picture
+  b.lean = short > -1 ? damp(b.lean, clamp(b.lean + (short / h) * 4.5, 0, 0.7), 12, dt) : damp(b.lean, 0, 7, dt);
   // ---- legs
   for (const k of [0, 1] as const) {
     const side = k ? -1 : 1,

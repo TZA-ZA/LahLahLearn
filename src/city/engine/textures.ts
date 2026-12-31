@@ -66,54 +66,77 @@ export const SCAN_IS: Record<Scan, readonly [size: number, rough: number, deep: 
 /** where the pictures live: next to the page, or in public/ while developing */
 const place = new URL('../', document.baseURI).href;
 
+/** Several pictures of one size as the layers of one. They come one by one, straight into their layer. */
+export async function loadStack(
+  r: WebGLRenderer,
+  files: readonly string[],
+  size: number,
+  srgb = false,
+  step?: () => void,
+): Promise<DataArrayTexture> {
+  const gl = r.getContext() as WebGL2RenderingContext,
+    t = new DataArrayTexture(null, size, size, files.length);
+  t.format = RGBAFormat;
+  t.type = UnsignedByteType;
+  t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace;
+  t.wrapS = t.wrapT = RepeatWrapping;
+  t.minFilter = LinearMipmapLinearFilter;
+  t.magFilter = LinearFilter;
+  t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy());
+  t.generateMipmaps = true;
+  t.source.dataReady = false;
+  t.needsUpdate = true;
+  r.initTexture(t);
+  const raw = (r.properties.get(t) as { __webglTexture: WebGLTexture }).__webglTexture,
+    bind = (): void => {
+      r.state.activeTexture(gl.TEXTURE0);
+      r.state.bindTexture(gl.TEXTURE_2D_ARRAY, raw);
+    };
+  await Promise.all(
+    files.map(async (file, layer) => {
+      const blob = await (await get(file)).blob(),
+        how: ImageBitmapOptions = { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
+      let pic = await createImageBitmap(blob, how);
+      if (pic.width !== size) {
+        pic.close();
+        pic = await createImageBitmap(blob, { ...how, resizeWidth: size, resizeHeight: size, resizeQuality: 'high' });
+      }
+      bind();
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, size, size, 1, gl.RGBA, gl.UNSIGNED_BYTE, pic);
+      pic.close();
+      step?.();
+    }),
+  );
+  bind();
+  gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+  r.resetState();
+  return t;
+}
+
 export async function loadScans(r: WebGLRenderer, size: 512 | 1024, step: (part: number) => void): Promise<void> {
   const names = Object.keys(SCAN) as Scan[],
-    dir = `${place}city/${size === 1024 ? 'scans' : 'scans-small'}/`,
-    gl = r.getContext() as WebGL2RenderingContext,
-    stack = (srgb: boolean) => {
-      const t = new DataArrayTexture(null, size, size, names.length);
-      t.format = RGBAFormat;
-      t.type = UnsignedByteType;
-      t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace;
-      t.wrapS = t.wrapT = RepeatWrapping;
-      t.minFilter = LinearMipmapLinearFilter;
-      t.magFilter = LinearFilter;
-      t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy());
-      t.generateMipmaps = true;
-      // the pictures come one by one, straight into their layer
-      t.source.dataReady = false;
-      t.needsUpdate = true;
-      r.initTexture(t);
-      return t;
-    },
-    colour = stack(true),
-    shape = stack(false);
+    dir = `${place}city/${size === 1024 ? 'scans' : 'scans-small'}/`;
   let done = 0;
-  const put = async (file: string, into: DataArrayTexture, layer: number) => {
-    const res = await get(dir + file);
-    const pic = await createImageBitmap(await res.blob(), {
-      imageOrientation: 'flipY',
-      premultiplyAlpha: 'none',
-      colorSpaceConversion: 'none',
-    });
-    const raw = (r.properties.get(into) as { __webglTexture: WebGLTexture }).__webglTexture;
-    r.state.activeTexture(gl.TEXTURE0);
-    r.state.bindTexture(gl.TEXTURE_2D_ARRAY, raw);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, size, size, 1, gl.RGBA, gl.UNSIGNED_BYTE, pic);
-    pic.close();
-    step(++done / (names.length * 2));
-  };
-  await Promise.all(names.flatMap((n, i) => [put(`${n}.webp`, colour, i), put(`${n}-shape.jpg`, shape, i)]));
-  for (const t of [colour, shape]) {
-    r.state.bindTexture(gl.TEXTURE_2D_ARRAY, (r.properties.get(t) as { __webglTexture: WebGLTexture }).__webglTexture);
-    gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
-  }
-  r.resetState();
-  U.uScan.value = colour;
-  U.uShape.value = shape;
+  const one = (): void => step(++done / (names.length * 2));
+  [U.uScan.value, U.uShape.value] = await Promise.all([
+    loadStack(
+      r,
+      names.map(n => `${dir}${n}.webp`),
+      size,
+      true,
+      one,
+    ),
+    loadStack(
+      r,
+      names.map(n => `${dir}${n}-shape.jpg`),
+      size,
+      false,
+      one,
+    ),
+  ]);
 }
 
 /** Noise that repeats without a seam. Red: big soft shapes, green: finer, blue: round bubbles, alpha: grain. */

@@ -64,6 +64,8 @@ export class Body {
   readonly hairX = new Spring(10, 0.22);
   readonly hairZ = new Spring(10, 0.22);
   drop = 0;
+  /** how far the back bends to reach something with the hands */
+  lean = 0;
   rag: Ragdoll | null = null;
   /** true until the first picture */
   fresh = true;

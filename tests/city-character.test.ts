@@ -1,10 +1,12 @@
 /* The way a person moves in the city, technique by technique, measured on the body itself. (Gait, foot locking, counter
    rotation, the lean in a bend and the tumble are in city-body.test.ts.) */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Traffic } from '../src/city/move/traffic';
 import type { World } from '../src/city/move/world';
 import { Body } from '../src/city/people/body';
 import { BOATS } from '../src/city/move/shapes';
+import { HAIR_OF } from '../src/city/people/crowd';
 import { gait, type Move, type P3, palm, pose, type Rig, ROOM, still, walkOn } from '../src/city/people/pose';
 import type { Wish } from '../src/city/play/input';
 import { Me } from '../src/city/play/me';
@@ -373,5 +375,66 @@ describe('a high fall', () => {
     expect(last[1]).toBeGreaterThan(0.98);
     // never faster than a real head
     expect(jump).toBeLessThan(0.13);
+  });
+});
+
+describe('a thing that is a little too far away', () => {
+  it('is reached by leaning forward, and the back is straight again afterwards', () => {
+    const a = new Actor(),
+      [s, e, w] = [child.joints[7]!, child.joints[8]!, child.joints[9]!],
+      sit = (m: Move): unknown => (m.sit = m.grip = 1);
+    let out = a.out;
+    for (let i = 0; i < 40; i++) out = a.go(sit);
+    // a little further than the whole arm with its hand
+    const from = joint(out, 7),
+      far: P3 = [from[0], from[1] - 0.05, from[2] + dist(s, e) + dist(e, w) + 0.1];
+    for (let i = 0; i < 150; i++)
+      out = a.go(m => {
+        sit(m);
+        m.right = far;
+      });
+    expect(a.b.lean).toBeGreaterThan(0.05);
+    expect(dist(inHand(out, 1), far)).toBeLessThan(0.015);
+    for (let i = 0; i < 90; i++) a.go(m => (m.right = null));
+    expect(a.b.lean).toBeLessThan(0.01);
+  });
+});
+
+/* The people are made by tools/city/humans.py. A mistake there would show as holes, stretched skin or a crash. */
+describe('the file with the people', () => {
+  const b = readFileSync('public/city/people/shapes.bin'),
+    top = b.readUInt32LE(0),
+    info = JSON.parse(b.subarray(4, 4 + top).toString()) as {
+      name: string;
+      high: number;
+      joints: P3[];
+      at: number;
+      corners: number;
+      faces: Record<string, [number, number][]>;
+    }[];
+  it('has four people who stand on the ground and are as tall as they say', () => {
+    expect(info.map(i => i.name)).toEqual(['girl', 'boy', 'woman', 'man']);
+    for (const i of info) {
+      expect(i.joints).toHaveLength(16);
+      const y = Array.from({ length: i.corners }, (_, k) => b.readInt16LE(4 + top + i.at + k * 28 + 2) / 10000);
+      expect(Math.min(...y)).toBeGreaterThan(-0.02);
+      expect(Math.max(...y)).toBeLessThan(i.high * 1.09);
+      expect(Math.max(...y)).toBeGreaterThan(i.high * 0.97);
+      // left is where x grows, and both sides are the same
+      expect(i.joints[4]![0]).toBeGreaterThan(0);
+      expect(i.joints[7]![0]).toBeCloseTo(-i.joints[4]![0], 2);
+    }
+  });
+  it('has fewer faces for people who are further away, and hair for every choice', () => {
+    for (const i of info) {
+      for (const h of HAIR_OF[i.name as keyof typeof HAIR_OF]) expect(i.faces[h]).toHaveLength(3);
+      for (const [near, mid, far] of Object.values(i.faces) as [[number, number], [number, number], [number, number]][]) {
+        expect(mid[1]).toBeLessThan(near[1] * 0.5);
+        expect(far[1]).toBeLessThan(mid[1] * 0.45);
+        for (const [at, n] of [near, mid, far])
+          for (let k = 0; k < n; k++)
+            if (b.readUInt16LE(4 + top + at + k * 2) >= i.corners) throw new Error(`${i.name}: a face without a corner`);
+      }
+    }
   });
 });

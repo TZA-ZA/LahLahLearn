@@ -188,7 +188,7 @@ export class CityScene {
       this.grass = new Grass(q.grass, landU, this.town.lawns, this.town.solids);
       for (const m of this.grass.parts) this.stage.add(m as never, null);
     }
-    this.crowd = await Crowd.load(this.stage);
+    this.crowd = await Crowd.load(this.stage, r, q.name === 'light' ? 512 : 1024);
     step(0.7);
     const fine = q.name !== 'light',
       lods = <T>(f: (l: Lod) => T): T[] => (fine ? ([0, 1, 2] as const) : ([1, 2] as const)).map(f);

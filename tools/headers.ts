@@ -100,7 +100,7 @@ export function headersFile(): string {
       of('/app/*', keep(365, ', immutable')),
       of('/assets/fonts/*', keep(365, ', immutable')),
       ...['assets', 'signs', 'films', 'audio', 'vision'].map(d => of(`/${d}/*`, keep(7, ', stale-while-revalidate=2592000'))),
-      ...['/city/scans/*', '/city/scans-small/*', '/city/people.bin'].map(p => of(p, keep(7, ', stale-while-revalidate=2592000'))),
+      ...['/city/scans/*', '/city/scans-small/*', '/city/people/*'].map(p => of(p, keep(7, ', stale-while-revalidate=2592000'))),
       of('/assets/config.js', fresh),
       of('/assets/partners.json', fresh),
       ...['/', '/index.html', '/journey/*', '/city/', '/city/index.html', '/sw.js', '/files.json', '/manifest.webmanifest'].map(p =>
