@@ -370,7 +370,9 @@ export class CityScene {
     const deep = Math.abs(eye.x) < 760 && eye.z > -600 && eye.z < 290 && eye.y < 60,
       wet = !deep || this.occ.sees(...SEA) || this.occ.sees(...RIVER);
     this.water.sea.visible = wet;
-    if (wet || this.count % 8 === 0) this.waves.update(this.time % 3600);
+    // from far away nobody can tell whether the sea moves sixty or twenty times a second
+    const near = !deep || eye.z > 170 || Math.abs(eye.x - 435) < 150;
+    if (wet ? near || this.count % 3 === 0 : this.count % 8 === 0) this.waves.update(this.time % 3600);
     if (frame.mirror && sees) {
       const f = this.flip;
       f.projectionMatrix.copy(cam.projectionMatrix);

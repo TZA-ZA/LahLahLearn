@@ -297,7 +297,7 @@ void main(){
   N=normalize(vN);if(!gl_FrontFacing)N=-N;T=abs(N.y)<.999?normalize(vec3(N.z,0.,-N.x)):vec3(1.,0.,0.);B=cross(N,T);
   float far=distance(vP,uEye);Surf s=surf();s.n=N;s.ao=vAo;vec2 uv=vU;vec2 gx=dFdx(uv),gy=dFdy(uv);vec3 c=vC.rgb;
   if(vM<20){
-    float sh=1.;if(uDeep>0.&&far<13.&&IS[vM].z>.005){vec3 v=normalize(uEye-vP);vec3 q=vec3(dot(v,T),dot(v,B),dot(v,N));uv=mix(deeper(vM,uv,q,uDeep,gx,gy,sh),uv,smoothstep(9.,13.,far));}
+    float sh=1.;if(uDeep>0.&&far<13.&&IS[vM].z>.005){vec3 v=normalize(uEye-vP);vec3 q=vec3(dot(v,T),dot(v,B),dot(v,N));float soft=smoothstep(9.,13.,far);uv=mix(deeper(vM,uv,q,uDeep,gx,gy,sh),uv,soft);sh=mix(sh,1.,soft);}
     Leaf l=scan(vM,uv,gx,gy);float big=texture(uNoise,vP.xz*.007+vP.y*.013).r;
     s.color=l.c*c*(vM==PLASTER?1.6:1.)*mix(.82,1.18,big);s.rough=l.r;s.n=normalize(N+T*l.n.x+B*l.n.y);s.ao*=mix(.62,1.,l.h)*sh;wetten(s,vP,vM==PAVING||vM==ASPHALT||vM==COBBLE||vM==GRANITE||vM==CONCRETE?.8:.15,l.h);
     if(vM==GRANITE&&N.y>.7&&s.mirror<.2)s.mirror=.2;
@@ -363,7 +363,8 @@ export function townLook(
       const main = material(VS, FS, own),
         shade = material(VS, SHADE, own, { side: DoubleSide });
       main.side = DoubleSide;
-      if (is.length) main.defines = shade.defines = Object.fromEntries(is.map(d => [d, 1]));
+      main.defines = { DEEP: steps, ...Object.fromEntries(is.map(d => [d, 1])) };
+      shade.defines = main.defines;
       return { main, shade };
     };
   return {
