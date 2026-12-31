@@ -55,6 +55,11 @@ addWords({
   'Hand signs in Chinese': ['Bahasa isyarat Cina', '中文手语'],
   'Hand signs in Tamil': ['Bahasa isyarat Tamil', '泰米尔语手语'],
   'All sign clips, letters and numbers': ['Semua klip isyarat, huruf dan nombor', '所有手语短片、字母和数字'],
+  '3D City': ['Bandar 3D', '3D城市'],
+  'The town, its streets and people. For children in the Bloom class.': [
+    'Bandar, jalan dan orangnya. Untuk kanak-kanak di kelas Mekar.',
+    '城市、街道和人物。给“花开”班的孩子。',
+  ],
   Music: ['Muzik', '音乐'],
   'The quiet tunes in the background': ['Lagu perlahan di latar', '轻柔的背景音乐'],
   'Camera and microphone helpers': ['Pembantu kamera dan mikrofon', '摄像头和麦克风帮手'],

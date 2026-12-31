@@ -42,7 +42,13 @@ body {
   height: 100%;
   overflow: hidden;
   background: #9cc7de;
-  font: 400 17px/1.45 City, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  font:
+    400 17px/1.45 City,
+    'Noto Sans SC',
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
   color: var(--ink);
   overscroll-behavior: none;
 }
@@ -128,7 +134,9 @@ b {
   border-radius: 10px;
   color: #fff;
   background: var(--sign);
-  box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 3.5px #fff;
+  box-shadow:
+    inset 0 0 0 2px var(--sign),
+    inset 0 0 0 3.5px #fff;
 }
 .coins b {
   min-width: 2ch;
@@ -210,10 +218,14 @@ b {
   font-weight: 600;
   font-size: 19px;
   line-height: 1.2;
-  box-shadow: inset 0 0 0 3px var(--go), inset 0 0 0 5px var(--ink);
+  box-shadow:
+    inset 0 0 0 3px var(--go),
+    inset 0 0 0 5px var(--ink);
 }
 .act kbd {
-  font: 600 15px/1 City, sans-serif;
+  font:
+    600 15px/1 City,
+    sans-serif;
   padding: 5px 8px;
   border-radius: 6px;
   background: var(--ink);
@@ -228,7 +240,9 @@ b {
   align-items: center;
   gap: 2px 14px;
   color: #fff;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.65), 0 0 14px rgb(0 0 0 / 0.45);
+  text-shadow:
+    0 1px 3px rgb(0 0 0 / 0.65),
+    0 0 14px rgb(0 0 0 / 0.45);
 }
 .speed {
   grid-column: 2;
@@ -336,10 +350,9 @@ b {
   padding: 3px;
 }
 .touch .gauge {
-  right: auto;
-  left: 50%;
-  bottom: calc(24px + var(--safe-b));
-  transform: translateX(-50%);
+  top: calc(146px + var(--safe-t));
+  right: calc(16px + var(--safe-r));
+  bottom: auto;
   gap: 2px 8px;
 }
 .touch .speed b {
@@ -372,7 +385,9 @@ b {
   padding: 10px 10px 10px 14px;
   background: var(--sign);
   color: #fff;
-  box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 4.5px #fff;
+  box-shadow:
+    inset 0 0 0 3px var(--sign),
+    inset 0 0 0 4.5px #fff;
   border-radius: 14px 14px 0 0;
 }
 .sheet h1 {
@@ -612,7 +627,9 @@ header .round {
   box-shadow: inset 0 0 0 1.5px rgb(23 33 46 / 0.35);
 }
 .dot[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 3px var(--paper), 0 0 0 3px var(--sign);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    0 0 0 3px var(--sign);
 }
 .pot {
   display: grid;
@@ -661,7 +678,9 @@ header .round {
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  font: 600 24px/1 City, sans-serif;
+  font:
+    600 24px/1 City,
+    sans-serif;
   color: #4a3200;
   background: #f0c445;
   box-shadow: inset 0 0 0 3px #b98c12;
@@ -992,6 +1011,9 @@ input[type='range'] {
   .note {
     top: calc(172px + var(--safe-t));
   }
+  .touch[data-mode]:not([data-mode='foot']) .note {
+    top: calc(232px + var(--safe-t));
+  }
 }
 @media (max-width: 640px) {
   .sheet {
@@ -1012,7 +1034,7 @@ input[type='range'] {
 }
 @media (max-height: 520px) and (min-width: 641px) {
   .note {
-    top: calc(72px + var(--safe-t));
+    top: calc(130px + var(--safe-t));
   }
   .task {
     max-width: 300px;
@@ -1021,7 +1043,17 @@ input[type='range'] {
     bottom: calc(24px + var(--safe-b));
   }
   .touch .gauge {
-    bottom: calc(92px + var(--safe-b));
+    top: calc(12px + var(--safe-t));
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    grid-template-columns: auto auto auto;
+  }
+  .touch .gauge .extra {
+    grid-column: 3;
+    max-width: 9em;
+    text-align: left;
+    line-height: 1.2;
   }
   .stick {
     width: 118px;

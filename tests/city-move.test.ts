@@ -11,7 +11,12 @@ import { buildTown } from '../src/city/town/build';
 import { RUNWAY } from '../src/city/town/plan';
 
 let world: World;
-const flat = { floor: () => ({ y: 4, what: 'street' as const }), push: () => false, near: () => [], land: { at: () => 4 } } as unknown as World;
+const flat = {
+  floor: () => ({ y: 4, what: 'street' as const }),
+  push: () => false,
+  near: () => [],
+  land: { at: () => 4 },
+} as unknown as World;
 beforeAll(() => {
   const land = new Land();
   world = new World(land, buildTown(land).solids);

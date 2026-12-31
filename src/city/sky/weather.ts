@@ -8,7 +8,7 @@ const RAIN_V = /* glsl */ `
 in vec2 position; in vec3 iAt; out float vA; out vec3 vP;
 void main(){vec3 box=vec3(26.,16.,26.),v=vec3(uWind.x*3.*uWind.z,-11.5,uWind.y*3.*uWind.z);vec3 p=iAt*box+v*uTime*(1.+iAt.x*.15);p=mod(p-uEye+box*.5,box)-box*.5+uEye;
   vec3 d=normalize(v),X=normalize(cross(d,uEye-p));float l=distance(p,uEye);vP=p+d*position.y*.42+X*position.x*(.0048+l*.0011);vA=(1.-abs(position.y))*smoothstep(13.,6.,l)*smoothstep(.6,2.,l)*step(iAt.z,uRain);place(vP,vP);}`;
-const RAIN_F = /* glsl */ `in float vA; in vec3 vP; void main(){vec3 c=(around(vec3(0.,1.,0.))*.5+uSunE*.06)*.8;o0=vec4(c,vA*.5);o1=vec4(0.);o2=vec4(0.);}`;
+const RAIN_F = /* glsl */ `in float vA; in vec3 vP; void main(){vec3 c=(around(vec3(0.,1.,0.))*.5+uSunE*.06)*1.9;o0=vec4(c,vA*.5);o1=vec4(0.);o2=vec4(0.);}`;
 
 export function rain(count: number): Mesh {
   const g = new InstancedBufferGeometry(),
@@ -64,7 +64,15 @@ export class Lightning {
   /** seconds until the thunder is heard, or -1 */
   thunder = -1;
   constructor() {
-    this.mesh = new Mesh(new BufferGeometry(), material(BOLT_V, BOLT_F, { uFoot: { value: this.foot }, uGlow: this.glow, uSide: { value: 1 } }, { transparent: true, depthWrite: false, side: 2, blending: 2 }));
+    this.mesh = new Mesh(
+      new BufferGeometry(),
+      material(
+        BOLT_V,
+        BOLT_F,
+        { uFoot: { value: this.foot }, uGlow: this.glow, uSide: { value: 1 } },
+        { transparent: true, depthWrite: false, side: 2, blending: 2 },
+      ),
+    );
     this.mesh.frustumCulled = false;
     this.mesh.visible = false;
     this.shape();

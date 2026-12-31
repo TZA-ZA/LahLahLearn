@@ -1,6 +1,14 @@
 /* The trim sheet: one picture with sixteen strips (edges, planks, shutters, railings, kerbs ...). Every small part of
    the town takes its look from one of them, so all of them can be drawn in one go. */
-import { LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, RGBAFormat, UnsignedByteType, type WebGLRenderer, WebGLRenderTarget } from 'three-now';
+import {
+  LinearFilter,
+  LinearMipmapLinearFilter,
+  RepeatWrapping,
+  RGBAFormat,
+  UnsignedByteType,
+  type WebGLRenderer,
+  WebGLRenderTarget,
+} from 'three-now';
 import { Pass, U } from '../engine/gl';
 
 export const TRIM = {

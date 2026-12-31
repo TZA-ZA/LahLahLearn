@@ -46,12 +46,14 @@ export class World {
   floor(x: number, z: number, y = 99): { y: number; what: Ground } {
     const bare = this.land.at(x, z);
     for (const p of PIERS)
-      if (Math.abs(x - p.x) < p.half && z > p.z0 && z < p.z1 && y > PIER_Y - 1.2) return { y: lerp(LEVEL + KERB, PIER_Y, clamp((z - p.z0 - 1) / 5)), what: 'wood' };
+      if (Math.abs(x - p.x) < p.half && z > p.z0 && z < p.z1 && y > PIER_Y - 1.2)
+        return { y: lerp(LEVEL + KERB, PIER_Y, clamp((z - p.z0 - 1) / 5)), what: 'wood' };
     if (inside(x, z, TOWN) && z < 298.5) {
       if (x > 368 && x < 504) {
         for (const b of BRIDGES) {
           const h = halfOf('z', b);
-          if (Math.abs(z - b) < h + 2.6 && y > 1.5) return { y: LEVEL + (Math.abs(z - b) > h ? KERB : 0), what: Math.abs(z - b) > h ? 'walk' : 'street' };
+          if (Math.abs(z - b) < h + 2.6 && y > 1.5)
+            return { y: LEVEL + (Math.abs(z - b) > h ? KERB : 0), what: Math.abs(z - b) > h ? 'walk' : 'street' };
         }
         return { y: Math.max(bare, -9), what: bare < 0 ? 'water' : 'grass' };
       }
@@ -70,9 +72,14 @@ export class World {
         m = (XS[i]! + (XS[i + 1] ?? 750)) / 2;
       if (Math.abs(x - m) < 4.6) return { y: Math.max(bare, LEVEL + KERB - 0.1 - (z - 307) * 0.55), what: 'walk' };
     }
-    if (inside(x, z, AIRFIELD)) return { y: z > 26 && z < 52 ? LEVEL - 0.15 : LEVEL, what: z > 88 || (z > 26 && z < 52) ? 'grass' : 'street' };
+    if (inside(x, z, AIRFIELD))
+      return { y: z > 26 && z < 52 ? LEVEL - 0.15 : LEVEL, what: z > 88 || (z > 26 && z < 52) ? 'grass' : 'street' };
     if (x < TOWN.x0 && x > AIRFIELD.x1 - 10 && z > -160 && z < -60) {
-      const a = along(this.land.air.map(p => [p.x, p.z] as const), x, z);
+      const a = along(
+        this.land.air.map(p => [p.x, p.z] as const),
+        x,
+        z,
+      );
       if (a.d < 6) return { y: LEVEL + 0.02, what: 'street' };
     }
     if (z < -600 && z > -1240 && Math.abs(x - 150) < 230) {

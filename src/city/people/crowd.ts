@@ -45,14 +45,25 @@ export interface Dress {
 }
 export const SKINS: readonly Rgb[] = [0xf1c9a5, 0xe0ac7e, 0xc98d5e, 0xa66b42, 0x7d4b2c, 0x57331f].map(hex);
 export const HAIRS: readonly Rgb[] = [0x14100e, 0x2b1b12, 0x4a2c17, 0x7a4a22, 0xb98a4a, 0x8a2f1d].map(hex);
-export const CLOTHES: readonly Rgb[] = [0xf4f4f0, 0xd64545, 0xf0a63a, 0xf3d35a, 0x4f9d69, 0x3e7cb8, 0x23395d, 0x8b5fa8, 0xe58fb0, 0x2e2f33, 0x6fb7b7, 0xb5683c].map(hex);
+export const CLOTHES: readonly Rgb[] = [
+  0xf4f4f0, 0xd64545, 0xf0a63a, 0xf3d35a, 0x4f9d69, 0x3e7cb8, 0x23395d, 0x8b5fa8, 0xe58fb0, 0x2e2f33, 0x6fb7b7, 0xb5683c,
+].map(hex);
 export const PANTS: readonly Rgb[] = [0x24324a, 0x39527a, 0x2b2b2e, 0x6b5b45, 0x8a8577, 0x4a5a3c, 0xc9bfa8].map(hex);
 
 export function anyone(seed: number, child = false): Dress {
   const r = rng(Math.floor(seed * 1e6) + 11),
     look = pick(r, child ? (['girl', 'boy'] as const) : (['woman', 'man'] as const)),
     hair = pick(r, HAIR_OF[look]);
-  return { look, hair, skin: pick(r, SKINS), hairColor: hair === 'scarf' || hair === 'cap' ? pick(r, CLOTHES) : pick(r, HAIRS.slice(0, 4)), shirt: pick(r, CLOTHES), trousers: pick(r, PANTS), print: Math.floor(r() * 4), bag: child };
+  return {
+    look,
+    hair,
+    skin: pick(r, SKINS),
+    hairColor: hair === 'scarf' || hair === 'cap' ? pick(r, CLOTHES) : pick(r, HAIRS.slice(0, 4)),
+    shirt: pick(r, CLOTHES),
+    trousers: pick(r, PANTS),
+    print: Math.floor(r() * 4),
+    bag: child,
+  };
 }
 
 const VS = /* glsl */ `
@@ -154,7 +165,12 @@ export class Crowd {
         g.setAttribute('aNor', new InterleavedBufferAttribute(i8, 3, 8, true));
         g.setAttribute('aA', new InterleavedBufferAttribute(u8, 1, 11));
         g.setAttribute('aB', new InterleavedBufferAttribute(u8, 1, 12));
-        g.setIndex(new Uint16BufferAttribute(new Uint16Array(data.slice(base + l.at + l.corners * 16, base + l.at + l.corners * 16 + l.faces * 6)), 1));
+        g.setIndex(
+          new Uint16BufferAttribute(
+            new Uint16Array(data.slice(base + l.at + l.corners * 16, base + l.at + l.corners * 16 + l.faces * 6)),
+            1,
+          ),
+        );
         const a = ['iId', 'iSkin', 'iHair', 'iShirt', 'iPants'].map(n => {
           const b = new InstancedBufferAttribute(new Float32Array(MAX * 4), 4);
           g.setAttribute(n, b);
@@ -189,7 +205,14 @@ export class Crowd {
   joints(s: Someone): P3[] {
     const J = this.rigs[s.dress.look].joints,
       o = s.id * 2 * ROOM,
-      at = (b: number, p: P3): P3 => [0, 1, 2].map(r => this.bones[o + b * 12 + r * 4]! * p[0] + this.bones[o + b * 12 + r * 4 + 1]! * p[1] + this.bones[o + b * 12 + r * 4 + 2]! * p[2] + this.bones[o + b * 12 + r * 4 + 3]!) as P3;
+      at = (b: number, p: P3): P3 =>
+        [0, 1, 2].map(
+          r =>
+            this.bones[o + b * 12 + r * 4]! * p[0] +
+            this.bones[o + b * 12 + r * 4 + 1]! * p[1] +
+            this.bones[o + b * 12 + r * 4 + 2]! * p[2] +
+            this.bones[o + b * 12 + r * 4 + 3]!,
+        ) as P3;
     return [...J.map((p, i) => at(i, p)), at(3, [J[3]![0], this.high(s) * 0.985, J[3]![2]])];
   }
   high(s: Someone): number {

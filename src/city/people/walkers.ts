@@ -83,7 +83,16 @@ export class Walkers {
     return null;
   }
   /** @param child where the child is, and how fast; people near a waving child wave back */
-  update(dt: number, t: number, x: number, z: number, look: number, world: World, cars: readonly Body[], child: { x: number; z: number; wave: boolean }): void {
+  update(
+    dt: number,
+    t: number,
+    x: number,
+    z: number,
+    look: number,
+    world: World,
+    cars: readonly Body[],
+    child: { x: number; z: number; wave: boolean },
+  ): void {
     for (let i = 0; this.all.length < this.count && i < 4; i++) if (!this.seat(null, x, z, 12, 130)) break;
     this.crossing.length = 0;
     for (const w of [...this.all]) {
@@ -114,7 +123,9 @@ export class Walkers {
           [cx, cz] = this.node(w.b, w.to),
           k = `${cx},${cz}`,
           // people may go when the cars across them have red
-          free = LIGHTS.has(k) ? lightAt(cx, cz, !ew, t) === 'red' && lightAt(cx, cz, !ew, t + 9) === 'red' : !cars.some(c => Math.hypot(c.x - cx, c.z - cz) < 24);
+          free = LIGHTS.has(k)
+            ? lightAt(cx, cz, !ew, t) === 'red' && lightAt(cx, cz, !ew, t + 9) === 'red'
+            : !cars.some(c => Math.hypot(c.x - cx, c.z - cz) < 24);
         if (free && w.t > 0.8) {
           w.state = 'cross';
           w.t = 0;

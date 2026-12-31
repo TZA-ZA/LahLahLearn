@@ -7,9 +7,21 @@ const W = {
   loadTrees: ['Planting the trees', 'Menanam pokok', '正在种树'],
   loadSea: ['Filling the sea', 'Mengisi laut', '正在注满大海'],
   loadReady: ['Almost ready', 'Hampir siap', '快好了'],
-  realLife: ['In the city you play a grown-up. In real life only grown-ups with a licence drive.', 'Di bandar ini kamu berlakon sebagai orang dewasa. Dalam kehidupan sebenar, hanya orang dewasa yang ada lesen boleh memandu.', '在这座城市里，你扮演大人。现实中，只有拿到执照的大人才能开车。'],
-  noGl: ['This device cannot draw the city. Try a newer phone, tablet or computer.', 'Peranti ini tidak dapat melukis bandar. Cuba telefon, tablet atau komputer yang lebih baharu.', '这台设备无法显示城市。请换一台较新的手机、平板或电脑。'],
-  noLoad: ['The city did not load. Check the internet and try again.', 'Bandar tidak dapat dimuatkan. Semak internet dan cuba lagi.', '城市没有加载成功。请检查网络后再试。'],
+  realLife: [
+    'In the city you play a grown-up. In real life only grown-ups with a licence drive.',
+    'Di bandar ini kamu berlakon sebagai orang dewasa. Dalam kehidupan sebenar, hanya orang dewasa yang ada lesen boleh memandu.',
+    '在这座城市里，你扮演大人。现实中，只有拿到执照的大人才能开车。',
+  ],
+  noGl: [
+    'This device cannot draw the city. Try a newer phone, tablet or computer.',
+    'Peranti ini tidak dapat melukis bandar. Cuba telefon, tablet atau komputer yang lebih baharu.',
+    '这台设备无法显示城市。请换一台较新的手机、平板或电脑。',
+  ],
+  noLoad: [
+    'The city did not load. Check the internet and try again.',
+    'Bandar tidak dapat dimuatkan. Semak internet dan cuba lagi.',
+    '城市没有加载成功。请检查网络后再试。',
+  ],
   again: ['Try again', 'Cuba lagi', '再试一次'],
   smoother: ['Making the picture smoother', 'Melancarkan gambar', '正在让画面更流畅'],
 
@@ -54,20 +66,44 @@ const W = {
   bakery: ['Bakery', 'Kedai roti', '面包店'],
   lookout: ['Lookout', 'Tempat tinjau', '观景台'],
 
-  sSchool: ['Learn something for real life. Every lesson pays coins.', 'Belajar sesuatu untuk kehidupan sebenar. Setiap pelajaran memberi syiling.', '学一些生活本领。每上一课都能得到硬币。'],
-  sDriving: ['Learn the rules first. Then you may drive.', 'Belajar peraturan dahulu. Kemudian kamu boleh memandu.', '先学交通规则，再开车。'],
-  sBank: ['Money in the bank grows: every 20 coins become 21 the next day.', 'Wang di bank bertambah: setiap 20 syiling menjadi 21 pada hari esok.', '存在银行的钱会变多：每20个硬币，第二天变成21个。'],
+  sSchool: [
+    'Learn something for real life. Every lesson pays coins.',
+    'Belajar sesuatu untuk kehidupan sebenar. Setiap pelajaran memberi syiling.',
+    '学一些生活本领。每上一课都能得到硬币。',
+  ],
+  sDriving: [
+    'Learn the rules first. Then you may drive.',
+    'Belajar peraturan dahulu. Kemudian kamu boleh memandu.',
+    '先学交通规则，再开车。',
+  ],
+  sBank: [
+    'Money in the bank grows: every 20 coins become 21 the next day.',
+    'Wang di bank bertambah: setiap 20 syiling menjadi 21 pada hari esok.',
+    '存在银行的钱会变多：每20个硬币，第二天变成21个。',
+  ],
   sCars: ['Choose a car and see it outside.', 'Pilih kereta dan lihat di luar.', '选一辆车，在门外看看。'],
   sHomes: ['Choose a home and see it.', 'Pilih rumah dan lihat rumah itu.', '选一个家，去看看。'],
-  sMarket: ['Shop for a family with a list and a budget.', 'Beli barang untuk keluarga dengan senarai dan bajet.', '按清单和预算帮一家人买东西。'],
+  sMarket: [
+    'Shop for a family with a list and a budget.',
+    'Beli barang untuk keluarga dengan senarai dan bajet.',
+    '按清单和预算帮一家人买东西。',
+  ],
   sClinic: ['Learn how to look after your body.', 'Belajar menjaga badan kamu.', '学习照顾自己的身体。'],
   sLibrary: ['Read the lesson cards again in peace.', 'Baca semula kad pelajaran dengan tenang.', '安静地把课文卡再读一遍。'],
   sPost: ['Bring three parcels to the right doors.', 'Hantar tiga bungkusan ke pintu yang betul.', '把三个包裹送到正确的门口。'],
   sFire: ['Learn what to do in an emergency.', 'Belajar apa yang perlu dibuat ketika kecemasan.', '学习遇到紧急情况怎么办。'],
   sRecycle: ['Sort the rubbish into the right bins.', 'Asingkan sampah ke dalam tong yang betul.', '把垃圾分到正确的桶里。'],
   sHarbour: ['Learn about the sea, then take a boat out.', 'Belajar tentang laut, kemudian bawa bot keluar.', '先了解大海，再开船出海。'],
-  sAirport: ['Learn how a plane flies, then fly one.', 'Belajar bagaimana kapal terbang terbang, kemudian terbangkannya.', '先学飞机怎么飞，再去开飞机。'],
-  sPark: ['People left rubbish by the lake. Can you help?', 'Ada sampah di tepi tasik. Boleh kamu tolong?', '湖边有人留下了垃圾。你能帮忙吗？'],
+  sAirport: [
+    'Learn how a plane flies, then fly one.',
+    'Belajar bagaimana kapal terbang terbang, kemudian terbangkannya.',
+    '先学飞机怎么飞，再去开飞机。',
+  ],
+  sPark: [
+    'People left rubbish by the lake. Can you help?',
+    'Ada sampah di tepi tasik. Boleh kamu tolong?',
+    '湖边有人留下了垃圾。你能帮忙吗？',
+  ],
   sBakery: ['Work at the counter and give the right change.', 'Bekerja di kaunter dan beri baki yang betul.', '在柜台工作，找对零钱。'],
   sLookout: ['From here you see the whole bay.', 'Dari sini kamu nampak seluruh teluk.', '从这里能看到整个海湾。'],
 
@@ -85,7 +121,11 @@ const W = {
   lDrive: ['driving', 'memandu', '驾驶'],
   lSail: ['boat', 'bot', '驾船'],
   lFly: ['pilot', 'juruterbang', '飞行'],
-  needLicence: ['You need the {x} licence first. Do the lesson at the {y}.', 'Kamu perlukan lesen {x} dahulu. Ambil pelajaran di {y}.', '先要有{x}执照。去{y}上一课吧。'],
+  needLicence: [
+    'You need the {x} licence first. Do the lesson at the {y}.',
+    'Kamu perlukan lesen {x} dahulu. Ambil pelajaran di {y}.',
+    '先要有{x}执照。去{y}上一课吧。',
+  ],
 
   practiceCar: ['Practice car', 'Kereta latihan', '练习车'],
   practiceBoat: ['Practice boat', 'Bot latihan', '练习船'],
@@ -96,8 +136,16 @@ const W = {
   flyCourse: ['Sky rings: fly through 8 rings', 'Gelang langit: terbang melalui 8 gelang', '空中圆环：飞过8个圆环'],
   gate: ['Gate {a} of {b}', 'Pintu {a} daripada {b}', '第{a}道门，共{b}道'],
   ring: ['Ring {a} of {b}', 'Gelang {a} daripada {b}', '第{a}个圆环，共{b}个'],
-  safeStars: ['You kept to the speed limit, stopped at red and bumped nothing.', 'Kamu patuh had laju, berhenti pada lampu merah dan tidak melanggar apa-apa.', '你没有超速，红灯停下，也没有碰到东西。'],
-  notSafe: ['Next time drive slower and stop at red lights to earn all stars.', 'Lain kali pandu lebih perlahan dan berhenti pada lampu merah untuk semua bintang.', '下次开慢一点，红灯停车，就能拿到所有星星。'],
+  safeStars: [
+    'You kept to the speed limit, stopped at red and bumped nothing.',
+    'Kamu patuh had laju, berhenti pada lampu merah dan tidak melanggar apa-apa.',
+    '你没有超速，红灯停下，也没有碰到东西。',
+  ],
+  notSafe: [
+    'Next time drive slower and stop at red lights to earn all stars.',
+    'Lain kali pandu lebih perlahan dan berhenti pada lampu merah untuk semua bintang.',
+    '下次开慢一点，红灯停车，就能拿到所有星星。',
+  ],
 
   buy: ['Buy for {n}', 'Beli dengan {n}', '花{n}买下'],
   buyCar: ['Buy a car', 'Beli kereta', '买车'],
@@ -108,7 +156,11 @@ const W = {
   moveIn: ['Live here', 'Tinggal di sini', '住这里'],
   colour: ['Colour', 'Warna', '颜色'],
   bought: ['It is yours!', 'Ia milik kamu!', '它是你的了！'],
-  think: ['A car costs a lot. Think first: do I need it, and is some money left?', 'Kereta mahal. Fikir dahulu: perlukah saya, dan adakah wang masih tinggal?', '车很贵。先想一想：我需要吗？还会剩下钱吗？'],
+  think: [
+    'This costs a lot. Think first: do I need it, and is some money left?',
+    'Ini mahal. Fikir dahulu: perlukah saya, dan adakah wang masih tinggal?',
+    '这很贵。先想一想：我需要吗？还会剩下钱吗？',
+  ],
   topSpeed: ['Top speed {n} km/h', 'Laju maksimum {n} km/j', '最高时速{n}公里'],
   seats: ['{n} seats', '{n} tempat duduk', '{n}个座位'],
 
@@ -143,7 +195,11 @@ const W = {
   thanksPost: ['All parcels are at the right door.', 'Semua bungkusan sampai ke pintu yang betul.', '所有包裹都送到了。'],
   thanksPark: ['The park is clean. The ducks say thank you.', 'Taman sudah bersih. Itik ucap terima kasih.', '公园干净了。鸭子们谢谢你。'],
 
-  changeAsk: ['{x} costs {a}. The customer pays {b}. Give the change.', '{x} berharga {a}. Pelanggan bayar {b}. Beri baki.', '{x}要{a}个硬币，客人付了{b}个。请找零。'],
+  changeAsk: [
+    '{x} costs {a}. The customer pays {b}. Give the change.',
+    '{x} berharga {a}. Pelanggan bayar {b}. Beri baki.',
+    '{x}要{a}个硬币，客人付了{b}个。请找零。',
+  ],
   changeGive: ['Change: {n}', 'Baki: {n}', '找零：{n}'],
   giveIt: ['Give', 'Beri', '找给客人'],
   clear: ['Clear', 'Padam', '清除'],
@@ -170,13 +226,25 @@ const W = {
   tub: ['Food tub', 'Bekas makanan', '塑料盒'],
   book: ['Old exercise book', 'Buku latihan lama', '旧练习本'],
 
-  shopAsk: ['Buy everything on the list. You have {n} coins.', 'Beli semua dalam senarai. Kamu ada {n} syiling.', '买齐清单上的东西。你有{n}个硬币。'],
+  shopAsk: [
+    'Buy everything on the list. You have {n} coins.',
+    'Beli semua dalam senarai. Kamu ada {n} syiling.',
+    '买齐清单上的东西。你有{n}个硬币。',
+  ],
   shopList: ['List', 'Senarai', '清单'],
   shopLeft: ['Left: {n}', 'Baki: {n}', '剩下：{n}'],
   shopPay: ['Pay', 'Bayar', '付款'],
   shopMiss: ['Something on the list is missing: {x}.', 'Ada barang yang tertinggal: {x}.', '还缺：{x}。'],
-  shopOver: ['That is more than you have. Choose something cheaper.', 'Itu melebihi wang kamu. Pilih yang lebih murah.', '钱不够。换便宜一点的吧。'],
-  shopGood: ['Everything on the list, and {n} coins are left.', 'Semua barang ada, dan tinggal {n} syiling.', '清单买齐了，还剩{n}个硬币。'],
+  shopOver: [
+    'That is more than you have. Choose something cheaper.',
+    'Itu melebihi wang kamu. Pilih yang lebih murah.',
+    '钱不够。换便宜一点的吧。',
+  ],
+  shopGood: [
+    'Everything on the list, and {n} coins are left.',
+    'Semua barang ada, dan tinggal {n} syiling.',
+    '清单买齐了，还剩{n}个硬币。',
+  ],
   apples: ['Apples', 'Epal', '苹果'],
   bananas: ['Bananas', 'Pisang', '香蕉'],
   milk: ['Milk', 'Susu', '牛奶'],
@@ -251,14 +319,46 @@ const W = {
   gPark: ['Clean up the park', 'Bersihkan taman', '清理公园'],
   gFree: ['Go where you like', 'Pergi ke mana-mana', '想去哪儿就去哪儿'],
 
-  hWalk: ['Arrow keys or W A S D to walk, Shift to run, drag to look around.', 'Kekunci anak panah atau W A S D untuk berjalan, Shift untuk berlari, seret untuk melihat.', '方向键或WASD走路，Shift跑步，拖动看四周。'],
-  hWalkT: ['Move with the round stick. Drag on the picture to look around.', 'Gerak dengan kayu bulat. Seret pada gambar untuk melihat.', '用圆形摇杆走路，在画面上拖动看四周。'],
-  hCar: ['Up to drive, down to brake, left and right to steer. Keep left.', 'Atas untuk jalan, bawah untuk brek, kiri dan kanan untuk pusing. Pandu di kiri.', '上键前进，下键刹车，左右转弯。靠左行驶。'],
-  hCarT: ['Use the round stick. Pull it back to brake. Keep left.', 'Guna kayu bulat. Tarik ke belakang untuk brek. Pandu di kiri.', '用圆形摇杆开车，往回拉刹车。靠左行驶。'],
-  hBoat: ['Up for the motor, left and right to steer. The boat needs time to stop.', 'Atas untuk enjin, kiri dan kanan untuk pusing. Bot perlu masa untuk berhenti.', '上键开马达，左右转弯。船要一会儿才能停下。'],
-  hSail: ['The wind pushes the sail best from the side or from behind.', 'Angin menolak layar paling baik dari sisi atau belakang.', '风从侧面或后面吹来时，帆船跑得最快。'],
-  hPlane: ['Hold Up to go fast. At 95 km/h press Down: the nose comes up. R is more engine, F is less.', 'Tekan Atas untuk laju. Pada 95 km/j tekan Bawah: hidung naik. R tambah enjin, F kurangkan enjin.', '按住上键加速，到95公里时按下键，机头就会抬起。R加油门，F减油门。'],
-  hPlaneT: ['Push the engine lever up. At 95 km/h pull the stick back.', 'Tolak tuil enjin ke atas. Pada 95 km/j tarik kayu ke belakang.', '把油门杆往上推。到95公里时把摇杆往回拉。'],
+  hWalk: [
+    'Arrow keys or W A S D to walk, Shift to run, drag to look around.',
+    'Kekunci anak panah atau W A S D untuk berjalan, Shift untuk berlari, seret untuk melihat.',
+    '方向键或WASD走路，Shift跑步，拖动看四周。',
+  ],
+  hWalkT: [
+    'Move with the round stick. Drag on the picture to look around.',
+    'Gerak dengan kayu bulat. Seret pada gambar untuk melihat.',
+    '用圆形摇杆走路，在画面上拖动看四周。',
+  ],
+  hCar: [
+    'Up to drive, down to brake, left and right to steer. Keep left.',
+    'Atas untuk jalan, bawah untuk brek, kiri dan kanan untuk pusing. Pandu di kiri.',
+    '上键前进，下键刹车，左右转弯。靠左行驶。',
+  ],
+  hCarT: [
+    'Use the round stick. Pull it back to brake. Keep left.',
+    'Guna kayu bulat. Tarik ke belakang untuk brek. Pandu di kiri.',
+    '用圆形摇杆开车，往回拉刹车。靠左行驶。',
+  ],
+  hBoat: [
+    'Up for the motor, left and right to steer. The boat needs time to stop.',
+    'Atas untuk enjin, kiri dan kanan untuk pusing. Bot perlu masa untuk berhenti.',
+    '上键开马达，左右转弯。船要一会儿才能停下。',
+  ],
+  hSail: [
+    'The wind pushes the sail best from the side or from behind.',
+    'Angin menolak layar paling baik dari sisi atau belakang.',
+    '风从侧面或后面吹来时，帆船跑得最快。',
+  ],
+  hPlane: [
+    'Hold Up to go fast. At 95 km/h press Down: the nose comes up. R is more engine, F is less.',
+    'Tekan Atas untuk laju. Pada 95 km/j tekan Bawah: hidung naik. R tambah enjin, F kurangkan enjin.',
+    '按住上键加速，到95公里时按下键，机头就会抬起。R加油门，F减油门。',
+  ],
+  hPlaneT: [
+    'Push the engine lever up. At 95 km/h pull the stick back.',
+    'Tolak tuil enjin ke atas. Pada 95 km/j tarik kayu ke belakang.',
+    '把油门杆往上推。到95公里时把摇杆往回拉。',
+  ],
   hSlow: ['The speed limit here is {n}. Slow down a little.', 'Had laju di sini {n}. Perlahankan sedikit.', '这里限速{n}。开慢一点。'],
   hRed: ['Red means stop. Wait for green.', 'Merah bermaksud berhenti. Tunggu hijau.', '红灯停，等绿灯。'],
   hLeft: ['Keep to the left side of the road.', 'Pandu di sebelah kiri jalan.', '请靠左行驶。'],
@@ -271,7 +371,11 @@ const W = {
   hPier: ['Go to a pier to get out.', 'Pergi ke jeti untuk keluar.', '开到码头再下来。'],
   hBelt: ['Seat belt on. Now you can drive.', 'Tali pinggang dipakai. Sekarang boleh memandu.', '系好安全带，可以开车了。'],
   hVest: ['Life jacket on. Now you can go.', 'Jaket keselamatan dipakai. Sekarang boleh pergi.', '穿好救生衣，可以出发了。'],
-  hSwim: ['You swim. In real life always swim with a grown-up.', 'Kamu berenang. Dalam kehidupan sebenar, sentiasa berenang dengan orang dewasa.', '你在游泳。现实中一定要和大人一起游。'],
+  hSwim: [
+    'You swim. In real life always swim with a grown-up.',
+    'Kamu berenang. Dalam kehidupan sebenar, sentiasa berenang dengan orang dewasa.',
+    '你在游泳。现实中一定要和大人一起游。',
+  ],
   hello: ['Hello!', 'Helo!', '你好！'],
 
   stick: ['Move', 'Gerak', '移动'],
@@ -297,5 +401,6 @@ export const langCode = (): string => ['en', 'ms', 'zh'][lang]!;
 /** one of the three texts, in the language of the app */
 export const say3 = (x: Tri): string => x[lang];
 /** a text with numbers or names put in: t('coins', { n: 5 }) */
-export const t = (w: Word, put: Record<string, string | number> = {}): string => W[w][lang].replace(/\{(\w+)\}/g, (_, k: string) => String(put[k] ?? ''));
+export const t = (w: Word, put: Record<string, string | number> = {}): string =>
+  W[w][lang].replace(/\{(\w+)\}/g, (_, k: string) => String(put[k] ?? ''));
 export const isWord = (x: string): x is Word => x in W;

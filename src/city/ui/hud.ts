@@ -40,7 +40,12 @@ export class Hud {
     const stick = h('div', { class: 'stick', role: 'img', 'aria-label': t('stick') }, this.knob);
     this.pad.append(stick, this.keys);
     this.root.append(
-      h('div', { class: 'top' }, h('span', { class: 'coins', role: 'status' }, pic('coin', 22), this.coins), h('button', { class: 'phone', on: () => press('phone') }, pic('phone', 24), h('span', {}, t('phone')))),
+      h(
+        'div',
+        { class: 'top' },
+        h('span', { class: 'coins', role: 'status' }, pic('coin', 22), this.coins),
+        h('button', { class: 'phone', on: () => press('phone') }, pic('phone', 24), h('span', {}, t('phone'))),
+      ),
       map,
       this.task,
       this.note,

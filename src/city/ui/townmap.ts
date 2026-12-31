@@ -48,7 +48,14 @@ export function drawMap(land: Land, town: Town): HTMLCanvasElement {
     g.fillRect(X(x0), Z(z0), (x1 - x0) * SCALE, (z1 - z0) * SCALE);
   };
   g.fillStyle = '#e9e6dd';
-  for (const r of ROADS) if (!r.bridge) g.fillRect(X(Math.min(r.a[0], r.b[0])) - 6, Z(Math.min(r.a[1], r.b[1])) - 6, (Math.abs(r.b[0] - r.a[0]) || 100) * SCALE + 12, (Math.abs(r.b[1] - r.a[1]) || 100) * SCALE);
+  for (const r of ROADS)
+    if (!r.bridge)
+      g.fillRect(
+        X(Math.min(r.a[0], r.b[0])) - 6,
+        Z(Math.min(r.a[1], r.b[1])) - 6,
+        (Math.abs(r.b[0] - r.a[0]) || 100) * SCALE + 12,
+        (Math.abs(r.b[1] - r.a[1]) || 100) * SCALE,
+      );
   box(PARK.x0, PARK.z0, PARK.x1, PARK.z1, '#b5dc9f');
   box(SCHOOL.x0, SCHOOL.z0, SCHOOL.x1, -300, '#b5dc9f');
   g.fillStyle = '#96d2e8';
@@ -81,7 +88,15 @@ export function drawMap(land: Land, town: Town): HTMLCanvasElement {
   return c;
 }
 /** the round one in the corner: the way in front of the child is always up */
-export function drawSmall(to: HTMLCanvasElement, map: HTMLCanvasElement, me: { x: number; z: number }, yaw: number, face: number, metres: number, goal: { x: number; z: number } | null): void {
+export function drawSmall(
+  to: HTMLCanvasElement,
+  map: HTMLCanvasElement,
+  me: { x: number; z: number },
+  yaw: number,
+  face: number,
+  metres: number,
+  goal: { x: number; z: number } | null,
+): void {
   const g = to.getContext('2d')!,
     s = to.width,
     k = s / metres / SCALE;

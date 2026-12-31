@@ -14,7 +14,12 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;Surf s=surf();s.n=n;s.r
 
 export class Cloth {
   readonly mesh: Mesh<BufferGeometry, RawShaderMaterial>;
-  readonly shade = material('in vec3 position; void main(){gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}', 'void main(){o0=vec4(1.);}', {}, { side: 2 });
+  readonly shade = material(
+    'in vec3 position; void main(){gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+    'void main(){o0=vec4(1.);}',
+    {},
+    { side: 2 },
+  );
   private readonly p: Float32Array;
   private readonly was: Float32Array;
   private readonly last: Float32Array;
@@ -49,7 +54,10 @@ export class Cloth {
     g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
     g.setIndex(ix);
     g.boundingSphere = new Sphere(new Vector3(), 1e5);
-    this.mesh = new Mesh(g, material(VS, FS, { uA: { value: new Vector3(...a) }, uB: { value: new Vector3(...b) }, uKind: { value: kind } }, { side: 2 }));
+    this.mesh = new Mesh(
+      g,
+      material(VS, FS, { uA: { value: new Vector3(...a) }, uB: { value: new Vector3(...b) }, uKind: { value: kind } }, { side: 2 }),
+    );
     this.mesh.frustumCulled = false;
   }
   reset(): void {
@@ -57,14 +65,24 @@ export class Cloth {
   }
   /** @param hold where a point (0 to 1 across, 0 to 1 up) is held; null lets it fly
       @param plan where all points are at the beginning */
-  update(dt: number, hold: (u: number, v: number) => readonly [number, number, number] | null, plan: (u: number, v: number) => readonly [number, number, number], wind: Vector3): void {
+  update(
+    dt: number,
+    hold: (u: number, v: number) => readonly [number, number, number] | null,
+    plan: (u: number, v: number) => readonly [number, number, number],
+    wind: Vector3,
+  ): void {
     const { w, h, p, was, n } = this;
     if (this.first) {
       this.first = false;
       this.rest.length = 0;
       for (let j = 0; j <= h; j++) for (let i = 0; i <= w; i++) p.set(plan(i / w, j / h), (j * (w + 1) + i) * 3);
       was.set(p);
-      const link = (a: number, b: number) => this.rest.push({ a: a * 3, b: b * 3, l: Math.hypot(p[a * 3]! - p[b * 3]!, p[a * 3 + 1]! - p[b * 3 + 1]!, p[a * 3 + 2]! - p[b * 3 + 2]!) });
+      const link = (a: number, b: number) =>
+        this.rest.push({
+          a: a * 3,
+          b: b * 3,
+          l: Math.hypot(p[a * 3]! - p[b * 3]!, p[a * 3 + 1]! - p[b * 3 + 1]!, p[a * 3 + 2]! - p[b * 3 + 2]!),
+        });
       for (let j = 0; j <= h; j++)
         for (let i = 0; i <= w; i++) {
           const k = j * (w + 1) + i;

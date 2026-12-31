@@ -54,7 +54,8 @@ export function paintLeaves(): CanvasTexture {
     const t = i / 119,
       x = 60 + t * 930,
       len = 118 * Math.sin(Math.PI * Math.min(1, 0.16 + t * 0.8)) ** 0.6;
-    for (const s of [-1, 1]) leaf(x, y0, s * between(r, 0.95, 1.2) * (1 - t * 0.55), len * between(r, 0.86, 1), 4.6, green(between(r, 24, 38), 22), i % 2 === 0);
+    for (const s of [-1, 1])
+      leaf(x, y0, s * between(r, 0.95, 1.2) * (1 - t * 0.55), len * between(r, 0.86, 1), 4.6, green(between(r, 24, 38), 22), i % 2 === 0);
   }
   g.strokeStyle = '#8a8a3c';
   g.lineWidth = 6;
@@ -81,7 +82,14 @@ export function paintLeaves(): CanvasTexture {
       const a = r() * 6.283,
         d = Math.sqrt(r()) * W * 0.385,
         L = between(r, ...l) * W;
-      leaf(X + W / 2 + Math.cos(a) * d * 0.94, Y + W / 2 + Math.sin(a) * d * 0.94, a + between(r, -1.1, 1.1), L, L * wide, green(between(r, ...light), warm));
+      leaf(
+        X + W / 2 + Math.cos(a) * d * 0.94,
+        Y + W / 2 + Math.sin(a) * d * 0.94,
+        a + between(r, -1.1, 1.1),
+        L,
+        L * wide,
+        green(between(r, ...light), warm),
+      );
     }
     g.restore();
   };

@@ -31,13 +31,13 @@ const POINTS: Record<CourseName, readonly P[]> = {
     [-2320, 330, 130],
     [-2060, 790, 165],
     [-1450, 990, 180],
-    [-800, 990, 180],
-    [-260, 780, 165],
-    [-110, 370, 140],
-    [-460, 84, 96],
+    [-800, 950, 180],
+    [-330, 730, 165],
+    [-200, 400, 140],
+    [-500, 100, 95],
   ],
 };
-const WIDE: Record<CourseName, number> = { drive: 3.1, boat: 8, fly: 24 };
+const WIDE: Record<CourseName, number> = { drive: 3.1, boat: 8, fly: 30 };
 export function course(name: CourseName): Gate[] {
   const p = POINTS[name];
   return p.map((a, i) => {
@@ -47,7 +47,16 @@ export function course(name: CourseName): Gate[] {
   });
 }
 /** corners of the driving course: the arch looks along the street there */
-export const AXIS: Record<number, number> = { 0: Math.PI / 2, 1: Math.PI / 2, 2: Math.PI, 3: Math.PI, 4: -Math.PI / 2, 5: -Math.PI / 2, 6: 0, 7: Math.PI / 2 };
+export const AXIS: Record<number, number> = {
+  0: Math.PI / 2,
+  1: Math.PI / 2,
+  2: Math.PI,
+  3: Math.PI,
+  4: -Math.PI / 2,
+  5: -Math.PI / 2,
+  6: 0,
+  7: Math.PI / 2,
+};
 export const FOAM: readonly P[] = [
   [606, 575],
   [492, 640],

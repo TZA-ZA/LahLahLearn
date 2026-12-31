@@ -46,7 +46,22 @@ export interface Put {
   seed: number;
   tint?: Rgb;
 }
-export type PropName = 'lamp' | 'signal' | 'bench' | 'bin' | 'bus' | 'umbrella' | 'lounger' | 'cone' | 'crate' | 'bollard' | 'tank' | 'aircon' | 'goal' | 'windsock' | 'table';
+export type PropName =
+  | 'lamp'
+  | 'signal'
+  | 'bench'
+  | 'bin'
+  | 'bus'
+  | 'umbrella'
+  | 'lounger'
+  | 'cone'
+  | 'crate'
+  | 'bollard'
+  | 'tank'
+  | 'aircon'
+  | 'goal'
+  | 'windsock'
+  | 'table';
 export type PlantName = 'palm' | 'rain' | 'round' | 'bush' | 'cypress';
 export interface Piece {
   near: Geo;
@@ -170,14 +185,30 @@ class Builder {
   }
 
   /** four walls with windows; gives back the height */
-  walls(x0: number, z0: number, x1: number, z1: number, y0: number, floors: number, st: FrontName, c: Rgb, seed: number, blind = ''): number {
+  walls(
+    x0: number,
+    z0: number,
+    x1: number,
+    z1: number,
+    y0: number,
+    floors: number,
+    st: FrontName,
+    c: Rgb,
+    seed: number,
+    blind = '',
+  ): number {
     const f = FRONTS[st],
       h = floors * f.floor,
       m = MAT.front + frontNo(st),
       side = (a: V2, b: V2, name: string) => {
         const l = Math.hypot(b[0] - a[0], b[1] - a[1]),
           n = Math.max(1, Math.round(l / f.bay));
-        this.b.wall(a, b, y0, y0 + h, blind.includes(name) ? MAT.front + frontNo('blank') : m, c, { u: n, v: floors, seed, ao0: y0 < LEVEL + 1 ? 0.75 : 1 });
+        this.b.wall(a, b, y0, y0 + h, blind.includes(name) ? MAT.front + frontNo('blank') : m, c, {
+          u: n,
+          v: floors,
+          seed,
+          ao0: y0 < LEVEL + 1 ? 0.75 : 1,
+        });
       };
     side([x0, z1], [x1, z1], 's');
     side([x1, z1], [x1, z0], 'e');
@@ -199,8 +230,15 @@ class Builder {
     const w = x1 - x0,
       d = z1 - z0;
     if (w > 11 && d > 9) {
-      this.b.box([lerp(x0, x1, 0.35 + r() * 0.3), y, lerp(z0, z1, 0.4 + r() * 0.2)], [Math.min(6, w * 0.3), 3, Math.min(5, d * 0.35)], SCAN.concrete, [0.75, 0.75, 0.73], { noBottom: true });
-      for (let i = 0; i < Math.min(7, (w * d) / 70); i++) this.prop('aircon', between(r, x0 + 2, x1 - 2), between(r, z0 + 2, z1 - 2), r() > 0.5 ? 0 : 1.57, y, between(r, 0.8, 1.5));
+      this.b.box(
+        [lerp(x0, x1, 0.35 + r() * 0.3), y, lerp(z0, z1, 0.4 + r() * 0.2)],
+        [Math.min(6, w * 0.3), 3, Math.min(5, d * 0.35)],
+        SCAN.concrete,
+        [0.75, 0.75, 0.73],
+        { noBottom: true },
+      );
+      for (let i = 0; i < Math.min(7, (w * d) / 70); i++)
+        this.prop('aircon', between(r, x0 + 2, x1 - 2), between(r, z0 + 2, z1 - 2), r() > 0.5 ? 0 : 1.57, y, between(r, 0.8, 1.5));
       if (r() > 0.5) this.prop('tank', between(r, x0 + 3, x1 - 3), z0 + 3, 0, y);
     }
   }
@@ -243,7 +281,17 @@ class Builder {
       face([se, ne, a, b], 2, -1);
       face([nw, sw, b, a], 2, 1);
     }
-    this.b.quad([nw, ne, se, sw], [[0, 0], [w, 0], [w, d], [0, d]], SCAN.plaster, [0.8, 0.79, 0.76]);
+    this.b.quad(
+      [nw, ne, se, sw],
+      [
+        [0, 0],
+        [w, 0],
+        [w, d],
+        [0, d],
+      ],
+      SCAN.plaster,
+      [0.8, 0.79, 0.76],
+    );
     this.d.pole(a, b, 0.13, 0.13, T('gutter'), c, 6);
     for (const [p, q] of [
       [sw, se],
@@ -251,7 +299,13 @@ class Builder {
       [ne, nw],
       [nw, sw],
     ] as const)
-      this.d.box([(p[0] + q[0]) / 2, y - 0.16, (p[2] + q[2]) / 2], [Math.abs(p[0] - q[0]) + 0.16, 0.18, Math.abs(p[2] - q[2]) + 0.16], T('gutter'), [0.9, 0.9, 0.9], { row: true });
+      this.d.box(
+        [(p[0] + q[0]) / 2, y - 0.16, (p[2] + q[2]) / 2],
+        [Math.abs(p[0] - q[0]) + 0.16, 0.18, Math.abs(p[2] - q[2]) + 0.16],
+        T('gutter'),
+        [0.9, 0.9, 0.9],
+        { row: true },
+      );
   }
 
   /** a house of many floors */
@@ -263,7 +317,11 @@ class Builder {
     let lo = y + base,
       left = floors,
       [a, b, e, g] = [x0, z0, x1, z1];
-    if (shops) this.d.box([(x0 + x1) / 2, lo - 0.25, (z0 + z1) / 2], [x1 - x0 + 2.6, 0.32, z1 - z0 + 2.6], T('cornice'), [0.85, 0.85, 0.85], { row: true, top: SCAN.concrete });
+    if (shops)
+      this.d.box([(x0 + x1) / 2, lo - 0.25, (z0 + z1) / 2], [x1 - x0 + 2.6, 0.32, z1 - z0 + 2.6], T('cornice'), [0.85, 0.85, 0.85], {
+        row: true,
+        top: SCAN.concrete,
+      });
     const steps = floors > 24 ? 3 : floors > 14 ? 2 : 1;
     for (let s = 0; s < steps; s++) {
       const n = s === steps - 1 ? left : Math.round(left * between(r, 0.5, 0.66));
@@ -272,8 +330,12 @@ class Builder {
       if (st === 'glass' || st === 'bronze') {
         // thin fins catch the light
         const every = f.bay * 3;
-        for (let x = a; x <= e + 0.1; x += (e - a) / Math.max(1, Math.round((e - a) / every))) for (const z of [b - 0.12, g + 0.12]) this.d.box([x, lo, z], [0.14, n * f.floor, 0.3], MAT.metal, [0.5, 0.52, 0.55], { noBottom: true });
-        for (let z = b; z <= g + 0.1; z += (g - b) / Math.max(1, Math.round((g - b) / every))) for (const x of [a - 0.12, e + 0.12]) this.d.box([x, lo, z], [0.3, n * f.floor, 0.14], MAT.metal, [0.5, 0.52, 0.55], { noBottom: true });
+        for (let x = a; x <= e + 0.1; x += (e - a) / Math.max(1, Math.round((e - a) / every)))
+          for (const z of [b - 0.12, g + 0.12])
+            this.d.box([x, lo, z], [0.14, n * f.floor, 0.3], MAT.metal, [0.5, 0.52, 0.55], { noBottom: true });
+        for (let z = b; z <= g + 0.1; z += (g - b) / Math.max(1, Math.round((g - b) / every)))
+          for (const x of [a - 0.12, e + 0.12])
+            this.d.box([x, lo, z], [0.3, n * f.floor, 0.14], MAT.metal, [0.5, 0.52, 0.55], { noBottom: true });
       } else
         for (let i = 0; i <= n; i += st === 'grid' ? 1 : st === 'ribbon' ? 2 : 3)
           this.d.box([(a + e) / 2, lo + i * f.floor - 0.12, (b + g) / 2], [e - a + 0.5, 0.24, g - b + 0.5], T('ledge'), c, { row: true });
@@ -292,7 +354,20 @@ class Builder {
                 [e - 0.3, fy + 1.08, zz],
                 [a + 0.3, fy + 1.08, zz],
               ] as [[number, number, number], [number, number, number], [number, number, number], [number, number, number]];
-            this.d.quad(q, [[0, 0], [e - a, 0], [e - a, 1], [0, 1]], T(i % 5 === 0 ? 'railing' : 'glassrail'), WHITE, 1, 1, [0, 0, sg]);
+            this.d.quad(
+              q,
+              [
+                [0, 0],
+                [e - a, 0],
+                [e - a, 1],
+                [0, 1],
+              ],
+              T(i % 5 === 0 ? 'railing' : 'glassrail'),
+              WHITE,
+              1,
+              1,
+              [0, 0, sg],
+            );
           }
       }
       lo += n * f.floor;
@@ -336,7 +411,8 @@ class Builder {
       // ground floor, set back; the floors above stand on two pillars
       if (dir > 0) this.b.wall([a, inner], [b, inner], y, y + 4, MAT.front + frontNo('shop'), c, { u: 2, v: 1, seed: s, ao0: 0.6 });
       else this.b.wall([b, inner], [a, inner], y, y + 4, MAT.front + frontNo('shop'), c, { u: 2, v: 1, seed: s, ao0: 0.6 });
-      const up = (p: V2, q: V2, u: number, st: FrontName) => this.b.wall(p, q, y + 4, top, MAT.front + frontNo(st), c, { u, v: floors, seed: s });
+      const up = (p: V2, q: V2, u: number, st: FrontName) =>
+        this.b.wall(p, q, y + 4, top, MAT.front + frontNo(st), c, { u, v: floors, seed: s });
       if (dir > 0) up([a, front], [b, front], 3, 'old');
       else up([b, front], [a, front], 3, 'old');
       if (dir > 0) this.b.wall([b, back], [a, back], y, top, MAT.front + frontNo('flat'), c, { u: 2, v: floors + 1, seed: s });
@@ -354,12 +430,30 @@ class Builder {
       // ceiling of the walk, red tiles under the feet
       const w0 = Math.min(front, inner),
         w1 = Math.max(front, inner);
-      this.b.quad([[a, y + 4, w0], [b, y + 4, w0], [b, y + 4, w1], [a, y + 4, w1]], [[0, 0], [w, 0], [w, 2.6], [0, 2.6]], SCAN.plaster, [0.85, 0.84, 0.8], 1, 0.6);
+      this.b.quad(
+        [
+          [a, y + 4, w0],
+          [b, y + 4, w0],
+          [b, y + 4, w1],
+          [a, y + 4, w1],
+        ],
+        [
+          [0, 0],
+          [w, 0],
+          [w, 2.6],
+          [0, 2.6],
+        ],
+        SCAN.plaster,
+        [0.85, 0.84, 0.8],
+        1,
+        0.6,
+      );
       this.b.floor(a, w0, b, w1, y + 0.1, SCAN.terracotta);
       this.b.box([a + 0.3, y, front - dir * 0.3], [0.6, 4, 0.6], SCAN.plaster, c, { noBottom: true, noTop: true });
       if (i === n - 1) this.b.box([b - 0.3, y, front - dir * 0.3], [0.6, 4, 0.6], SCAN.plaster, c, { noBottom: true, noTop: true });
       // decoration
-      const f = (yy: number, h: number, out: number, k: keyof typeof TRIM, col: Rgb) => this.d.box([(a + b) / 2, yy, front + (dir * out) / 2], [w, h, out], T(k), col, { row: true });
+      const f = (yy: number, h: number, out: number, k: keyof typeof TRIM, col: Rgb) =>
+        this.d.box([(a + b) / 2, yy, front + (dir * out) / 2], [w, h, out], T(k), col, { row: true });
       f(y + 4 - 0.05, 0.5, 0.16, 'tiles', WHITE);
       f(y + 4 + F - 0.2, 0.34, 0.24, 'cornice', [0.95, 0.94, 0.9]);
       f(top - 0.1, 0.6, 0.42, 'cornice', [0.95, 0.94, 0.9]);
@@ -373,8 +467,23 @@ class Builder {
             [b - 0.2, y + 3.75, front],
             [a + 0.2, y + 3.75, front],
           ],
-          q = (dir > 0 ? P : [P[1]!, P[0]!, P[3]!, P[2]!]) as [[number, number, number], [number, number, number], [number, number, number], [number, number, number]];
-        this.d.quad(q, [[0, 0], [w, 0], [w, 1], [0, 1]], T('awning'), col);
+          q = (dir > 0 ? P : [P[1]!, P[0]!, P[3]!, P[2]!]) as [
+            [number, number, number],
+            [number, number, number],
+            [number, number, number],
+            [number, number, number],
+          ];
+        this.d.quad(
+          q,
+          [
+            [0, 0],
+            [w, 0],
+            [w, 1],
+            [0, 1],
+          ],
+          T('awning'),
+          col,
+        );
       }
       // the roof slopes to the street and to the back
       const mid = (front + back) / 2,
@@ -387,8 +496,23 @@ class Builder {
               [a, ry + 3.4, mid],
             ] as [number, number, number][],
             l = Math.hypot(3.4, Math.abs(zA - mid)),
-            q = (flip ? [P[1]!, P[0]!, P[3]!, P[2]!] : P) as [[number, number, number], [number, number, number], [number, number, number], [number, number, number]];
-          this.b.quad(q, [[0, 0], [w, 0], [w, l], [0, l]], SCAN.clayroof, [0.9 + s * 0.2, 0.9, 0.9]);
+            q = (flip ? [P[1]!, P[0]!, P[3]!, P[2]!] : P) as [
+              [number, number, number],
+              [number, number, number],
+              [number, number, number],
+              [number, number, number],
+            ];
+          this.b.quad(
+            q,
+            [
+              [0, 0],
+              [w, 0],
+              [w, l],
+              [0, l],
+            ],
+            SCAN.clayroof,
+            [0.9 + s * 0.2, 0.9, 0.9],
+          );
         };
       slope(Math.max(front, back), false);
       slope(Math.min(front, back), true);
@@ -424,20 +548,43 @@ class Builder {
     this.b.floor(px - 2.2, Math.min(pz - 1.7, pz + 1.7), px + 2.2, Math.max(pz - 1.7, pz + 1.7), y + 0.12, SCAN.terracotta);
     this.d.box([px, y + 0.3, hz + dir * (d / 2 + 0.03)], [1.15, 2.2, 0.1], T('planks'), [0.8, 0.55, 0.4], { row: true });
     const cx = left ? x1 - 3.4 : x0 + 3.4;
-    this.b.floor(cx - 1.7, Math.min(front, front - dir * 13), cx + 1.7, Math.max(front, front - dir * 13), y + 0.02, SCAN.paving, [0.9, 0.9, 0.9]);
+    this.b.floor(
+      cx - 1.7,
+      Math.min(front, front - dir * 13),
+      cx + 1.7,
+      Math.max(front, front - dir * 13),
+      y + 0.02,
+      SCAN.paving,
+      [0.9, 0.9, 0.9],
+    );
     this.b.floor(px - 0.7, Math.min(front, pz + dir), px + 0.7, Math.max(front, pz + dir), y + 0.021, SCAN.paving, [0.9, 0.9, 0.9]);
     // low wall and hedge towards the street
     const gate = [cx - 1.9, cx + 1.9, px - 0.9, px + 0.9].sort((p, q) => p - q);
     let from = x0;
     for (let i = 0; i < 6; i += 2) {
       const to = i < 4 ? gate[i]! : x1;
-      if (to - from > 0.6) this.d.box([(from + to) / 2, y, front - dir * 0.2], [to - from, 1, 0.4], r() > 0.5 ? T('hedge') : SCAN.plaster, r() > 0.5 ? WHITE : c, { noBottom: true });
+      if (to - from > 0.6)
+        this.d.box(
+          [(from + to) / 2, y, front - dir * 0.2],
+          [to - from, 1, 0.4],
+          r() > 0.5 ? T('hedge') : SCAN.plaster,
+          r() > 0.5 ? WHITE : c,
+          { noBottom: true },
+        );
       from = i < 4 ? gate[i + 1]! : x1;
     }
     for (const x of [x0, x1]) this.d.box([x, y, (z0 + z1) / 2], [0.22, 1.5, z1 - z0], SCAN.plaster, [0.9, 0.9, 0.88], { noBottom: true });
     this.plant(r() > 0.5 ? 'round' : 'palm', left ? x1 - 7 : x0 + 7, front - dir * between(r, 3, 6), r, y, 0.7);
     if (r() > 0.4) this.plant('bush', hx, hz + dir * (d / 2 + 1), r, y, 0.8);
-    for (let i = 0; i < 3; i++) this.plant(pick(r, ['bush', 'round', 'palm'] as const), between(r, x0 + 2, x1 - 2), hz - dir * (d / 2 + between(r, 3, 9)), r, y, 0.75);
+    for (let i = 0; i < 3; i++)
+      this.plant(
+        pick(r, ['bush', 'round', 'palm'] as const),
+        between(r, x0 + 2, x1 - 2),
+        hz - dir * (d / 2 + between(r, 3, 9)),
+        r,
+        y,
+        0.75,
+      );
     if (r() > 0.6) this.town.parked.push({ x: cx, z: front - dir * 7, turn: dir > 0 ? 0 : Math.PI, seed: r() });
     return { x: px, z: front + dir * 1.4, car: [cx, front - dir * 7] };
   }
@@ -511,15 +658,43 @@ class Builder {
         const h = s.half;
         if (ew)
           this.b.quad(
-            [[from, y, az + h], [to, y, az + h], [to, y, az - h], [from, y, az - h]],
-            [[-h, v0], [-h, v0 + to - from], [h, v0 + to - from], [h, v0]],
-            mat, col, 1, 1, [0, 1, 0],
+            [
+              [from, y, az + h],
+              [to, y, az + h],
+              [to, y, az - h],
+              [from, y, az - h],
+            ],
+            [
+              [-h, v0],
+              [-h, v0 + to - from],
+              [h, v0 + to - from],
+              [h, v0],
+            ],
+            mat,
+            col,
+            1,
+            1,
+            [0, 1, 0],
           );
         else
           this.b.quad(
-            [[ax - h, y, to], [ax + h, y, to], [ax + h, y, from], [ax - h, y, from]],
-            [[-h, v0 + to - from], [h, v0 + to - from], [h, v0], [-h, v0]],
-            mat, col, 1, 1, [0, 1, 0],
+            [
+              [ax - h, y, to],
+              [ax + h, y, to],
+              [ax + h, y, from],
+              [ax - h, y, from],
+            ],
+            [
+              [-h, v0 + to - from],
+              [h, v0 + to - from],
+              [h, v0],
+              [-h, v0],
+            ],
+            mat,
+            col,
+            1,
+            1,
+            [0, 1, 0],
           );
       },
       p0 = (ew ? ax : az) + h1,
@@ -557,7 +732,8 @@ class Builder {
             [-1, 1, -Math.PI / 2],
           ] as const)
             this.prop('signal', x + dx * (hx + 1), z + dz * (hz + 1), t, LEVEL + KERB, 1, (i * 16 + j) / 256);
-        else if (j < 9 && i < 12 && (i + j) % 3 === 0) this.plate(x + hx + 1.2, z + hz + 4.5, 0, (['fifty', 'walk', 'stop', 'thirty'] as const)[(i + j) % 4]!);
+        else if (j < 9 && i < 12 && (i + j) % 3 === 0)
+          this.plate(x + hx + 1.2, z + hz + 4.5, 0, (['fifty', 'walk', 'stop', 'thirty'] as const)[(i + j) % 4]!);
       }),
     );
     // edges of the town and the river: a narrow pavement
@@ -572,7 +748,22 @@ class Builder {
       },
       rail = (a: V2, b: V2) => {
         const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        this.d.quad([[a[0], y, a[1]], [b[0], y, b[1]], [b[0], y + 1.05, b[1]], [a[0], y + 1.05, a[1]]], [[0, 0], [l, 0], [l, 1], [0, 1]], T('railing'), [0.8, 0.85, 0.85]);
+        this.d.quad(
+          [
+            [a[0], y, a[1]],
+            [b[0], y, b[1]],
+            [b[0], y + 1.05, b[1]],
+            [a[0], y + 1.05, a[1]],
+          ],
+          [
+            [0, 0],
+            [l, 0],
+            [l, 1],
+            [0, 1],
+          ],
+          T('railing'),
+          [0.8, 0.85, 0.85],
+        );
       };
     for (let j = 0; j + 1 < ZS.length; j++) {
       const a = ZS[j]!,
@@ -598,13 +789,31 @@ class Builder {
         rail(k > 0 ? [368, z + h + 2.6] : [504, z - h - 2.6], k > 0 ? [504, z + h + 2.6] : [368, z - h - 2.6]);
         for (let x = 380; x < 500; x += 24) this.prop('lamp', x, z + k * (h + 1.9), k > 0 ? 0 : Math.PI);
         // the arch above the bridge
-        const pts = Array.from({ length: 15 }, (_, i) => [386 + (i * 100) / 14, y + Math.sin((i / 14) * Math.PI) * 13, z + k * (h + 2.7)] as const);
+        const pts = Array.from(
+          { length: 15 },
+          (_, i) => [386 + (i * 100) / 14, y + Math.sin((i / 14) * Math.PI) * 13, z + k * (h + 2.7)] as const,
+        );
         for (let i = 0; i < 14; i++) {
           this.b.pole(pts[i]!, pts[i + 1]!, 0.42, 0.42, MAT.paint, [0.85, 0.86, 0.84], 8);
           if (i) this.b.pole([pts[i]![0], y, pts[i]![2]], pts[i]!, 0.06, 0.06, MAT.metal, GREY, 5);
         }
       }
-      this.b.quad([[370, LEVEL - 1.7, z - h - 2.6], [502, LEVEL - 1.7, z - h - 2.6], [502, LEVEL - 1.7, z + h + 2.6], [370, LEVEL - 1.7, z + h + 2.6]], [[0, 0], [132, 0], [132, 20], [0, 20]], SCAN.concrete, [0.7, 0.7, 0.7]);
+      this.b.quad(
+        [
+          [370, LEVEL - 1.7, z - h - 2.6],
+          [502, LEVEL - 1.7, z - h - 2.6],
+          [502, LEVEL - 1.7, z + h + 2.6],
+          [370, LEVEL - 1.7, z + h + 2.6],
+        ],
+        [
+          [0, 0],
+          [132, 0],
+          [132, 20],
+          [0, 20],
+        ],
+        SCAN.concrete,
+        [0.7, 0.7, 0.7],
+      );
       for (const x of [404, 436, 468]) this.b.box([x, -7, z], [2.4, 9.4, h * 2 + 3], SCAN.concrete, [0.85, 0.85, 0.83]);
     }
   }
@@ -640,12 +849,37 @@ class Builder {
     for (const p of PIERS) {
       this.piece(p.x, (p.z0 + p.z1) / 2);
       this.b.box([p.x, PIER_Y - 0.3, (p.z0 + 6 + p.z1) / 2], [p.half * 2, 0.3, p.z1 - p.z0 - 6], T('planks'), [1, 1, 1]);
-      const n = Math.round((p.z1 - p.z0 - 6) / 1.2);
-      for (let k = 0; k < n; k++) this.d.box([p.x, PIER_Y - 0.002, p.z0 + 6.6 + k * 1.2], [p.half * 2 + 0.1, 0.03, 1.16], T('planks'), [1.1, 1.05, 1], { row: true, noBottom: true });
-      for (let k = 0; k < 9; k++) this.b.box([p.x, PIER_Y - 0.3 + (LEVEL - PIER_Y) * (1 - k / 9), p.z0 + 2 + k * 0.6], [p.half * 2, 0.3, 0.64], SCAN.concrete, [0.9, 0.9, 0.9]);
+      const n = Math.round((p.z1 - p.z0 - 6) / 0.4);
+      for (let k = 0; k < n; k++)
+        this.d.box(
+          [p.x, PIER_Y - 0.002, p.z0 + 6.2 + k * 0.4],
+          [p.half * 2 + 0.1, 0.03, 0.385],
+          T('planks'),
+          k % 3 ? [1.1, 1.05, 1] : [0.96, 0.92, 0.88],
+          {
+            row: true,
+            noBottom: true,
+          },
+        );
+      for (let k = 0; k < 9; k++)
+        this.b.box(
+          [p.x, PIER_Y - 0.3 + (LEVEL - PIER_Y) * (1 - k / 9), p.z0 + 2 + k * 0.6],
+          [p.half * 2, 0.3, 0.64],
+          SCAN.concrete,
+          [0.9, 0.9, 0.9],
+        );
       for (let z = p.z0 + 10; z < p.z1; z += 9)
         for (const s of [-1, 1]) {
-          this.b.pole([p.x + s * (p.half + 0.1), -5, z], [p.x + s * (p.half + 0.1), PIER_Y + 0.75, z], 0.16, 0.14, T('planks'), [0.7, 0.7, 0.7], 7, true);
+          this.b.pole(
+            [p.x + s * (p.half + 0.1), -5, z],
+            [p.x + s * (p.half + 0.1), PIER_Y + 0.75, z],
+            0.16,
+            0.14,
+            T('planks'),
+            [0.7, 0.7, 0.7],
+            7,
+            true,
+          );
           if ((z - p.z0) % 27 < 9) this.prop('lamp', p.x + s * (p.half - 0.3), z + 3, s > 0 ? Math.PI / 2 : -Math.PI / 2, PIER_Y, 0.55);
         }
     }
@@ -659,13 +893,33 @@ class Builder {
       const a = RUNWAY.x0 + (W * i) / 6,
         b = a + W / 6;
       this.piece((a + b) / 2, RUNWAY.z);
-      this.b.quad([[a, y, RUNWAY.z + RUNWAY.half], [b, y, RUNWAY.z + RUNWAY.half], [b, y, RUNWAY.z - RUNWAY.half], [a, y, RUNWAY.z - RUNWAY.half]], [[-RUNWAY.half, a - RUNWAY.x0], [-RUNWAY.half, b - RUNWAY.x0], [RUNWAY.half, b - RUNWAY.x0], [RUNWAY.half, a - RUNWAY.x0]], MAT.road, col, 1, 1, [0, 1, 0]);
-      for (let x = a; x < b; x += 24) for (const s of [-1, 1]) this.b.box([x, y, RUNWAY.z + s * (RUNWAY.half + 0.6)], [0.3, 0.25, 0.3], MAT.lamp, [1, 0.9, 0.6]);
+      this.b.quad(
+        [
+          [a, y, RUNWAY.z + RUNWAY.half],
+          [b, y, RUNWAY.z + RUNWAY.half],
+          [b, y, RUNWAY.z - RUNWAY.half],
+          [a, y, RUNWAY.z - RUNWAY.half],
+        ],
+        [
+          [-RUNWAY.half, a - RUNWAY.x0],
+          [-RUNWAY.half, b - RUNWAY.x0],
+          [RUNWAY.half, b - RUNWAY.x0],
+          [RUNWAY.half, a - RUNWAY.x0],
+        ],
+        MAT.road,
+        col,
+        1,
+        1,
+        [0, 1, 0],
+      );
+      for (let x = a; x < b; x += 24)
+        for (const s of [-1, 1]) this.b.box([x, y, RUNWAY.z + s * (RUNWAY.half + 0.6)], [0.3, 0.25, 0.3], MAT.lamp, [1, 0.9, 0.6]);
       // where planes roll to the runway
       this.b.floor(a, 4, b, 26, y - 0.02, SCAN.concrete, [0.75, 0.75, 0.74]);
       this.b.floor(a, 26, b, RUNWAY.z - RUNWAY.half, y - 0.15, SCAN.lawn);
       this.b.floor(a, RUNWAY.z + RUNWAY.half, b, 125, y - 0.15, SCAN.lawn);
-      if (i === 0 || i === 3 || i === 5) this.b.floor((a + b) / 2 - 11, 25, (a + b) / 2 + 11, RUNWAY.z - RUNWAY.half + 0.5, y - 0.02, SCAN.concrete, [0.75, 0.75, 0.74]);
+      if (i === 0 || i === 3 || i === 5)
+        this.b.floor((a + b) / 2 - 11, 25, (a + b) / 2 + 11, RUNWAY.z - RUNWAY.half + 0.5, y - 0.02, SCAN.concrete, [0.75, 0.75, 0.74]);
     }
     const t = TERMINAL;
     this.piece(t.x, t.z);
@@ -683,7 +937,9 @@ class Builder {
     );
     this.b.sheet(rows, SCAN.sheet, [1.5, 1.52, 1.55], { u: 60, v: 26 });
     this.sign(t.x, y + 7.4, t.z - t.d / 2, 22, Math.PI, 'LAPANGAN TERBANG');
-    for (let x = t.x - 54; x <= t.x + 54; x += 13.5) for (const s of [-1, 1]) this.b.pole([x, y, t.z + s * (t.d / 2 + 6)], [x, y + 10, t.z + s * (t.d / 2 + 6)], 0.35, 0.3, MAT.paint, [0.9, 0.9, 0.9], 10);
+    for (let x = t.x - 54; x <= t.x + 54; x += 13.5)
+      for (const s of [-1, 1])
+        this.b.pole([x, y, t.z + s * (t.d / 2 + 6)], [x, y + 10, t.z + s * (t.d / 2 + 6)], 0.35, 0.3, MAT.paint, [0.9, 0.9, 0.9], 10);
     // control tower
     const tx = -1360,
       tz = -100;
@@ -697,7 +953,12 @@ class Builder {
     for (const [k, x] of [-1110, -1050].entries()) {
       this.piece(x, -58);
       this.walls(x - 22, -76, x + 22, -44, y, 1, 'shed', [0.95, 0.96, 1], k, 's');
-      const arc = Array.from({ length: 2 }, (_, j) => Array.from({ length: 17 }, (_, i) => [x - 23 + (46 * i) / 16, y + 6.5 + Math.sin((i / 16) * Math.PI) * 5.5, j ? -77 : -43] as const));
+      const arc = Array.from({ length: 2 }, (_, j) =>
+        Array.from(
+          { length: 17 },
+          (_, i) => [x - 23 + (46 * i) / 16, y + 6.5 + Math.sin((i / 16) * Math.PI) * 5.5, j ? -77 : -43] as const,
+        ),
+      );
       this.b.sheet(arc, SCAN.sheet, [1.3, 1.35, 1.4], { u: 48, v: 34 });
       this.b.wall([x - 16, -43.9], [x + 16, -43.9], y, y + 6.4, T('shutter'), [0.9, 0.95, 1], { v: 1 });
       this.solid(x - 22, -76, x + 22, -44, y, y + 11);
@@ -724,7 +985,10 @@ class Builder {
         const h = this.walls(x0, z0, x1, z1, y, n, 'class', c, r(), blind);
         this.hip(x0, z0, x1, z1, y + h, 3, SCAN.clayroof, [1, 1, 1], 1.4);
         this.solid(x0, z0, x1, z1, y, y + h + 2);
-        for (let i = 1; i < n; i++) this.d.box([(x0 + x1) / 2, y + i * 3.6 - 0.2, (z0 + z1) / 2], [x1 - x0 + 0.5, 0.3, z1 - z0 + 0.5], T('ledge'), hex(0x3d74b8), { row: true });
+        for (let i = 1; i < n; i++)
+          this.d.box([(x0 + x1) / 2, y + i * 3.6 - 0.2, (z0 + z1) / 2], [x1 - x0 + 0.5, 0.3, z1 - z0 + 0.5], T('ledge'), hex(0x3d74b8), {
+            row: true,
+          });
       };
     wing(a + 6, -250, b - 6, -236, 3);
     wing(a + 6, -285, a + 18, -250, 2, 's');
@@ -738,11 +1002,13 @@ class Builder {
     // running track and goals
     const tz = -344,
       ring = (rx: number, rz: number, w: number, yy: number, mat: number, col: Rgb) => {
-        const rows = [0, 1].map(j => Array.from({ length: 49 }, (_, i) => {
-          const g = (i / 48) * Math.PI * 2,
-            k = j ? w : 0;
-          return [cx + Math.cos(g) * (rx - k), yy, tz - Math.sin(g) * (rz - k)] as const;
-        }));
+        const rows = [0, 1].map(j =>
+          Array.from({ length: 49 }, (_, i) => {
+            const g = (i / 48) * Math.PI * 2,
+              k = j ? w : 0;
+            return [cx + Math.cos(g) * (rx - k), yy, tz - Math.sin(g) * (rz - k)] as const;
+          }),
+        );
         this.b.sheet(rows, mat, col, { u: 180, v: w });
       };
     ring(46, 36, 6, y + 0.02, SCAN.terracotta, [1.5, 0.9, 0.7]);
@@ -777,12 +1043,27 @@ class Builder {
     });
     path(loop, 2);
     for (const [a, b] of [
-      [[-232, -500], [-209, -498]],
-      [[-8, -500], [-46, -496]],
-      [[-120, -408], [-126, -437]],
-      [[-120, -592], [-126, -555]],
+      [
+        [-232, -500],
+        [-209, -498],
+      ],
+      [
+        [-8, -500],
+        [-46, -496],
+      ],
+      [
+        [-120, -408],
+        [-126, -437],
+      ],
+      [
+        [-120, -592],
+        [-126, -555],
+      ],
     ] as const)
-      path(Array.from({ length: 8 }, (_, i) => [lerp(a[0], b[0], i / 7), lerp(a[1], b[1], i / 7)]), 1.8);
+      path(
+        Array.from({ length: 8 }, (_, i) => [lerp(a[0], b[0], i / 7), lerp(a[1], b[1], i / 7)]),
+        1.8,
+      );
     for (let i = 0; i < 74; i++) {
       const x = between(r, p.x0 + 6, p.x1 - 6),
         z = between(r, p.z0 + 6, p.z1 - 6),
@@ -800,7 +1081,21 @@ class Builder {
   }
 
   /** a house with a job: bank, clinic, market ... with its door and its sign */
-  special(id: string, name: string, x0: number, z0: number, x1: number, z1: number, dir: 1 | -1, floors: number, st: FrontName, c: Rgb, shop: Shop, r: Rng, plate?: Plate): void {
+  special(
+    id: string,
+    name: string,
+    x0: number,
+    z0: number,
+    x1: number,
+    z1: number,
+    dir: 1 | -1,
+    floors: number,
+    st: FrontName,
+    c: Rgb,
+    shop: Shop,
+    r: Rng,
+    plate?: Plate,
+  ): void {
     const y = LEVEL + KERB,
       z = dir > 0 ? z1 : z0,
       cx = (x0 + x1) / 2;
@@ -808,7 +1103,8 @@ class Builder {
     this.flatRoof(x0, z0, x1, z1, y + h, r, 1);
     this.solid(x0, z0, x1, z1, y, y + h);
     this.b.box([cx, y + 3.7, z + dir * 1.3], [Math.min(14, x1 - x0 - 2), 0.35, 2.8], SCAN.plaster, c);
-    for (const s of [-1, 1]) this.b.pole([cx + s * 4.6, y, z + dir * 2.4], [cx + s * 4.6, y + 3.7, z + dir * 2.4], 0.16, 0.16, MAT.paint, [0.9, 0.9, 0.9], 10);
+    for (const s of [-1, 1])
+      this.b.pole([cx + s * 4.6, y, z + dir * 2.4], [cx + s * 4.6, y + 3.7, z + dir * 2.4], 0.16, 0.16, MAT.paint, [0.9, 0.9, 0.9], 10);
     this.sign(cx, y + 4.95, z + dir * 0.05, Math.min(11, x1 - x0 - 3), dir > 0 ? 0 : Math.PI, shop);
     if (plate) this.plate(cx + 7, z + dir * 3.4, dir > 0 ? 0 : Math.PI, plate);
     this.town.places.push({ id, name, x: cx, z: z + dir * 3.6, turn: dir > 0 ? 0 : Math.PI });
@@ -844,10 +1140,27 @@ class Builder {
       if (bz[1] - bz[0] > 12)
         for (let k = 0; k < 3; k++) {
           const a = x0 + 1 + (k * (w - 2)) / 3;
-          this.tower(a + 1, bz[0] + 1, a + (w - 2) / 3 - 1, bz[1] - 1, 2 + Math.floor(r() * 5), pick(r, ['flat', 'brick', 'grid', 'ribbon'] as const), pick(r, PAINT), r);
+          this.tower(
+            a + 1,
+            bz[0] + 1,
+            a + (w - 2) / 3 - 1,
+            bz[1] - 1,
+            2 + Math.floor(r() * 5),
+            pick(r, ['flat', 'brick', 'grid', 'ribbon'] as const),
+            pick(r, PAINT),
+            r,
+          );
         }
-      for (let k = 0; k < 6; k++) this.plant(pick(r, ['palm', 'round', 'bush'] as const), between(r, x0 + 2, x1 - 2), S.dir > 0 ? zz[0] - 4 : zz[1] + 4, r, y, 0.7);
-      for (const s of [-1, 1]) for (let k = 0; k < 3; k++) this.town.parked.push({ x: cx + s * (hw + 6 + k * 3.1), z: S.dir > 0 ? z1 - 9 : z0 + 9, turn: S.dir > 0 ? 0 : Math.PI, seed: r() });
+      for (let k = 0; k < 6; k++)
+        this.plant(pick(r, ['palm', 'round', 'bush'] as const), between(r, x0 + 2, x1 - 2), S.dir > 0 ? zz[0] - 4 : zz[1] + 4, r, y, 0.7);
+      for (const s of [-1, 1])
+        for (let k = 0; k < 3; k++)
+          this.town.parked.push({
+            x: cx + s * (hw + 6 + k * 3.1),
+            z: S.dir > 0 ? z1 - 9 : z0 + 9,
+            turn: S.dir > 0 ? 0 : Math.PI,
+            seed: r(),
+          });
       return;
     }
     if ((i < 2 && j < 5) || (i === 2 && j < 2)) {
@@ -860,7 +1173,15 @@ class Builder {
           sell = HOMES.find(q => q.at === at && q.k === k);
         if (sell) {
           const h = sell.south ? h1 : h2;
-          this.town.homes.push({ id: sell.id, name: sell.name, price: sell.price, x: h.x, z: h.z, turn: sell.south ? 0 : Math.PI, car: h.car });
+          this.town.homes.push({
+            id: sell.id,
+            name: sell.name,
+            price: sell.price,
+            x: h.x,
+            z: h.z,
+            turn: sell.south ? 0 : Math.PI,
+            car: h.car,
+          });
         }
       }
       return;
@@ -871,7 +1192,16 @@ class Builder {
       this.row(x0, x1, z0, -1, r);
       if (at === '3,7') this.town.places.push({ id: 'bakery', name: 'Bakery', x: x0 + 3.2, z: z1 + 1.6, turn: 0 });
       const sell = HOMES.find(q => q.at === at);
-      if (sell) this.town.homes.push({ id: sell.id, name: sell.name, price: sell.price, x: x1 - 9, z: z1 + 1.6, turn: 0, car: [x1 - 9, b.z1 + 2.2] });
+      if (sell)
+        this.town.homes.push({
+          id: sell.id,
+          name: sell.name,
+          price: sell.price,
+          x: x1 - 9,
+          z: z1 + 1.6,
+          turn: 0,
+          car: [x1 - 9, b.z1 + 2.2],
+        });
       return;
     }
     if ((i === 3 && j < 2) || (i >= 10 && j < 3)) {
@@ -881,9 +1211,18 @@ class Builder {
       this.tower(x0 + 6, z0 + 6, x1 - 6, z0 + 20, 9 + Math.floor(r() * 9), 'terrace', c, r, false);
       this.tower(x0 + 6, z1 - 20, x1 - 6, z1 - 6, 7 + Math.floor(r() * 7), 'terrace', c, r, false);
       this.b.floor(cx - 14, cz - 7, cx + 14, cz + 7, y + 0.01, SCAN.terracotta);
-      for (let k = 0; k < 14; k++) this.plant(pick(r, ['round', 'palm', 'bush', 'rain'] as const), between(r, x0 + 3, x1 - 3), pick(r, [z0 + 25, z1 - 25]) + between(r, -2, 2), r, y, 0.75);
+      for (let k = 0; k < 14; k++)
+        this.plant(
+          pick(r, ['round', 'palm', 'bush', 'rain'] as const),
+          between(r, x0 + 3, x1 - 3),
+          pick(r, [z0 + 25, z1 - 25]) + between(r, -2, 2),
+          r,
+          y,
+          0.75,
+        );
       const sell = HOMES.find(q => q.at === at);
-      if (sell) this.town.homes.push({ id: sell.id, name: sell.name, price: sell.price, x: cx, z: z1 - 4.6, turn: 0, car: [cx + 8, z1 - 3] });
+      if (sell)
+        this.town.homes.push({ id: sell.id, name: sell.name, price: sell.price, x: cx, z: z1 - 4.6, turn: 0, car: [cx + 8, z1 - 3] });
       return;
     }
     if (i >= 10) {
@@ -892,10 +1231,21 @@ class Builder {
       for (let k = 0; k < n; k++) {
         const a = x0 + 3 + ((w - 6) * k) / n,
           e = a + (w - 6) / n - 4;
-        const h = this.walls(a, z0 + 5, e, z1 - 12, y, 1 + (r() > 0.6 ? 1 : 0), 'shed', pick(r, [hex(0xc9d3da), hex(0xb7c4b0), hex(0xd6c0a4), hex(0x9fb4c8)]), r());
+        const h = this.walls(
+          a,
+          z0 + 5,
+          e,
+          z1 - 12,
+          y,
+          1 + (r() > 0.6 ? 1 : 0),
+          'shed',
+          pick(r, [hex(0xc9d3da), hex(0xb7c4b0), hex(0xd6c0a4), hex(0x9fb4c8)]),
+          r(),
+        );
         this.hip(a, z0 + 5, e, z1 - 12, y + h, 3.2, SCAN.sheet, [1.1, 1.15, 1.2], 0.6);
         this.solid(a, z0 + 5, e, z1 - 12, y, y + h + 2);
-        for (const s of [0.28, 0.72]) this.d.box([lerp(a, e, s), y, z1 - 11.9], [5, 4.6, 0.16], T('shutter'), [0.9, 0.95, 1], { row: true });
+        for (const s of [0.28, 0.72])
+          this.d.box([lerp(a, e, s), y, z1 - 11.9], [5, 4.6, 0.16], T('shutter'), [0.9, 0.95, 1], { row: true });
         for (let q = 0; q < 5; q++) this.prop('crate', between(r, a, e), z1 - between(r, 3, 8), r() * 3, y, between(r, 0.8, 1.3), r());
       }
       return;
@@ -905,7 +1255,13 @@ class Builder {
       tall = () => Math.round(5 + near * near * 34 * between(r, 0.55, 1.15) + r() * 4);
     ground(SCAN.granite, [1.5, 1.5, 1.5]);
     const tint = (st: FrontName): Rgb => (st === 'brick' ? WHITE : st === 'glass' ? [1.6, 1.7, 1.8] : pick(r, PAINT)),
-      style = (): FrontName => pick(r, near > 0.5 ? (['glass', 'glass', 'bronze', 'grid', 'ribbon'] as const) : (['grid', 'ribbon', 'terrace', 'brick', 'flat', 'bronze'] as const)),
+      style = (): FrontName =>
+        pick(
+          r,
+          near > 0.5
+            ? (['glass', 'glass', 'bronze', 'grid', 'ribbon'] as const)
+            : (['grid', 'ribbon', 'terrace', 'brick', 'flat', 'bronze'] as const),
+        ),
       put = (a: number, c: number, e: number, g: number, f = tall()) => {
         const st = style();
         this.tower(a, c, e, g, f, st, tint(st), r);
@@ -956,16 +1312,59 @@ class Builder {
             P = (q: typeof a, s: number, dy = 0) => [q.p.x + q.nx * s, q.p.y + up + dy, q.p.z + q.nz * s] as [number, number, number],
             v0 = k * 6,
             v1 = v0 + 6;
-          this.b.quad([P(a, half), P(b, half), P(b, -half), P(a, -half)], [[-half, v0], [-half, v1], [half, v1], [half, v0]], MAT.road, col, 1, 1, [0, 1, 0]);
+          this.b.quad(
+            [P(a, half), P(b, half), P(b, -half), P(a, -half)],
+            [
+              [-half, v0],
+              [-half, v1],
+              [half, v1],
+              [half, v0],
+            ],
+            MAT.road,
+            col,
+            1,
+            1,
+            [0, 1, 0],
+          );
           for (const s of [-1, 1] as const) {
             // soft shoulder, and a rail on the side of the valley
             const o = half + 1.1;
-            this.b.quad(s > 0 ? [P(a, o, -0.35), P(b, o, -0.35), P(b, half), P(a, half)] : [P(a, -half), P(b, -half), P(b, -o, -0.35), P(a, -o, -0.35)], [[0, 0], [6, 0], [6, 1.2], [0, 1.2]], SCAN.concrete, [0.7, 0.68, 0.62], 1, 1, [0, 1, 0]);
+            this.b.quad(
+              s > 0
+                ? [P(a, o, -0.35), P(b, o, -0.35), P(b, half), P(a, half)]
+                : [P(a, -half), P(b, -half), P(b, -o, -0.35), P(a, -o, -0.35)],
+              [
+                [0, 0],
+                [6, 0],
+                [6, 1.2],
+                [0, 1.2],
+              ],
+              SCAN.concrete,
+              [0.7, 0.68, 0.62],
+              1,
+              1,
+              [0, 1, 0],
+            );
             const q = P(a, s * (half + 0.7)),
               fall = this.land.at(a.p.x + a.nx * s * (half + 16), a.p.z + a.nz * s * (half + 16));
             if (up > 0.03 && fall < a.p.y - 2.5) {
               const e = P(b, s * (half + 0.7));
-              this.d.quad([[q[0], q[1] + 0.35, q[2]], [e[0], e[1] + 0.35, e[2]], [e[0], e[1] + 0.72, e[2]], [q[0], q[1] + 0.72, q[2]]], [[0, 0], [6, 0], [6, 1], [0, 1]], T('gutter'), [1.2, 1.2, 1.2]);
+              this.d.quad(
+                [
+                  [q[0], q[1] + 0.35, q[2]],
+                  [e[0], e[1] + 0.35, e[2]],
+                  [e[0], e[1] + 0.72, e[2]],
+                  [q[0], q[1] + 0.72, q[2]],
+                ],
+                [
+                  [0, 0],
+                  [6, 0],
+                  [6, 1],
+                  [0, 1],
+                ],
+                T('gutter'),
+                [1.2, 1.2, 1.2],
+              );
               if (k % 1 === 0) this.d.box([q[0], q[1] - 0.5, q[2]], [0.12, 1.25, 0.12], MAT.metal, GREY);
             }
           }
@@ -979,11 +1378,13 @@ class Builder {
     const top = this.land.hill[this.land.hill.length - 1]!.y,
       [x, z] = LOOKOUT;
     this.piece(x, z);
-    const disc = Array.from({ length: 3 }, (_, j) => Array.from({ length: 37 }, (_, i) => {
-      const g = (i / 36) * Math.PI * 2,
-        k = [19, 9, 0.1][j]!;
-      return [x + Math.cos(g) * k, top + 0.03, z - Math.sin(g) * k] as const;
-    }));
+    const disc = Array.from({ length: 3 }, (_, j) =>
+      Array.from({ length: 37 }, (_, i) => {
+        const g = (i / 36) * Math.PI * 2,
+          k = [19, 9, 0.1][j]!;
+        return [x + Math.cos(g) * k, top + 0.03, z - Math.sin(g) * k] as const;
+      }),
+    );
     this.b.sheet(disc, SCAN.cobble, WHITE, { u: 60, v: 18 });
     for (let i = 0; i < 18; i++) {
       const g = -0.4 + (i / 18) * Math.PI * 1.15,
@@ -991,7 +1392,22 @@ class Builder {
         P = (q: number): V2 => [x + Math.cos(q) * 18.6, z + Math.sin(q) * 18.6];
       const a = P(h),
         b = P(g);
-      this.d.quad([[a[0], top, a[1]], [b[0], top, b[1]], [b[0], top + 1.1, b[1]], [a[0], top + 1.1, a[1]]], [[0, 0], [3.5, 0], [3.5, 1], [0, 1]], T('railing'), [0.85, 0.85, 0.85]);
+      this.d.quad(
+        [
+          [a[0], top, a[1]],
+          [b[0], top, b[1]],
+          [b[0], top + 1.1, b[1]],
+          [a[0], top + 1.1, a[1]],
+        ],
+        [
+          [0, 0],
+          [3.5, 0],
+          [3.5, 1],
+          [0, 1],
+        ],
+        T('railing'),
+        [0.85, 0.85, 0.85],
+      );
     }
     for (const g of [0.3, 0.9, 1.6, 2.3]) this.prop('bench', x + Math.cos(g) * 15, z + Math.sin(g) * 15, Math.PI / 2 - g, top + 0.03);
     this.plate(x + 6, z + 8, 0.4, 'park', top);
@@ -1005,7 +1421,15 @@ class Builder {
     this.b.box([hx - 1, hy + 4.6, hz + 6], [24, 0.35, 5], SCAN.plaster, [0.95, 0.95, 0.94]);
     this.solid(hx - 11, hz - 7, hx + 9, hz + 5, hy, hy + 9.5);
     for (let i = 0; i < 6; i++) this.plant(pick(r, ['palm', 'bush', 'cypress'] as const), hx + 13, hz - 8 + i * 3, r, hy, 0.7);
-    this.town.homes.push({ id: HILL_HOME.id, name: HILL_HOME.name, price: HILL_HOME.price, x: hx + 11.5, z: hz + 1, turn: Math.PI / 2, car: [x - 8, z + 4] });
+    this.town.homes.push({
+      id: HILL_HOME.id,
+      name: HILL_HOME.name,
+      price: HILL_HOME.price,
+      x: hx + 11.5,
+      z: hz + 1,
+      turn: Math.PI / 2,
+      car: [x - 8, z + 4],
+    });
     this.town.places.push({ id: 'lookout', name: 'Lookout', x: x + 4, z: z + 10, turn: 0 });
   }
 
@@ -1027,7 +1451,11 @@ class Builder {
         const k = r() > 0.5 ? 1 : -1,
           off = k * (s.half - 1.15);
         // people drive on the left here
-        this.town.parked.push(ew ? { x: s.a[0] + t, z: s.a[1] + off, turn: k > 0 ? -Math.PI / 2 : Math.PI / 2, seed: r() } : { x: s.a[0] + off, z: s.a[1] + t, turn: k > 0 ? Math.PI : 0, seed: r() });
+        this.town.parked.push(
+          ew
+            ? { x: s.a[0] + t, z: s.a[1] + off, turn: k > 0 ? -Math.PI / 2 : Math.PI / 2, seed: r() }
+            : { x: s.a[0] + off, z: s.a[1] + t, turn: k > 0 ? Math.PI : 0, seed: r() },
+        );
       }
     }
     return this.town;
@@ -1048,17 +1476,84 @@ interface SpecialAt {
   lawn?: boolean;
 }
 const SPECIAL: Record<string, SpecialAt> = {
-  '3,3': { id: 'driving', name: 'Driving school', w: 44, d: 20, dir: 1, floors: 1, st: 'class', c: 0xffe9a8, shop: 'SEKOLAH MEMANDU', plate: 'park' },
+  '3,3': {
+    id: 'driving',
+    name: 'Driving school',
+    w: 44,
+    d: 20,
+    dir: 1,
+    floors: 1,
+    st: 'class',
+    c: 0xffe9a8,
+    shop: 'SEKOLAH MEMANDU',
+    plate: 'park',
+  },
   '5,4': { id: 'bank', name: 'Bank', w: 40, d: 26, dir: 1, floors: 3, st: 'grid', c: 0xe9e4d8, shop: 'BANK TABUNG', plate: 'coin' },
-  '7,6': { id: 'cars', name: 'Car shop', w: 62, d: 26, dir: 1, floors: 1, st: 'hall', c: 0xf2f4f5, shop: 'KERETA BARU CARS', plate: 'park' },
-  '6,5': { id: 'homes', name: 'House shop', w: 34, d: 20, dir: 1, floors: 2, st: 'brick', c: 0xffffff, shop: 'RUMAH KITA HOMES', plate: 'home' },
+  '7,6': {
+    id: 'cars',
+    name: 'Car shop',
+    w: 62,
+    d: 26,
+    dir: 1,
+    floors: 1,
+    st: 'hall',
+    c: 0xf2f4f5,
+    shop: 'KERETA BARU CARS',
+    plate: 'park',
+  },
+  '6,5': {
+    id: 'homes',
+    name: 'House shop',
+    w: 34,
+    d: 20,
+    dir: 1,
+    floors: 2,
+    st: 'brick',
+    c: 0xffffff,
+    shop: 'RUMAH KITA HOMES',
+    plate: 'home',
+  },
   '4,5': { id: 'market', name: 'Market', w: 60, d: 28, dir: 1, floors: 1, st: 'hall', c: 0xe6f0de, shop: 'PASAR SEGAR', plate: 'park' },
-  '6,6': { id: 'clinic', name: 'Clinic', w: 44, d: 22, dir: 1, floors: 3, st: 'ribbon', c: 0xf5fbfb, shop: 'KLINIK KELUARGA', plate: 'clinic' },
+  '6,6': {
+    id: 'clinic',
+    name: 'Clinic',
+    w: 44,
+    d: 22,
+    dir: 1,
+    floors: 3,
+    st: 'ribbon',
+    c: 0xf5fbfb,
+    shop: 'KLINIK KELUARGA',
+    plate: 'clinic',
+  },
   '6,1': { id: 'library', name: 'Library', w: 56, d: 26, dir: 1, floors: 2, st: 'grid', c: 0xe8dcc6, shop: 'PERPUSTAKAAN', lawn: true },
   '4,6': { id: 'post', name: 'Post office', w: 38, d: 20, dir: 1, floors: 2, st: 'class', c: 0xf7ded6, shop: 'PEJABAT POS' },
   '8,5': { id: 'fire', name: 'Fire station', w: 48, d: 22, dir: 1, floors: 1, st: 'class', c: 0xf2d0c8, shop: 'BALAI BOMBA' },
-  '11,4': { id: 'recycle', name: 'Recycling centre', w: 50, d: 26, dir: 1, floors: 1, st: 'shed', c: 0xcfe6d4, shop: 'PUSAT KITAR SEMULA', plate: 'recycle', lawn: true },
-  '10,8': { id: 'harbour', name: 'Harbour', w: 46, d: 18, dir: 1, floors: 1, st: 'ribbon', c: 0xe4eef4, shop: 'PEJABAT PELABUHAN', plate: 'boat' },
+  '11,4': {
+    id: 'recycle',
+    name: 'Recycling centre',
+    w: 50,
+    d: 26,
+    dir: 1,
+    floors: 1,
+    st: 'shed',
+    c: 0xcfe6d4,
+    shop: 'PUSAT KITAR SEMULA',
+    plate: 'recycle',
+    lawn: true,
+  },
+  '10,8': {
+    id: 'harbour',
+    name: 'Harbour',
+    w: 46,
+    d: 18,
+    dir: 1,
+    floors: 1,
+    st: 'ribbon',
+    c: 0xe4eef4,
+    shop: 'PEJABAT PELABUHAN',
+    plate: 'boat',
+  },
 };
 /** homes that can be bought; k is the garden in its row */
 const HOMES = [

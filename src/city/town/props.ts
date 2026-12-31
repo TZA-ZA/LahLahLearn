@@ -64,8 +64,29 @@ const SHAPES: Record<PropName, (g: Geo) => void> = {
   lounger: g => {
     g.box([0, 0.28, 0.25], [0.62, 0.07, 1.3], MAT.cloth, hex(0xf2efe6));
     const a = 0.75;
-    g.quad([[-0.31, 0.35, -0.4], [0.31, 0.35, -0.4], [0.31, 0.35 + Math.sin(a) * 0.75, -0.4 - Math.cos(a) * 0.75], [-0.31, 0.35 + Math.sin(a) * 0.75, -0.4 - Math.cos(a) * 0.75]], [[0, 0], [1, 0], [1, 1], [0, 1]], MAT.cloth, hex(0xf2efe6));
-    for (const [x, z] of [[-0.28, 0.8], [0.28, 0.8], [-0.28, -0.3], [0.28, -0.3]] as const) g.box([x, -0.1, z], [0.05, 0.4, 0.05], T('planks'), W);
+    g.quad(
+      [
+        [-0.31, 0.35, -0.4],
+        [0.31, 0.35, -0.4],
+        [0.31, 0.35 + Math.sin(a) * 0.75, -0.4 - Math.cos(a) * 0.75],
+        [-0.31, 0.35 + Math.sin(a) * 0.75, -0.4 - Math.cos(a) * 0.75],
+      ],
+      [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+      ],
+      MAT.cloth,
+      hex(0xf2efe6),
+    );
+    for (const [x, z] of [
+      [-0.28, 0.8],
+      [0.28, 0.8],
+      [-0.28, -0.3],
+      [0.28, -0.3],
+    ] as const)
+      g.box([x, -0.1, z], [0.05, 0.4, 0.05], T('planks'), W);
   },
   cone: g => {
     g.box([0, 0, 0], [0.38, 0.04, 0.38], MAT.paint, hex(0xe4570f));
@@ -80,16 +101,52 @@ const SHAPES: Record<PropName, (g: Geo) => void> = {
   tank: g => {
     g.pole([0, 0.4, 0], [0, 2.3, 0], 0.9, 0.9, MAT.paint, hex(0x274b73), 14);
     g.pole([0, 2.3, 0], [0, 2.6, 0], 0.9, 0.3, MAT.paint, hex(0x274b73), 14, true);
-    for (const [x, z] of [[-0.6, 0.6], [0.6, 0.6], [-0.6, -0.6], [0.6, -0.6]] as const) g.box([x, 0, z], [0.12, 0.42, 0.12], SCAN.concrete, W);
+    for (const [x, z] of [
+      [-0.6, 0.6],
+      [0.6, 0.6],
+      [-0.6, -0.6],
+      [0.6, -0.6],
+    ] as const)
+      g.box([x, 0, z], [0.12, 0.42, 0.12], SCAN.concrete, W);
   },
   aircon: g => {
     g.box([0, 0.12, 0], [1.5, 1.1, 0.9], MAT.paint, [0.72, 0.73, 0.72]);
-    g.quad([[-0.68, 0.22, 0.455], [0.68, 0.22, 0.455], [0.68, 1.12, 0.455], [-0.68, 1.12, 0.455]], [[0, 0], [1.4, 0], [1.4, 1], [0, 1]], T('louvre'), W);
+    g.quad(
+      [
+        [-0.68, 0.22, 0.455],
+        [0.68, 0.22, 0.455],
+        [0.68, 1.12, 0.455],
+        [-0.68, 1.12, 0.455],
+      ],
+      [
+        [0, 0],
+        [1.4, 0],
+        [1.4, 1],
+        [0, 1],
+      ],
+      T('louvre'),
+      W,
+    );
   },
   goal: g => {
     for (const x of [-3.6, 3.6]) g.pole([x, 0, 0], [x, 2.4, 0], 0.06, 0.06, MAT.paint, W, 8);
     g.pole([-3.6, 2.4, 0], [3.6, 2.4, 0], 0.06, 0.06, MAT.paint, W, 8);
-    g.quad([[-3.6, 0, -1.6], [3.6, 0, -1.6], [3.6, 2.4, 0], [-3.6, 2.4, 0]], [[0, 0], [7, 0], [7, 1], [0, 1]], T('railing'), W);
+    g.quad(
+      [
+        [-3.6, 0, -1.6],
+        [3.6, 0, -1.6],
+        [3.6, 2.4, 0],
+        [-3.6, 2.4, 0],
+      ],
+      [
+        [0, 0],
+        [7, 0],
+        [7, 1],
+        [0, 1],
+      ],
+      T('railing'),
+      W,
+    );
   },
   windsock: g => {
     g.pole([0, 0, 0], [0, 6.5, 0], 0.09, 0.05, MAT.paint, W, 8);
@@ -111,10 +168,33 @@ const SHAPES: Record<PropName, (g: Geo) => void> = {
   },
 };
 /** how far away a thing can still be seen */
-const FAR: Record<PropName, number> = { lamp: 420, signal: 260, bench: 90, bin: 90, bus: 220, umbrella: 260, lounger: 90, cone: 70, crate: 140, bollard: 70, tank: 380, aircon: 220, goal: 260, windsock: 400, table: 160 };
+const FAR: Record<PropName, number> = {
+  lamp: 420,
+  signal: 260,
+  bench: 90,
+  bin: 90,
+  bus: 220,
+  umbrella: 260,
+  lounger: 90,
+  cone: 70,
+  crate: 140,
+  bollard: 70,
+  tank: 380,
+  aircon: 220,
+  goal: 260,
+  windsock: 400,
+  table: 160,
+};
 
 export class Props {
-  private readonly kinds: { all: Put[]; far: number; g: InstancedBufferGeometry; at: InstancedBufferAttribute; is: InstancedBufferAttribute; col: InstancedBufferAttribute }[] = [];
+  private readonly kinds: {
+    all: Put[];
+    far: number;
+    g: InstancedBufferGeometry;
+    at: InstancedBufferAttribute;
+    is: InstancedBufferAttribute;
+    col: InstancedBufferAttribute;
+  }[] = [];
   private readonly last = new Vector3(1e9, 0, 0);
   constructor(
     stage: Stage,

@@ -18,7 +18,14 @@ export class Sheet {
   ) {
     this.backB = h('button', { class: 'round', 'aria-label': t('back'), on: () => this.back() }, pic('back'));
     this.root.append(
-      h('header', {}, this.backB, this.sign, this.head, h('button', { class: 'round', 'aria-label': t('close'), on: () => this.close() }, pic('close'))),
+      h(
+        'header',
+        {},
+        this.backB,
+        this.sign,
+        this.head,
+        h('button', { class: 'round', 'aria-label': t('close'), on: () => this.close() }, pic('close')),
+      ),
       this.body,
     );
     this.root.addEventListener('click', e => {

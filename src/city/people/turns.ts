@@ -7,7 +7,8 @@ export const ONE: M3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 type V = readonly number[];
 export const mul = (a: M3, b: M3): M3 => {
   const o = [] as unknown as M3;
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) o[r * 3 + c] = a[r * 3]! * b[c]! + a[r * 3 + 1]! * b[c + 3]! + a[r * 3 + 2]! * b[c + 6]!;
+  for (let r = 0; r < 3; r++)
+    for (let c = 0; c < 3; c++) o[r * 3 + c] = a[r * 3]! * b[c]! + a[r * 3 + 1]! * b[c + 3]! + a[r * 3 + 2]! * b[c + 6]!;
   return o;
 };
 export const go = (m: M3, v: V): P3 => [
@@ -32,8 +33,18 @@ export const add = (a: V, b: V, k = 1): P3 => [a[0]! + b[0]! * k, a[1]! + b[1]! 
 export function aim(a: P3, p: P3, b: P3, q: P3): M3 {
   const A = unit(a),
     B = unit(b),
-    Ap = unit(sub(p, A.map(x => x * dot(p, A)))),
-    Bq = unit(sub(q, B.map(x => x * dot(q, B)))),
+    Ap = unit(
+      sub(
+        p,
+        A.map(x => x * dot(p, A)),
+      ),
+    ),
+    Bq = unit(
+      sub(
+        q,
+        B.map(x => x * dot(q, B)),
+      ),
+    ),
     Ac = cr(A, Ap),
     Bc = cr(B, Bq),
     o = [] as unknown as M3;
@@ -47,7 +58,12 @@ export function knee(a: P3, b: P3, l1: number, l2: number, pole: P3): { mid: P3;
     n = unit(d),
     x = (l1 * l1 - l2 * l2 + L * L) / (2 * L),
     h = Math.sqrt(Math.max(0, l1 * l1 - x * x)),
-    p = unit(sub(pole, n.map(q => q * dot(pole, n))));
+    p = unit(
+      sub(
+        pole,
+        n.map(q => q * dot(pole, n)),
+      ),
+    );
   return { mid: add(add(a, n, x), p, h), end: add(a, n, L) };
 }
 

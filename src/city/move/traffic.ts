@@ -7,7 +7,9 @@ import { hex, type Rgb } from '../town/geo';
 import type { Many } from './look';
 import { CARS, type CarName } from './shapes';
 
-export const PAINTS: readonly Rgb[] = [0xe9ebec, 0xd9dbdc, 0x9aa1a6, 0x202327, 0x8c1c1a, 0x1f3f73, 0x3b6e8c, 0xb8893f, 0x365543, 0xc2532b].map(hex);
+export const PAINTS: readonly Rgb[] = [
+  0xe9ebec, 0xd9dbdc, 0x9aa1a6, 0x202327, 0x8c1c1a, 0x1f3f73, 0x3b6e8c, 0xb8893f, 0x365543, 0xc2532b,
+].map(hex);
 interface Edge {
   road: Road;
   /** from the first to the second end of the street? */
@@ -35,7 +37,18 @@ export const EDGES: readonly Edge[] = ROADS.flatMap(r => {
     dz = (bz - az) / l;
   return [
     { road: r, on: true, from: key(ax, az), to: key(bx, bz), x0: ax + dx * h1, z0: az + dz * h1, dx, dz, long: l - h1 - h2, lanes },
-    { road: r, on: false, from: key(bx, bz), to: key(ax, az), x0: bx - dx * h2, z0: bz - dz * h2, dx: -dx, dz: -dz, long: l - h1 - h2, lanes },
+    {
+      road: r,
+      on: false,
+      from: key(bx, bz),
+      to: key(ax, az),
+      x0: bx - dx * h2,
+      z0: bz - dz * h2,
+      dx: -dx,
+      dz: -dz,
+      long: l - h1 - h2,
+      lanes,
+    },
   ];
 });
 const NEXT = new Map<string, Edge[]>();
@@ -44,7 +57,9 @@ for (const e of EDGES) {
   NEXT.get(e.from)!.push(e);
 }
 /** crossings with traffic lights (the same rule as in town/build.ts) */
-export const LIGHTS = new Set(XS.flatMap((x, i) => ZS.flatMap((z, j) => (i > 2 && i < 9 && j > 1 && j < 8 && (i + j) % 2 === 0 ? [key(x, z)] : []))));
+export const LIGHTS = new Set(
+  XS.flatMap((x, i) => ZS.flatMap((z, j) => (i > 2 && i < 9 && j > 1 && j < 8 && (i + j) % 2 === 0 ? [key(x, z)] : []))),
+);
 export type Colour = 'red' | 'amber' | 'green';
 export const CYCLE = 34;
 /** colour of a light. `ew`: for cars that drive east or west */
@@ -200,11 +215,12 @@ export class Traffic {
           }
         }
       };
-      for (const o of this.cars) if (o !== c && Math.abs(o.x - c.x) < 50 && Math.abs(o.z - c.z) < 50) {
-        const q = CARS[o.kind]!.long / 2 - 0.9,
-          d = Math.cos(way(c.turn, o.turn));
-        for (const k of [-1, 0, 1]) see(o.x + Math.sin(o.turn) * q * k, o.z + Math.cos(o.turn) * q * k, 0.95, Math.max(0, o.v * d));
-      }
+      for (const o of this.cars)
+        if (o !== c && Math.abs(o.x - c.x) < 50 && Math.abs(o.z - c.z) < 50) {
+          const q = CARS[o.kind]!.long / 2 - 0.9,
+            d = Math.cos(way(c.turn, o.turn));
+          for (const k of [-1, 0, 1]) see(o.x + Math.sin(o.turn) * q * k, o.z + Math.cos(o.turn) * q * k, 0.95, Math.max(0, o.v * d));
+        }
       for (const b of stop) see(b.x, b.z, b.r, 0);
       // red light, or a crossing without lights that is not free
       const left = c.e.long - c.s - half;
@@ -214,7 +230,9 @@ export class Traffic {
           const col = lightAt(lx, lz, c.e.dz === 0, t);
           if (col === 'red' || (col === 'amber' && left > c.v * 1.1)) if (left < gap) [gap, lead] = [Math.max(left - 0.4, 0.05), 0];
         } else if (left < 12) {
-          const busy = this.cars.some(o => o !== c && o.e !== c.e && Math.hypot(o.x - lx, o.z - lz) < 15 && o.s > o.e.long - 4 && (o.s > o.e.long || o.id < c.id));
+          const busy = this.cars.some(
+            o => o !== c && o.e !== c.e && Math.hypot(o.x - lx, o.z - lz) < 15 && o.s > o.e.long - 4 && (o.s > o.e.long || o.id < c.id),
+          );
           if (busy && c.wait < 5) {
             if (left < gap) [gap, lead] = [Math.max(left - 0.4, 0.05), 0];
             c.wait += c.v < 0.4 ? dt : 0;
@@ -231,7 +249,7 @@ export class Traffic {
       c.s += c.v * dt;
       c.wheel += (c.v * dt) / plan.wheel;
       this.place(c);
-      c.steer = clamp(way(was, c.turn) / Math.max(dt, 0.001) / Math.max(c.v, 1) * 2.6, -0.5, 0.5);
+      c.steer = clamp((way(was, c.turn) / Math.max(dt, 0.001) / Math.max(c.v, 1)) * 2.6, -0.5, 0.5);
       if (c.s > c.e.long) {
         const d = this.cross(c);
         if (c.s - c.e.long >= d) {
@@ -277,7 +295,11 @@ export function putWheels(w: Many, m: Matrix4, was: Matrix4, c: (typeof CARS)[st
     const o = x * (c.wide / 2 - c.wheel * 0.36);
     size.makeScale(c.wheel, c.wheel, c.wheel);
     spin.makeRotationX(roll);
-    tmp.makeRotationY(z > 0 ? steer : 0).setPosition(o, c.wheel, z).multiply(spin).multiply(size);
+    tmp
+      .makeRotationY(z > 0 ? steer : 0)
+      .setPosition(o, c.wheel, z)
+      .multiply(spin)
+      .multiply(size);
     back.copy(was).multiply(tmp);
     tmp.premultiply(m);
     w.put(tmp, back, [1, 1, 1], [0, 0, 0, 0]);

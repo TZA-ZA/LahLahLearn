@@ -70,6 +70,8 @@ export class Rides {
   readonly all: Ride[] = [];
   readonly cars: { x: number; z: number; turn: number; kind: CarName; paint: Rgb; seed: number; m: Matrix4 }[] = [];
   private readonly tmp = new Matrix4();
+  /** a sail that was shown in the shop and can be used again */
+  private spare: Cloth | null = null;
   constructor(
     private readonly s: CityScene,
     private readonly world: World,
@@ -78,7 +80,12 @@ export class Rides {
     for (const p of parked) {
       const k = (p.seed * 7.31) % 1,
         kind = k < 0.38 ? 'hatch' : k < 0.72 ? 'sedan' : k < 0.93 ? 'suv' : 'van';
-      this.cars.push({ ...p, kind, paint: PAINTS[Math.floor(p.seed * 997) % PAINTS.length]!, m: new Matrix4().makeRotationY(p.turn).setPosition(p.x, world.floor(p.x, p.z).y + 0.01, p.z) });
+      this.cars.push({
+        ...p,
+        kind,
+        paint: PAINTS[Math.floor(p.seed * 997) % PAINTS.length]!,
+        m: new Matrix4().makeRotationY(p.turn).setPosition(p.x, world.floor(p.x, p.z).y + 0.01, p.z),
+      });
     }
     this.add('car', 'hatch', PRACTICE, false, START.car);
     this.add('boat', 'dinghy', PRACTICE, false, START.boat);
@@ -89,8 +96,11 @@ export class Rides {
     body.place(at.x, at.z, at.turn, this.world);
     const r: Ride = { what, kind, paint, mine, body, m: new Matrix4(), was: new Matrix4(), fresh: true };
     if (kind === 'sail') {
-      r.sail = new Cloth(8, 14, hex(0xf6f3ea), hex(0x2f78b7), 0, 0.35);
-      this.s.stage.add(r.sail.mesh, r.sail.shade, true);
+      r.sail = this.spare ?? new Cloth(8, 14, hex(0xf6f3ea), hex(0x2f78b7), 0, 0.35);
+      if (this.spare) this.spare.reset();
+      else this.s.stage.add(r.sail.mesh, r.sail.shade, true);
+      r.sail.mesh.visible = true;
+      this.spare = null;
     }
     this.all.push(r);
     return r;
@@ -99,6 +109,15 @@ export class Rides {
     r.body.place(at.x, at.z, at.turn, this.world);
     r.fresh = true;
     r.sail?.reset();
+  }
+  /** takes a ride away that was only shown */
+  drop(r: Ride): void {
+    const i = this.all.indexOf(r);
+    if (i >= 0) this.all.splice(i, 1);
+    if (r.sail) {
+      r.sail.mesh.visible = false;
+      this.spare = r.sail;
+    }
   }
   /** back to its place */
   home(r: Ride): void {
@@ -262,7 +281,12 @@ export class Rides {
       const on = r === using;
       if (r.what === 'car') {
         const c = b as Car;
-        s.bodies[r.kind]!.put(r.m, r.was, r.paint, [on ? (night > 0.25 ? 1 : 0.25) : 0, c.braking && on ? 1 : 0, on && Math.abs(c.steer) > 0.16 && c.kmh > 4 ? Math.sign(c.steer) : 0, 0.37]);
+        s.bodies[r.kind]!.put(r.m, r.was, r.paint, [
+          on ? (night > 0.25 ? 1 : 0.25) : 0,
+          c.braking && on ? 1 : 0,
+          on && Math.abs(c.steer) > 0.16 && c.kmh > 4 ? Math.sign(c.steer) : 0,
+          0.37,
+        ]);
         putWheels(s.wheels, r.m, r.was, c.plan, c.wheel, c.steer, this.tmp);
       } else if (r.what === 'boat') s.boats[r.kind]!.put(r.m, r.was, r.paint, [0, 0, 0, 0]);
       else {

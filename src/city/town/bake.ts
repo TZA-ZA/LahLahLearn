@@ -40,7 +40,16 @@ export function bakeTown(r: WebGLRenderer, town: Town, w = 2048): void {
           `in vec2 position; in vec4 iAt; in float iIs; out vec2 vQ; out float vI; void main(){vec2 p=mix(iAt.xy,iAt.zw,position*.5+.5);vQ=position;vI=iIs;vec2 u=(p-vec2(${BOX.x0}.,${BOX.z0}.))/vec2(${BOX.x1 - BOX.x0}.,${BOX.z1 - BOX.z0}.);gl_Position=vec4(u*2.-1.,0.,1.);vNow=vWas=vec4(0.);}`,
           frag,
           {},
-          { depthTest: false, depthWrite: false, transparent: add, blending: add ? 5 : 0, blendEquation: 104, blendSrc: 201, blendDst: 201, side: 2 },
+          {
+            depthTest: false,
+            depthWrite: false,
+            transparent: add,
+            blending: add ? 5 : 0,
+            blendEquation: 104,
+            blendSrc: 201,
+            blendDst: 201,
+            side: 2,
+          },
         ),
       );
       m.frustumCulled = false;
@@ -48,7 +57,13 @@ export function bakeTown(r: WebGLRenderer, town: Town, w = 2048): void {
       s.add(m);
       return s;
     },
-    high = new WebGLRenderTarget(w, h, { type: HalfFloatType, format: RGBAFormat, depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter }),
+    high = new WebGLRenderTarget(w, h, {
+      type: HalfFloatType,
+      format: RGBAFormat,
+      depthBuffer: false,
+      minFilter: LinearFilter,
+      magFilter: LinearFilter,
+    }),
     out = new WebGLRenderTarget(w, h, {
       type: UnsignedByteType,
       format: RGBAFormat,

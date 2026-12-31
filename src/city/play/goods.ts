@@ -41,7 +41,10 @@ export class Goods {
       }, 8),
     ];
   }
-  draw(litter: readonly { x: number; y: number; z: number; kind: number }[], hand: { x: number; y: number; z: number; turn: number; what: 'box' | number } | null): void {
+  draw(
+    litter: readonly { x: number; y: number; z: number; kind: number }[],
+    hand: { x: number; y: number; z: number; turn: number; what: 'box' | number } | null,
+  ): void {
     for (const b of [this.box, ...this.bits]) b.begin();
     litter.forEach((l, i) => {
       this.m.makeRotationY(i * 1.9).setPosition(l.x, l.y + 0.01, l.z);

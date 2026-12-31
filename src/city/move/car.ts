@@ -85,7 +85,8 @@ export class Car {
     let F = 0,
       brake = p.brake * grip * G * c.mass * 0.95;
     this.braking = p.brake > 0.05;
-    if (forward && this.v > -0.4) F = Math.min((c.power * 1000 * forward) / Math.max(s, 4.5), c.mass * G * 0.52 * grip) * clamp((top - s) / 3);
+    if (forward && this.v > -0.4)
+      F = Math.min((c.power * 1000 * forward) / Math.max(s, 4.5), c.mass * G * 0.52 * grip) * clamp((top - s) / 3);
     if (back) {
       if (this.v > 0.6) {
         brake = Math.max(brake, back * grip * G * c.mass * 0.9);
@@ -99,7 +100,9 @@ export class Car {
     // nobody presses anything: the engine slows the car down, and at the end it stands still
     if (!p.go && !p.brake) brake = Math.max(brake, c.mass * (s < 3 ? 2 : 0.7));
     if (p.hand) brake = Math.max(brake, grip * G * c.mass * 0.42);
-    const drag = 0.42 * c.wide * c.high * 0.8 * s * s * Math.sign(this.v) + c.mass * G * (0.014 + (1 - soft) * 0.13) * Math.sign(this.v) * clamp(s * 4),
+    const drag =
+        0.42 * c.wide * c.high * 0.8 * s * s * Math.sign(this.v) +
+        c.mass * G * (0.014 + (1 - soft) * 0.13) * Math.sign(this.v) * clamp(s * 4),
       hill = -Math.sin(this.slope) * G * c.mass,
       ax = (F - drag + hill) / c.mass;
     let v = this.v + ax * h;
@@ -158,7 +161,8 @@ export class Car {
       }
     }
     // the four wheels stand on the ground
-    const f = (along: number, across: number) => world.floor(this.x + sn * along + cs * across, this.z + cs * along - sn * across, this.y).y,
+    const f = (along: number, across: number) =>
+        world.floor(this.x + sn * along + cs * across, this.z + cs * along - sn * across, this.y).y,
       w = c.wide * 0.42,
       h1 = f(a, w),
       h2 = f(a, -w),

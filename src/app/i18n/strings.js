@@ -60,6 +60,26 @@ export const LP = [
   ],
   [/^(.+) finished a whole 3D Journey!$/, '$1 menyiapkan seluruh Pengembaraan 3D!', '$1走完了整个3D旅程！'],
   [
+    /^(.+) learned the rules of the road and got the driving licence in the 3D City\.$/,
+    '$1 telah belajar peraturan jalan raya dan mendapat lesen memandu di Bandar 3D.',
+    '$1学会了交通规则，在3D城市拿到了驾驶执照。',
+  ],
+  [
+    /^(.+) learned the rules of the sea and got the boat licence in the 3D City\.$/,
+    '$1 telah belajar peraturan laut dan mendapat lesen bot di Bandar 3D.',
+    '$1学会了海上的规则，在3D城市拿到了驾船执照。',
+  ],
+  [
+    /^(.+) learned how a plane flies and got the pilot licence in the 3D City\.$/,
+    '$1 telah belajar bagaimana kapal terbang terbang dan mendapat lesen juruterbang di Bandar 3D.',
+    '$1学会了飞机怎么飞，在3D城市拿到了飞行执照。',
+  ],
+  [
+    /^(.+) saved up and bought a home in the 3D City\.$/,
+    '$1 telah menyimpan wang dan membeli rumah di Bandar 3D.',
+    '$1存够了钱，在3D城市买了一个家。',
+  ],
+  [
     /^(.+) found map piece (\d) of 4 in the 3D Journey\.$/,
     '$1 menjumpai kepingan peta $2 daripada 4 dalam Pengembaraan 3D.',
     '$1在3D旅程中找到了4块地图碎片中的第$2块。',

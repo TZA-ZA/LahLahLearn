@@ -219,7 +219,20 @@ export class Frame {
   readonly full: WebGLRenderTarget;
   readonly mirror: WebGLRenderTarget | null;
   /** strength of the camera's own effects */
-  readonly look = { grade: new Vector3(1, 0, 0), expose: 0.12, glow: 0.05, line: 0.035, rays: 1, fade: 1, mist: 0, shutter: 0.5, vignette: 0.3, warm: 0, key: 0.24, widest: 3 };
+  readonly look = {
+    grade: new Vector3(1, 0, 0),
+    expose: 0.12,
+    glow: 0.05,
+    line: 0.035,
+    rays: 1,
+    fade: 1,
+    mist: 0,
+    shutter: 0.5,
+    vignette: 0.3,
+    warm: 0,
+    key: 0.24,
+    widest: 3,
+  };
   readonly hot = Array.from({ length: 4 }, () => new Vector4());
   readonly puff = Array.from({ length: 6 }, () => new Vector4());
   readonly puffIs = Array.from({ length: 6 }, () => new Vector4());

@@ -5,7 +5,7 @@ export type J = null | boolean | number | string | J[] | { [k: string]: J };
 type Obj = { [k: string]: J };
 
 /** numbers that count things: what each device added is added up */
-const COUNTS = new Set(['pts', 'lessons', 'calm', 'breaks', 'speaks', 'prac', 'gems', 'n', 'games', 'sprints']);
+const COUNTS = new Set(['pts', 'lessons', 'calm', 'breaks', 'speaks', 'prac', 'gems', 'coins', 'bank', 'n', 'games', 'sprints']);
 /** groups in which every number is a count */
 const COUNT_GROUPS = new Set(['mins', 'st', 'focus', 'breath', 'focusN', 'upsetN', 'tiredN', 'today']);
 /** records of one day or month: a newer day or month replaces the older one */

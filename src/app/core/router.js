@@ -21,6 +21,7 @@ import { aiCfg, curArg, fromIsl, setCurArg, setFromIsl } from '../pip/config.js'
 import { helperChip, stopHelpers } from '../../features/watch/bridge';
 import { musSync } from '../sound/music.js';
 import { studyUI } from '../pip/focus.js';
+import { cityKeep, CT_ON, set_CT_ON } from '../world/city-bridge.js';
 import { JR_ON, jrKeep, set_JR_ON } from '../world/journey-bridge.js';
 
 const PUBLIC = [
@@ -154,7 +155,7 @@ export function chrome() {
   const dockCur =
     cur === 'profile'
       ? ''
-      : cur === 'myworld' || cur === 'journey' || cur === 'explore' || cur === 'play'
+      : cur === 'myworld' || cur === 'journey' || cur === 'city' || cur === 'explore' || cur === 'play'
         ? 'myworld'
         : cur === 'world' || cur === 'signs'
           ? 'learn'
@@ -242,7 +243,16 @@ function resolve() {
   let { base, arg } = parseHash();
   if (!R[base]) base = session ? 'dashboard' : 'welcome';
   if (session && P) {
-    let need = { myworld: 'world', journey: 'world', explore: 'world', study: 'ai', talk: 'signs', signs: 'signs', play: 'games' }[base];
+    let need = {
+      myworld: 'world',
+      journey: 'world',
+      city: 'world',
+      explore: 'world',
+      study: 'ai',
+      talk: 'signs',
+      signs: 'signs',
+      play: 'games',
+    }[base];
     if (base === 'learn' && /^make-(draw|write)/.test(arg || '')) need = 'draw';
     if (need && !feat(need) && !(need === 'ai' && aiCfg().url && aiCfg().key && planNow() !== 'free')) {
       arg = need;
@@ -274,6 +284,7 @@ export const PAGE_TITLE = {
   profile: 'Settings - LahLahLearn',
   together: 'Together - LahLahLearn',
   journey: 'My journey - LahLahLearn',
+  city: '3D City - LahLahLearn',
 };
 
 export function render(base, arg) {
@@ -357,11 +368,15 @@ export function route() {
   }
   if (base !== 'journey') {
     if (JR_ON) jrKeep();
-    document.body.classList.remove('jr-full');
     set_JR_ON(false);
   }
+  if (base !== 'city') {
+    if (CT_ON) cityKeep();
+    set_CT_ON(false);
+  }
+  if (base !== 'journey' && base !== 'city') document.body.classList.remove('jr-full');
   devRestore();
-  document.documentElement.classList.toggle('nz', base === 'explore' || base === 'journey');
+  document.documentElement.classList.toggle('nz', base === 'explore' || base === 'journey' || base === 'city');
   render(base, arg);
 }
 

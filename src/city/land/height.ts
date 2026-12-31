@@ -1,7 +1,23 @@
 /* The land: beach, flat town, a river, and mountains with sharp ridges behind it. Worked out once at the start and kept
    in a table that the drawing and the feet of the child both read. */
 import { clamp, fbm, lerp, noise, ridged, smooth } from '../engine/maths';
-import { AIRFIELD, AIR_ROAD, along, curve, HILL_ROAD, inBox, inland, ISLANDS, KERB, LAKE, LEVEL, PARK, RIVER_HALF, riverAt, TOWN } from '../town/plan';
+import {
+  AIRFIELD,
+  AIR_ROAD,
+  along,
+  curve,
+  HILL_ROAD,
+  inBox,
+  inland,
+  ISLANDS,
+  KERB,
+  LAKE,
+  LEVEL,
+  PARK,
+  RIVER_HALF,
+  riverAt,
+  TOWN,
+} from '../town/plan';
 
 export const SPAN = 8192;
 export const N = 1025;
@@ -22,7 +38,8 @@ function wild(x: number, z: number): number {
   h += fbm(x / 130, z / 130, 4) * 7 * smooth(40, 300, sd) * (0.35 + m);
   for (const i of ISLANDS) {
     const d = Math.hypot(x - i.x, z - i.z) / i.r + noise(x / 90, z / 90) * 0.2;
-    if (d < 1.5) h = Math.max(h, lerp(-30, 3, smooth(1.5, 0.92, d)) + smooth(0.92, 0, d) * i.h * (0.75 + ridged(x / 260, z / 260, 4) * 0.7));
+    if (d < 1.5)
+      h = Math.max(h, lerp(-30, 3, smooth(1.5, 0.92, d)) + smooth(0.92, 0, d) * i.h * (0.75 + ridged(x / 260, z / 260, 4) * 0.7));
   }
   return h;
 }
@@ -38,8 +55,7 @@ export class Land {
       const p = curve(list, 6).map(([x, z]) => ({ x, z, y: Math.max(LEVEL, this.shape(x, z)) }));
       p[0]!.y = LEVEL;
       // no road goes straight over every bump
-      for (let k = 0; k < soft; k++)
-        for (let i = 1; i < p.length - 1; i++) p[i]!.y = (p[i - 1]!.y + p[i]!.y * 2 + p[i + 1]!.y) / 4;
+      for (let k = 0; k < soft; k++) for (let i = 1; i < p.length - 1; i++) p[i]!.y = (p[i - 1]!.y + p[i]!.y * 2 + p[i + 1]!.y) / 4;
       return p;
     };
     this.hill = line(HILL_ROAD, 700);

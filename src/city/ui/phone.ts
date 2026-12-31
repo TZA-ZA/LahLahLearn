@@ -15,7 +15,12 @@ export const phone =
     icon: 'phone',
     body: [
       c.busy
-        ? h('div', { class: 'now' }, h('b', {}, c.busy), big(t('stopJob'), () => (c.stop(), s.close()), { soft: true }))
+        ? h(
+            'div',
+            { class: 'now' },
+            h('b', {}, c.busy),
+            big(t('stopJob'), () => (c.stop(), s.close()), { soft: true }),
+          )
         : null,
       h(
         'div',
@@ -40,7 +45,10 @@ export function mapSheet(c: City): Build {
     const me = c.me(),
       X = (x: number) => ((x - VIEW.x0) / (VIEW.x1 - VIEW.x0)) * 100,
       Z = (z: number) => ((z - VIEW.z0) / (VIEW.z1 - VIEW.z0)) * 100,
-      spots = [...c.town.places.map(p => ({ id: p.id, icon: PLACE_ICON[p.id]!, x: p.x, z: p.z })), ...c.town.homes.filter(p => p.id === c.save.home).map(p => ({ id: 'home:' + p.id, icon: 'home', x: p.x, z: p.z }))],
+      spots = [
+        ...c.town.places.map(p => ({ id: p.id, icon: PLACE_ICON[p.id]!, x: p.x, z: p.z })),
+        ...c.town.homes.filter(p => p.id === c.save.home).map(p => ({ id: 'home:' + p.id, icon: 'home', x: p.x, z: p.z })),
+      ],
       name = (id: string) => word(id.replace('home:', '')),
       pics = h('canvas', { width: c.map.width, height: c.map.height, 'aria-hidden': 'true' });
     pics.getContext('2d')!.drawImage(c.map, 0, 0);
@@ -49,7 +57,17 @@ export function mapSheet(c: City): Build {
         { class: 'inner', style: `width:${c.map.width}px;height:${c.map.height}px` },
         pics,
         ...spots.map(p =>
-          h('button', { class: 'pin' + (at === p.id ? ' on' : '') + (c.goalId === p.id ? ' goal' : ''), style: `left:${X(p.x)}%;top:${Z(p.z)}%`, 'aria-label': name(p.id), 'data-k': p.id, on: () => ((at = p.id), s.again()) }, pic(p.icon, 20)),
+          h(
+            'button',
+            {
+              class: 'pin' + (at === p.id ? ' on' : '') + (c.goalId === p.id ? ' goal' : ''),
+              style: `left:${X(p.x)}%;top:${Z(p.z)}%`,
+              'aria-label': name(p.id),
+              'data-k': p.id,
+              on: () => ((at = p.id), s.again()),
+            },
+            pic(p.icon, 20),
+          ),
         ),
         h('span', { class: 'me', style: `left:${X(me.x)}%;top:${Z(me.z)}%`, title: t('here') }),
       ),
@@ -75,12 +93,25 @@ export function mapSheet(c: City): Build {
               h(
                 'div',
                 { class: 'two' },
-                c.goalId === p.id ? big(t('stopWay'), () => (c.way(null), s.again()), { soft: true, icon: 'way', k: 'w' }) : big(t('showWay'), () => (c.way(p.id), s.close()), { icon: 'way', k: 'w' }),
+                c.goalId === p.id
+                  ? big(t('stopWay'), () => (c.way(null), s.again()), { soft: true, icon: 'way', k: 'w' })
+                  : big(t('showWay'), () => (c.way(p.id), s.close()), { icon: 'way', k: 'w' }),
                 big(t(paid ? 'bus' : 'busFree'), () => (s.close(), c.bus(p.id)), { icon: 'bus', soft: true, k: 'bus' }),
               ),
             )
           : h('p', { class: 'small' }, t('tapPlace')),
-        h('div', { class: 'names' }, ...spots.map(q => h('button', { 'aria-pressed': at === q.id ? 'true' : 'false', 'data-k': 'n' + q.id, on: () => ((at = q.id), s.again()) }, pic(q.icon, 18), name(q.id)))),
+        h(
+          'div',
+          { class: 'names' },
+          ...spots.map(q =>
+            h(
+              'button',
+              { 'aria-pressed': at === q.id ? 'true' : 'false', 'data-k': 'n' + q.id, on: () => ((at = q.id), s.again()) },
+              pic(q.icon, 18),
+              name(q.id),
+            ),
+          ),
+        ),
       ],
     };
   };
@@ -92,20 +123,42 @@ const things =
       out: Node[] = [];
     for (const q of S.cars)
       out.push(
-        row('car', word(q.kind), '', t('bring'), () => {
-          if (c.bring(q.kind)) s.close();
-          else c.tell(t('bringNo'));
-        }, 'car' + q.kind),
+        row(
+          'car',
+          word(q.kind),
+          '',
+          t('bring'),
+          () => {
+            if (c.bring(q.kind)) s.close();
+            else c.tell(t('bringNo'));
+          },
+          'car' + q.kind,
+        ),
       );
     for (const b of S.boats) out.push(row('boat', word(b), t('atPier'), t('showWay'), () => (c.way('harbour'), s.close()), 'boat' + b));
-    for (const o of S.homes) out.push(row('home', word(o), S.home === o ? t('liveHere') : '', t('showWay'), () => (c.way('home:' + o), s.close()), 'home' + o));
+    for (const o of S.homes)
+      out.push(row('home', word(o), S.home === o ? t('liveHere') : '', t('showWay'), () => (c.way('home:' + o), s.close()), 'home' + o));
     return { title: t('things'), icon: 'bag', body: out.length ? out : [h('p', { class: 'lead' }, t('noThings'))] };
   };
 
 const choices = <T extends string>(name: Word, list: readonly (readonly [T, Word])[], now: T, on: (x: T) => void): HTMLElement =>
-  h('fieldset', {}, h('legend', {}, t(name)), h('div', { class: 'pills' }, ...list.map(([k, w]) => h('button', { 'aria-pressed': k === now ? 'true' : 'false', 'data-k': name + k, on: () => on(k) }, t(w)))));
+  h(
+    'fieldset',
+    {},
+    h('legend', {}, t(name)),
+    h(
+      'div',
+      { class: 'pills' },
+      ...list.map(([k, w]) => h('button', { 'aria-pressed': k === now ? 'true' : 'false', 'data-k': name + k, on: () => on(k) }, t(w))),
+    ),
+  );
 const toggle = (name: Word, on: boolean, set: (x: boolean) => void): HTMLElement =>
-  h('button', { class: 'switch', role: 'switch', 'aria-checked': on ? 'true' : 'false', 'data-k': name, on: () => set(!on) }, h('span', {}, t(name)), h('i'));
+  h(
+    'button',
+    { class: 'switch', role: 'switch', 'aria-checked': on ? 'true' : 'false', 'data-k': name, on: () => set(!on) },
+    h('span', {}, t(name)),
+    h('i'),
+  );
 export const settings =
   (c: City): Build =>
   s => {
@@ -129,9 +182,40 @@ export const settings =
         h('fieldset', {}, h('legend', {}, t('sound')), vol),
         toggle('voice', o.voice, x => put('voice', x)),
         toggle('calm', o.calm, x => put('calm', x)),
-        choices('time', [['move', 'tMove'], ['morning', 'tMorning'], ['noon', 'tNoon'], ['evening', 'tEvening'], ['night', 'tNight']] as const, o.day, x => put('day', x)),
-        choices('weather', [['change', 'wChange'], ['sun', 'wSun'], ['rain', 'wRain']] as const, o.weather, x => put('weather', x)),
-        choices('picture', [['auto', 'picAuto'], ['light', 'picLight'], ['normal', 'picNormal'], ['beautiful', 'picBeautiful'], ['cinema', 'picCinema']] as const, o.pic, x => put('pic', x)),
+        choices(
+          'time',
+          [
+            ['move', 'tMove'],
+            ['morning', 'tMorning'],
+            ['noon', 'tNoon'],
+            ['evening', 'tEvening'],
+            ['night', 'tNight'],
+          ] as const,
+          o.day,
+          x => put('day', x),
+        ),
+        choices(
+          'weather',
+          [
+            ['change', 'wChange'],
+            ['sun', 'wSun'],
+            ['rain', 'wRain'],
+          ] as const,
+          o.weather,
+          x => put('weather', x),
+        ),
+        choices(
+          'picture',
+          [
+            ['auto', 'picAuto'],
+            ['light', 'picLight'],
+            ['normal', 'picNormal'],
+            ['beautiful', 'picBeautiful'],
+            ['cinema', 'picCinema'],
+          ] as const,
+          o.pic,
+          x => put('pic', x),
+        ),
         h('p', { class: 'small' }, t('picNote')),
       ],
     };
@@ -163,18 +247,82 @@ export function clothes(c: City, first?: () => void): Build {
         s.again();
       },
       dots = (name: Word, list: readonly (readonly [number, number, number])[], k: 'skin' | 'hairColor' | 'shirt' | 'trousers') =>
-        h('fieldset', {}, h('legend', {}, t(name)), h('div', { class: 'dots' }, ...list.map((q, i) => swatch(`${t(name)} ${i + 1}`, css(q), q.every((v, n) => Math.abs(v - d[k][n]!) < 1e-6), () => set({ [k]: q } as Partial<Dress>), k + i))));
+        h(
+          'fieldset',
+          {},
+          h('legend', {}, t(name)),
+          h(
+            'div',
+            { class: 'dots' },
+            ...list.map((q, i) =>
+              swatch(
+                `${t(name)} ${i + 1}`,
+                css(q),
+                q.every((v, n) => Math.abs(v - d[k][n]!) < 1e-6),
+                () => set({ [k]: q } as Partial<Dress>),
+                k + i,
+              ),
+            ),
+          ),
+        );
     return {
       title: first ? t('whoAreYou') : t('clothes'),
       icon: 'shirt',
       body: [
         first ? h('p', { class: 'small' }, t('realLife')) : null,
-        choices('person', [['girl', 'girl'], ['boy', 'boy']] as const, d.look === 'boy' ? 'boy' : 'girl', x => set({ look: x, hair: HAIR_OF[x][0]! })),
-        h('fieldset', {}, h('legend', {}, t('hair')), h('div', { class: 'pills' }, ...HAIR_OF[d.look].map((q, i) => h('button', { 'aria-pressed': d.hair === q ? 'true' : 'false', 'aria-label': `${t('hair')} ${i + 1}`, 'data-k': 'h' + q, on: () => set({ hair: q, hairColor: q === 'scarf' || q === 'cap' ? CLOTHES[5]! : HAIRS[1]! }) }, String(i + 1))))),
-        dots(d.hair === 'scarf' || d.hair === 'cap' ? 'colour' : 'hairColour', d.hair === 'scarf' || d.hair === 'cap' ? CLOTHES : HAIRS, 'hairColor'),
+        choices(
+          'person',
+          [
+            ['girl', 'girl'],
+            ['boy', 'boy'],
+          ] as const,
+          d.look === 'boy' ? 'boy' : 'girl',
+          x => set({ look: x, hair: HAIR_OF[x][0]! }),
+        ),
+        h(
+          'fieldset',
+          {},
+          h('legend', {}, t('hair')),
+          h(
+            'div',
+            { class: 'pills' },
+            ...HAIR_OF[d.look].map((q, i) =>
+              h(
+                'button',
+                {
+                  'aria-pressed': d.hair === q ? 'true' : 'false',
+                  'aria-label': `${t('hair')} ${i + 1}`,
+                  'data-k': 'h' + q,
+                  on: () => set({ hair: q, hairColor: q === 'scarf' || q === 'cap' ? CLOTHES[5]! : HAIRS[1]! }),
+                },
+                String(i + 1),
+              ),
+            ),
+          ),
+        ),
+        dots(
+          d.hair === 'scarf' || d.hair === 'cap' ? 'colour' : 'hairColour',
+          d.hair === 'scarf' || d.hair === 'cap' ? CLOTHES : HAIRS,
+          'hairColor',
+        ),
         dots('skin', SKINS, 'skin'),
         dots('shirt', CLOTHES, 'shirt'),
-        h('fieldset', {}, h('legend', {}, t('print')), h('div', { class: 'pills' }, ...[0, 1, 2, 3].map(i => h('button', { 'aria-pressed': d.print === i ? 'true' : 'false', 'data-k': 'p' + i, on: () => set({ print: i }) }, String(i + 1))))),
+        h(
+          'fieldset',
+          {},
+          h('legend', {}, t('print')),
+          h(
+            'div',
+            { class: 'pills' },
+            ...[0, 1, 2, 3].map(i =>
+              h(
+                'button',
+                { 'aria-pressed': d.print === i ? 'true' : 'false', 'data-k': 'p' + i, on: () => set({ print: i }) },
+                String(i + 1),
+              ),
+            ),
+          ),
+        ),
         dots('trousers', PANTS, 'trousers'),
         big(first ? t('intoTown') : t('done'), () => {
           c.save.dress = structuredClone(d);

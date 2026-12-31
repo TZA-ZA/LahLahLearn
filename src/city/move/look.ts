@@ -115,7 +115,13 @@ export class Many {
   private readonly buf: InstancedBufferAttribute[];
   private readonly g: InstancedBufferGeometry;
   private n = 0;
-  constructor(stage: Stage, shape: BufferGeometry, main: RawShaderMaterial, shade: RawShaderMaterial, private readonly max: number) {
+  constructor(
+    stage: Stage,
+    shape: BufferGeometry,
+    main: RawShaderMaterial,
+    shade: RawShaderMaterial,
+    private readonly max: number,
+  ) {
     this.g = new InstancedBufferGeometry();
     for (const a of ['aPos', 'aNor', 'aUv', 'aCol']) this.g.setAttribute(a, shape.getAttribute(a));
     this.g.setIndex(shape.index);
@@ -180,7 +186,9 @@ export function carLook(c: CarPlan): RideLook {
 }
 /** @param line height of the coloured line, half its width, height below which the hull has another colour */
 export function plainLook(line?: [number, number, number], base: Rgb = [0.86, 0.86, 0.84], below: Rgb = [0.05, 0.08, 0.12]): RideLook {
-  const own = { uPlan: { value: [new Vector4(...(line ?? [0, 0, -9]), 0), new Vector4(...base, 0), new Vector4(...below, 0), new Vector4()] } },
+  const own = {
+      uPlan: { value: [new Vector4(...(line ?? [0, 0, -9]), 0), new Vector4(...base, 0), new Vector4(...below, 0), new Vector4()] },
+    },
     main = material(VS, FS, own);
   if (line) main.defines = { STRIPE: 1 };
   main.side = 2;

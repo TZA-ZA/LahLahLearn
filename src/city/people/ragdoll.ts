@@ -89,7 +89,8 @@ export class Ragdoll {
         for (let c = 0; c < 3; c++) {
           const v = (a[c]! - b[c]!) * slow;
           b[c] = a[c]!;
-          a[c] = a[c]! + clamp(v, -0.12, 0.12) + ((c === 1 ? -9.81 * (1 - this.muscle) : 0) + clamp((g[c]! - a[c]!) * pull, -90, 90)) * h * h;
+          a[c] =
+            a[c]! + clamp(v, -0.12, 0.12) + ((c === 1 ? -9.81 * (1 - this.muscle) : 0) + clamp((g[c]! - a[c]!) * pull, -90, 90)) * h * h;
         }
       }
       for (let it = 0; it < 8; it++) {
@@ -155,4 +156,8 @@ export class Ragdoll {
     return out;
   }
 }
-const go3 = (m: M3, v: P3): P3 => [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]];
+const go3 = (m: M3, v: P3): P3 => [
+  m[0] * v[0] + m[1] * v[1] + m[2] * v[2],
+  m[3] * v[0] + m[4] * v[1] + m[5] * v[2],
+  m[6] * v[0] + m[7] * v[1] + m[8] * v[2],
+];

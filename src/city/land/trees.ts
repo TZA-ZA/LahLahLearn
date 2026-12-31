@@ -34,7 +34,13 @@ import { LEAF, paintLeaves } from './leaves';
 
 export const KINDS: readonly PlantName[] = ['palm', 'rain', 'round', 'bush', 'cypress'];
 /** half width and height of every kind in metres */
-const SIZE: Record<PlantName, [number, number]> = { palm: [4.6, 11.4], rain: [8.6, 12], round: [3.7, 8.4], bush: [1.25, 1.7], cypress: [1.7, 9] };
+const SIZE: Record<PlantName, [number, number]> = {
+  palm: [4.6, 11.4],
+  rain: [8.6, 12],
+  round: [3.7, 8.4],
+  bush: [1.25, 1.7],
+  cypress: [1.7, 9],
+};
 const TURNS = 8,
   TILE = 192;
 
@@ -49,7 +55,11 @@ function card(g: Geo, at: V3, mid: V3, w: number, h: number, a: number, tip: num
       [1, 1],
       [-1, 1],
     ].map(([x, y]) => {
-      const p: V3 = [at[0] + (X[0] * x! * w + Y[0] * y! * h) / 2, at[1] + (X[1] * x! * w + Y[1] * y! * h) / 2, at[2] + (X[2] * x! * w + Y[2] * y! * h) / 2],
+      const p: V3 = [
+          at[0] + (X[0] * x! * w + Y[0] * y! * h) / 2,
+          at[1] + (X[1] * x! * w + Y[1] * y! * h) / 2,
+          at[2] + (X[2] * x! * w + Y[2] * y! * h) / 2,
+        ],
         n = norm([p[0] - mid[0], (p[1] - mid[1]) * 1.2 + 0.4, p[2] - mid[2]]);
       return g.v(p, n, [(x! > 0 ? uv[2]! : uv[0]!) * 100, (y! > 0 ? uv[3]! : uv[1]!) * 100], MAT.leaf, [k, k, k], 1, ao);
     });
@@ -84,14 +94,26 @@ function grow(kind: PlantName, fine: boolean): BufferGeometry {
           y = top[1] + 0.1 + Math.sin(lift) * t * L * 0.62 - t * t * L * 0.62,
           w = 0.62 * Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.84)) ** 0.5;
         for (const s of [-1, 0, 1])
-          rows[s + 1]!.push([top[0] + Math.cos(a) * out - Math.sin(a) * s * w, y - Math.abs(s) * w * 0.55, top[2] + Math.sin(a) * out + Math.cos(a) * s * w]);
+          rows[s + 1]!.push([
+            top[0] + Math.cos(a) * out - Math.sin(a) * s * w,
+            y - Math.abs(s) * w * 0.55,
+            top[2] + Math.sin(a) * out + Math.cos(a) * s * w,
+          ]);
       }
       const base = g.corners,
         f = LEAF.frond;
       rows.forEach((row, j) =>
         row.forEach((p, k) => {
           const d = norm([p[0] - top[0], 1.6, p[2] - top[2]]);
-          g.v(p, d, [(f[0] + (f[2] - f[0]) * (0.03 + (0.95 * k) / seg)) * 100, (f[1] + (f[3] - f[1]) * (j / 2)) * 100], MAT.leaf, [1, 1, 1], 1, 0.55 + 0.45 * clamp(k / 3));
+          g.v(
+            p,
+            d,
+            [(f[0] + (f[2] - f[0]) * (0.03 + (0.95 * k) / seg)) * 100, (f[1] + (f[3] - f[1]) * (j / 2)) * 100],
+            MAT.leaf,
+            [1, 1, 1],
+            1,
+            0.55 + 0.45 * clamp(k / 3),
+          );
         }),
       );
       for (let j = 0; j < 2; j++)
@@ -101,7 +123,14 @@ function grow(kind: PlantName, fine: boolean): BufferGeometry {
           g.tri(q + 1, q + seg + 2, q + seg + 1);
         }
     }
-    for (let i = 0; i < 5; i++) g.box([top[0] + Math.cos(i * 1.3) * 0.26, top[1] - 0.32, top[2] + Math.sin(i * 1.3) * 0.26], [0.2, 0.24, 0.2], MAT.cloth, [0.2, 0.3, 0.07], { turn: i });
+    for (let i = 0; i < 5; i++)
+      g.box(
+        [top[0] + Math.cos(i * 1.3) * 0.26, top[1] - 0.32, top[2] + Math.sin(i * 1.3) * 0.26],
+        [0.2, 0.24, 0.2],
+        MAT.cloth,
+        [0.2, 0.3, 0.07],
+        { turn: i },
+      );
     return g.build();
   }
   if (kind === 'bush') {
@@ -110,7 +139,18 @@ function grow(kind: PlantName, fine: boolean): BufferGeometry {
         h = r(),
         q = Math.sqrt(1 - (h - 0.35) ** 2 * 1.5),
         d = between(r, 0.35, 0.85) * q;
-      card(g, [Math.cos(a) * d, 0.2 + h * 1.05, Math.sin(a) * d], [0, 0.3, 0], 1.15, 1.15, r() * 3.14, between(r, -0.6, 0.6), i % 5 === 0 ? LEAF.flower : LEAF.bush, 0.5 + 0.5 * h, r);
+      card(
+        g,
+        [Math.cos(a) * d, 0.2 + h * 1.05, Math.sin(a) * d],
+        [0, 0.3, 0],
+        1.15,
+        1.15,
+        r() * 3.14,
+        between(r, -0.6, 0.6),
+        i % 5 === 0 ? LEAF.flower : LEAF.bush,
+        0.5 + 0.5 * h,
+        r,
+      );
     }
     return g.build();
   }
@@ -121,7 +161,18 @@ function grow(kind: PlantName, fine: boolean): BufferGeometry {
         y = 9 - h * 8.2,
         R = 0.25 + h * 1.25,
         a = r() * 6.283;
-      card(g, [Math.cos(a) * R * 0.62, y, Math.sin(a) * R * 0.62], [0, y - 1, 0], 1.5, 2, a + 1.57 + between(r, -0.6, 0.6), between(r, -0.25, 0.1), LEAF.cypress, 0.65 + 0.35 * r(), r);
+      card(
+        g,
+        [Math.cos(a) * R * 0.62, y, Math.sin(a) * R * 0.62],
+        [0, y - 1, 0],
+        1.5,
+        2,
+        a + 1.57 + between(r, -0.6, 0.6),
+        between(r, -0.25, 0.1),
+        LEAF.cypress,
+        0.65 + 0.35 * r(),
+        r,
+      );
     }
     return g.build();
   }
@@ -142,7 +193,15 @@ function grow(kind: PlantName, fine: boolean): BufferGeometry {
     if (fine)
       for (let k = 0; k < 3; k++) {
         const b = a + between(r, -0.7, 0.7);
-        g.pole(m, [m[0] + Math.cos(b) * rad[0] * 0.4, m[1] + between(r, 0.8, 2.2), m[2] + Math.sin(b) * rad[2] * 0.4], wide ? 0.09 : 0.035, 0.015, bark, wood, 4);
+        g.pole(
+          m,
+          [m[0] + Math.cos(b) * rad[0] * 0.4, m[1] + between(r, 0.8, 2.2), m[2] + Math.sin(b) * rad[2] * 0.4],
+          wide ? 0.09 : 0.035,
+          0.015,
+          bark,
+          wood,
+          4,
+        );
       }
   }
   const n = Math.round((wide ? 240 : 120) * N),
@@ -153,7 +212,18 @@ function grow(kind: PlantName, fine: boolean): BufferGeometry {
       q = Math.sqrt(1 - y * y),
       d = i % 4 === 0 ? between(r, 0.35, 0.7) : between(r, 0.8, 1.02) * (1 + 0.16 * noise(a, y * 2)),
       p: V3 = [Math.cos(a) * q * rad[0] * d, crown[1] + (y < 0 ? y * 0.6 : y) * rad[1] * d, Math.sin(a) * q * rad[2] * d];
-    card(g, p, [crown[0], crown[1] - rad[1] * 0.6, crown[2]], s * between(r, 0.8, 1.2), s, r() * 3.14, between(r, -1.1, 1.1), wide ? LEAF.fine : LEAF.broad, clamp(0.42 + 0.38 * d + 0.25 * y), r);
+    card(
+      g,
+      p,
+      [crown[0], crown[1] - rad[1] * 0.6, crown[2]],
+      s * between(r, 0.8, 1.2),
+      s,
+      r() * 3.14,
+      between(r, -1.1, 1.1),
+      wide ? LEAF.fine : LEAF.broad,
+      clamp(0.42 + 0.38 * d + 0.25 * y),
+      r,
+    );
   }
   return g.build();
 }
@@ -237,7 +307,8 @@ void main(){
 }`;
 
 export class Trees {
-  private readonly near: { kind: PlantName; fine: InstancedBufferGeometry; at: InstancedBufferAttribute; is: InstancedBufferAttribute }[] = [];
+  private readonly near: { kind: PlantName; fine: InstancedBufferGeometry; at: InstancedBufferAttribute; is: InstancedBufferAttribute }[] =
+    [];
   private readonly cells = new Map<string, { kind: number; p: Put }[]>();
   private readonly nearU = new Vector4(80, 2600, 0, 0);
   readonly count: number;
@@ -287,7 +358,12 @@ export class Trees {
     }
     const quad = new BufferAttribute(new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]), 2),
       ix = new BufferAttribute(new Uint16Array([0, 1, 2, 0, 2, 3]), 1),
-      own = { uImp: { value: imp.textures[0] }, uImpN: { value: imp.textures[1] }, uNear: nearU, uBig: { value: KINDS.map(k => new Vector2(...SIZE[k])) } },
+      own = {
+        uImp: { value: imp.textures[0] },
+        uImpN: { value: imp.textures[1] },
+        uNear: nearU,
+        uBig: { value: KINDS.map(k => new Vector2(...SIZE[k])) },
+      },
       im = material(IVS, IFS, own),
       is = material(IVS, IFS, own);
     is.defines = { SUN: 1 };
@@ -391,18 +467,27 @@ export class Trees {
         if (h > 250 + s * 170 || land.steep(px, pz) > 0.27) continue;
         if (pz < -560 && pz > -1260 && land.nearRoad(px, pz) < 9) continue;
         // the lookout and the house beside it stay free, and nothing tall hides the town below
-        if (Math.hypot(px - LOOKOUT[0], pz - LOOKOUT[1]) < 25 || (Math.abs(px - LOOKOUT[0] + 38) < 20 && Math.abs(pz - LOOKOUT[1] + 6) < 16)) continue;
+        if (
+          Math.hypot(px - LOOKOUT[0], pz - LOOKOUT[1]) < 25 ||
+          (Math.abs(px - LOOKOUT[0] + 38) < 20 && Math.abs(pz - LOOKOUT[1] + 6) < 16)
+        )
+          continue;
         if (Math.abs(px - LOOKOUT[0]) < 75 && pz > LOOKOUT[1] && pz < LOOKOUT[1] + 95 && s > 0.3) continue;
         const beach = h < 5.5,
           kind = beach ? (k > 0.35 ? 'palm' : 'bush') : k > 0.62 ? 'rain' : k > 0.16 ? 'round' : k > 0.08 ? 'palm' : 'cypress';
-        out.push({ kind: KINDS.indexOf(kind), p: { x: px, y: h - 0.2, z: pz, turn: r() * 6.28, size: between(r, 0.75, 1.45) * (kind === 'rain' ? 0.95 : 1.15), seed: r() } });
+        out.push({
+          kind: KINDS.indexOf(kind),
+          p: { x: px, y: h - 0.2, z: pz, turn: r() * 6.28, size: between(r, 0.75, 1.45) * (kind === 'rain' ? 0.95 : 1.15), seed: r() },
+        });
       }
   }
 
   /** what one bumps into: the trunks */
   trunks(): { x: number; y: number; z: number; r: number }[] {
     const thick = [0.2, 0.46, 0.24, 0, 0.32];
-    return [...this.cells.values()].flatMap(c => c.filter(t => thick[t.kind]).map(({ kind, p }) => ({ x: p.x, y: p.y, z: p.z, r: thick[kind]! * p.size })));
+    return [...this.cells.values()].flatMap(c =>
+      c.filter(t => thick[t.kind]).map(({ kind, p }) => ({ x: p.x, y: p.y, z: p.z, r: thick[kind]! * p.size })),
+    );
   }
 
   /** the trees close to the eye get their real shape */

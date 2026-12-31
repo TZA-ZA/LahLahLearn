@@ -14,11 +14,14 @@ export function limitAt(x: number, z: number): number {
 export function crossing(x: number, z: number): { x: number; z: number } | null {
   for (const a of XS)
     if (Math.abs(a - x) < 13)
-      for (const b of ZS) if (Math.abs(b - z) < 13 && LIGHTS.has(`${a},${b}`) && Math.abs(x - a) < halfOf('x', a) + 1 && Math.abs(z - b) < halfOf('z', b) + 1) return { x: a, z: b };
+      for (const b of ZS)
+        if (Math.abs(b - z) < 13 && LIGHTS.has(`${a},${b}`) && Math.abs(x - a) < halfOf('x', a) + 1 && Math.abs(z - b) < halfOf('z', b) + 1)
+          return { x: a, z: b };
   return null;
 }
 /** true when a car that comes into the crossing now has red */
-export const redFor = (c: { x: number; z: number }, turn: number, t: number): boolean => lightAt(c.x, c.z, Math.abs(Math.sin(turn)) > 0.7, t) === 'red';
+export const redFor = (c: { x: number; z: number }, turn: number, t: number): boolean =>
+  lightAt(c.x, c.z, Math.abs(Math.sin(turn)) > 0.7, t) === 'red';
 
 /** 1 on the left half of the street, -1 on the right half, 0 when it does not matter */
 export function sideOf(x: number, z: number, turn: number): -1 | 0 | 1 {

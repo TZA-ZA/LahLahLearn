@@ -1708,9 +1708,44 @@ body.noanim .fu-c * {
 .lv-s .mw-art {
   aspect-ratio: 4/3;
 }
+/* the third world lies across both columns */
+.mw-c.wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+}
+.mw-c.wide .mw-art {
+  flex: 1 1 56%;
+  aspect-ratio: 960/497;
+}
+.mw-c.wide .mw-t {
+  flex: 1 1 44%;
+}
+.mw-c.shut .mw-art img {
+  filter: saturate(0.35) brightness(1.08);
+}
+.mw-c.shut .mw-play {
+  animation: none;
+  background: var(--muted);
+}
+.mw-c.shut .mw-play svg {
+  margin: 0;
+}
+.ct-lock img {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
 @media (max-width: 700px) {
   .mw-g {
     grid-template-columns: 1fr;
+  }
+  .mw-c.wide {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mw-c.wide .mw-art {
+    aspect-ratio: 16/10;
   }
 }
 body.jr-full #foot,

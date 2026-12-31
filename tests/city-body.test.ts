@@ -17,7 +17,10 @@ const side = (p: P3): P3 => [-p[0], p[1], p[2]],
     [0.073, 0.355, 0.005],
     [0.075, 0.07, -0.011],
   ],
-  child: Rig = { high: 1.34, joints: [[0, 0.677, 0], [0, 0.784, -0.005], [0, 0.904, -0.008], [0, 1.103, -0.005], ...arm, ...arm.map(side), ...leg, ...leg.map(side)] };
+  child: Rig = {
+    high: 1.34,
+    joints: [[0, 0.677, 0], [0, 0.784, -0.005], [0, 0.904, -0.008], [0, 1.103, -0.005], ...arm, ...arm.map(side), ...leg, ...leg.map(side)],
+  };
 /** where a joint is after posing */
 function joint(out: Float32Array, i: number): P3 {
   const j = child.joints[i]!,
@@ -25,7 +28,13 @@ function joint(out: Float32Array, i: number): P3 {
   return [0, 1, 2].map(r => out[o + r * 4]! * j[0] + out[o + r * 4 + 1]! * j[1] + out[o + r * 4 + 2]! * j[2] + out[o + r * 4 + 3]!) as P3;
 }
 const flat = () => 0;
-function walk(speed: number, secs: number, each: (m: Move, out: Float32Array, t: number) => void, change?: (m: Move, t: number) => void, floor: (x: number, z: number) => number = flat): void {
+function walk(
+  speed: number,
+  secs: number,
+  each: (m: Move, out: Float32Array, t: number) => void,
+  change?: (m: Move, t: number) => void,
+  floor: (x: number, z: number) => number = flat,
+): void {
   const m = still(0),
     b = new Body(),
     out = new Float32Array(ROOM),
@@ -83,21 +92,32 @@ describe('gait', () => {
   });
   it('puts feet on stairs and slopes, not into them', () => {
     const hill = (_x: number, z: number) => z * 0.22;
-    walk(1.6, 3, (_, out) => {
-      for (const i of [12, 15]) {
-        const a = joint(out, i);
-        expect(a[1] - hill(a[0], a[2])).toBeGreaterThan(0.02);
-      }
-    }, undefined, hill);
+    walk(
+      1.6,
+      3,
+      (_, out) => {
+        for (const i of [12, 15]) {
+          const a = joint(out, i);
+          expect(a[1] - hill(a[0], a[2])).toBeGreaterThan(0.02);
+        }
+      },
+      undefined,
+      hill,
+    );
   });
   it('leans into a bend', () => {
     let top = 0;
-    walk(3, 2, (m, out, t) => {
-      if (t < 1.4) return;
-      const h = joint(out, 3);
-      // to the left of the child
-      top = (h[0] - m.x) * Math.cos(m.turn) - (h[2] - m.z) * Math.sin(m.turn);
-    }, m => (m.turn += 1.6 / 60));
+    walk(
+      3,
+      2,
+      (m, out, t) => {
+        if (t < 1.4) return;
+        const h = joint(out, 3);
+        // to the left of the child
+        top = (h[0] - m.x) * Math.cos(m.turn) - (h[2] - m.z) * Math.sin(m.turn);
+      },
+      m => (m.turn += 1.6 / 60),
+    );
     expect(top).toBeGreaterThan(0.08);
   });
 });
@@ -106,14 +126,19 @@ describe('changes', () => {
   it('sits down, holds something and lets go without a jump of the hands', () => {
     let last: P3[] | null = null,
       worst = 0;
-    walk(0, 3, (_, out) => {
-      const now = [3, 6, 9, 12, 15].map(i => joint(out, i));
-      if (last) now.forEach((p, i) => (worst = Math.max(worst, dist(p, last![i]!))));
-      last = now;
-    }, (m, t) => {
-      m.sit = t > 1 && t < 2 ? 1 : 0;
-      m.right = t > 1.3 && t < 2.2 ? [-0.2, 0.7, 0.4] : null;
-    });
+    walk(
+      0,
+      3,
+      (_, out) => {
+        const now = [3, 6, 9, 12, 15].map(i => joint(out, i));
+        if (last) now.forEach((p, i) => (worst = Math.max(worst, dist(p, last![i]!))));
+        last = now;
+      },
+      (m, t) => {
+        m.sit = t > 1 && t < 2 ? 1 : 0;
+        m.right = t > 1.3 && t < 2.2 ? [-0.2, 0.7, 0.4] : null;
+      },
+    );
     // legs have their own speed; nothing moves more than nine centimetres in one picture
     expect(worst).toBeLessThan(0.12);
   });
@@ -138,7 +163,11 @@ describe('a tumble', () => {
     for (let t = 0; t < 4 && !r.done; t += 1 / 60) {
       // the place of the child follows the body
       const at = r.p[0]!;
-      r.update(1 / 60, goal.map(g => [g[0] + at[0], g[1], g[2] + at[2]] as P3), flat);
+      r.update(
+        1 / 60,
+        goal.map(g => [g[0] + at[0], g[1], g[2] + at[2]] as P3),
+        flat,
+      );
       low = Math.min(low, r.p[3]![1]);
       for (const p of r.p) {
         expect(Number.isFinite(p[0] + p[1] + p[2])).toBe(true);

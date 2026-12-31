@@ -44,7 +44,11 @@ export class Occlusion {
       const x = p[i]!,
         y = p[i + 1]!,
         z = p[i + 2]!;
-      poly.push([m[0]! * x + m[4]! * y + m[8]! * z + m[12]!, m[1]! * x + m[5]! * y + m[9]! * z + m[13]!, m[3]! * x + m[7]! * y + m[11]! * z + m[15]!]);
+      poly.push([
+        m[0]! * x + m[4]! * y + m[8]! * z + m[12]!,
+        m[1]! * x + m[5]! * y + m[9]! * z + m[13]!,
+        m[3]! * x + m[7]! * y + m[11]! * z + m[15]!,
+      ]);
     }
     // cut off what is behind the eye
     const cut: [number, number, number][] = [],
@@ -98,13 +102,17 @@ export class Occlusion {
       x1 = -1e9,
       y0 = 1e9,
       y1 = -1e9,
-      near = 0;
+      near = 0,
+      behind = 0;
     for (let i = 0; i < 8; i++) {
       const x = (i & 1 ? hi : lo)[0]!,
         y = (i & 2 ? hi : lo)[1]!,
         z = (i & 4 ? hi : lo)[2]!,
         w = m[3]! * x + m[7]! * y + m[11]! * z + m[15]!;
-      if (w < 0.3) return true;
+      if (w < 0.3) {
+        behind++;
+        continue;
+      }
       const px = (((m[0]! * x + m[4]! * y + m[8]! * z + m[12]!) / w) * 0.5 + 0.5) * CW,
         py = (((m[1]! * x + m[5]! * y + m[9]! * z + m[13]!) / w) * 0.5 + 0.5) * CH;
       x0 = Math.min(x0, px);
@@ -113,6 +121,8 @@ export class Occlusion {
       y1 = Math.max(y1, py);
       near = Math.max(near, 1 / w);
     }
+    // all of it behind the eye, or a part of it: then the box is around the eye
+    if (behind) return behind < 8;
     if (x1 < 0 || x0 > CW || y1 < 0 || y0 > CH) return false;
     const X0 = Math.max(0, Math.floor(x0) - 1),
       X1 = Math.min(CW - 1, Math.ceil(x1) + 1);

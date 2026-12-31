@@ -38,7 +38,24 @@ export const SHOPS = [
 ] as const;
 export type Shop = (typeof SHOPS)[number][0];
 export const shopNo = (n: Shop): number => SHOPS.findIndex(s => s[0] === n);
-export const PLATES = ['stop', 'fifty', 'thirty', 'walk', 'school', 'park', 'noentry', 'bus', 'left', 'air', 'boat', 'clinic', 'home', 'coin', 'recycle', 'giveway'] as const;
+export const PLATES = [
+  'stop',
+  'fifty',
+  'thirty',
+  'walk',
+  'school',
+  'park',
+  'noentry',
+  'bus',
+  'left',
+  'air',
+  'boat',
+  'clinic',
+  'home',
+  'coin',
+  'recycle',
+  'giveway',
+] as const;
 export type Plate = (typeof PLATES)[number];
 
 const W = 2048,
@@ -151,7 +168,13 @@ export function paintSigns(): CanvasTexture {
       g.beginPath();
       g.roundRect(x - 60, y - 60, 120, 120, 12);
       g.fill();
-      word({ park: 'P', bus: 'BUS', left: '⬅', air: '✈', boat: '⚓', clinic: '+', home: '⌂', coin: 'RM', recycle: '♻' }[p]!, x, y + 5, p === 'bus' || p === 'coin' ? 48 : 88, '#fff');
+      word(
+        { park: 'P', bus: 'BUS', left: '⬅', air: '✈', boat: '⚓', clinic: '+', home: '⌂', coin: 'RM', recycle: '♻' }[p]!,
+        x,
+        y + 5,
+        p === 'bus' || p === 'coin' ? 48 : 88,
+        '#fff',
+      );
     }
   });
   const t = new CanvasTexture(c);

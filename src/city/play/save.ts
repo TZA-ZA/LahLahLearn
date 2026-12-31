@@ -19,7 +19,14 @@ export interface CitySave {
   dress: Dress | null;
   /** hints that were shown */
   seen: Record<string, 1>;
-  set: { sound: number; voice: boolean; calm: boolean; pic: 'auto' | 'light' | 'normal' | 'beautiful' | 'cinema'; day: 'move' | 'morning' | 'noon' | 'evening' | 'night'; weather: 'change' | 'sun' | 'rain' };
+  set: {
+    sound: number;
+    voice: boolean;
+    calm: boolean;
+    pic: 'auto' | 'light' | 'normal' | 'beautiful' | 'cinema';
+    day: 'move' | 'morning' | 'noon' | 'evening' | 'night';
+    weather: 'change' | 'sun' | 'rain';
+  };
   hour: number;
 }
 export const START_COINS = 100;
@@ -39,8 +46,10 @@ export const fresh = (): CitySave => ({
   set: { sound: 0.7, voice: true, calm: false, pic: 'auto', day: 'move', weather: 'change' },
   hour: 9,
 });
-const num = (x: unknown, or: number, lo = 0, hi = 1e7): number => (typeof x === 'number' && Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : or),
-  words = (x: unknown): string[] => (Array.isArray(x) ? [...new Set(x.filter((y): y is string => typeof y === 'string' && y.length < 24))].slice(0, 40) : []),
+const num = (x: unknown, or: number, lo = 0, hi = 1e7): number =>
+    typeof x === 'number' && Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : or,
+  words = (x: unknown): string[] =>
+    Array.isArray(x) ? [...new Set(x.filter((y): y is string => typeof y === 'string' && y.length < 24))].slice(0, 40) : [],
   counts = (x: unknown, hi: number): Record<string, number> =>
     Object.fromEntries(
       Object.entries(x && typeof x === 'object' ? x : {})
@@ -63,10 +72,23 @@ export function read(text: string | null): CitySave {
     s.homes = words(o.homes);
     s.boats = words(o.boats);
     s.home = typeof o.home === 'string' && s.homes.includes(o.home) ? o.home : (s.homes[0] ?? '');
-    s.cars = Array.isArray(o.cars) ? o.cars.filter(c => c && typeof c.kind === 'string').slice(0, 20).map(c => ({ kind: c.kind.slice(0, 12), paint: num(c.paint, 0, 0, 20) })) : [];
+    s.cars = Array.isArray(o.cars)
+      ? o.cars
+          .filter(c => c && typeof c.kind === 'string')
+          .slice(0, 20)
+          .map(c => ({ kind: c.kind.slice(0, 12), paint: num(c.paint, 0, 0, 20) }))
+      : [];
     if (o.dress && typeof o.dress === 'object' && Array.isArray(o.dress.skin)) s.dress = o.dress;
-    s.seen = Object.fromEntries(Object.keys(o.seen ?? {}).slice(0, 60).map(k => [k, 1 as const]));
-    if (o.set && typeof o.set === 'object') Object.assign(s.set, Object.fromEntries(Object.entries(o.set).filter(([k, v]) => k in s.set && typeof v === typeof s.set[k as keyof typeof s.set])));
+    s.seen = Object.fromEntries(
+      Object.keys(o.seen ?? {})
+        .slice(0, 60)
+        .map(k => [k, 1 as const]),
+    );
+    if (o.set && typeof o.set === 'object')
+      Object.assign(
+        s.set,
+        Object.fromEntries(Object.entries(o.set).filter(([k, v]) => k in s.set && typeof v === typeof s.set[k as keyof typeof s.set])),
+      );
     s.hour = num(o.hour, 9, 0, 24);
   } catch {
     // a broken save starts again

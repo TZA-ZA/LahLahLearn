@@ -44,7 +44,14 @@ export class Eye {
     if (s.x) this.cam.rotateY(-Math.atan(s.x * k));
     if (s.y) this.cam.rotateX(-Math.atan(s.y * k * 2));
   }
-  update(dt: number, i: Input, v: View, t: { x: number; y: number; z: number; turn: number; v: number; long: number; high: number }, calm: boolean, shift: { x: number; y: number }): void {
+  update(
+    dt: number,
+    i: Input,
+    v: View,
+    t: { x: number; y: number; z: number; turn: number; v: number; long: number; high: number },
+    calm: boolean,
+    shift: { x: number; y: number },
+  ): void {
     const mouse = i.touch ? 0.0062 : 0.0046;
     this.yaw -= i.dragX * mouse;
     this.tip = clamp(this.tip + i.dragY * mouse * 0.75, v === 'plane' ? -0.9 : -0.42, 1.25);

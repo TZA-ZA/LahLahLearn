@@ -20,6 +20,7 @@ import { init as accountSignIn } from './account/sign-in.js';
 import { init as accountOnboarding } from './account/onboarding.js';
 import { init as communityCommunity } from './community/community.js';
 import { init as worldMyWorld } from './world/my-world.js';
+import { init as worldCityBridge } from './world/city-bridge.js';
 import { init as worldJourneyBridge } from './world/journey-bridge.js';
 import { init as dashboardDashboard } from './dashboard/dashboard.js';
 import { init as signsData } from './signs/data.js';
@@ -77,6 +78,7 @@ for (const run of [
   communityCommunity,
   worldMyWorld,
   worldJourneyBridge,
+  worldCityBridge,
   dashboardDashboard,
   signsData,
   signsPage,

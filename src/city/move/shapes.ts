@@ -5,7 +5,21 @@ import { clamp, lerp, smooth } from '../engine/maths';
 import { cross, Geo, hex, type Rgb, sub, type V3 } from '../town/geo';
 
 /** parts of a ride, the same numbers as in look.ts of this folder */
-export const PART = { body: 0, paint: 1, glass: 2, rubber: 3, metal: 4, black: 5, light: 6, chrome: 7, cloth: 8, wood: 9, tail: 10, blur: 11, under: 12 } as const;
+export const PART = {
+  body: 0,
+  paint: 1,
+  glass: 2,
+  rubber: 3,
+  metal: 4,
+  black: 5,
+  light: 6,
+  chrome: 7,
+  cloth: 8,
+  wood: 9,
+  tail: 10,
+  blur: 11,
+  under: 12,
+} as const;
 /** one metre is a thousand steps */
 const K = 10;
 
@@ -41,12 +55,145 @@ export interface CarPlan {
   box?: boolean;
 }
 export const CARS: Record<string, CarPlan> = {
-  hatch: { name: 'City car', long: 3.9, wide: 1.72, high: 1.5, floor: 0.17, belt: 0.95, bonnet: 0.95, screen: 0.18, roof: -1.28, back: -1.82, nose: 0.88, tail: 0.98, wheel: 0.3, front: 1.22, rear: -1.24, lean: 0.17, doors: 2, price: 900, power: 70, mass: 1020, top: 150 },
-  sedan: { name: 'Family car', long: 4.62, wide: 1.82, high: 1.44, floor: 0.16, belt: 0.93, bonnet: 0.98, screen: 0.12, roof: -1.0, back: -1.72, nose: 0.84, tail: 0.98, wheel: 0.325, front: 1.38, rear: -1.36, lean: 0.21, doors: 2, price: 1800, power: 110, mass: 1380, top: 180 },
-  suv: { name: 'Adventure car', long: 4.55, wide: 1.9, high: 1.72, floor: 0.24, belt: 1.12, bonnet: 0.98, screen: 0.32, roof: -1.72, back: -2.12, nose: 1.05, tail: 1.12, wheel: 0.37, front: 1.38, rear: -1.34, lean: 0.17, doors: 2, price: 2900, power: 135, mass: 1720, top: 175 },
-  sport: { name: 'Sports car', long: 4.42, wide: 1.9, high: 1.24, floor: 0.12, belt: 0.82, bonnet: 0.72, screen: -0.08, roof: -0.72, back: -1.72, nose: 0.76, tail: 0.86, wheel: 0.32, front: 1.32, rear: -1.26, lean: 0.27, doors: 1, price: 6500, power: 260, mass: 1450, top: 210 },
-  van: { name: 'Delivery van', long: 4.7, wide: 1.92, high: 2.02, floor: 0.2, belt: 1.18, bonnet: 1.42, screen: 0.92, roof: -2.24, back: -2.33, nose: 1.08, tail: 1.2, wheel: 0.33, front: 1.5, rear: -1.42, lean: 0.1, doors: 1, price: 2400, power: 95, mass: 1700, top: 140 },
-  bus: { name: 'Bus', long: 10.6, wide: 2.5, high: 3.1, floor: 0.34, belt: 1.35, bonnet: 5.2, screen: 4.95, roof: -5.18, back: -5.27, nose: 1.4, tail: 1.4, wheel: 0.48, front: 3.4, rear: -2.9, lean: 0.06, doors: 2, price: 0, power: 210, mass: 9500, top: 80, box: true },
+  hatch: {
+    name: 'City car',
+    long: 3.9,
+    wide: 1.72,
+    high: 1.5,
+    floor: 0.17,
+    belt: 0.95,
+    bonnet: 0.95,
+    screen: 0.18,
+    roof: -1.28,
+    back: -1.82,
+    nose: 0.88,
+    tail: 0.98,
+    wheel: 0.3,
+    front: 1.22,
+    rear: -1.24,
+    lean: 0.17,
+    doors: 2,
+    price: 900,
+    power: 70,
+    mass: 1020,
+    top: 150,
+  },
+  sedan: {
+    name: 'Family car',
+    long: 4.62,
+    wide: 1.82,
+    high: 1.44,
+    floor: 0.16,
+    belt: 0.93,
+    bonnet: 0.98,
+    screen: 0.12,
+    roof: -1.0,
+    back: -1.72,
+    nose: 0.84,
+    tail: 0.98,
+    wheel: 0.325,
+    front: 1.38,
+    rear: -1.36,
+    lean: 0.21,
+    doors: 2,
+    price: 1800,
+    power: 110,
+    mass: 1380,
+    top: 180,
+  },
+  suv: {
+    name: 'Adventure car',
+    long: 4.55,
+    wide: 1.9,
+    high: 1.72,
+    floor: 0.24,
+    belt: 1.12,
+    bonnet: 0.98,
+    screen: 0.32,
+    roof: -1.72,
+    back: -2.12,
+    nose: 1.05,
+    tail: 1.12,
+    wheel: 0.37,
+    front: 1.38,
+    rear: -1.34,
+    lean: 0.17,
+    doors: 2,
+    price: 2900,
+    power: 135,
+    mass: 1720,
+    top: 175,
+  },
+  sport: {
+    name: 'Sports car',
+    long: 4.42,
+    wide: 1.9,
+    high: 1.24,
+    floor: 0.12,
+    belt: 0.82,
+    bonnet: 0.72,
+    screen: -0.08,
+    roof: -0.72,
+    back: -1.72,
+    nose: 0.76,
+    tail: 0.86,
+    wheel: 0.32,
+    front: 1.32,
+    rear: -1.26,
+    lean: 0.27,
+    doors: 1,
+    price: 6500,
+    power: 260,
+    mass: 1450,
+    top: 210,
+  },
+  van: {
+    name: 'Delivery van',
+    long: 4.7,
+    wide: 1.92,
+    high: 2.02,
+    floor: 0.2,
+    belt: 1.18,
+    bonnet: 1.42,
+    screen: 0.92,
+    roof: -2.24,
+    back: -2.33,
+    nose: 1.08,
+    tail: 1.2,
+    wheel: 0.33,
+    front: 1.5,
+    rear: -1.42,
+    lean: 0.1,
+    doors: 1,
+    price: 2400,
+    power: 95,
+    mass: 1700,
+    top: 140,
+  },
+  bus: {
+    name: 'Bus',
+    long: 10.6,
+    wide: 2.5,
+    high: 3.1,
+    floor: 0.34,
+    belt: 1.35,
+    bonnet: 5.2,
+    screen: 4.95,
+    roof: -5.18,
+    back: -5.27,
+    nose: 1.4,
+    tail: 1.4,
+    wheel: 0.48,
+    front: 3.4,
+    rear: -2.9,
+    lean: 0.06,
+    doors: 2,
+    price: 0,
+    power: 210,
+    mass: 9500,
+    top: 80,
+    box: true,
+  },
 };
 export type CarName = keyof typeof CARS;
 
@@ -145,19 +292,48 @@ export function carBody(c: CarPlan, fine: boolean): BufferGeometry {
       s = j ? 1 : -1,
       mid = g.v([0, lerp(c.floor, c.nose, 0.6) * K, z], [0, 0, s], [0, 0], PART.body, [1, 1, 1]);
     const ring = rows[j]!.map(p => g.v(p, [(p[0] / (c.wide * K)) * 0.5, 0, s], [0, 0], PART.body, [1, 1, 1]));
-    for (let i = 0; i + 1 < ring.length; i++) if (j) g.tri(mid, ring[i]!, ring[i + 1]!);
+    for (let i = 0; i + 1 < ring.length; i++)
+      if (j) g.tri(mid, ring[i]!, ring[i + 1]!);
       else g.tri(mid, ring[i + 1]!, ring[i]!);
   }
-  const box = (x: number, y: number, z: number, w: number, h: number, d: number, p: number, col: Rgb) => g.box([x * K, y * K, z * K], [w * K, h * K, d * K], p, col);
+  const box = (x: number, y: number, z: number, w: number, h: number, d: number, p: number, col: Rgb) =>
+    g.box([x * K, y * K, z * K], [w * K, h * K, d * K], p, col);
   // the soft dark patch under a car, also on a cloudy day
   const X = (c.wide / 2 + 0.35) * K,
     Z = (F + 0.35) * K;
-  g.quad([[-X, 0.12, Z], [X, 0.12, Z], [X, 0.12, -Z], [-X, 0.12, -Z]], [[0, 0], [1, 0], [1, 1], [0, 1]], PART.under, [0, 0, 0], 1, 1, [0, 1, 0]);
+  g.quad(
+    [
+      [-X, 0.12, Z],
+      [X, 0.12, Z],
+      [X, 0.12, -Z],
+      [-X, 0.12, -Z],
+    ],
+    [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 1],
+    ],
+    PART.under,
+    [0, 0, 0],
+    1,
+    1,
+    [0, 1, 0],
+  );
   // dark wells for the wheels, mirrors, wipers, a floor
   for (const z of [c.front, c.rear]) {
     // never higher than the bonnet above them
     const roof = Math.min(topLine(c, z - c.wheel), topLine(c, z), topLine(c, z + c.wheel)) - 0.1;
-    box(0, c.floor + 0.02, z, c.wide * 0.9, Math.min(c.wheel * 2 + 0.02, roof - c.floor), c.wheel * 2 + 0.16, PART.black, [0.006, 0.006, 0.006]);
+    box(
+      0,
+      c.floor + 0.02,
+      z,
+      c.wide * 0.9,
+      Math.min(c.wheel * 2 + 0.02, roof - c.floor),
+      c.wheel * 2 + 0.16,
+      PART.black,
+      [0.006, 0.006, 0.006],
+    );
   }
   if (fine) {
     for (const s of [-1, 1]) {
@@ -167,13 +343,32 @@ export function carBody(c: CarPlan, fine: boolean): BufferGeometry {
       box(x, c.belt + 0.045, z - 0.06, 0.16, 0.1, 0.01, PART.chrome, [1, 1, 1]);
       box(s * (c.wide / 2 - 0.05), c.belt + 0.05, z, 0.14, 0.04, 0.05, PART.black, [0.02, 0.02, 0.02]);
       if (!c.box)
-        for (let k = 0; k < c.doors; k++) box(s * (c.wide / 2 - 0.004), c.belt - 0.13, lerp(c.screen + 0.05, c.roof, (k + 0.62) / c.doors), 0.03, 0.028, 0.17, PART.body, [1, 1, 1]);
+        for (let k = 0; k < c.doors; k++)
+          box(
+            s * (c.wide / 2 - 0.004),
+            c.belt - 0.13,
+            lerp(c.screen + 0.05, c.roof, (k + 0.62) / c.doors),
+            0.03,
+            0.028,
+            0.17,
+            PART.body,
+            [1, 1, 1],
+          );
     }
     if (c.name === 'Sports car') {
       box(0, c.tail + 0.13, -F + 0.18, c.wide * 0.82, 0.03, 0.24, PART.body, [1, 1, 1]);
       for (const s of [-0.5, 0.5]) box(s, c.tail - 0.02, -F + 0.2, 0.04, 0.16, 0.14, PART.black, [0.02, 0.02, 0.02]);
     }
-    for (const s of [-0.42, 0.42]) g.pole([s * K, (c.floor + 0.06) * K, (-F + 0.1) * K], [s * K, (c.floor + 0.06) * K, (-F - 0.02) * K], 0.035 * K, 0.035 * K, PART.chrome, [1, 1, 1], 10);
+    for (const s of [-0.42, 0.42])
+      g.pole(
+        [s * K, (c.floor + 0.06) * K, (-F + 0.1) * K],
+        [s * K, (c.floor + 0.06) * K, (-F - 0.02) * K],
+        0.035 * K,
+        0.035 * K,
+        PART.chrome,
+        [1, 1, 1],
+        10,
+      );
   }
   return g.build();
 }
@@ -197,7 +392,12 @@ export function wheel(fine: boolean): BufferGeometry {
       [0.2, 0.6, PART.chrome],
       [0.12, 0.2, PART.black],
     ],
-    rows = prof.map(([x, r]) => Array.from({ length: n + 1 }, (_, i) => [x * 10, Math.sin((i / n) * Math.PI * 2) * r * 10, Math.cos((i / n) * Math.PI * 2) * r * 10] as const));
+    rows = prof.map(([x, r]) =>
+      Array.from(
+        { length: n + 1 },
+        (_, i) => [x * 10, Math.sin((i / n) * Math.PI * 2) * r * 10, Math.cos((i / n) * Math.PI * 2) * r * 10] as const,
+      ),
+    );
   g.sheet(rows, (_, j) => prof[j]![2], [0.02, 0.02, 0.02], { loop: true, u: 20 });
   if (fine)
     for (const s of [-1, 1])
@@ -207,7 +407,19 @@ export function wheel(fine: boolean): BufferGeometry {
           q = Math.sin(a),
           e = [-q, c] as const,
           P = (r: number, w: number, x: number): V3 => [s * x * 10, (q * r + e[1] * w) * 10, (c * r + e[0] * w) * 10];
-        g.quad(s > 0 ? [P(0.1, -0.09, 0.27), P(0.62, -0.13, 0.31), P(0.62, 0.13, 0.31), P(0.1, 0.09, 0.27)] : [P(0.1, 0.09, 0.27), P(0.62, 0.13, 0.31), P(0.62, -0.13, 0.31), P(0.1, -0.09, 0.27)], [[0, 0], [1, 0], [1, 1], [0, 1]], PART.metal, [0.55, 0.56, 0.58]);
+        g.quad(
+          s > 0
+            ? [P(0.1, -0.09, 0.27), P(0.62, -0.13, 0.31), P(0.62, 0.13, 0.31), P(0.1, 0.09, 0.27)]
+            : [P(0.1, 0.09, 0.27), P(0.62, 0.13, 0.31), P(0.62, -0.13, 0.31), P(0.1, -0.09, 0.27)],
+          [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ],
+          PART.metal,
+          [0.55, 0.56, 0.58],
+        );
       }
   for (const s of [-1, 1]) g.pole([0, 0, 0], [s * 3, 0, 0], 1.3, 1.1, PART.metal, [0.5, 0.5, 0.52], 12, true);
   return g.build();
@@ -249,15 +461,56 @@ function hull(g: Geo, slices: readonly (readonly [number, number, number, number
   g.sheet(rows, part, col, { loop: true, flip: true });
 }
 
-export const PLANE = { span: 10.6, seat: [-0.28, 0.92, 0.1] as V3, prop: [0, 0.98, 2.62] as V3, wheels: [[-1.15, 0.24, -0.35], [1.15, 0.24, -0.35], [0, 0.24, 1.7]] as const };
+export const PLANE = {
+  span: 10.6,
+  seat: [-0.28, 0.92, 0.1] as V3,
+  prop: [0, 0.98, 2.62] as V3,
+  wheels: [
+    [-1.15, 0.24, -0.35],
+    [1.15, 0.24, -0.35],
+    [0, 0.24, 1.7],
+  ] as const,
+};
 export function planeBody(fine: boolean): BufferGeometry {
   const g = new Geo([0, 0, 0], true),
     white: Rgb = [1, 1, 1],
     dark: Rgb = [0.02, 0.02, 0.025];
   // nose, cabin and tail
-  hull(g, [[2.6, 0.12, 0.12, 0.98], [2.52, 0.34, 0.3, 0.98], [2.2, 0.47, 0.42, 0.97], [1.5, 0.52, 0.5, 0.96], [0.95, 0.55, 0.56, 0.98], [0.3, 0.57, 0.6, 1.0], [-0.6, 0.55, 0.6, 1.02], [-1.3, 0.44, 0.5, 1.06], [-2.6, 0.24, 0.3, 1.18], [-4.2, 0.09, 0.14, 1.3], [-4.7, 0.03, 0.05, 1.34]], PART.paint, white, fine ? 30 : 14);
+  hull(
+    g,
+    [
+      [2.6, 0.12, 0.12, 0.98],
+      [2.52, 0.34, 0.3, 0.98],
+      [2.2, 0.47, 0.42, 0.97],
+      [1.5, 0.52, 0.5, 0.96],
+      [0.95, 0.55, 0.56, 0.98],
+      [0.3, 0.57, 0.6, 1.0],
+      [-0.6, 0.55, 0.6, 1.02],
+      [-1.3, 0.44, 0.5, 1.06],
+      [-2.6, 0.24, 0.3, 1.18],
+      [-4.2, 0.09, 0.14, 1.3],
+      [-4.7, 0.03, 0.05, 1.34],
+    ],
+    PART.paint,
+    white,
+    fine ? 30 : 14,
+  );
   // the glass house under the wing
-  hull(g, [[1.02, 0.5, 0.05, 1.5], [0.82, 0.52, 0.26, 1.56], [0.42, 0.54, 0.47, 1.6], [-0.5, 0.53, 0.46, 1.6], [-1.15, 0.44, 0.3, 1.52], [-1.55, 0.3, 0.1, 1.44]], PART.glass, white, fine ? 30 : 14, 3.2);
+  hull(
+    g,
+    [
+      [1.02, 0.5, 0.05, 1.5],
+      [0.82, 0.52, 0.26, 1.56],
+      [0.42, 0.54, 0.47, 1.6],
+      [-0.5, 0.53, 0.46, 1.6],
+      [-1.15, 0.44, 0.3, 1.52],
+      [-1.55, 0.3, 0.1, 1.44],
+    ],
+    PART.glass,
+    white,
+    fine ? 30 : 14,
+    3.2,
+  );
   for (const s of [-1, 1]) {
     wing(g, [s * 0.05, 2.06, 0.1], [s * 5.3, 2.2, 0.06], 1.52, 1.12, 0.13, white, PART.paint);
     wing(g, [s * 0.05, 1.36, -4.2], [s * 1.75, 1.36, -4.3], 0.98, 0.66, 0.09, white, PART.paint);
@@ -266,7 +519,12 @@ export function planeBody(fine: boolean): BufferGeometry {
     g.pole([s * 0.42 * K, 0.55 * K, -0.3 * K], [s * 1.12 * K, 0.28 * K, -0.35 * K], 0.05 * K, 0.04 * K, PART.paint, white, 8);
     g.box([s * 5.32 * K, 2.17 * K, 0.1 * K], [0.08 * K, 0.07 * K, 0.18 * K], PART.light, s > 0 ? [0.05, 1, 0.2] : [1, 0.05, 0.03]);
     // pillars of the cabin
-    for (const [z0, z1, y] of [[0.92, 0.5, 2.02], [-0.42, -0.42, 2.04], [-1.3, -1.02, 1.86]] as const) g.pole([s * 0.535 * K, 1.42 * K, z0 * K], [s * 0.5 * K, y * K, z1 * K], 0.035 * K, 0.035 * K, PART.paint, white, 6);
+    for (const [z0, z1, y] of [
+      [0.92, 0.5, 2.02],
+      [-0.42, -0.42, 2.04],
+      [-1.3, -1.02, 1.86],
+    ] as const)
+      g.pole([s * 0.535 * K, 1.42 * K, z0 * K], [s * 0.5 * K, y * K, z1 * K], 0.035 * K, 0.035 * K, PART.paint, white, 6);
   }
   wing(g, [0, 1.3, -4.15], [0, 2.75, -4.62], 1.35, 0.72, 0.09, white, PART.paint, [1, 0, 0]);
   g.pole([0, 0.6 * K, 1.75 * K], [0, 0.28 * K, 1.72 * K], 0.045 * K, 0.04 * K, PART.metal, [0.5, 0.5, 0.5], 8);
@@ -279,9 +537,33 @@ export function propeller(): BufferGeometry {
   // turning fast, blades become a thin disc
   const n = 40,
     m = g.v([0, 0, 0], [0, 0, 1], [0, 0], PART.blur, [0.1, 0.1, 0.1]),
-    ring = Array.from({ length: n + 1 }, (_, i) => g.v([Math.cos((i / n) * 6.2832) * 0.95 * K, Math.sin((i / n) * 6.2832) * 0.95 * K, 0], [0, 0, 1], [1, i / n], PART.blur, [0.1, 0.1, 0.1]));
+    ring = Array.from({ length: n + 1 }, (_, i) =>
+      g.v(
+        [Math.cos((i / n) * 6.2832) * 0.95 * K, Math.sin((i / n) * 6.2832) * 0.95 * K, 0],
+        [0, 0, 1],
+        [1, i / n],
+        PART.blur,
+        [0.1, 0.1, 0.1],
+      ),
+    );
   for (let i = 0; i < n; i++) g.tri(m, ring[i]!, ring[i + 1]!);
-  for (const s of [-1, 1]) g.quad([[0, -0.07 * K, 0.02 * K], [s * 0.93 * K, -0.05 * K, 0.05 * K], [s * 0.93 * K, 0.05 * K, -0.02 * K], [0, 0.07 * K, -0.02 * K]], [[0, 0], [1, 0], [1, 1], [0, 1]], PART.black, [0.02, 0.02, 0.02]);
+  for (const s of [-1, 1])
+    g.quad(
+      [
+        [0, -0.07 * K, 0.02 * K],
+        [s * 0.93 * K, -0.05 * K, 0.05 * K],
+        [s * 0.93 * K, 0.05 * K, -0.02 * K],
+        [0, 0.07 * K, -0.02 * K],
+      ],
+      [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+      ],
+      PART.black,
+      [0.02, 0.02, 0.02],
+    );
   return g.build();
 }
 
@@ -311,7 +593,8 @@ export function boatBody(b: BoatPlan, fine: boolean): BufferGeometry {
     deck = b.sail ? 0.95 : 0.82,
     rows: V3[][] = [],
     white: Rgb = [1, 1, 1];
-  const wideAt = (t: number) => W * (t < 0.5 ? lerp(b.sail ? 0.72 : 0.92, 1, Math.sin(t * Math.PI)) : (1 - ((t - 0.5) / 0.5) ** 2.6) ** 0.8),
+  const wideAt = (t: number) =>
+      W * (t < 0.5 ? lerp(b.sail ? 0.72 : 0.92, 1, Math.sin(t * Math.PI)) : (1 - ((t - 0.5) / 0.5) ** 2.6) ** 0.8),
     highAt = (t: number) => deck + t * t * 0.32;
   for (let j = 0; j <= n; j++) {
     const t = j / n,
@@ -333,7 +616,13 @@ export function boatBody(b: BoatPlan, fine: boolean): BufferGeometry {
       ];
     // the bow leans forward
     const over = (yy: number) => z + (t > 0.55 ? ((t - 0.55) / 0.45) ** 2 * (yy - 0.2) * 0.55 : 0),
-      row: V3[] = [...half.slice().reverse().map(([x, yy]) => [-x * K, yy * K, over(yy) * K] as V3), ...half.slice(1).map(([x, yy]) => [x * K, yy * K, over(yy) * K] as V3)];
+      row: V3[] = [
+        ...half
+          .slice()
+          .reverse()
+          .map(([x, yy]) => [-x * K, yy * K, over(yy) * K] as V3),
+        ...half.slice(1).map(([x, yy]) => [x * K, yy * K, over(yy) * K] as V3),
+      ];
     rows.push(row);
   }
   g.sheet(rows, PART.paint, white, { u: 1, v: 1, flip: true });
@@ -343,7 +632,8 @@ export function boatBody(b: BoatPlan, fine: boolean): BufferGeometry {
     ring = first.map(p => g.v(p, [0, 0, -1], [0, 0], PART.paint, white));
   for (let i = 0; i + 1 < ring.length; i++) g.tri(mid, ring[i]!, ring[i + 1]!);
   g.tri(mid, ring[ring.length - 1]!, ring[0]!);
-  const box = (x: number, y: number, z: number, w: number, h: number, d: number, p: number, c: Rgb) => g.box([x * K, y * K, z * K], [w * K, h * K, d * K], p, c),
+  const box = (x: number, y: number, z: number, w: number, h: number, d: number, p: number, c: Rgb) =>
+      g.box([x * K, y * K, z * K], [w * K, h * K, d * K], p, c),
     plank: Rgb = [1, 1, 1];
   // deck: closed at the bow, an open cockpit behind
   const deckAt = (t0: number, t1: number, y: (t: number) => number, k: number, p: number, c: Rgb) => {
@@ -364,10 +654,12 @@ export function boatBody(b: BoatPlan, fine: boolean): BufferGeometry {
   deckAt(0.02, open + 0.03, () => 0.22, 0.99, PART.wood, [0.85, 0.82, 0.78]);
   for (const s of [-1, 1]) {
     // inner side of the cockpit
-    const r = [0, 1].map(k => Array.from({ length: 7 }, (_, i) => {
-      const t = lerp(0.01, open, i / 6);
-      return [s * (wideAt(t) - 0.07) * K, (k ? highAt(t) + 0.012 : 0.2) * K, lerp(-L, L, t) * K] as const;
-    }));
+    const r = [0, 1].map(k =>
+      Array.from({ length: 7 }, (_, i) => {
+        const t = lerp(0.01, open, i / 6);
+        return [s * (wideAt(t) - 0.07) * K, (k ? highAt(t) + 0.012 : 0.2) * K, lerp(-L, L, t) * K] as const;
+      }),
+    );
     g.sheet(r, PART.paint, [0.95, 0.95, 0.93], { flip: s < 0 });
   }
   const zo = lerp(-L, L, open);
@@ -378,15 +670,27 @@ export function boatBody(b: BoatPlan, fine: boolean): BufferGeometry {
     box(0, highAt(0.5) - 0.02, 0.55, 1.35, 0.42, 2.5, PART.paint, white);
     for (const s of [-1, 1]) for (const z of [0, 0.75, 1.4]) box(s * 0.68, highAt(0.5) + 0.12, z, 0.02, 0.17, 0.42, PART.glass, white);
     g.pole([0, 0.9 * K, MAST.z * K], [0, MAST.high * K, MAST.z * K], 0.075 * K, 0.05 * K, PART.metal, [0.8, 0.8, 0.8], 10, true);
-    for (const [x, z] of [[1.05, 0.3], [-1.05, 0.3], [0, 3.95], [0, -3.7]] as const) g.pole([x * K, 1.05 * K, z * K], [0, (MAST.high - 0.2) * K, MAST.z * K], 0.012 * K, 0.012 * K, PART.metal, [0.6, 0.6, 0.6], 4);
+    for (const [x, z] of [
+      [1.05, 0.3],
+      [-1.05, 0.3],
+      [0, 3.95],
+      [0, -3.7],
+    ] as const)
+      g.pole([x * K, 1.05 * K, z * K], [0, (MAST.high - 0.2) * K, MAST.z * K], 0.012 * K, 0.012 * K, PART.metal, [0.6, 0.6, 0.6], 4);
     for (const s of [-1, 1]) box(s * 0.86, 0.22, -2.35, 0.42, 0.42, 2.3, PART.cloth, seat);
     g.pole([0, 0.22 * K, -2.9 * K], [0, 0.95 * K, -2.85 * K], 0.06 * K, 0.05 * K, PART.metal, [0.7, 0.7, 0.7], 8);
   } else {
     // windscreen, seats, motor
-    const ws = [0, 1].map(k => Array.from({ length: 13 }, (_, i) => {
-      const a = lerp(-1.25, 1.25, i / 12);
-      return [Math.sin(a) * (W * 0.86 - k * 0.12) * K, (highAt(open) + k * 0.46) * K, (zo + 0.15 + Math.cos(a) * 0.5 - k * 0.34) * K] as const;
-    }));
+    const ws = [0, 1].map(k =>
+      Array.from({ length: 13 }, (_, i) => {
+        const a = lerp(-1.25, 1.25, i / 12);
+        return [
+          Math.sin(a) * (W * 0.86 - k * 0.12) * K,
+          (highAt(open) + k * 0.46) * K,
+          (zo + 0.15 + Math.cos(a) * 0.5 - k * 0.34) * K,
+        ] as const;
+      }),
+    );
     g.sheet(ws, PART.glass, white, {});
     box(0.42, 0.22, zo - 0.35, 0.5, 0.62, 0.32, PART.black, [0.03, 0.03, 0.035]);
     for (const x of [-0.42, 0.42]) {
@@ -397,10 +701,11 @@ export function boatBody(b: BoatPlan, fine: boolean): BufferGeometry {
     if (b.power < 100) {
       box(0, 0.62, -L - 0.16, 0.36, 0.52, 0.44, PART.black, [0.02, 0.02, 0.025]);
       box(0, -0.35, -L - 0.14, 0.12, 1, 0.22, PART.black, [0.03, 0.03, 0.03]);
-    } else for (const x of [-0.45, 0.45]) {
-      box(x, 0.66, -L - 0.2, 0.42, 0.62, 0.52, PART.paint, [0.92, 0.92, 0.92]);
-      box(x, -0.4, -L - 0.17, 0.13, 1.1, 0.24, PART.black, [0.03, 0.03, 0.03]);
-    }
+    } else
+      for (const x of [-0.45, 0.45]) {
+        box(x, 0.66, -L - 0.2, 0.42, 0.62, 0.52, PART.paint, [0.92, 0.92, 0.92]);
+        box(x, -0.4, -L - 0.17, 0.13, 1.1, 0.24, PART.black, [0.03, 0.03, 0.03]);
+      }
   }
   // rail around the bow
   for (const s of [-1, 1]) {

@@ -61,7 +61,14 @@ export class Plane {
       for (const t of [1.5, 3, 5, 7.5, 10]) {
         const ax = this.x + sn * this.v * t,
           az = this.z + cs * this.v * t,
-          top = Math.max(world.land.at(ax, az), ...world.near(ax, az).filter(s => ax > s.x0 - 14 && ax < s.x1 + 14 && az > s.z0 - 14 && az < s.z1 + 14).map(s => s.y1), 0);
+          top = Math.max(
+            world.land.at(ax, az),
+            ...world
+              .near(ax, az)
+              .filter(s => ax > s.x0 - 14 && ax < s.x1 + 14 && az > s.z0 - 14 && az < s.z1 + 14)
+              .map(s => s.y1),
+            0,
+          );
         if (top > 9) need = Math.max(need, (top + 22 - (this.y + this.climb * t * 0.6)) / 26);
       }
       if (need > 0) {

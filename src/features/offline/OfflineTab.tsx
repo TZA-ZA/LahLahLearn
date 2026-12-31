@@ -44,6 +44,13 @@ export const things = (): Thing[] => {
       colour: '#a9d8a0',
     },
     signs[0]!,
+    {
+      id: 'city',
+      name: '3D City',
+      hint: 'The town, its streets and people. For children in the Bloom class.',
+      icon: 'home',
+      colour: '#8fb4dc',
+    },
     { id: 'music', name: 'Music', hint: 'The quiet tunes in the background', icon: 'play', colour: '#f6cf6b' },
     {
       id: 'camera',

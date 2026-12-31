@@ -158,6 +158,7 @@ export default defineConfig({
       input: {
         app: resolve(import.meta.dirname, 'index.html'),
         journey: resolve(import.meta.dirname, 'journey/index.html'),
+        city: resolve(import.meta.dirname, 'city/index.html'),
         admin: resolve(import.meta.dirname, 'admin.html'),
       },
     },

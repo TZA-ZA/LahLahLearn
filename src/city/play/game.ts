@@ -39,8 +39,10 @@ import type { CityScene } from './scene';
 export interface Host {
   save: CitySave;
   keep(s: CitySave): void;
-  say(text: string): void;
+  say(text: string, asked?: boolean): void;
   tell(what: string, more?: Record<string, unknown>): void;
+  /** where the child was before the city had to start again */
+  at: { x: number; z: number; turn: number } | null;
   /** starts the city again with another picture */
   again(): void;
 }
@@ -86,7 +88,14 @@ export class Game implements City {
   private mood = { clouds: 0.42, rain: 0, mist: 0, storm: 0, wind: 0.55 };
   private moodLeft = 110;
   private run: { name: CourseName; gates: Gate[]; i: number; faults: number; was: Set<string> } | null = null;
-  private round: { name: 'post' | 'park'; list: Spot[]; i: number; litter: { x: number; y: number; z: number; kind: number }[]; all: number; got: number | null } | null = null;
+  private round: {
+    name: 'post' | 'park';
+    list: Spot[];
+    i: number;
+    litter: { x: number; y: number; z: number; kind: number }[];
+    all: number;
+    got: number | null;
+  } | null = null;
   private inCross = false;
   private stood = 0;
   private wrong = 0;
@@ -109,9 +118,18 @@ export class Game implements City {
       parked = s.town.parked.filter(p => special.every(q => Math.hypot(q[0] - p.x, q[1] - p.z) > 9)),
       stand = parked.map(p => {
         const ew = Math.abs(Math.sin(p.turn)) > 0.5;
-        return { x0: p.x - (ew ? 2.2 : 0.9), x1: p.x + (ew ? 2.2 : 0.9), z0: p.z - (ew ? 0.9 : 2.2), z1: p.z + (ew ? 0.9 : 2.2), y0: LEVEL, y1: LEVEL + 1.5 };
+        return {
+          x0: p.x - (ew ? 2.2 : 0.9),
+          x1: p.x + (ew ? 2.2 : 0.9),
+          z0: p.z - (ew ? 0.9 : 2.2),
+          z1: p.z + (ew ? 0.9 : 2.2),
+          y0: LEVEL,
+          y1: LEVEL + 1.5,
+        };
       });
-    const posts = (['lamp', 'signal', 'bollard', 'umbrella'] as const).flatMap(k => (s.town.props.get(k) ?? []).map(p => ({ x: p.x, y: p.y, z: p.z, r: 0.13 })));
+    const posts = (['lamp', 'signal', 'bollard', 'umbrella'] as const).flatMap(k =>
+      (s.town.props.get(k) ?? []).map(p => ({ x: p.x, y: p.y, z: p.z, r: 0.13 })),
+    );
     this.world = new World(s.land, [...s.town.solids, ...stand], [...s.trees.trunks(), ...posts]);
     this.rides = new Rides(s, this.world, parked);
     this.eye = new Eye(s.cam, this.world);
@@ -124,16 +142,26 @@ export class Game implements City {
     this.kid = s.crowd.add(this.save.dress ?? { ...anyone(0.31, true), look: 'girl', hair: 'pony' }, this.me3.m);
     this.me3.body = this.kid.body;
     this.map = drawMap(s.land, s.town);
-    this.input = new Input(view, p => this.press(p), () => this.sound.start(), () => this.sheet.open);
+    this.input = new Input(
+      view,
+      p => this.press(p),
+      () => this.sound.start(),
+      () => this.sheet.open,
+    );
     this.sheet = new Sheet(
       () => {
         this.show(null);
+        this.host.tell('quiet');
         document.documentElement.classList.remove('sheet-open');
         view.focus({ preventScroll: true });
       },
       () => this.sound.tap(),
     );
-    this.hud = new Hud(this.input, p => this.press(p), () => this.open('map'));
+    this.hud = new Hud(
+      this.input,
+      p => this.press(p),
+      () => this.open('map'),
+    );
     ui.append(this.hud.root, this.sheet.root);
     this.hour = this.save.hour;
     for (const b of this.save.boats) this.rides.boat(b);
@@ -141,8 +169,19 @@ export class Game implements City {
       at = home ?? { x: SCHOOL.x1 + 22, z: -196 + 1.2, turn: Math.PI / 2 },
       car = this.save.cars[0];
     this.me3.place(at.x + Math.sin(at.turn) * 1.2, this.world.floor(at.x, at.z).y, at.z + Math.cos(at.turn) * 1.2, at.turn);
-    if (car) this.carTo(car.kind, car.paint, home ? { x: home.car[0], z: home.car[1], turn: this.kerbTurn(home.car[0], home.car[1]) } : (kerbNear(at.x, at.z) ?? START.car));
+    if (car)
+      this.carTo(
+        car.kind,
+        car.paint,
+        home ? { x: home.car[0], z: home.car[1], turn: this.kerbTurn(home.car[0], home.car[1]) } : (kerbNear(at.x, at.z) ?? START.car),
+      );
     this.eye.yaw = at.turn;
+    if (host.at) {
+      // the city was started again in the middle of the game
+      const { x, z, turn } = host.at;
+      this.me3.place(x, this.world.floor(x, z).y, z, turn);
+      this.eye.yaw = turn;
+    }
     this.set();
   }
   private kerbTurn(x: number, z: number): number {
@@ -176,8 +215,7 @@ export class Game implements City {
   }
   show(what: Show): void {
     if (this.showRide) {
-      this.rides.all.splice(this.rides.all.indexOf(this.showRide), 1);
-      this.showRide.sail?.mesh.parent?.remove(this.showRide.sail.mesh);
+      this.rides.drop(this.showRide);
       this.showRide = null;
     }
     this.shown = what;
@@ -231,10 +269,15 @@ export class Game implements City {
       const from = this.place('post'),
         all: Spot[] = [
           ...this.town.homes.filter(h => h.id !== 'hill').map(h => ({ x: h.x, z: h.z, y: 0, name: word(h.id) })),
-          ...this.town.places.filter(p => ['bakery', 'market', 'library', 'clinic', 'bank', 'homes', 'fire'].includes(p.id)).map(p => ({ x: p.x, z: p.z, y: 0, name: word(p.id) })),
+          ...this.town.places
+            .filter(p => ['bakery', 'market', 'library', 'clinic', 'bank', 'homes', 'fire'].includes(p.id))
+            .map(p => ({ x: p.x, z: p.z, y: 0, name: word(p.id) })),
         ].map(p => ({ ...p, y: this.world.floor(p.x, p.z).y })),
         far = (p: Spot) => Math.hypot(p.x - from.x, p.z - from.z),
-        near = all.filter(p => far(p) > 60 && far(p) < 430).sort(() => this.r() - 0.5).slice(0, 3);
+        near = all
+          .filter(p => far(p) > 60 && far(p) < 430)
+          .sort(() => this.r() - 0.5)
+          .slice(0, 3);
       this.round = { name, list: near.sort((a, b) => far(a) - far(b)), i: 0, litter: [], all: 3, got: null };
     } else {
       const litter = Array.from({ length: 8 }, (_, i) => {
@@ -276,7 +319,11 @@ export class Game implements City {
       // along the kerb until there is a free place
       const d = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 3,
         q = { ...k, x: k.x + Math.sin(k.turn) * d, z: k.z + Math.cos(k.turn) * d };
-      if (this.rides.cars.some(p => Math.hypot(p.x - q.x, p.z - q.z) < 5.4) || this.rides.all.some(p => p.what === 'car' && !(p.mine && p.what === 'car') && Math.hypot(p.body.x - q.x, p.body.z - q.z) < 5.4)) continue;
+      if (
+        this.rides.cars.some(p => Math.hypot(p.x - q.x, p.z - q.z) < 5.4) ||
+        this.rides.all.some(p => p.what === 'car' && !(p.mine && p.what === 'car') && Math.hypot(p.body.x - q.x, p.body.z - q.z) < 5.4)
+      )
+        continue;
       this.carTo(c.kind, c.paint, q);
       this.save.cars.sort((a, b) => Number(b === c) - Number(a === c));
       this.keep();
@@ -305,13 +352,23 @@ export class Game implements City {
     this.s.calm = o.calm;
     this.sound.setVolume(o.sound, o.calm);
     if (o.day !== 'move') this.hour = HOURS[o.day];
-    if (o.weather !== 'change') this.mood = o.weather === 'sun' ? { clouds: 0.3, rain: 0, mist: 0, storm: 0, wind: 0.5 } : { clouds: 0.95, rain: 0.85, mist: 0.25, storm: 0, wind: 0.7 };
+    if (o.weather !== 'change')
+      this.mood =
+        o.weather === 'sun'
+          ? { clouds: 0.3, rain: 0, mist: 0, storm: 0, wind: 0.5 }
+          : { clouds: 0.95, rain: 0.85, mist: 0.25, storm: 0, wind: 0.7 };
     if (this.pic !== null && this.pic !== o.pic) this.host.again();
     this.pic = o.pic;
   }
   private pic: string | null = null;
   say(text: string): void {
     if (this.save.set.voice) this.host.say(text);
+  }
+  hear(text: string): void {
+    this.host.say(text, true);
+  }
+  done(lesson: string): void {
+    this.host.tell('done', { what: lesson });
   }
   tell(text: string, secs = 5): void {
     this.hud.tell(text, secs);
@@ -390,7 +447,8 @@ export class Game implements City {
 
   /** goes to the door of a ride, opens it and gets in */
   private enter(r: Ride): void {
-    if (!r.mine && !(this.save.lessons[r.what === 'car' ? 'drive' : r.what === 'boat' ? 'sail' : 'fly'] ?? 0)) return this.tell(needLicence(r.what), 7);
+    if (!r.mine && !(this.save.lessons[r.what === 'car' ? 'drive' : r.what === 'boat' ? 'sail' : 'fly'] ?? 0))
+      return this.tell(needLicence(r.what), 7);
     const b = r.body,
       m = this.me3.m,
       sn = Math.sin(b.turn),
@@ -410,20 +468,49 @@ export class Game implements City {
         this.hud.tell(t(r.what === 'boat' ? 'hVest' : 'hBelt'), 3);
         setTimeout(() => {
           if (this.using !== r) return;
-          this.once(r.what === 'car' ? (touch ? 'hCarT' : 'hCar') : r.what === 'plane' ? (touch ? 'hPlaneT' : 'hPlane') : r.kind === 'sail' ? 'hSail' : touch ? 'hCarT' : 'hBoat');
+          this.once(
+            r.what === 'car'
+              ? touch
+                ? 'hCarT'
+                : 'hCar'
+              : r.what === 'plane'
+                ? touch
+                  ? 'hPlaneT'
+                  : 'hPlane'
+                : r.kind === 'sail'
+                  ? 'hSail'
+                  : touch
+                    ? 'hCarT'
+                    : 'hBoat',
+          );
         }, 3200);
       };
     if (r.what === 'boat') {
       // from the edge of the pier it is one step down
       const e = this.rides.exit(r);
       if (!e) return;
-      this.me3.play({ x: e.x, z: e.z, turn: Math.atan2(b.x - e.x, b.z - e.z), reach: null, low: false, touch: () => undefined, end: inside });
+      this.me3.play({
+        x: e.x,
+        z: e.z,
+        turn: Math.atan2(b.x - e.x, b.z - e.z),
+        reach: null,
+        low: false,
+        touch: () => undefined,
+        end: inside,
+      });
       return;
     }
     const car = r.what === 'car',
       door = at(side * (car ? w / 2 + 0.42 : 1.02), car ? -0.1 : 0.2),
       grip = at(side * (car ? w / 2 : 0.6), car ? -0.35 : 0.1);
-    this.me3.play({ ...door, turn: b.turn - (side * Math.PI) / 2, reach: [grip.x, b.y + (car ? 0.86 : 1.15), grip.z], low: false, touch: () => this.sound.door(), end: inside });
+    this.me3.play({
+      ...door,
+      turn: b.turn - (side * Math.PI) / 2,
+      reach: [grip.x, b.y + (car ? 0.86 : 1.15), grip.z],
+      low: false,
+      touch: () => this.sound.door(),
+      end: inside,
+    });
   }
   private leave(): boolean {
     const r = this.using;
@@ -470,7 +557,8 @@ export class Game implements City {
     for (const r of this.rides.all)
       if (r.what === 'car' && Math.abs(r.body.x - at.x) < 90 && r !== this.showRide) {
         const q = CARS[r.kind]!.long / 2 - 0.95;
-        for (const k of [-1, 0, 1]) stop.push({ x: r.body.x + Math.sin(r.body.turn) * q * k, z: r.body.z + Math.cos(r.body.turn) * q * k, r: 1 });
+        for (const k of [-1, 0, 1])
+          stop.push({ x: r.body.x + Math.sin(r.body.turn) * q * k, z: r.body.z + Math.cos(r.body.turn) * q * k, r: 1 });
       }
     this.traffic.update(dt, this.clock, at.x, at.z, this.eye.yaw, stop);
     const bodies = this.traffic.bodies();
@@ -488,7 +576,8 @@ export class Game implements City {
     for (const k of [...Object.values(s.bodies), ...Object.values(s.boats), s.wheels, s.plane, s.prop]) k.end();
     this.carry(high);
     s.crowd.update(dt, s.cam.position, (x, z, y) => this.world.floor(x, z, y + 0.4).y);
-    if (this.me3.landed > 8.2) this.me3.tumble(s.crowd.rigs[this.kid.dress.look], s.crowd.joints(this.kid), Math.sin(m.turn) * 2.2, -2, Math.cos(m.turn) * 2.2);
+    if (this.me3.landed > 8.2)
+      this.me3.tumble(s.crowd.rigs[this.kid.dress.look], s.crowd.joints(this.kid), Math.sin(m.turn) * 2.2, -2, Math.cos(m.turn) * 2.2);
     // cloth and foam blocks only when they can be seen
     if (Math.hypot(at.x + 433, at.z + 222) < 190) {
       const pole = [(SCHOOL.x0 + SCHOOL.x1) / 2 - 13, LEVEL + 0.15 + 10.8, -222] as const,
@@ -535,7 +624,8 @@ export class Game implements City {
       m = me3.m;
     if (me3.stepped) {
       this.sound.step(me3.what);
-      if (me3.what === 'sand' || (me3.what === 'grass' && m.speed > 3)) s.sparks.from('dust', m.x, m.y + 0.05, m.z, 0.12, 0, 0.5, 0, 0.35, 3);
+      if (me3.what === 'sand' || (me3.what === 'grass' && m.speed > 3))
+        s.sparks.from('dust', m.x, m.y + 0.05, m.z, 0.12, 0, 0.5, 0, 0.35, 3);
     }
     if (me3.landed > 2) {
       this.sound.step('grass');
@@ -560,14 +650,29 @@ export class Game implements City {
     }
     if (!this.offer) {
       const doors = [
-        ...this.town.places.map(p => ({ p, go: () => this.door(p, p.id), text: `${t(p.id === 'park' || p.id === 'lookout' ? 'look' : 'enter')}: ${word(p.id)}`, icon: p.id === 'park' || p.id === 'lookout' ? 'view' : 'next' })),
-        ...this.town.homes.map(p => ({ p, go: () => this.door(p, 'home:' + p.id), text: this.save.home === p.id ? t('goHome') : `${t('look')}: ${word(p.id)}`, icon: 'home' })),
+        ...this.town.places.map(p => ({
+          p,
+          go: () => this.door(p, p.id),
+          text: `${t(p.id === 'park' || p.id === 'lookout' ? 'look' : 'enter')}: ${word(p.id)}`,
+          icon: p.id === 'park' || p.id === 'lookout' ? 'view' : 'next',
+        })),
+        ...this.town.homes.map(p => ({
+          p,
+          go: () => this.door(p, 'home:' + p.id),
+          text: this.save.home === p.id ? t('goHome') : `${t('look')}: ${word(p.id)}`,
+          icon: 'home',
+        })),
       ]
         .map(d => ({ ...d, d: near(d.p) }))
         .filter(d => d.d < 4.2)
         .sort((a, b) => a.d - b.d)[0];
       const r = rides.nearest(m.x, m.z, m.y);
-      if (r && (!doors || rides.gap(r, m.x, m.z) < doors.d - 1)) this.offer = { text: `${t(r.what === 'boat' ? 'board' : 'getIn')}: ${r.mine ? word(r.kind) : t(r.what === 'car' ? 'practiceCar' : r.what === 'boat' ? 'practiceBoat' : 'practicePlane')}`, icon: r.what, go: () => this.enter(r) };
+      if (r && (!doors || rides.gap(r, m.x, m.z) < doors.d - 1))
+        this.offer = {
+          text: `${t(r.what === 'boat' ? 'board' : 'getIn')}: ${r.mine ? word(r.kind) : t(r.what === 'car' ? 'practiceCar' : r.what === 'boat' ? 'practiceBoat' : 'practicePlane')}`,
+          icon: r.what,
+          go: () => this.enter(r),
+        };
       else if (doors) this.offer = doors;
     }
     this.hud.offer(this.offer?.text ?? null, this.offer?.icon);
@@ -652,7 +757,8 @@ export class Game implements City {
       hand = { x: c[0], y: c[1], z: c[2], turn: m.turn, what: 'box' };
       m.left = side(1);
       if (!m.right) m.right = side(-1);
-    } else if (j?.got !== null && j?.got !== undefined && m.right) hand = { x: m.right[0], y: m.right[1] - 0.06, z: m.right[2], turn: m.turn, what: j.got };
+    } else if (j?.got !== null && j?.got !== undefined && m.right)
+      hand = { x: m.right[0], y: m.right[1] - 0.06, z: m.right[2], turn: m.turn, what: j.got };
     this.goods.draw(j?.litter ?? [], hand);
     this.marks.small((j?.litter ?? []).map(l => ({ x: l.x, y: l.y, z: l.z })));
   }
@@ -666,7 +772,10 @@ export class Game implements City {
     else if (r.what === 'boat') this.sail(dt, r, b as Boat, w);
     else this.fly(dt, b as Plane, w);
     this.gates(was, b);
-    this.offer = Math.abs(b.v) < 1.2 && (r.what !== 'plane' || (b as Plane).onGround) ? { text: t('getOut'), icon: 'walk', go: () => this.leave() } : null;
+    this.offer =
+      Math.abs(b.v) < 1.2 && (r.what !== 'plane' || (b as Plane).onGround)
+        ? { text: t('getOut'), icon: 'walk', go: () => this.leave() }
+        : null;
     this.hud.offer(sheet ? null : (this.offer?.text ?? null), 'walk');
     if (!this.offer && r.what === 'plane') this.offer = null;
   }
@@ -696,18 +805,31 @@ export class Game implements City {
       return f > -0.6 && f < (c.v * c.v) / 13 + room && o < p.wide / 2 + 0.45 + Math.abs(c.steer) * 1.5;
     };
     if (Math.abs(c.v) > 0.2 || go) {
-      const person = this.walkers.all.some(q => Math.abs(q.m.x - c.x) < 45 && Math.abs(q.m.z - c.z) < 45 && q.m.y < c.y + 0.6 && this.world.floor(q.m.x, q.m.z).what === 'street' && see(q.m.x, q.m.z, 2.4));
+      const person = this.walkers.all.some(
+        q =>
+          Math.abs(q.m.x - c.x) < 45 &&
+          Math.abs(q.m.z - c.z) < 45 &&
+          q.m.y < c.y + 0.6 &&
+          this.world.floor(q.m.x, q.m.z).what === 'street' &&
+          see(q.m.x, q.m.z, 2.4),
+      );
       if (person && (c.v >= 0 ? go >= 0 : go <= 0)) {
         brake = 1;
         go = 0;
         if (Math.abs(c.v) < 0.6) this.hint('hKind', {}, 120);
-      } else if (c.v > 3 && this.traffic.bodies().some(q => Math.abs(q.x - c.x) < 45 && Math.abs(q.z - c.z) < 45 && see(q.x, q.z, 0.4))) brake = Math.max(brake, 0.9);
+      } else if (c.v > 3 && this.traffic.bodies().some(q => Math.abs(q.x - c.x) < 45 && Math.abs(q.z - c.z) < 45 && see(q.x, q.z, 0.4)))
+        brake = Math.max(brake, 0.9);
     }
     const before = { x: c.x, z: c.z };
     c.update(dt, { go, brake, steer: w.x, hand: false }, this.world, s.weather.wet);
     // no way through other cars
     let hit = 0;
-    for (const o of [...this.traffic.cars, ...this.rides.all.filter(q => q !== r && q.what === 'car' && q !== this.showRide).map(q => ({ x: q.body.x, z: q.body.z, turn: q.body.turn, kind: q.kind }))]) {
+    for (const o of [
+      ...this.traffic.cars,
+      ...this.rides.all
+        .filter(q => q !== r && q.what === 'car' && q !== this.showRide)
+        .map(q => ({ x: q.body.x, z: q.body.z, turn: q.body.turn, kind: q.kind })),
+    ]) {
       if (Math.abs(o.x - c.x) > 16 || Math.abs(o.z - c.z) > 16) continue;
       const q = CARS[o.kind]!;
       for (const e of [0.3, -0.3]) {
@@ -733,8 +855,10 @@ export class Game implements City {
       this.fault('bump');
       c.bump = 0.2;
     }
-    if (c.slip > 0.35 || (this.world.floor(c.x, c.z, c.y).what !== 'street' && Math.abs(c.v) > 5)) s.sparks.from('dust', c.x + sn * p.rear, c.y + 0.1, c.z + cs * p.rear, 0.6, -sn * 1.5, 0.7, -cs * 1.5, 0.8, 45 * dt);
-    if (s.weather.wet > 0.4 && Math.abs(c.v) > 8) s.sparks.from('spray', c.x + sn * p.rear, c.y + 0.15, c.z + cs * p.rear, 0.6, -sn * 2, 1.3, -cs * 2, 0.8, 160 * dt);
+    if (c.slip > 0.35 || (this.world.floor(c.x, c.z, c.y).what !== 'street' && Math.abs(c.v) > 5))
+      s.sparks.from('dust', c.x + sn * p.rear, c.y + 0.1, c.z + cs * p.rear, 0.6, -sn * 1.5, 0.7, -cs * 1.5, 0.8, 45 * dt);
+    if (s.weather.wet > 0.4 && Math.abs(c.v) > 8)
+      s.sparks.from('spray', c.x + sn * p.rear, c.y + 0.15, c.z + cs * p.rear, 0.6, -sn * 2, 1.3, -cs * 2, 0.8, 160 * dt);
     // rules of the road
     const limit = limitAt(c.x, c.z),
       over = limit > 0 && c.kmh > limit + 5,
@@ -775,8 +899,32 @@ export class Game implements City {
       s.ripples?.touch(b.x + sn * p.long * 0.3, b.z + cs * p.long * 0.3, p.wide * 0.4, 0.2 + k * 0.3);
     }
     if (v > 2.5) {
-      for (const e of [-1, 1]) s.sparks.from('spray', b.x + sn * p.long * 0.25 + cs * p.wide * 0.5 * e, s.sea(b.x, b.z) + 0.1, b.z + cs * p.long * 0.25 - sn * p.wide * 0.5 * e, 0.3, sn * b.v * 0.5 + cs * e * (1 + k * 3), 1 + k * 2.6, cs * b.v * 0.5 - sn * e * (1 + k * 3), 0.8, (120 + k * 420) * dt);
-      if (!p.sail) s.sparks.from('spray', b.x - sn * p.long * 0.55, s.sea(b.x, b.z) + 0.15, b.z - cs * p.long * 0.55, 0.35, -sn * 1.5, 1.6 + k * 2.4, -cs * 1.5, 1, (140 + k * 380) * dt);
+      for (const e of [-1, 1])
+        s.sparks.from(
+          'spray',
+          b.x + sn * p.long * 0.25 + cs * p.wide * 0.5 * e,
+          s.sea(b.x, b.z) + 0.1,
+          b.z + cs * p.long * 0.25 - sn * p.wide * 0.5 * e,
+          0.3,
+          sn * b.v * 0.5 + cs * e * (1 + k * 3),
+          1 + k * 2.6,
+          cs * b.v * 0.5 - sn * e * (1 + k * 3),
+          0.8,
+          (120 + k * 420) * dt,
+        );
+      if (!p.sail)
+        s.sparks.from(
+          'spray',
+          b.x - sn * p.long * 0.55,
+          s.sea(b.x, b.z) + 0.15,
+          b.z - cs * p.long * 0.55,
+          0.35,
+          -sn * 1.5,
+          1.6 + k * 2.4,
+          -cs * 1.5,
+          1,
+          (140 + k * 380) * dt,
+        );
     }
     for (const q of this.blocks)
       if (q.hit(b.x + sn * p.long * 0.3, b.z + cs * p.long * 0.3, p.wide * 0.55, sn * b.v, cs * b.v)) {
@@ -805,26 +953,52 @@ export class Game implements City {
     if (!b.onGround && up < 45 && b.climb < -3.5) this.hint('hLand', {}, 20);
     if (b.touch > 0.55 && this.flown > 5) {
       this.sound.bump();
-      for (const e of [-1.1, 1.1]) s.sparks.from('smoke', b.x + Math.cos(b.turn) * e, b.y + 0.1, b.z - Math.sin(b.turn) * e, 0.3, 0, 0.5, 0, 0.6, 14);
+      for (const e of [-1.1, 1.1])
+        s.sparks.from('smoke', b.x + Math.cos(b.turn) * e, b.y + 0.1, b.z - Math.sin(b.turn) * e, 0.3, 0, 0.5, 0, 0.6, 14);
       this.flown = 0;
     }
-    this.hud.speed(b.kmh, 0, false, `${t('high', { n: Math.max(0, Math.round(up / 5) * 5) })}, ${t('engine')} ${Math.round(this.lever * 100)}%`);
+    this.hud.speed(
+      b.kmh,
+      0,
+      false,
+      `${t('high', { n: Math.max(0, Math.round(up / 5) * 5) })}, ${t('engine')} ${Math.round(this.lever * 100)}%`,
+    );
     this.sound.loop('plane', 0.05 + 0.13 * this.lever, 0.1 + 0.9 * b.power, b.power);
   }
   private gates(a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }): void {
     const u = this.run;
     if (!u || this.using?.what !== this.runKind) return;
     const g = u.gates[u.i]!;
-    if (!passed(g, a, b)) return;
+    if (!passed(g, a, b)) {
+      // flown past beside it: the next one is already waiting, nobody has to turn round
+      if (u.name === 'drive' || !passed(g, a, b, u.name === 'fly' ? 6 : 3.4)) return;
+      u.faults += 0.5;
+      this.sound.wrong();
+      return this.gateDone();
+    }
     this.sound.right();
     this.s.sparks.from('party', g.x, g.y + (u.name === 'drive' ? 2.4 : 1), g.z, g.r * 0.6, 0, 3, 0, 3, 110);
+    this.gateDone();
+  }
+  private gateDone(): void {
+    const u = this.run!;
     if (++u.i < u.gates.length) return;
     const n = u.name,
-      star = n === 'drive' ? starsFor(u.faults) : 3,
+      star = starsFor(u.faults),
       pay = Math.round((PAY[n] * star) / 3);
     this.save.jobs[n] = (this.save.jobs[n] ?? 0) + 1;
     this.stop();
-    const done = () => this.finish(reward(this, t('wellDone'), n === 'drive' ? t(star === 3 ? 'safeStars' : 'notSafe') : t('youGot', { n: pay }), pay, star, n === 'drive' ? 'car' : n === 'boat' ? 'boat' : 'plane'));
+    const done = () =>
+      this.finish(
+        reward(
+          this,
+          t('wellDone'),
+          n === 'drive' ? t(star === 3 ? 'safeStars' : 'notSafe') : t('youGot', { n: pay }),
+          pay,
+          star,
+          n === 'drive' ? 'car' : n === 'boat' ? 'boat' : 'plane',
+        ),
+      );
     // up in the sky a sheet would be in the way: the coins come at once
     if (n === 'fly') {
       this.earn(pay);
@@ -885,7 +1059,14 @@ export class Game implements City {
     if (r) {
       const [long, , top] = this.rides.size(r),
         v: View = r.what;
-      eye.update(dt, this.input, v, { x: r.body.x, y: r.body.y, z: r.body.z, turn: r.body.turn, v: r.body.v, long, high: r.kind === 'sail' ? 2.6 : top }, s.calm, shift);
+      eye.update(
+        dt,
+        this.input,
+        v,
+        { x: r.body.x, y: r.body.y, z: r.body.z, turn: r.body.turn, v: r.body.v, long, high: r.kind === 'sail' ? 2.6 : top },
+        s.calm,
+        shift,
+      );
     } else eye.update(dt, this.input, 'foot', { x: m.x, y: m.y, z: m.z, turn: m.turn, v: m.speed, long: 1, high }, s.calm, shift);
   }
 
@@ -897,12 +1078,17 @@ export class Game implements City {
     if (j?.name === 'post') return { text: this.busy!, at: j.list[j.i]! };
     if (j) {
       const m = this.me();
-      return { text: this.busy!, at: [...j.litter].sort((a, b) => Math.hypot(a.x - m.x, a.z - m.z) - Math.hypot(b.x - m.x, b.z - m.z))[0] ?? null };
+      return {
+        text: this.busy!,
+        at: [...j.litter].sort((a, b) => Math.hypot(a.x - m.x, a.z - m.z) - Math.hypot(b.x - m.x, b.z - m.z))[0] ?? null,
+      };
     }
     if (u) {
       if (this.using?.what === this.runKind) return { text: this.busy!, at: u.gates[u.i]!, ring: true };
       const m = this.me(),
-        r = this.rides.all.filter(q => q.what === this.runKind).sort((a, b) => Math.hypot(a.body.x - m.x, a.body.z - m.z) - Math.hypot(b.body.x - m.x, b.body.z - m.z))[0]!;
+        r = this.rides.all
+          .filter(q => q.what === this.runKind)
+          .sort((a, b) => Math.hypot(a.body.x - m.x, a.body.z - m.z) - Math.hypot(b.body.x - m.x, b.body.z - m.z))[0]!;
       return { text: t(this.runKind === 'car' ? 'driveCourse' : this.runKind === 'boat' ? 'boatCourse' : 'flyCourse'), at: r.body };
     }
     if (this.goalId) {
@@ -936,11 +1122,24 @@ export class Game implements City {
       on = !!u && this.using?.what === this.runKind;
     marks.gates(on ? u.gates[u.i]! : null, on ? (u.gates[u.i + 1] ?? null) : null);
     const g = i.at;
-    marks.goal(g?.x ?? 0, g ? (g.y ?? this.world.floor(g.x, g.z).y) : 0, g?.z ?? 0, !!g && !i.ring && this.round?.name !== 'park' && !this.sheet.open);
+    marks.goal(
+      g?.x ?? 0,
+      g ? (g.y ?? this.world.floor(g.x, g.z).y) : 0,
+      g?.z ?? 0,
+      !!g && !i.ring && this.round?.name !== 'park' && !this.sheet.open,
+    );
     marks.tick(this.clock % CYCLE);
     if ((this.slowMap -= dt) < 0) {
       this.slowMap = 0.05;
-      drawSmall(hud.small, this.map, m, this.eye.yaw, this.using ? this.using.body.turn : this.me3.m.turn, this.using?.what === 'plane' ? 1500 : this.using ? 420 : 240, g);
+      drawSmall(
+        hud.small,
+        this.map,
+        m,
+        this.eye.yaw,
+        this.using ? this.using.body.turn : this.me3.m.turn,
+        this.using?.what === 'plane' ? 1500 : this.using ? 420 : 240,
+        g,
+      );
     }
   }
   private noise(dt: number): void {
@@ -977,7 +1176,12 @@ export class Game implements City {
     const h = s.frame.hot[0]!;
     if (r && r.what !== 'boat' && !s.calm) {
       const back = this.rides.size(r)[0] / 2 + 1.1;
-      h.set(r.body.x - Math.sin(r.body.turn) * back, r.body.y + 0.35, r.body.z - Math.cos(r.body.turn) * back, r.what === 'plane' ? 0.7 : 0.35);
+      h.set(
+        r.body.x - Math.sin(r.body.turn) * back,
+        r.body.y + 0.35,
+        r.body.z - Math.cos(r.body.turn) * back,
+        r.what === 'plane' ? 0.7 : 0.35,
+      );
     } else h.w = 0;
   }
   /** a break: everything waits */

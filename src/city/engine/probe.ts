@@ -1,6 +1,14 @@
 /* What shines in car paint and window glass is the real street around the child: a small picture of all six sides that
    is drawn again and again, one side for every picture (dynamic reflections). */
-import { HalfFloatType, LinearFilter, LinearMipmapLinearFilter, PerspectiveCamera, Vector3, WebGLCubeRenderTarget, type Scene } from 'three-now';
+import {
+  HalfFloatType,
+  LinearFilter,
+  LinearMipmapLinearFilter,
+  PerspectiveCamera,
+  Vector3,
+  WebGLCubeRenderTarget,
+  type Scene,
+} from 'three-now';
 import type { Frame } from './frame';
 import { U } from './gl';
 import { MIRROR_LAYER } from './stage';
@@ -20,7 +28,13 @@ export class Probe {
   private side = 0;
   private full = 0;
   constructor(size = 128) {
-    const mk = () => new WebGLCubeRenderTarget(size, { type: HalfFloatType, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter });
+    const mk = () =>
+      new WebGLCubeRenderTarget(size, {
+        type: HalfFloatType,
+        generateMipmaps: true,
+        minFilter: LinearMipmapLinearFilter,
+        magFilter: LinearFilter,
+      });
     this.two = [mk(), mk()];
     this.cam.layers.set(MIRROR_LAYER);
   }

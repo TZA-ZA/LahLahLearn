@@ -57,7 +57,7 @@ const OFF = [
   PLACE = /^#(dashboard|room(-|$)|(myworld|learn|signs|world|explore|clips)$|learn-(make|grow)-[a-z]+(-low)?$)/;
 /** Here fast fingers, shaking and dancing are the game. */
 const wild = (): boolean =>
-  ['myworld', 'journey', 'explore', 'play', 'friends', 'wardrobe'].includes(cur) ||
+  ['myworld', 'journey', 'city', 'explore', 'play', 'friends', 'wardrobe'].includes(cur) ||
   (cur === 'learn' && /draw|trace|make-(?!story)|quest/.test(curArg || ''));
 const REST_FOR = 10 * 60_000,
   A_DAY = 8;

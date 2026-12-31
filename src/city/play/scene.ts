@@ -130,7 +130,15 @@ export class CityScene {
     });
     await pause();
     bakeTown(r, this.town);
-    this.trees = new Trees(r, this.stage, this.land, this.town.plants, q.detail, q.name === 'light' ? 1700 : 3300, q.name === 'light' ? 0.35 : 1);
+    this.trees = new Trees(
+      r,
+      this.stage,
+      this.land,
+      this.town.plants,
+      q.detail,
+      q.name === 'light' ? 1700 : 3300,
+      q.name === 'light' ? 0.35 : 1,
+    );
     step(0.6);
     await pause();
     this.props = new Props(this.stage, this.look.many, this.town.props, q.name === 'light' ? 0.6 : 1);
@@ -203,7 +211,8 @@ export class CityScene {
     U.uNight.value = smooth(0.06, -0.09, s.elevation);
     const moonE = 0.62,
       dir = U.uSun.value;
-    if (s.elevation > -0.035) dir.set(Math.cos(s.elevation) * Math.sin(s.azimuth), Math.sin(s.elevation), -Math.cos(s.elevation) * Math.cos(s.azimuth));
+    if (s.elevation > -0.035)
+      dir.set(Math.cos(s.elevation) * Math.sin(s.azimuth), Math.sin(s.elevation), -Math.cos(s.elevation) * Math.cos(s.azimuth));
     else dir.set(Math.cos(moonE) * 0.62, Math.sin(moonE), -Math.cos(moonE) * 0.78).normalize();
     // the sky table is always turned towards the sun, also when it is below the edge of the sea
     U.uSunFlat.value.set(Math.sin(s.azimuth), -Math.cos(s.azimuth)).normalize();
@@ -305,12 +314,22 @@ export class CityScene {
       const f = this.flip;
       f.projectionMatrix.copy(cam.projectionMatrix);
       f.matrixAutoUpdate = f.matrixWorldAutoUpdate = false;
-      f.matrixWorld.multiplyMatrices(new Matrix4().makeTranslation(0, 2 * level, 0).multiply(new Matrix4().makeScale(1, -1, 1)), cam.matrixWorld);
+      f.matrixWorld.multiplyMatrices(
+        new Matrix4().makeTranslation(0, 2 * level, 0).multiply(new Matrix4().makeScale(1, -1, 1)),
+        cam.matrixWorld,
+      );
       f.matrixWorldInverse.copy(f.matrixWorld).invert();
       f.layers.set(MIRROR_LAYER);
       frame.drawMirror(this.stage.scene, f, level);
     }
-    this.water.before(r, frame.solid.textures[0]!, frame.solid.depthTexture, sees ? (frame.mirror?.texture ?? null) : null, level, this.ripples);
+    this.water.before(
+      r,
+      frame.solid.textures[0]!,
+      frame.solid.depthTexture,
+      sees ? (frame.mirror?.texture ?? null) : null,
+      level,
+      this.ripples,
+    );
     this.probe?.draw(frame, this.stage.scene, new Vector3(focus.x, focus.y + 1.6, focus.z));
     frame.draw(this.stage.scene, this.stage, cam);
   }

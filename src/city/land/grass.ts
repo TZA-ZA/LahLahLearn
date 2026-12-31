@@ -78,7 +78,10 @@ export class Grass {
       at = new Float32Array(count * 2);
     for (let i = 0; i < count; i++) at.set([r() * wide, r() * wide], i * 2);
     const g = new InstancedBufferGeometry();
-    g.setAttribute('position', new BufferAttribute(new Float32Array([-1, 0, 0, 1, 0, 0, -0.75, 0.4, 0, 0.75, 0.4, 0, -0.45, 0.75, 0, 0.45, 0.75, 0, 0, 1, 0]), 3));
+    g.setAttribute(
+      'position',
+      new BufferAttribute(new Float32Array([-1, 0, 0, 1, 0, 0, -0.75, 0.4, 0, 0.75, 0.4, 0, -0.45, 0.75, 0, 0.45, 0.75, 0, 0, 1, 0]), 3),
+    );
     g.setIndex([0, 1, 2, 1, 3, 2, 2, 3, 4, 3, 5, 4, 4, 5, 6]);
     g.setAttribute('iAt', new InstancedBufferAttribute(at, 2));
     g.instanceCount = count;

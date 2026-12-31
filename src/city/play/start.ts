@@ -26,6 +26,24 @@ const store = {
     }
   },
 };
+/** a note for the next start: where the child stands */
+const NOTE = 'lahlah.city.at';
+const leaveNote = (m: { x: number; z: number; turn: number }): void => {
+  try {
+    sessionStorage.setItem(NOTE, JSON.stringify({ x: m.x, z: m.z, turn: m.turn, t: Date.now() }));
+  } catch {
+    // then it starts at home
+  }
+};
+const here = (): Host['at'] => {
+  try {
+    const o = JSON.parse(sessionStorage.getItem(NOTE) ?? 'null') as { x: number; z: number; turn: number; t: number } | null;
+    sessionStorage.removeItem(NOTE);
+    return o && Date.now() - o.t < 90_000 && [o.x, o.z, o.turn].every(Number.isFinite) ? o : null;
+  } catch {
+    return null;
+  }
+};
 type Outer = Window & { LL_TR?: { lang(): string } };
 const outer = (): Outer | null => {
   try {
@@ -52,7 +70,8 @@ export async function start(): Promise<void> {
     location.replace('../#city');
     return;
   }
-  const say = (type: string, more: Record<string, unknown> = {}) => app?.postMessage({ source: 'lahlah-city', type, ...more }, location.origin),
+  const say = (type: string, more: Record<string, unknown> = {}) =>
+      app?.postMessage({ source: 'lahlah-city', type, ...more }, location.origin),
     bar = h('i'),
     step = h('p', { role: 'status' }, t('loadTown')),
     load = h('div', { class: 'load' }, h('h1', {}, t('title')), h('p', {}, t('realLife')), h('div', { class: 'bar' }, bar), step);
@@ -64,10 +83,13 @@ export async function start(): Promise<void> {
     say('failed');
   };
   const save: CitySave = read(store.get(KEY));
+  // a child who needs calm pictures in the app gets them here from the start, and a quiet app stays quiet
+  if (!save.dress && (matchMedia('(prefers-reduced-motion: reduce)').matches || app?.document.body.classList.contains('noanim'))) save.set.calm = true;
   let r: WebGLRenderer;
   try {
     r = new WebGLRenderer({ canvas: view, powerPreference: 'high-performance', antialias: false, alpha: false });
-    if (!r.extensions.has('EXT_color_buffer_float') && !r.extensions.has('EXT_color_buffer_half_float')) throw new Error('no float pictures');
+    if (!r.extensions.has('EXT_color_buffer_float') && !r.extensions.has('EXT_color_buffer_half_float'))
+      throw new Error('no float pictures');
   } catch (e) {
     console.warn('city', e);
     return fail('noGl');
@@ -78,7 +100,13 @@ export async function start(): Promise<void> {
     names = LEVELS.map(l => l.name),
     chosen = names.indexOf(save.set.pic as (typeof names)[number]),
     known = store.get(LEVEL_KEY),
-    level = q.has('q') ? Number(q.get('q')) : chosen >= 0 ? chosen : known !== null && LEVELS[Number(known)] ? Number(known) : firstGuess(gpu, matchMedia('(pointer: coarse)').matches, navigator.hardwareConcurrency || 4),
+    level = q.has('q')
+      ? Number(q.get('q'))
+      : chosen >= 0
+        ? chosen
+        : known !== null && LEVELS[Number(known)]
+          ? Number(known)
+          : firstGuess(gpu, matchMedia('(pointer: coarse)').matches, navigator.hardwareConcurrency || 4),
     quality = LEVELS[level]!,
     scene = new CityScene(r, quality);
   if (save.set.pic === 'auto') store.set(LEVEL_KEY, String(level));
@@ -93,20 +121,25 @@ export async function start(): Promise<void> {
   }
   const host: Host = {
       save,
+      at: here(),
       keep: s => {
         store.set(KEY, JSON.stringify(s));
         say('saved');
       },
-      say: text => say('say', { text }),
+      say: (text, asked) => say('say', { text, asked: !!asked }),
       tell: (type, more) => say(type, more),
       again: () => {
         step.textContent = t('smoother');
         load.classList.remove('gone');
         game.keep();
+        const m = game.me3.m;
+        if (!game.using && !m.swim) leaveNote(m);
         setTimeout(() => location.reload(), 500);
       },
     },
     game = new Game(scene, host, view, ui);
+  game.sound.quiet = store.get('ll.mute') === '1';
+  game.set();
   const resize = () => scene.frame.resize(innerWidth, innerHeight, devicePixelRatio || 1);
   resize();
   addEventListener('resize', resize);

@@ -50,7 +50,12 @@ export class Input {
       const onButton = t?.tagName === 'BUTTON';
       if (/^(Arrow|Space|KeyW|KeyA|KeyS|KeyD)/.test(e.code) && !(onButton && e.code === 'Space')) e.preventDefault();
       if (!e.repeat) {
-        const p = ({ KeyE: 'act', Enter: onButton ? undefined : 'act', KeyM: 'map', KeyG: 'wave', KeyH: 'horn', KeyV: 'look' } as Record<string, Press | undefined>)[e.code];
+        const p = (
+          { KeyE: 'act', Enter: onButton ? undefined : 'act', KeyM: 'map', KeyG: 'wave', KeyH: 'horn', KeyV: 'look' } as Record<
+            string,
+            Press | undefined
+          >
+        )[e.code];
         if (p) this.press(p);
       }
       this.down.add(e.code);
@@ -85,10 +90,14 @@ export class Input {
     const up = (e: PointerEvent) => this.fingers.delete(e.pointerId);
     view.addEventListener('pointerup', up);
     view.addEventListener('pointercancel', up);
-    view.addEventListener('wheel', e => {
-      e.preventDefault();
-      this.zoom += clamp(e.deltaY, -60, 60) * 0.02;
-    }, { passive: false });
+    view.addEventListener(
+      'wheel',
+      e => {
+        e.preventDefault();
+        this.zoom += clamp(e.deltaY, -60, 60) * 0.02;
+      },
+      { passive: false },
+    );
     view.addEventListener('contextmenu', e => e.preventDefault());
   }
   release(): void {

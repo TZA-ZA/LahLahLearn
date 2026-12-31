@@ -12,12 +12,25 @@ import type { Build, Sheet } from './sheet';
 import { isWord, say3, t, type Word } from './words';
 
 const word = (x: string): string => (isWord(x) ? t(x) : x);
-const css = (c: readonly [number, number, number]): string => `rgb(${c.map(x => Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055))).join()})`;
+const css = (c: readonly [number, number, number]): string =>
+  `rgb(${c.map(x => Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055))).join()})`;
 const big = (text: string, on: () => void, o: { icon?: string; off?: boolean; k?: string; soft?: boolean } = {}): HTMLButtonElement =>
-  h('button', { class: o.soft ? 'soft' : 'main', disabled: o.off, on, 'data-k': o.k ?? text }, o.icon ? pic(o.icon) : null, h('span', {}, text));
+  h(
+    'button',
+    { class: o.soft ? 'soft' : 'main', disabled: o.off, on, 'data-k': o.k ?? text },
+    o.icon ? pic(o.icon) : null,
+    h('span', {}, text),
+  );
 const row = (icon: string, name: string, note: string, right: Node | string | null, on: () => void, k = name): HTMLButtonElement =>
-  h('button', { class: 'row', on, 'data-k': k }, pic(icon, 26), h('span', {}, h('b', {}, name), note ? h('small', {}, note) : null), right ? h('span', { class: 'end' }, right) : null);
-const listen = (c: City, text: string): HTMLButtonElement => h('button', { class: 'round listen', 'aria-label': t('listen'), on: () => c.say(text) }, pic('ear', 22));
+  h(
+    'button',
+    { class: 'row', on, 'data-k': k },
+    pic(icon, 26),
+    h('span', {}, h('b', {}, name), note ? h('small', {}, note) : null),
+    right ? h('span', { class: 'end' }, right) : null,
+  );
+const listen = (c: City, text: string): HTMLButtonElement =>
+  h('button', { class: 'round listen', 'aria-label': t('listen'), on: () => c.hear(text) }, pic('ear', 22));
 const swatch = (n: string, col: string, on: boolean, pickIt: () => void, k: string): HTMLButtonElement =>
   h('button', { class: 'dot', style: `--c:${col}`, 'aria-label': n, 'aria-pressed': on ? 'true' : 'false', on: pickIt, 'data-k': k });
 
@@ -55,7 +68,12 @@ function teach(c: City, l: Lesson): Build {
       body: [
         h('p', { class: 'count' }, t('card', { a: page + 1, b: 3 })),
         h('div', { class: 'card' }, h('span', { class: 'pic' }, pic(l.icon, 72)), h('p', {}, text), listen(c, text)),
-        h('div', { class: 'two' }, page ? big(t('back'), () => (page--, s.again()), { soft: true, k: 'b' }) : null, big(t('next'), () => (page < 2 ? (page++, s.again(), c.say(say3(l.cards[page]!))) : s.swap(ask(c, l))), { k: 'n' })),
+        h(
+          'div',
+          { class: 'two' },
+          page ? big(t('back'), () => (page--, s.again()), { soft: true, k: 'b' }) : null,
+          big(t('next'), () => (page < 2 ? (page++, s.again(), c.say(say3(l.cards[page]!))) : s.swap(ask(c, l))), { k: 'n' }),
+        ),
       ],
     };
   };
@@ -112,7 +130,15 @@ function ask(c: City, l: Lesson): Build {
             ),
           ),
           // why it was wrong, and a hint for the next try
-          done || tried.length ? h('p', { class: 'why ' + (done ? 'yes' : 'no'), role: 'status' }, h('b', {}, done ? t('right') : t('almost')), ' ', say3(q.why)) : null,
+          done || tried.length
+            ? h(
+                'p',
+                { class: 'why ' + (done ? 'yes' : 'no'), role: 'status' },
+                h('b', {}, done ? t('right') : t('almost')),
+                ' ',
+                say3(q.why),
+              )
+            : null,
           done
             ? big(t('next'), () => {
                 if (i < 3) {
@@ -130,6 +156,7 @@ function ask(c: City, l: Lesson): Build {
                   lic = !was && ({ drive: 'lDrive', sail: 'lSail', fly: 'lFly' } as Record<string, Word>)[l.id];
                 c.save.lessons[l.id] = Math.max(was, star);
                 c.keep();
+                c.done(l.id);
                 s.swap(reward(c, t('wellDone'), lic ? t('licence', { x: t(lic) }) : t('youGot', { n }), n, star, l.icon));
               })
             : null,
@@ -141,7 +168,13 @@ function ask(c: City, l: Lesson): Build {
 }
 function lessonRow(c: City, s: Sheet, l: Lesson): HTMLElement {
   const n = c.save.lessons[l.id] ?? 0;
-  return row(l.icon, say3(l.name), n ? t('learnt') : t('lessonPay', { n: payFor(3, 0) }), n ? stars(n, t('star', { n })) : pic('next'), () => s.go(teach(c, l)));
+  return row(
+    l.icon,
+    say3(l.name),
+    n ? t('learnt') : t('lessonPay', { n: payFor(3, 0) }),
+    n ? stars(n, t('star', { n })) : pic('next'),
+    () => s.go(teach(c, l)),
+  );
 }
 
 // ------------------------------------------------------------------------------------------------ shops
@@ -166,10 +199,22 @@ export function garage(c: City, what: 'car' | 'boat'): Build {
       title: t(what === 'car' ? 'buyCar' : 'buyBoat'),
       icon: what,
       body: [
-        h('div', { class: 'choose' }, h('button', { class: 'round', 'aria-label': t('back'), 'data-k': 'p', on: () => step(-1) }, pic('back')), h('p', { class: 'lead', role: 'status' }, word(id)), h('button', { class: 'round', 'aria-label': t('next'), 'data-k': 'n', on: () => step(1) }, pic('next'))),
+        h(
+          'div',
+          { class: 'choose' },
+          h('button', { class: 'round', 'aria-label': t('back'), 'data-k': 'p', on: () => step(-1) }, pic('back')),
+          h('p', { class: 'lead', role: 'status' }, word(id)),
+          h('button', { class: 'round', 'aria-label': t('next'), 'data-k': 'n', on: () => step(1) }, pic('next')),
+        ),
         h('p', { class: 'facts' }, h('span', {}, t('topSpeed', { n: p.top })), h('span', {}, t('seats', { n: seatsOf[id] ?? 4 }))),
         what === 'car'
-          ? h('div', { class: 'dots', role: 'group', 'aria-label': t('colour') }, ...PAINTS.map((q, i) => swatch(`${t('colour')} ${i + 1}`, css(q), i === paint, () => ((paint = i), look(), s.again()), 'c' + i)))
+          ? h(
+              'div',
+              { class: 'dots', role: 'group', 'aria-label': t('colour') },
+              ...PAINTS.map((q, i) =>
+                swatch(`${t('colour')} ${i + 1}`, css(q), i === paint, () => ((paint = i), look(), s.again()), 'c' + i),
+              ),
+            )
           : null,
         h('p', { class: 'price' }, pic('coin', 26), h('b', {}, p.price.toLocaleString('en'))),
         own
@@ -203,10 +248,14 @@ export function homeSheet(c: City, id: string): Build {
         ? [
             h('p', { class: 'tag' }, pic('check'), live ? t('liveHere') : t('yours')),
             live ? null : big(t('moveIn'), () => ((c.save.home = id), c.keep(), s.again()), { icon: 'home' }),
-            big(t('sleep'), () => {
-              c.sleep();
-              s.close();
-            }, { icon: 'moon', soft: !live }),
+            big(
+              t('sleep'),
+              () => {
+                c.sleep();
+                s.close();
+              },
+              { icon: 'moon', soft: !live },
+            ),
             big(t('clothes'), () => c.open('clothes'), { icon: 'shirt', soft: true }),
           ]
         : [
@@ -239,7 +288,8 @@ function bank(c: City): Build {
         c.keep();
         s.again();
       },
-      pots = (name: Word, n: number, cls: string) => h('div', { class: 'pot ' + cls }, h('small', {}, t(name)), h('b', {}, n.toLocaleString('en')));
+      pots = (name: Word, n: number, cls: string) =>
+        h('div', { class: 'pot ' + cls }, h('small', {}, t(name)), h('b', {}, n.toLocaleString('en')));
     return {
       title: t('bank'),
       icon: 'bank',
@@ -247,8 +297,18 @@ function bank(c: City): Build {
         h('div', { class: 'ask' }, h('p', {}, t('sBank')), listen(c, t('sBank'))),
         more ? h('p', { class: 'why yes' }, t('grew', { n: more })) : null,
         h('div', { class: 'two' }, pots('pocket', S.coins, ''), pots('inBank', S.bank, 'in')),
-        h('div', { class: 'two' }, big(t('putIn', { n: 20 }), () => move(20), { off: S.coins < 20, k: 'i' }), big(t('takeOut', { n: 20 }), () => move(-20), { off: S.bank < 20, k: 'o', soft: true })),
-        h('div', { class: 'two' }, big(t('putAll'), () => move(S.coins), { off: !S.coins, k: 'ia', soft: true }), big(t('takeAll'), () => move(-S.bank), { off: !S.bank, k: 'oa', soft: true })),
+        h(
+          'div',
+          { class: 'two' },
+          big(t('putIn', { n: 20 }), () => move(20), { off: S.coins < 20, k: 'i' }),
+          big(t('takeOut', { n: 20 }), () => move(-20), { off: S.bank < 20, k: 'o', soft: true }),
+        ),
+        h(
+          'div',
+          { class: 'two' },
+          big(t('putAll'), () => move(S.coins), { off: !S.coins, k: 'ia', soft: true }),
+          big(t('takeAll'), () => move(-S.bank), { off: !S.bank, k: 'oa', soft: true }),
+        ),
       ],
     };
   };
@@ -279,40 +339,69 @@ function bakery(c: City): Build {
       body: [
         h('p', { class: 'count' }, `${i + 1} / ${list.length}`),
         h('div', { class: 'ask' }, h('p', { class: 'lead' }, t('changeAsk', put)), listen(c, t('changeAsk', put))),
-        h('p', { class: 'tray', role: 'status' }, t('changeGive', { n: sum }), h('span', {}, ...gave.map(n => h('i', { class: 'coin c' + n }, String(n))))),
-        h('div', { class: 'coins-row' }, ...COINS.filter(n => n < 20).map(n => h('button', { class: 'coin c' + n, disabled: ok || gave.length > 11, 'aria-label': t('coins', { n }), 'data-k': 'c' + n, on: () => (gave.push(n), (note = ''), s.again()) }, String(n)))),
+        h(
+          'p',
+          { class: 'tray', role: 'status' },
+          t('changeGive', { n: sum }),
+          h('span', {}, ...gave.map(n => h('i', { class: 'coin c' + n }, String(n)))),
+        ),
+        h(
+          'div',
+          { class: 'coins-row' },
+          ...COINS.filter(n => n < 20).map(n =>
+            h(
+              'button',
+              {
+                class: 'coin c' + n,
+                disabled: ok || gave.length > 11,
+                'aria-label': t('coins', { n }),
+                'data-k': 'c' + n,
+                on: () => (gave.push(n), (note = ''), s.again()),
+              },
+              String(n),
+            ),
+          ),
+        ),
         note ? h('p', { class: 'why ' + (ok ? 'yes' : 'no'), role: 'status' }, note) : null,
         ok
-          ? big(t('next'), () => {
-              if (++i < list.length) {
-                gave = [];
-                first = true;
-                ok = false;
-                note = '';
-                s.again();
-                speak();
-              } else {
-                c.save.jobs.bakery = (c.save.jobs.bakery ?? 0) + 1;
-                s.swap(reward(c, t('wellDone'), t('youGot', { n: pay }), pay, null, 'bread'));
-              }
-            }, { k: 'g' })
+          ? big(
+              t('next'),
+              () => {
+                if (++i < list.length) {
+                  gave = [];
+                  first = true;
+                  ok = false;
+                  note = '';
+                  s.again();
+                  speak();
+                } else {
+                  c.save.jobs.bakery = (c.save.jobs.bakery ?? 0) + 1;
+                  s.swap(reward(c, t('wellDone'), t('youGot', { n: pay }), pay, null, 'bread'));
+                }
+              },
+              { k: 'g' },
+            )
           : h(
               'div',
               { class: 'two' },
               big(t('clear'), () => ((gave = []), (note = ''), s.again()), { soft: true, off: !gave.length, k: 'x' }),
-              big(t('giveIt'), () => {
-                ok = sum === due;
-                note = t(ok ? 'changeYes' : sum < due ? 'changeLess' : 'changeMore', put);
-                if (ok) {
-                  pay += first ? PAY.change : PAY.change / 2;
-                  c.sound.coin();
-                } else {
-                  first = false;
-                  c.sound.wrong();
-                }
-                c.say(note);
-                s.again();
-              }, { off: !gave.length, k: 'g' }),
+              big(
+                t('giveIt'),
+                () => {
+                  ok = sum === due;
+                  note = t(ok ? 'changeYes' : sum < due ? 'changeLess' : 'changeMore', put);
+                  if (ok) {
+                    pay += first ? PAY.change : PAY.change / 2;
+                    c.sound.coin();
+                  } else {
+                    first = false;
+                    c.sound.wrong();
+                  }
+                  c.say(note);
+                  s.again();
+                },
+                { off: !gave.length, k: 'g' },
+              ),
             ),
       ],
     };
@@ -331,7 +420,12 @@ function sorting(c: City): Build {
       icon: 'recycle',
       body: [
         h('p', { class: 'count' }, `${i + 1} / ${list.length}`),
-        h('div', { class: 'ask' }, h('p', { class: 'lead' }, h('b', {}, t(what)), h('br'), t('sortAsk')), listen(c, `${t(what)}. ${t('sortAsk')}`)),
+        h(
+          'div',
+          { class: 'ask' },
+          h('p', { class: 'lead' }, h('b', {}, t(what)), h('br'), t('sortAsk')),
+          listen(c, `${t(what)}. ${t('sortAsk')}`),
+        ),
         h(
           'div',
           { class: 'bins' },
@@ -390,30 +484,53 @@ function market(c: City): Build {
       title: t('market'),
       icon: 'basket',
       body: [
-        h('div', { class: 'ask' }, h('p', {}, t('shopAsk', { n: S.money })), listen(c, t('shopAsk', { n: S.money }) + ' ' + S.need.map(n => t(n)).join(', '))),
-        h('ul', { class: 'list', 'aria-label': t('shopList') }, ...S.need.map(n => h('li', { class: b.missing.includes(n) ? '' : 'on' }, pic('check', 18), t(n)))),
+        h(
+          'div',
+          { class: 'ask' },
+          h('p', {}, t('shopAsk', { n: S.money })),
+          listen(c, t('shopAsk', { n: S.money }) + ' ' + S.need.map(n => t(n)).join(', ')),
+        ),
+        h(
+          'ul',
+          { class: 'list', 'aria-label': t('shopList') },
+          ...S.need.map(n => h('li', { class: b.missing.includes(n) ? '' : 'on' }, pic('check', 18), t(n))),
+        ),
         h(
           'div',
           { class: 'shelf' },
           ...S.shelf.map((g, i) =>
-            h('button', { 'aria-pressed': chosen.has(g) ? 'true' : 'false', 'data-k': 'g' + i, on: () => (chosen.has(g) ? chosen.delete(g) : chosen.add(g), (note = ''), s.again()) }, h('b', {}, t(g.what)), h('small', {}, S.need.includes(g.what) ? t(g.size) : ' '), h('span', {}, pic('coin', 18), String(g.price))),
+            h(
+              'button',
+              {
+                'aria-pressed': chosen.has(g) ? 'true' : 'false',
+                'data-k': 'g' + i,
+                on: () => (chosen.has(g) ? chosen.delete(g) : chosen.add(g), (note = ''), s.again()),
+              },
+              h('b', {}, t(g.what)),
+              h('small', {}, S.need.includes(g.what) ? t(g.size) : ' '),
+              h('span', {}, pic('coin', 18), String(g.price)),
+            ),
           ),
         ),
         h('p', { class: 'tray ' + (b.left < 0 ? 'bad' : ''), role: 'status' }, t('shopLeft', { n: b.left })),
         note ? h('p', { class: 'why no', role: 'status' }, note) : null,
-        big(t('shopPay'), () => {
-          if (b.missing.length || b.left < 0) {
-            tries++;
-            note = b.left < 0 ? t('shopOver') : t('shopMiss', { x: b.missing.map(x => t(x)).join(', ') });
-            c.sound.wrong();
-            c.say(note);
-            s.again();
-            return;
-          }
-          const n = PAY.shopping - Math.min(8, tries * 3);
-          c.save.jobs.market = (c.save.jobs.market ?? 0) + 1;
-          s.swap(reward(c, t('wellDone'), t('shopGood', { n: b.left }), n, null, 'basket'));
-        }, { off: !chosen.size, k: 'pay' }),
+        big(
+          t('shopPay'),
+          () => {
+            if (b.missing.length || b.left < 0) {
+              tries++;
+              note = b.left < 0 ? t('shopOver') : t('shopMiss', { x: b.missing.map(x => t(x)).join(', ') });
+              c.sound.wrong();
+              c.say(note);
+              s.again();
+              return;
+            }
+            const n = PAY.shopping - Math.min(8, tries * 3);
+            c.save.jobs.market = (c.save.jobs.market ?? 0) + 1;
+            s.swap(reward(c, t('wellDone'), t('shopGood', { n: b.left }), n, null, 'basket'));
+          },
+          { off: !chosen.size, k: 'pay' },
+        ),
       ],
     };
   };
@@ -421,7 +538,10 @@ function market(c: City): Build {
 
 // ------------------------------------------------------------------------------------------------ doors
 const lic = (what: 'car' | 'boat' | 'plane'): string =>
-  t('needLicence', { x: t(({ car: 'lDrive', boat: 'lSail', plane: 'lFly' } as const)[what]), y: t(({ car: 'driving', boat: 'harbour', plane: 'airport' } as const)[what]) });
+  t('needLicence', {
+    x: t(({ car: 'lDrive', boat: 'lSail', plane: 'lFly' } as const)[what]),
+    y: t(({ car: 'driving', boat: 'harbour', plane: 'airport' } as const)[what]),
+  });
 export const needLicence = lic;
 export function placeSheet(c: City, id: string): Build {
   c.show(null);
@@ -431,7 +551,9 @@ export function placeSheet(c: City, id: string): Build {
       own = LESSONS.filter(l => l.at === id),
       job = (name: Word, pay: number, on: () => void) => row(PLACE_ICON[id]!, t(name), t('jobPay', { n: pay }), pic('next'), on, 'job'),
       drive = (what: 'car' | 'boat' | 'plane', course: 'drive' | 'boat' | 'fly', name: Word, pay: number) =>
-        may(c.save, what) ? row(what, t(name), t('jobPay', { n: pay }), pic('next'), () => (s.close(), c.course(course)), 'course') : h('p', { class: 'locked' }, pic('lock'), lic(what));
+        may(c.save, what)
+          ? row(what, t(name), t('jobPay', { n: pay }), pic('next'), () => (s.close(), c.course(course)), 'course')
+          : h('p', { class: 'locked' }, pic('lock'), lic(what));
     const body: (Node | null)[] = [h('div', { class: 'ask' }, h('p', {}, intro), listen(c, intro))];
     if (id === 'school') {
       // first what is new, so the list stays short
@@ -439,14 +561,33 @@ export function placeSheet(c: City, id: string): Build {
         list = all ? own : (fresh.length ? fresh : own).slice(0, 4);
       body.push(...list.map(l => lessonRow(c, s, l)));
       if (list.length < own.length) body.push(big(`${t('lessons')} (${own.length})`, () => ((all = true), s.again()), { soft: true }));
-    } else if (id === 'library') body.push(...LESSONS.filter(l => c.save.lessons[l.id]).concat(LESSONS.filter(l => !c.save.lessons[l.id]).slice(0, 3)).map(l => row(l.icon, say3(l.name), '', pic('next'), () => s.go(reader(c, l)))));
+    } else if (id === 'library')
+      body.push(
+        ...LESSONS.filter(l => c.save.lessons[l.id])
+          .concat(LESSONS.filter(l => !c.save.lessons[l.id]).slice(0, 3))
+          .map(l => row(l.icon, say3(l.name), '', pic('next'), () => s.go(reader(c, l)))),
+      );
     else body.push(...own.map(l => lessonRow(c, s, l)));
-    if (id === 'driving') body.push(drive('car', 'drive', 'driveCourse', PAY.drive), may(c.save, 'car') ? h('p', { class: 'small' }, t('carOutside')) : null);
-    if (id === 'harbour') body.push(drive('boat', 'boat', 'boatCourse', PAY.boat), row('boat', t('buyBoat'), '', pic('next'), () => s.go(garage(c, 'boat'))));
+    if (id === 'driving')
+      body.push(drive('car', 'drive', 'driveCourse', PAY.drive), may(c.save, 'car') ? h('p', { class: 'small' }, t('carOutside')) : null);
+    if (id === 'harbour')
+      body.push(
+        drive('boat', 'boat', 'boatCourse', PAY.boat),
+        row('boat', t('buyBoat'), '', pic('next'), () => s.go(garage(c, 'boat'))),
+      );
     if (id === 'airport') body.push(drive('plane', 'fly', 'flyCourse', PAY.fly));
     if (id === 'cars') body.push(row('car', t('buyCar'), '', pic('next'), () => s.go(garage(c, 'car'))));
     if (id === 'homes')
-      for (const p of c.town.homes) body.push(row('home', word(p.id), c.save.homes.includes(p.id) ? t('yours') : t('coins', { n: p.price.toLocaleString('en') }), pic('next'), () => s.go(homeSheet(c, p.id))));
+      for (const p of [...c.town.homes].sort((a, b) => a.price - b.price))
+        body.push(
+          row(
+            'home',
+            word(p.id),
+            c.save.homes.includes(p.id) ? t('yours') : t('coins', { n: p.price.toLocaleString('en') }),
+            pic('next'),
+            () => s.go(homeSheet(c, p.id)),
+          ),
+        );
     if (id === 'bakery') body.push(job('job', PAY.change * 5, () => s.go(bakery(c))));
     if (id === 'recycle') body.push(job('job', PAY.sort * 8, () => s.go(sorting(c))));
     if (id === 'market') body.push(job('job', PAY.shopping, () => s.go(market(c))));
@@ -456,7 +597,11 @@ export function placeSheet(c: City, id: string): Build {
   };
 }
 function reader(c: City, l: Lesson): Build {
-  return () => ({ title: say3(l.name), icon: l.icon, body: l.cards.map(x => h('div', { class: 'ask' }, h('p', { class: 'lead' }, say3(x)), listen(c, say3(x)))) });
+  return () => ({
+    title: say3(l.name),
+    icon: l.icon,
+    body: l.cards.map(x => h('div', { class: 'ask' }, h('p', { class: 'lead' }, say3(x)), listen(c, say3(x)))),
+  });
 }
 export const openPlace = (c: City, s: Sheet, id: string): void => s.start(id === 'bank' ? bank(c) : placeSheet(c, id));
 export { big, clear, css, lesson, listen, row, swatch, word };

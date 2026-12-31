@@ -4,7 +4,8 @@ import type { Town } from '../town/build';
 import type { CourseName } from './courses';
 import type { CitySave } from './save';
 
-export type Show = { what: 'car'; kind: string; paint: number } | { what: 'boat'; kind: string } | { what: 'home'; id: string } | { what: 'me' } | null;
+export type Show =
+  { what: 'car'; kind: string; paint: number } | { what: 'boat'; kind: string } | { what: 'home'; id: string } | { what: 'me' } | null;
 export interface City {
   readonly save: CitySave;
   readonly town: Town;
@@ -30,6 +31,10 @@ export interface City {
   dress(d: Dress): void;
   set(): void;
   say(text: string): void;
+  /** the child asked to hear it: always */
+  hear(text: string): void;
+  /** a lesson is finished */
+  done(lesson: string): void;
   tell(text: string, secs?: number): void;
   sound: { tap(): void; right(): void; wrong(): void; win(): void; coin(): void; door(): void };
   open(name: string): void;

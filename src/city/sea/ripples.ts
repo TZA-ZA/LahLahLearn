@@ -38,7 +38,13 @@ export class Ripples {
     this.b = mk();
     this.pass = new Pass(
       FS,
-      { uWas: { value: null }, uShift: { value: this.shift }, uPush: { value: this.push }, uSide: { value: this.at.z }, uN: { value: size } },
+      {
+        uWas: { value: null },
+        uShift: { value: this.shift },
+        uPush: { value: this.push },
+        uSide: { value: this.at.z },
+        uN: { value: size },
+      },
       {},
       false,
     );

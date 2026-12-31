@@ -1,9 +1,9 @@
 /* Which files belong together on a device. Used when the site is built, and by the page where a parent chooses what to keep. */
 
-/** core: needed to open the app. learn: lessons, stories with still pictures and both 3D worlds, about 15 MB, kept by itself.
+/** core: needed to open the app. learn: lessons, stories with still pictures, 3D World and 3D Journey, about 15 MB, kept by itself.
     The rest is chosen by a parent; what a child has used once is kept too. */
 export type Pack =
-  'core' | 'learn' | 'films' | 'voice' | 'voice-boy' | 'music' | 'camera' | 'signs-en' | 'signs-ms' | 'signs-zh' | 'signs-ta';
+  'core' | 'learn' | 'city' | 'films' | 'voice' | 'voice-boy' | 'music' | 'camera' | 'signs-en' | 'signs-ms' | 'signs-zh' | 'signs-ta';
 
 export interface FileList {
   /** the build */
@@ -29,8 +29,9 @@ export function packOf(path: string): Pack | null {
   if (/^audio\//.test(path)) return 'music';
   if (/^(vision|hearing)\//.test(path)) return /nosimd/.test(path) ? null : 'camera';
   if (/^journey\/|^app\/(journey|three)[.-]/.test(path)) return 'learn';
+  if (/^city\/|^app\/city[.-]/.test(path)) return 'city';
   if (/^app\/vision_bundle/.test(path)) return 'camera';
-  if (/^assets\/img\/(world3d|journey)\.webp/.test(path)) return 'learn';
+  if (/^assets\/img\/(world3d|journey|city)\.webp/.test(path)) return 'learn';
   if (/^(index\.html$|manifest|favicon|icon-|app-|app\/|assets\/(fonts|img|config\.js|partners\.json))/.test(path)) return 'core';
   return 'learn';
 }

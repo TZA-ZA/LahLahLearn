@@ -67,8 +67,7 @@ export function transmittance(h: number, mu: number, out: Vec3 = [0, 0, 0]): Vec
     fy = y - yi,
     k = (yi * TW + xi) * 3;
   for (let c = 0; c < 3; c++)
-    out[c] =
-      (t[k + c]! * (1 - fx) + t[k + 3 + c]! * fx) * (1 - fy) + (t[k + TW * 3 + c]! * (1 - fx) + t[k + TW * 3 + 3 + c]! * fx) * fy;
+    out[c] = (t[k + c]! * (1 - fx) + t[k + 3 + c]! * fx) * (1 - fy) + (t[k + TW * 3 + c]! * (1 - fx) + t[k + TW * 3 + 3 + c]! * fx) * fy;
   return out;
 }
 

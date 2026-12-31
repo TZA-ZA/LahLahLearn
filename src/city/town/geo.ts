@@ -1,6 +1,14 @@
 /* Puts walls, roofs and streets together into few large pieces. Numbers are kept small on purpose (mesh quantization):
    a corner takes 20 bytes instead of 52, so a whole town fits into the memory of a phone. */
-import { BufferAttribute, BufferGeometry, Int16BufferAttribute, Int8BufferAttribute, Sphere, Uint8BufferAttribute, Vector3 } from 'three-now';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Int16BufferAttribute,
+  Int8BufferAttribute,
+  Sphere,
+  Uint8BufferAttribute,
+  Vector3,
+} from 'three-now';
 
 export type V3 = readonly [number, number, number];
 export type V2 = readonly [number, number];
@@ -62,7 +70,15 @@ export class Geo {
     this.ix.push(a, b, c);
   }
   /** four corners against the clock, seen from the front */
-  quad(p: readonly [V3, V3, V3, V3], u: readonly [V2, V2, V2, V2], mat: number, c: Rgb, a = 1, ao: number | readonly number[] = 1, n?: V3): void {
+  quad(
+    p: readonly [V3, V3, V3, V3],
+    u: readonly [V2, V2, V2, V2],
+    mat: number,
+    c: Rgb,
+    a = 1,
+    ao: number | readonly number[] = 1,
+    n?: V3,
+  ): void {
     const e = [p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]],
       f = [p[3][0] - p[0][0], p[3][1] - p[0][1], p[3][2] - p[0][2]],
       m: V3 = n ?? [e[1]! * f[2]! - e[2]! * f[1]!, e[2]! * f[0]! - e[0]! * f[2]!, e[0]! * f[1]! - e[1]! * f[0]!],
@@ -90,7 +106,15 @@ export class Geo {
     );
   }
   /** an upright wall from a to b; its front looks to the right of the way from a to b, turned to the left */
-  wall(a: V2, b: V2, y0: number, y1: number, mat: number, c: Rgb, o: { u?: number; v?: number; v0?: number; seed?: number; ao0?: number } = {}): void {
+  wall(
+    a: V2,
+    b: V2,
+    y0: number,
+    y1: number,
+    mat: number,
+    c: Rgb,
+    o: { u?: number; v?: number; v0?: number; seed?: number; ao0?: number } = {},
+  ): void {
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]),
       u = o.u ?? l,
       v0 = o.v0 ?? 0,
@@ -201,16 +225,30 @@ export class Geo {
     }
   }
   /** a smooth surface from a table of points (rows of the same length) */
-  sheet(rows: readonly (readonly V3[])[], mat: number | ((i: number, j: number) => number), c: Rgb, o: { u?: number; v?: number; loop?: boolean; ao?: (i: number, j: number) => number; flip?: boolean } = {}): void {
+  sheet(
+    rows: readonly (readonly V3[])[],
+    mat: number | ((i: number, j: number) => number),
+    c: Rgb,
+    o: { u?: number; v?: number; loop?: boolean; ao?: (i: number, j: number) => number; flip?: boolean } = {},
+  ): void {
     const H = rows.length,
       W = rows[0]!.length,
-      g = (j: number, i: number): V3 => rows[Math.max(0, Math.min(H - 1, j))]![o.loop ? (i + (W - 1)) % (W - 1) : Math.max(0, Math.min(W - 1, i))]!,
+      g = (j: number, i: number): V3 =>
+        rows[Math.max(0, Math.min(H - 1, j))]![o.loop ? (i + (W - 1)) % (W - 1) : Math.max(0, Math.min(W - 1, i))]!,
       first = this.corners;
     for (let j = 0; j < H; j++)
       for (let i = 0; i < W; i++) {
         const n = cross(sub(g(j, i + 1), g(j, i - 1)), sub(g(j + 1, i), g(j - 1, i))),
           s = o.flip ? -1 : 1;
-        this.v(rows[j]![i]!, [n[0] * s, n[1] * s, n[2] * s], [(i / (W - 1)) * (o.u ?? 1), (j / (H - 1)) * (o.v ?? 1)], typeof mat === 'number' ? mat : mat(i, j), c, 1, o.ao?.(i, j) ?? 1);
+        this.v(
+          rows[j]![i]!,
+          [n[0] * s, n[1] * s, n[2] * s],
+          [(i / (W - 1)) * (o.u ?? 1), (j / (H - 1)) * (o.v ?? 1)],
+          typeof mat === 'number' ? mat : mat(i, j),
+          c,
+          1,
+          o.ao?.(i, j) ?? 1,
+        );
       }
     for (let j = 0; j + 1 < H; j++)
       for (let i = 0; i + 1 < W; i++) {
@@ -223,7 +261,10 @@ export class Geo {
     const g = new BufferGeometry(),
       count = this.corners;
     g.setAttribute('aPos', new Int16BufferAttribute(new Int16Array(this.p), 4));
-    g.setAttribute('aNor', this.fine ? new Int16BufferAttribute(new Int16Array(this.n), 4, true) : new Int8BufferAttribute(new Int8Array(this.n), 4, true));
+    g.setAttribute(
+      'aNor',
+      this.fine ? new Int16BufferAttribute(new Int16Array(this.n), 4, true) : new Int8BufferAttribute(new Int8Array(this.n), 4, true),
+    );
     g.setAttribute('aUv', new Int16BufferAttribute(new Int16Array(this.u), 2));
     g.setAttribute('aCol', new Uint8BufferAttribute(new Uint8Array(this.c), 4, true));
     g.setIndex(new BufferAttribute(count > 65535 ? new Uint32Array(this.ix) : new Uint16Array(this.ix), 1));
@@ -237,7 +278,14 @@ export class Geo {
       }
     const a = new Vector3(...(lo as [number, number, number])),
       b = new Vector3(...(hi as [number, number, number]));
-    g.boundingSphere = new Sphere(a.clone().add(b).multiplyScalar(0.5).sub(new Vector3(...this.o)), a.distanceTo(b) / 2);
+    g.boundingSphere = new Sphere(
+      a
+        .clone()
+        .add(b)
+        .multiplyScalar(0.5)
+        .sub(new Vector3(...this.o)),
+      a.distanceTo(b) / 2,
+    );
     g.userData = { lo, hi };
     this.p = this.n = this.u = this.c = this.ix = [];
     return g;

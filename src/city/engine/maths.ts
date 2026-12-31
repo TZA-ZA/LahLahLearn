@@ -54,11 +54,7 @@ export function noise(x: number, y: number): number {
     };
   return (
     1.5 *
-    lerp(
-      lerp(g(xi, yi, fx, fy), g(xi + 1, yi, fx - 1, fy), u),
-      lerp(g(xi, yi + 1, fx, fy - 1), g(xi + 1, yi + 1, fx - 1, fy - 1), u),
-      v,
-    )
+    lerp(lerp(g(xi, yi, fx, fy), g(xi + 1, yi, fx - 1, fy), u), lerp(g(xi, yi + 1, fx, fy - 1), g(xi + 1, yi + 1, fx - 1, fy - 1), u), v)
   );
 }
 /** hills: many noises on top of each other, every one finer than the last */

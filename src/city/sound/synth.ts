@@ -10,6 +10,8 @@ export class Synth {
   private readonly loops: Record<string, Loop> = {};
   private volume = 0.7;
   private gentle = false;
+  /** sounds are switched off in the app */
+  quiet = false;
   private bird = 4;
 
   /** Browsers allow sound only after a tap or a key. */
@@ -43,6 +45,7 @@ export class Synth {
     }
   }
   setVolume(v: number, gentle: boolean): void {
+    if (this.quiet) v = 0;
     this.volume = v;
     this.gentle = gentle;
     if (this.ctx) this.out.gain.setTargetAtTime(v * (gentle ? 0.45 : 0.8), this.ctx.currentTime, 0.1);
@@ -51,7 +54,16 @@ export class Synth {
     if (this.ctx) void (on ? this.ctx.suspend() : this.ctx.resume());
   }
 
-  private engine(name: string, parts: number[], waves: OscillatorType[], mix: number[], low: number, high: number, f0: number, f1: number): void {
+  private engine(
+    name: string,
+    parts: number[],
+    waves: OscillatorType[],
+    mix: number[],
+    low: number,
+    high: number,
+    f0: number,
+    f1: number,
+  ): void {
     const c = this.ctx!,
       gain = c.createGain(),
       soft = c.createBiquadFilter(),
@@ -215,6 +227,11 @@ export class Synth {
     }
     const f = 2100 + Math.random() * 1700,
       n = 2 + Math.floor(Math.random() * 4);
-    for (let i = 0; i < n; i++) this.tone(f * (1 + Math.random() * 0.2), 0.11, { vol: 0.012 * clamp(green + 0.3), at: i * 0.15, to: f * (0.8 + Math.random() * 0.5) });
+    for (let i = 0; i < n; i++)
+      this.tone(f * (1 + Math.random() * 0.2), 0.11, {
+        vol: 0.012 * clamp(green + 0.3),
+        at: i * 0.15,
+        to: f * (0.8 + Math.random() * 0.5),
+      });
   }
 }

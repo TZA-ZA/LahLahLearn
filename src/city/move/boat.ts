@@ -99,7 +99,10 @@ export class Boat {
     // at speed the bow comes up, then settles
     const lift = c.sail ? 0.012 : 0.085 * Math.sin(clamp(this.v / (top * 0.8)) * Math.PI) + 0.028 * plane,
       wantP = Math.atan2(bow - stern, 2 * L) + lift,
-      wantR = Math.atan2(left - right, 2 * W) * 0.8 + this.spin * this.v * (c.sail ? 0.01 : -0.028) - (c.sail ? Math.sign(this.boom) * this.wind * 0.2 * Math.sin(Math.min(Math.abs(this.boom) + 0.5, 1.5)) : 0);
+      wantR =
+        Math.atan2(left - right, 2 * W) * 0.8 +
+        this.spin * this.v * (c.sail ? 0.01 : -0.028) -
+        (c.sail ? Math.sign(this.boom) * this.wind * 0.2 * Math.sin(Math.min(Math.abs(this.boom) + 0.5, 1.5)) : 0);
     this.pv += ((wantP - this.pitch) * k - this.pv * 3.2) * dt;
     this.rv += ((wantR - this.roll) * k * 1.3 - this.rv * 2.6) * dt;
     this.pitch += this.pv * dt;

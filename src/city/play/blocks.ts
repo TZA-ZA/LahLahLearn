@@ -15,12 +15,42 @@ export interface Shard {
 const sub = (a: P, b: P): P => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
   dot = (a: P, b: P) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const box = (x: number, y: number, z: number): P[][] => [
-  [[-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]],
-  [[x, -y, -z], [-x, -y, -z], [-x, y, -z], [x, y, -z]],
-  [[x, -y, z], [x, -y, -z], [x, y, -z], [x, y, z]],
-  [[-x, -y, -z], [-x, -y, z], [-x, y, z], [-x, y, -z]],
-  [[-x, y, z], [x, y, z], [x, y, -z], [-x, y, -z]],
-  [[-x, -y, -z], [x, -y, -z], [x, -y, z], [-x, -y, z]],
+  [
+    [-x, -y, z],
+    [x, -y, z],
+    [x, y, z],
+    [-x, y, z],
+  ],
+  [
+    [x, -y, -z],
+    [-x, -y, -z],
+    [-x, y, -z],
+    [x, y, -z],
+  ],
+  [
+    [x, -y, z],
+    [x, -y, -z],
+    [x, y, -z],
+    [x, y, z],
+  ],
+  [
+    [-x, -y, -z],
+    [-x, -y, z],
+    [-x, y, z],
+    [-x, y, -z],
+  ],
+  [
+    [-x, y, z],
+    [x, y, z],
+    [x, y, -z],
+    [-x, y, -z],
+  ],
+  [
+    [-x, -y, -z],
+    [x, -y, -z],
+    [x, -y, z],
+    [-x, -y, z],
+  ],
 ];
 /** keeps the part of a body on the inner side of a plane, and closes the cut */
 function cut(sides: P[][], n: P, d: number): P[][] {
@@ -57,7 +87,11 @@ function cut(sides: P[][], n: P, d: number): P[][] {
 }
 /** Every piece is the part of the block that is nearest to its own seed. */
 export function shatter(size: P, count: number, r: Rng): Shard[] {
-  const seeds: P[] = Array.from({ length: count }, () => [between(r, -1, 1) * size[0], between(r, -1, 1) * size[1], between(r, -1, 1) * size[2]]);
+  const seeds: P[] = Array.from({ length: count }, () => [
+    between(r, -1, 1) * size[0],
+    between(r, -1, 1) * size[1],
+    between(r, -1, 1) * size[2],
+  ]);
   return seeds
     .map((s, i) => {
       let body = box(...size);
@@ -139,7 +173,13 @@ export class Block {
           }
       }
     });
-    this.bits = shards.map(s => ({ home: s.mid, p: new Vector3(x + s.mid[0], s.mid[1], z + s.mid[2]), v: new Vector3(), q: new Vector4(0, 0, 0, 1), w: new Vector3() }));
+    this.bits = shards.map(s => ({
+      home: s.mid,
+      p: new Vector3(x + s.mid[0], s.mid[1], z + s.mid[2]),
+      v: new Vector3(),
+      q: new Vector4(0, 0, 0, 1),
+      w: new Vector3(),
+    }));
     const g = new BufferGeometry();
     g.setAttribute('position', new BufferAttribute(new Float32Array(p), 3));
     g.setAttribute('normal', new BufferAttribute(new Float32Array(n), 3));
@@ -179,7 +219,14 @@ export class Block {
         b.p.addScaledVector(b.v, dt);
         const { x, y, z, w } = b.q,
           h = dt / 2;
-        b.q.set(x + (b.w.x * w + b.w.y * z - b.w.z * y) * h, y + (b.w.y * w + b.w.z * x - b.w.x * z) * h, z + (b.w.z * w + b.w.x * y - b.w.y * x) * h, w - (b.w.x * x + b.w.y * y + b.w.z * z) * h).normalize();
+        b.q
+          .set(
+            x + (b.w.x * w + b.w.y * z - b.w.z * y) * h,
+            y + (b.w.y * w + b.w.z * x - b.w.x * z) * h,
+            z + (b.w.z * w + b.w.x * y - b.w.y * x) * h,
+            w - (b.w.x * x + b.w.y * y + b.w.z * z) * h,
+          )
+          .normalize();
         if (back > 0) {
           const k = 1 - Math.exp(-4 * dt);
           b.p.lerp(new Vector3(this.x + b.home[0], y0 + b.home[1], this.z + b.home[2]), k);

@@ -44,7 +44,22 @@ export class Me {
     return !!this.scene || !!this.body?.rag;
   }
   place(x: number, y: number, z: number, turn: number, keep = false): void {
-    Object.assign(this.m, { x, y, z, turn, speed: 0, sit: 0, jump: 0, vy: 0, crouch: 0, arms: 0, swim: 0, tilt: null, left: null, right: null });
+    Object.assign(this.m, {
+      x,
+      y,
+      z,
+      turn,
+      speed: 0,
+      sit: 0,
+      jump: 0,
+      vy: 0,
+      crouch: 0,
+      arms: 0,
+      swim: 0,
+      tilt: null,
+      left: null,
+      right: null,
+    });
     this.up = this.ready = this.dip = this.dipV = 0;
     this.flying = false;
     this.scene = null;
@@ -105,7 +120,17 @@ export class Me {
     }
   }
 
-  update(dt: number, w: Wish, yaw: number, world: World, traffic: Traffic, rides: Rides, sea: (x: number, z: number) => number, high: number, hold: boolean): void {
+  update(
+    dt: number,
+    w: Wish,
+    yaw: number,
+    world: World,
+    traffic: Traffic,
+    rides: Rides,
+    sea: (x: number, z: number) => number,
+    high: number,
+    hold: boolean,
+  ): void {
     const m = this.m;
     this.stepped = false;
     this.landed = 0;
@@ -152,7 +177,9 @@ export class Me {
       const q = CARS[c.kind]!;
       Rides.out(p, 0.3, c, q.long, q.wide);
     }
-    for (const r of rides.all) if (r.what !== 'boat' && Math.abs(r.body.y - m.y) < 3) Rides.out(p, 0.3, r.body, rides.size(r)[0], r.what === 'car' ? rides.size(r)[1] : 1.1);
+    for (const r of rides.all)
+      if (r.what !== 'boat' && Math.abs(r.body.y - m.y) < 3)
+        Rides.out(p, 0.3, r.body, rides.size(r)[0], r.what === 'car' ? rides.size(r)[1] : 1.1);
     let f = world.floor(p.x, p.z, m.y + 0.4);
     // a step that is too high
     if (f.y > m.y + 0.62 && f.what !== 'wood' && !swims) {

@@ -7,7 +7,24 @@ import { add, aim, go, knee, type M3, mul, type P3, rx, ry, rz, sub } from './tu
 
 export { knee } from './turns';
 export type { M3, P3 } from './turns';
-export const BONES = ['hips', 'spine', 'chest', 'head', 'Larm', 'Lfore', 'Lhand', 'Rarm', 'Rfore', 'Rhand', 'Lthigh', 'Lshin', 'Lfoot', 'Rthigh', 'Rshin', 'Rfoot'] as const;
+export const BONES = [
+  'hips',
+  'spine',
+  'chest',
+  'head',
+  'Larm',
+  'Lfore',
+  'Lhand',
+  'Rarm',
+  'Rfore',
+  'Rhand',
+  'Lthigh',
+  'Lshin',
+  'Lfoot',
+  'Rthigh',
+  'Rshin',
+  'Rfoot',
+] as const;
 /** numbers for one person: sixteen bones and one more row for hair and bag */
 export const ROOM = 17 * 12;
 
@@ -48,7 +65,25 @@ export interface Move {
   seed: number;
   time: number;
 }
-export const still = (seed = 0): Move => ({ x: 0, y: 0, z: 0, turn: 0, speed: 0, step: seed, sit: 0, jump: 0, vy: 0, crouch: 0, arms: 0, wave: 0, look: 0, nod: 0, swim: 0, seed, time: seed * 50 });
+export const still = (seed = 0): Move => ({
+  x: 0,
+  y: 0,
+  z: 0,
+  turn: 0,
+  speed: 0,
+  step: seed,
+  sit: 0,
+  jump: 0,
+  vy: 0,
+  crouch: 0,
+  arms: 0,
+  wave: 0,
+  look: 0,
+  nod: 0,
+  swim: 0,
+  seed,
+  time: seed * 50,
+});
 
 export interface Gait {
   walk: number;
@@ -73,7 +108,16 @@ export function walkOn(m: Move, dt: number, high: number): void {
 
 /** Writes sixteen bones as three rows of four numbers each. `floor` gives the height of the ground under a foot.
     @param near feet follow the slope of the ground, and all small swings are worked out */
-export function pose(rig: Rig, m: Move, out: Float32Array, at: number, floor: (x: number, z: number, y: number) => number, b: Body, dt: number, near = true): void {
+export function pose(
+  rig: Rig,
+  m: Move,
+  out: Float32Array,
+  at: number,
+  floor: (x: number, z: number, y: number) => number,
+  b: Body,
+  dt: number,
+  near = true,
+): void {
   const J = rig.joints,
     h = rig.high,
     { walk, run, long, stand } = gait(m.speed, h),
@@ -115,7 +159,10 @@ export function pose(rig: Rig, m: Move, out: Float32Array, at: number, floor: (x
         },
         ground = (px: number, pz: number) => m.y + clamp(floor(px, pz, m.y) - m.y, -0.42, 0.42),
         // rolling over the ball of the foot: the heel comes up while the toes stay
-        roll = (a: number): [z: number, y: number] => [ball - ball * Math.cos(a) + ankle * Math.sin(a), ball * Math.sin(a) + ankle * Math.cos(a)],
+        roll = (a: number): [z: number, y: number] => [
+          ball - ball * Math.cos(a) + ankle * Math.sin(a),
+          ball * Math.sin(a) + ankle * Math.cos(a),
+        ],
         off = lerp(0.95, 1.15, run) * walk;
       let p: P3,
         pitch = 0,
@@ -211,7 +258,11 @@ export function pose(rig: Rig, m: Move, out: Float32Array, at: number, floor: (x
           sn = Math.sin(turn) * e,
           cs = Math.cos(turn) * e,
           up = clamp(Math.atan2(floor(p[0] + sn, p[2] + cs, m.y) - floor(p[0] - sn, p[2] - cs, m.y), 2 * e), -0.5, 0.5),
-          tip = clamp(Math.atan2(floor(p[0] + cs * 0.6, p[2] - sn * 0.6, m.y) - floor(p[0] - cs * 0.6, p[2] + sn * 0.6, m.y), 1.2 * e), -0.35, 0.35),
+          tip = clamp(
+            Math.atan2(floor(p[0] + cs * 0.6, p[2] - sn * 0.6, m.y) - floor(p[0] - cs * 0.6, p[2] + sn * 0.6, m.y), 1.2 * e),
+            -0.35,
+            0.35,
+          ),
           // a kerb is no slope
           k2 = Math.abs(up) > 0.45 ? 0 : down ? 1 : 0.5;
         R = mul(R, mul(rx(-up * k2), rz(tip * k2)));
@@ -262,10 +313,34 @@ export function pose(rig: Rig, m: Move, out: Float32Array, at: number, floor: (x
     beat = m.time * 8.4,
     // Counter rotation: when the left leg is in front the left hip comes along, and the shoulders turn against it
     cr0 = cos * (0.11 + 0.05 * run) * walk,
-    H = b.soft(0, mul(T, mul(mul(ry(-cr0), rz(sin * 0.045 * walk + sway * 0.02)), rx(m.sit ? -0.12 : 0.02 * walk + 0.08 * run + crouch * 0.42)))),
-    S = b.soft(1, mul(H, mul(rx((m.sit ? 0.06 : 0) + breath + bend * 0.3), mul(ry(cr0 * 1.1 + twist), rz(-sin * 0.03 * walk - w1 * 0.05))))),
-    C = b.soft(2, mul(S, mul(rx(0.02 + breath + bend * 0.12 + 0.03 * run), mul(ry(cr0 * 1.15 + twist * 1.2), rz(-sin * 0.03 * walk - w1 * 0.06 + Math.sin(beat + 0.9) * 0.02 * w1))))),
-    N = b.soft(3, mul(C, mul(ry(m.look - cr0 * 1.15 - twist * 1.2 + clamp(spin * 0.13, -0.5, 0.5)), mul(rx(m.nod - 0.04 * walk - ahead * 0.75 - 0.1 * run - bend * 0.62 - 1.05 * m.swim), rz(aside * 0.55 + w2 * 0.06))))),
+    H = b.soft(
+      0,
+      mul(T, mul(mul(ry(-cr0), rz(sin * 0.045 * walk + sway * 0.02)), rx(m.sit ? -0.12 : 0.02 * walk + 0.08 * run + crouch * 0.42))),
+    ),
+    S = b.soft(
+      1,
+      mul(H, mul(rx((m.sit ? 0.06 : 0) + breath + bend * 0.3), mul(ry(cr0 * 1.1 + twist), rz(-sin * 0.03 * walk - w1 * 0.05)))),
+    ),
+    C = b.soft(
+      2,
+      mul(
+        S,
+        mul(
+          rx(0.02 + breath + bend * 0.12 + 0.03 * run),
+          mul(ry(cr0 * 1.15 + twist * 1.2), rz(-sin * 0.03 * walk - w1 * 0.06 + Math.sin(beat + 0.9) * 0.02 * w1)),
+        ),
+      ),
+    ),
+    N = b.soft(
+      3,
+      mul(
+        C,
+        mul(
+          ry(m.look - cr0 * 1.15 - twist * 1.2 + clamp(spin * 0.13, -0.5, 0.5)),
+          mul(rx(m.nod - 0.04 * walk - ahead * 0.75 - 0.1 * run - bend * 0.62 - 1.05 * m.swim), rz(aside * 0.55 + w2 * 0.06)),
+        ),
+      ),
+    ),
     pS = add(root, go(H, sub(J[1]!, J[0]!))),
     pC = add(pS, go(S, sub(J[2]!, J[1]!))),
     pN = add(pC, go(C, sub(J[3]!, J[2]!)));
@@ -296,7 +371,8 @@ export function pose(rig: Rig, m: Move, out: Float32Array, at: number, floor: (x
     }
     const close = 0.3 - 0.08 * run,
       // the arm goes against the leg of its side, and comes a little late (overlapping action)
-      goal = side * cos * lerp(0.36, 0.78, run) * walk - 0.16 * run * walk + armsLate * (armsLate > 0 ? 1 : 0.75) + crouch * 0.1 - ahead * 0.6,
+      goal =
+        side * cos * lerp(0.36, 0.78, run) * walk - 0.16 * run * walk + armsLate * (armsLate > 0 ? 1 : 0.75) + crouch * 0.1 - ahead * 0.6,
       elbow = 0.17 + 0.2 * walk * (1 - run) + 1.42 * run + Math.max(0, -side * cos) * 0.26 * walk + (m.sit ? 0.85 : 0) + 0.2 * crouch,
       sw = near ? b.swing[k].to(goal, dt) : goal,
       el = near ? b.fore[k].to(elbow, dt) : elbow,
@@ -315,7 +391,10 @@ export function pose(rig: Rig, m: Move, out: Float32Array, at: number, floor: (x
           ),
         ),
       ),
-      R2 = b.soft(a + 1, mul(R1, mul(rx(-Math.max(0.03, el) * (1 - (k ? w2 : 0) * 0.5)), rz((k ? w2 : 0) * (0.12 + Math.sin(beat) * 0.36) * -side)))),
+      R2 = b.soft(
+        a + 1,
+        mul(R1, mul(rx(-Math.max(0.03, el) * (1 - (k ? w2 : 0) * 0.5)), rz((k ? w2 : 0) * (0.12 + Math.sin(beat) * 0.36) * -side))),
+      ),
       R3 = b.soft(a + 2, mul(R2, mul(rx(-0.1 - (hd - sw * 0.55) * 0.9), rz((k ? w3 : 0) * Math.sin(beat - 0.95) * 0.42 * -side)))),
       q = add(p, go(R1, up)),
       e = add(q, go(R2, low));
@@ -365,7 +444,11 @@ export function pose(rig: Rig, m: Move, out: Float32Array, at: number, floor: (x
   const o = at + 16 * 12;
   if (near) {
     out[o] = clamp(b.hairX.to(-spin * 0.09 + sin * 0.05 * walk, dt), -0.6, 0.6);
-    out[o + 1] = clamp(b.hairZ.to(-m.speed * 0.055 - push * 0.02 + (m.jump > 0.05 ? m.vy * 0.05 : 0) + Math.cos(ph * 2) * (0.03 + 0.06 * run) * walk, dt), -0.8, 0.5);
+    out[o + 1] = clamp(
+      b.hairZ.to(-m.speed * 0.055 - push * 0.02 + (m.jump > 0.05 ? m.vy * 0.05 : 0) + Math.cos(ph * 2) * (0.03 + 0.06 * run) * walk, dt),
+      -0.8,
+      0.5,
+    );
     out[o + 2] = Math.cos(ph * 2 + 0.6) * (0.004 + 0.012 * run) * walk;
   } else out[o] = out[o + 1] = out[o + 2] = 0;
   b.fresh = false;

@@ -33,7 +33,7 @@ void main(){
 const VS = /* glsl */ `
 in vec2 position; in vec2 iId; uniform sampler2D uA,uB; out vec2 vQ; out vec3 vP; flat out vec3 vK;
 void main(){vec4 a=texelFetch(uA,ivec2(iId),0),b=texelFetch(uB,ivec2(iId),0);float k=floor(b.w),h=fract(b.w),t=1.-a.w;vQ=position;vK=vec3(k,a.w,h);
-  float s=k<.5?.018+.034*h+t*.075:k<1.5?.12+t*.55:k<2.5?.25+t*1.5:k<3.5?.07:.07;vec3 to=normalize(uEye-a.xyz+1e-4),X=normalize(cross(vec3(0.,1.,0.),to)),Y=cross(to,X);
+  float s=k<.5?.018+.034*h+t*.075:k<1.5?.12+t*.55:k<2.5?.25+t*1.5:k<3.5?.048:.07;vec3 to=normalize(uEye-a.xyz+1e-4),X=normalize(cross(vec3(0.,1.,0.),to)),Y=cross(to,X);
   if(k<.5){vec3 v=normalize(b.xyz-to*dot(b.xyz,to)+1e-4);Y=v;X=normalize(cross(Y,to));vP=a.xyz+(X*position.x+Y*position.y*(1.+length(b.xyz)*.12))*s;}
   else{float r=h*6.28+(k>3.5?uTime*3.:t);vec2 q=mat2(cos(r),sin(r),-sin(r),cos(r))*position;vP=a.xyz+(X*q.x+Y*q.y)*s;}
   if(a.w<=0.)vP=vec3(0.,-9e3,0.);place(vP,vP-b.xyz*uDt);}`;
@@ -72,7 +72,19 @@ export class Sparks {
       });
     this.a = mk();
     this.b = mk();
-    this.pass = new Pass(MOVE, { uA: { value: null }, uB: { value: null }, uAt: { value: this.at }, uGo: { value: this.go }, uIs: { value: this.is }, uStep: { value: 0 } }, {}, false);
+    this.pass = new Pass(
+      MOVE,
+      {
+        uA: { value: null },
+        uB: { value: null },
+        uAt: { value: this.at },
+        uGo: { value: this.go },
+        uIs: { value: this.is },
+        uStep: { value: 0 },
+      },
+      {},
+      false,
+    );
     const g = new InstancedBufferGeometry(),
       id = new Float32Array(side * side * 2);
     for (let i = 0; i < side * side; i++) id.set([i % side, Math.floor(i / side)], i * 2);
@@ -88,7 +100,18 @@ export class Sparks {
     this.mesh.renderOrder = 9;
   }
   /** @param count how many start now */
-  from(kind: keyof typeof SPARK, x: number, y: number, z: number, wide: number, vx: number, vy: number, vz: number, wild: number, count: number): void {
+  from(
+    kind: keyof typeof SPARK,
+    x: number,
+    y: number,
+    z: number,
+    wide: number,
+    vx: number,
+    vy: number,
+    vz: number,
+    wild: number,
+    count: number,
+  ): void {
     if (this.n >= 8 || count <= 0) return;
     this.at[this.n]!.set(x, y, z, wide);
     this.go[this.n]!.set(vx, vy, vz, wild);

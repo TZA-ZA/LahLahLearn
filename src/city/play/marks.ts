@@ -1,6 +1,17 @@
 /* Things that show a child where to go: an arch or a ring to pass, a soft pillar of light at a door, small rings around
    things to pick up. Also the bulbs of all traffic lights, which follow the same clock as the cars. */
-import { BufferAttribute, BufferGeometry, InstancedBufferAttribute, InstancedBufferGeometry, Matrix4, Mesh, type Scene, Sphere, Vector3, Vector4 } from 'three-now';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  InstancedBufferAttribute,
+  InstancedBufferGeometry,
+  Matrix4,
+  Mesh,
+  type Scene,
+  Sphere,
+  Vector3,
+  Vector4,
+} from 'three-now';
 import { material, type Uniform } from '../engine/gl';
 import { CYCLE } from '../move/traffic';
 import type { Put } from '../town/build';
@@ -11,7 +22,7 @@ const HOOP_V = `in vec3 position,normal; uniform mat4 uAt; out vec3 vP,vN; out f
 const HOOP_F = `in vec3 vP,vN; in float vA; uniform vec4 uTint; void main(){vec3 v=normalize(uEye-vP);float f=pow(1.-abs(dot(v,normalize(vN))),2.),run=.75+.25*sin(vA*9.-uTime*3.);
   float lift=mix(1.,5.,uNight);vec3 c=uTint.rgb*(around(vec3(0.,1.,0.))*.45+uSunE*.1+.05*lift)*(1.+f)*run;o0=vec4(through(c,vP),uTint.a);o1=vec4(0.);o2=vec4(0.);}`;
 const BEAM_V = `in vec3 position; uniform vec4 uAt; out vec3 vP; out float vH; void main(){vH=position.y;vP=uAt.xyz+vec3(position.x*uAt.w,position.y*9.,position.z*uAt.w);place(vP,vP);}`;
-const BEAM_F = `in vec3 vP; in float vH; uniform float uShow; void main(){float d=distance(vP.xz,uEye.xz),a=pow(1.-vH,2.6)*.55+.35*smoothstep(.05,.0,abs(vH-.03));a*=.75+.25*sin(uTime*2.4-vH*12.);a*=uShow*smoothstep(1.2,4.,d);
+const BEAM_F = `in vec3 vP; in float vH; uniform float uShow; void main(){float d=distance(vP.xz,uEye.xz),a=pow(1.-vH,2.6)*.55+.35*smoothstep(.05,.0,abs(vH-.03));a*=.75+.25*sin(uTime*2.4-vH*12.);a*=uShow*smoothstep(4.,13.,d);
   vec3 c=vec3(1.,.72,.08)*(around(vec3(0.,1.,0.))*.6+.25);o0=vec4(c,a);o1=vec4(0.);o2=vec4(0.);}`;
 const DOT_V = `in vec2 position; in vec4 iAt; out vec2 vQ; out vec3 vP; void main(){vQ=position;float s=iAt.w;vP=iAt.xyz+vec3(position.x*s,.03,position.y*s);place(vP,vP);}`;
 const DOT_F = `in vec2 vQ; in vec3 vP; void main(){float r=length(vQ),w=.72+.12*sin(uTime*3.),a=smoothstep(w+.16,w,r)*smoothstep(w-.24,w-.06,r);if(a<.01)discard;vec3 c=vec3(1.,.72,.08)*(around(vec3(0.,1.,0.))*.7+.2);o0=vec4(through(c,vP),a);o1=vec4(0.);o2=vec4(0.);}`;
@@ -86,8 +97,10 @@ export class Marks {
     const g = new BufferGeometry(),
       p: number[] = [],
       ix: number[] = [];
-    for (let i = 0; i <= 28; i++) for (const y of [0, 0.03, 0.2, 0.5, 1]) p.push(Math.cos((i / 28) * 6.2832), y, Math.sin((i / 28) * 6.2832));
-    for (let i = 0; i < 28; i++) for (let j = 0; j < 4; j++) ix.push(i * 5 + j, i * 5 + j + 5, i * 5 + j + 1, i * 5 + j + 1, i * 5 + j + 5, i * 5 + j + 6);
+    for (let i = 0; i <= 28; i++)
+      for (const y of [0, 0.03, 0.2, 0.5, 1]) p.push(Math.cos((i / 28) * 6.2832), y, Math.sin((i / 28) * 6.2832));
+    for (let i = 0; i < 28; i++)
+      for (let j = 0; j < 4; j++) ix.push(i * 5 + j, i * 5 + j + 5, i * 5 + j + 1, i * 5 + j + 1, i * 5 + j + 5, i * 5 + j + 6);
     g.setAttribute('position', new BufferAttribute(new Float32Array(p), 3));
     g.setIndex(ix);
     g.boundingSphere = big;
@@ -118,7 +131,11 @@ export class Marks {
     [a, b].forEach((g, i) => {
       const h = this.hoops[i]!;
       h.m.visible = !!g;
-      if (g) h.at.makeRotationY(g.turn).setPosition(g.x, g.y, g.z).multiply(new Matrix4().makeScale(g.r, g.r, g.r));
+      if (g)
+        h.at
+          .makeRotationY(g.turn)
+          .setPosition(g.x, g.y, g.z)
+          .multiply(new Matrix4().makeScale(g.r, g.r, g.r));
     });
   }
   goal(x: number, y: number, z: number, on: boolean): void {
