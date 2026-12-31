@@ -1,12 +1,15 @@
 /* How the shaders read the photographed surfaces, with real depth in their bumps (parallax occlusion mapping). */
+import { U } from './gl';
 import { SCAN, SCAN_IS, type Scan } from './textures';
 
-const f = (n: number) => n.toFixed(4),
-  names = Object.keys(SCAN) as Scan[];
+const names = Object.keys(SCAN) as Scan[];
+U.uIs.value = new Float32Array(names.flatMap(n => [...SCAN_IS[n]]));
 export const SCANS = /* glsl */ `
 uniform sampler2DArray uScan,uShape;
 ${names.map(n => `#define ${n.toUpperCase()} ${SCAN[n]}`).join('\n')}
-const vec3 IS[${names.length}]=vec3[](${names.map(n => `vec3(${SCAN_IS[n].map(f).join()})`).join()});
+/* a table inside a shader is copied for every single dot, a table from outside is not */
+uniform vec3 uIs[${names.length}];
+#define IS uIs
 struct Leaf{vec3 c;vec3 n;float h,r;};
 Leaf scan(int i,vec2 m,vec2 gx,vec2 gy){
   vec3 is=IS[i];float k=1./is.x;vec3 q=vec3(m*k,i);gx*=uFine;gy*=uFine;

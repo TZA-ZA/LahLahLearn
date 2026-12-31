@@ -2,6 +2,7 @@
 import { BufferAttribute, BufferGeometry, Matrix4, PerspectiveCamera, RawShaderMaterial, Vector3 } from 'three-now';
 import { describe, expect, it } from 'vitest';
 import { type Copy, Herd, View } from '../src/city/engine/herd';
+import { get } from '../src/city/engine/load';
 import { Governor, LEVELS } from '../src/city/engine/quality';
 import { Stage } from '../src/city/engine/stage';
 import { Land } from '../src/city/land/height';
@@ -102,6 +103,30 @@ describe('only what can be seen is drawn', () => {
     expect(faces(rails)).toBeGreaterThan(0);
     expect(faces(walls) + faces(rails)).toBe(before);
     expect(walls.some(g => g.has(HOLES))).toBe(false);
+  });
+});
+
+describe('files of the city', () => {
+  it('asks again when the connection breaks, and not when a file does not exist', async () => {
+    const real = globalThis.fetch,
+      answers: (() => Response)[] = [
+        () => {
+          throw new TypeError('no connection');
+        },
+        () => new Response('', { status: 503 }),
+        () => new Response('there'),
+      ];
+    let asked = 0;
+    try {
+      globalThis.fetch = (() => Promise.resolve().then(() => answers[asked++]!())) as typeof fetch;
+      expect(await (await get('x', 3, 1)).text()).toBe('there');
+      asked = 0;
+      answers.unshift(() => new Response('', { status: 404 }));
+      await expect(get('y', 3, 1)).rejects.toThrow('404');
+      expect(asked).toBe(1);
+    } finally {
+      globalThis.fetch = real;
+    }
   });
 });
 

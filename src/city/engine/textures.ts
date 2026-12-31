@@ -16,6 +16,7 @@ import {
   type WebGLRenderer,
 } from 'three-now';
 import { U } from './gl';
+import { get } from './load';
 import { clamp, fbm, lerp, rng, smooth } from './maths';
 
 /** The order of the scans in the stack; the shaders use the same numbers. */
@@ -89,8 +90,7 @@ export async function loadScans(r: WebGLRenderer, size: 512 | 1024, step: (part:
     shape = stack(false);
   let done = 0;
   const put = async (file: string, into: DataArrayTexture, layer: number) => {
-    const res = await fetch(dir + file);
-    if (!res.ok) throw new Error(`${file}: ${res.status}`);
+    const res = await get(dir + file);
     const pic = await createImageBitmap(await res.blob(), {
       imageOrientation: 'flipY',
       premultiplyAlpha: 'none',

@@ -68,6 +68,8 @@ export const U = {
   /** 1 = the drawing is for a mirror: nothing below the water */
   uClip: u(-1e6),
   uSsr: u(0),
+  /** size of a photographed surface in metres, how rough it is, how deep */
+  uIs: u(new Float32Array(3)),
   /** size of the drawn picture as a part of the finished one */
   uFine: u(1),
 };

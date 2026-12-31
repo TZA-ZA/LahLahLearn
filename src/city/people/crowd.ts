@@ -16,6 +16,7 @@ import {
   Vector4,
 } from 'three-now';
 import { material } from '../engine/gl';
+import { get } from '../engine/load';
 import { pick, rng } from '../engine/maths';
 import type { Stage } from '../engine/stage';
 import { hex, type Rgb } from '../town/geo';
@@ -200,8 +201,7 @@ export class Crowd {
     }
   }
   static async load(stage: Stage): Promise<Crowd> {
-    const res = await fetch(new URL('../city/people.bin', document.baseURI));
-    if (!res.ok) throw new Error('people: ' + res.status);
+    const res = await get(new URL('../city/people.bin', document.baseURI));
     return new Crowd(stage, await res.arrayBuffer());
   }
   add(dress: Dress, move: Move): Someone {

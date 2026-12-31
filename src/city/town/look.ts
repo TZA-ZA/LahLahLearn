@@ -3,6 +3,7 @@
 import { DoubleSide, type RawShaderMaterial, type Texture } from 'three-now';
 import { material, type Uniform } from '../engine/gl';
 import { SCANS } from '../engine/scans';
+import { SCAN } from '../engine/textures';
 import { MAT } from './geo';
 import { TRIM, TRIM_LONG } from './trim';
 
@@ -202,10 +203,17 @@ export const FRONT_NAMES = Object.keys(FRONTS) as FrontName[];
 export const frontNo = (n: FrontName): number => FRONT_NAMES.indexOf(n);
 
 const list = FRONT_NAMES.map(n => FRONTS[n] as Front),
-  g = (x: number) => x.toFixed(4),
-  v2 = (a: readonly number[]) => `vec2(${a.map(g).join()})`,
-  v4 = (a: readonly number[]) => `vec4(${a.map(g).join()})`,
-  arr = (t: string, n: string, x: string[]) => `const ${t} ${n}[${x.length}]=${t}[](${x.join()});`;
+  row = (f: (x: Front) => readonly number[]): Uniform => ({ value: new Float32Array(list.flatMap(x => [...f(x)])) }),
+  /** The numbers of the house fronts. They come from outside, because a table inside a shader is copied for every dot. */
+  TABLE: Record<string, Uniform> = {
+    uBay: row(f => [f.bay, f.floor]),
+    uWin: row(f => f.win),
+    uFra: row(f => [...f.frame, f.deep]),
+    uGla: row(f => [...f.glass, f.shine]),
+    uBar: row(f => [...f.bars, f.shutters ? 1 : 0, f.lit]),
+    uWal: { value: new Int32Array(list.map(f => SCAN[f.wall.toLowerCase() as keyof typeof SCAN])) },
+    uLong: { value: new Float32Array(TRIM_LONG) },
+  };
 
 const VS = /* glsl */ `
 in vec4 aPos,aNor,aCol; in vec2 aUv;
@@ -225,33 +233,14 @@ const FS = /* glsl */ `
 in vec3 vP,vN; in vec2 vU; in vec4 vC; in float vAo; flat in int vM; flat in float vSeed;
 uniform sampler2D uTrim,uTrimN,uSigns; uniform float uDeep;
 ${SCANS}
-${arr(
-  'vec2',
-  'BAY',
-  list.map(f => v2([f.bay, f.floor])),
-)}
-${arr(
-  'vec4',
-  'WIN',
-  list.map(f => v4(f.win)),
-)}
-${arr(
-  'vec4',
-  'FRA',
-  list.map(f => v4([...f.frame, f.deep])),
-)}
-${arr(
-  'vec4',
-  'GLA',
-  list.map(f => v4([...f.glass, f.shine])),
-)}
-${arr(
-  'vec4',
-  'BAR',
-  list.map(f => v4([...f.bars, f.shutters ? 1 : 0, f.lit])),
-)}
-const int WAL[${list.length}]=int[](${list.map(f => f.wall).join()});
-const float LONG[16]=float[](${TRIM_LONG.map(g).join()});
+uniform vec2 uBay[${list.length}];uniform vec4 uWin[${list.length}],uFra[${list.length}],uGla[${list.length}],uBar[${list.length}];uniform int uWal[${list.length}];uniform float uLong[16];
+#define BAY uBay
+#define WIN uWin
+#define FRA uFra
+#define GLA uGla
+#define BAR uBar
+#define WAL uWal
+#define LONG uLong
 float box(vec2 p,vec4 r,vec2 w){vec2 a=smoothstep(r.xz-w,r.xz+w,p),b=smoothstep(r.yw+w,r.yw-w,p);return a.x*a.y*b.x*b.y;}
 vec3 T,B,N;
 /* a room behind the glass: three walls, a floor, a ceiling and things that stand in it */
@@ -348,7 +337,8 @@ void main(){
   vec4 col=lit(s,vP,shade);col.rgb=through(col.rgb,vP);give(col,s);
 }`;
 const SHADE = /* glsl */ `
-in vec2 vU; flat in int vM; uniform sampler2D uTrim; const float LONG[16]=float[](${TRIM_LONG.map(g).join()});
+in vec2 vU; flat in int vM; uniform sampler2D uTrim; uniform float uLong[16];
+#define LONG uLong
 void main(){
   #ifdef HOLES
   if(vM>=48){int k=vM-48;if(texture(uTrim,vec2(vU.x/LONG[k],(float(k)+.04+.92*clamp(vU.y,.004,.996))/16.)).a<.5)discard;}
@@ -368,7 +358,7 @@ export function townLook(
   signs: Texture,
   steps: number,
 ): { fixed: Look; holes: Look; many: Look; manyHoles: Look; mirror: RawShaderMaterial } {
-  const own: Record<string, Uniform> = { uSigns: { value: signs }, uDeep: { value: steps } },
+  const own: Record<string, Uniform> = { ...TABLE, uSigns: { value: signs }, uDeep: { value: steps } },
     make = (...is: string[]): Look => {
       const main = material(VS, FS, own),
         shade = material(VS, SHADE, own, { side: DoubleSide });
