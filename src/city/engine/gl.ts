@@ -229,6 +229,8 @@ export class Pass {
   }
   run(r: WebGLRenderer, to: WebGLRenderTarget | null, layer = 0): void {
     r.setRenderTarget(to, layer);
+    // a graphics chip that works in tiles need not fetch the old picture when all of it is painted over
+    if (!this.mat.depthTest && !this.mat.transparent) r.clear(true, false, false);
     r.render(this.scene, flat);
   }
   /** hands the drawing to the graphics chip early, so the first real picture does not have to wait */

@@ -74,8 +74,8 @@ export const LEVELS: readonly Quality[] = [
   },
   {
     name: 'beautiful',
-    scale: 1.4,
-    inner: 0.62,
+    scale: 1.25,
+    inner: 0.66,
     scans: 1024,
     shadow: 1536,
     ao: true,
@@ -92,7 +92,7 @@ export const LEVELS: readonly Quality[] = [
     detail: 190,
     cars: 40,
     people: 40,
-    parallax: 10,
+    parallax: 8,
   },
   {
     name: 'cinema',

@@ -18,7 +18,7 @@ Leaf blend(Leaf a,Leaf b,float k){k=sat((k-.5+(b.h-a.h)*.45)*2.2+.5);a.c=mix(a.c
 /* walks along the line of sight into the bumps; v looks from the surface to the eye, z = away from the surface */
 vec2 deeper(int i,vec2 m,vec3 v,float steps,vec2 gx,vec2 gy,out float shade){
   vec3 is=IS[i];shade=1.;if(steps<1.)return m;float n=mix(steps,steps*.5,sat(v.z)),h=1.,dh=1./n,k=1./is.x;vec2 st=v.xy/max(v.z,.18)*is.z/n,p=m;
-  float b=textureGrad(uShape,vec3(p*k,i),gx*k,gy*k).z,was=b;
-  for(float a=0.;a<n;a++){if(b>=h)break;h-=dh;p-=st;was=b;b=textureGrad(uShape,vec3(p*k,i),gx*k,gy*k).z;}
+  float lod=max(0.,.5*log2(max(dot(gx,gx),dot(gy,gy))*k*k*float(textureSize(uShape,0).x)*float(textureSize(uShape,0).x))),b=textureLod(uShape,vec3(p*k,i),lod).z,was=b;
+  for(float a=0.;a<n;a++){if(b>=h)break;h-=dh;p-=st;was=b;b=textureLod(uShape,vec3(p*k,i),lod).z;}
   float x=b-h,y=(h+dh)-was;p+=st*sat(x/max(x+y,1e-4));shade=mix(.55,1.,sat(1.-(1.-h)*.6));return p;}
 `;

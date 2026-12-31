@@ -154,9 +154,11 @@ vec4 smoothPast(vec2 uv){vec2 s=vec2(textureSize(uPast,0)),p=uv*s,c=floor(p-.5)+
 void main(){
   vec2 is=vec2(textureSize(uCol,0)),os=vec2(textureSize(uPast,0)),P=vUv*is;float up=os.x/is.x;
   /* the nearest drawn dot; its middle lies at p + .5 + uJit */
-  ivec2 p=ivec2(floor(P-uJit)),m=ivec2(is)-1;vec3 now=vec3(0.),a=vec3(0.),b=vec3(0.);float w=0.,near=2.,G=mix(1.1,2.5,sat((up-1.)*1.6)),hit=0.;ivec2 np=p;
-  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ivec2 q=clamp(p+ivec2(x,y),ivec2(0),m);vec3 c=yc(texelFetch(uCol,q,0).rgb);a+=c;b+=c*c;vec2 e=vec2(p+ivec2(x,y))+.5+uJit-P;float l=dot(e,e),k=exp(-G*l);now+=c*k;w+=k;hit=max(hit,exp(-l*up*up*1.5));float d=texelFetch(uDepth,q,0).r;if(d<near){near=d;np=q;}}
-  now/=w;a/=9.;b=sqrt(max(b/9.-a*a,0.));
+  ivec2 p=ivec2(floor(P-uJit)),m=ivec2(is)-1;vec3 now=vec3(0.),a=vec3(0.),b=vec3(0.);float w=0.,near=2.,G=mix(.32,.62,sat((up-1.)*1.6)),hit=0.;ivec2 np=p;vec2 z=vec2(p)+.5+uJit-P;
+  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ivec2 q=clamp(p+ivec2(x,y),ivec2(0),m);vec3 c=yc(texelFetch(uCol,q,0).rgb);a+=c;b+=c*c;vec2 e=z+vec2(x,y);float l=dot(e,e),k=max(1.-l*G,0.);k*=k;k*=k;now+=c*k;w+=k;
+    if(((x^y)&1)==0){float d=texelFetch(uDepth,q,0).r;if(d<near){near=d;np=q;}}}
+  hit=sat(1.-dot(z,z)*up*up*.9);
+  now/=max(w,1e-4);a/=9.;b=sqrt(max(b/9.-a*a,0.));
   vec2 v=texelFetch(uVel,np,0).xy,q=vUv-v;
   if(uKeep<=0.||q!=clamp(q,0.,1.)){o=vec4(cy(now),1.);return;}
   vec3 old=yc(smoothPast(q).rgb),lo=min(a-b*1.25,now),hi=max(a+b*1.25,now),c0=clamp(old,lo,hi);
@@ -194,21 +196,21 @@ uniform sampler2D uCol; uniform float uWide; out vec4 o;
 void main(){float px=1./float(textureSize(uCol,0).x);vec3 s=vec3(0.);float w=0.;for(float i=-6.;i<=6.;i++){float k=exp(-i*i*.055);vec3 c=texture(uCol,vUv+vec2(i*px*uWide,0.)).rgb;s+=max(c-vec3(uWide<2.?1.1:0.),0.)*k;w+=k;}o=vec4(s/w,1.);}`;
 
 const FINISH = /* glsl */ `
-uniform sampler2D uCol,uGlow,uLines,uRays,uHeat; uniform sampler3D uGrade; uniform vec3 uLook; uniform vec4 uFx; uniform float uExpose,uSharp,uFade; out vec4 o;
+uniform sampler2D uCol,uGlow,uLines,uRays,uHeat; uniform sampler3D uGrade; uniform vec3 uLook; uniform vec4 uFx; uniform vec2 uOn; uniform float uExpose,uSharp,uFade; out vec4 o;
 vec3 film(vec3 x){/* ACES, fitted by Stephen Hill */const mat3 A=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777),B=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);
   x=A*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081);return sat(B*x);}
 vec3 grade(vec3 c,float k){float n=24.;vec3 q=vec3((c.rg*(n-1.)+.5)/n,(k*n+c.b*(n-1.)+.5)/(n*3.));return texture(uGrade,q).rgb;}
 void main(){
-  vec2 uv=vUv,h=texture(uHeat,uv).xy;uv+=h*.02;
+  vec2 uv=vUv;if(uOn.x>.5)uv+=texture(uHeat,uv).xy*.02;
   vec2 c=uv-.5;float r=dot(c,c);
   vec3 col;vec2 px=1./vec2(textureSize(uCol,0));
   if(uFx.x>0.){float k=uFx.x*r*.006;col=vec3(texture(uCol,uv+c*k).r,texture(uCol,uv).g,texture(uCol,uv-c*k).b);}else col=texture(uCol,uv).rgb;
   if(uSharp>0.){vec3 e=texture(uCol,uv+vec2(px.x,0.)).rgb+texture(uCol,uv-vec2(px.x,0.)).rgb+texture(uCol,uv+vec2(0.,px.y)).rgb+texture(uCol,uv-vec2(0.,px.y)).rgb;vec3 s=col+(col-e*.25)*uSharp;col=mix(col,max(s,0.),step(lum(e)*.25,lum(col)*4.+.1));}
   col+=texture(uGlow,uv).rgb*uFx.y;
-  col+=texture(uLines,uv).rgb*vec3(.35,.55,1.)*uFx.z+texture(uRays,uv).rgb;
+  if(uFx.z>0.)col+=texture(uLines,uv).rgb*vec3(.35,.55,1.)*uFx.z;if(uOn.y>.5)col+=texture(uRays,uv).rgb;
   col*=uExpose;col*=1.-uFx.w*smoothstep(.12,.75,r*1.25);
   vec3 g=pow(film(col),vec3(1./2.2));
-  g=grade(g,0.)*uLook.x+grade(g,1.)*uLook.y+grade(g,2.)*uLook.z;
+  vec3 q=vec3(0.);if(uLook.x>.004)q+=grade(g,0.)*uLook.x;if(uLook.y>.004)q+=grade(g,1.)*uLook.y;if(uLook.z>.004)q+=grade(g,2.)*uLook.z;g=q/(step(.004,uLook.x)*uLook.x+step(.004,uLook.y)*uLook.y+step(.004,uLook.z)*uLook.z);
   g+=(h21(gl_FragCoord.xy+fract(uTime)*91.)-.5)/255.*2.5;
   o=vec4(g*uFade,1.);
 }`;
@@ -252,6 +254,7 @@ export class Frame {
   wide = 4;
   high = 4;
   private readonly jit = { value: new Vector2() };
+  private rush = 0;
   n = 0;
   private readonly inv: Uniform<Matrix4> = { value: new Matrix4() };
   private readonly frame = { value: 0 };
@@ -375,6 +378,7 @@ export class Frame {
           uGrade: v(makeGrades()),
           uLook: v(this.look.grade),
           uFx: v(new Vector4()),
+          uOn: v(new Vector2()),
           uExpose: v(0.1),
           uSharp: v(0.35),
           uFade: v(1),
@@ -442,6 +446,18 @@ export class Frame {
     U.uInvVP.value.copy(vp).invert();
     this.inv.value.copy(U.uInvVP.value);
     U.uEye.value.setFromMatrixPosition(cam.matrixWorld);
+    // how many dots the world runs over the picture: a camera that stands still blurs nothing
+    this.rush = 0;
+    for (const far of [4, 40]) {
+      const p = new Vector3(0, 0, -far).applyMatrix4(cam.matrixWorld),
+        a = p.clone().applyMatrix4(vp),
+        b = p.applyMatrix4(U.uPrevVP.value);
+      this.rush = Math.max(this.rush, Math.hypot((a.x - b.x) * this.wide, (a.y - b.y) * this.high) / 2);
+      const side = new Vector3(far * 0.6, far * -0.3, -far).applyMatrix4(cam.matrixWorld),
+        c = side.clone().applyMatrix4(vp),
+        d = side.applyMatrix4(U.uPrevVP.value);
+      this.rush = Math.max(this.rush, Math.hypot((c.x - d.x) * this.wide, (c.y - d.y) * this.high) / 2);
+    }
     this.prevVP.copy(vp);
     // the picture shakes by less than a dot; over a few pictures this makes all edges smooth
     const k = (this.n % (this.w < this.wide ? 20 : 8)) + 1,
@@ -482,12 +498,11 @@ export class Frame {
       set(pass.vol, 'uMist', look.mist);
       pass.vol.run(r, half.vol);
     }
-    if (look.warm > 0.01 || this.hot.some(h => h.w > 0)) {
+    const on = pass.finish.mat.uniforms.uOn as Uniform<Vector2>;
+    on.value.x = look.warm > 0.01 || this.hot.some(h => h.w > 0) ? 1 : 0;
+    if (on.value.x) {
       set(pass.heat, 'uWarm', look.warm);
       pass.heat.run(r, half.heat);
-    } else {
-      r.setRenderTarget(half.heat);
-      r.clear(true, false, false);
     }
     const [a, b, c, d] = this.post as [WebGLRenderTarget, WebGLRenderTarget, WebGLRenderTarget, WebGLRenderTarget];
     pass.join.run(r, a);
@@ -497,7 +512,7 @@ export class Frame {
     this.post[1] = c;
     this.post[2] = b;
     let out = b;
-    if (q.blur && look.shutter > 0.01 && !this.cut) {
+    if (q.blur && look.shutter > 0.01 && !this.cut && this.rush > 1.2) {
       set(pass.blur, 'uCol', b.texture);
       set(pass.blur, 'uShutter', look.shutter);
       pass.blur.run(r, d);
@@ -514,10 +529,8 @@ export class Frame {
       set(pass.rays, 'uCol', out.texture);
       (pass.rays.mat.uniforms.uSunAt as Uniform<Vector3>).value.set(x, y, shaft * 0.32);
       pass.rays.run(r, half.rays);
-    } else {
-      r.setRenderTarget(half.rays);
-      r.clear(true, false, false);
     }
+    on.value.y = shaft > 0.01 ? 1 : 0;
     // glow of bright things
     this.glow.forEach((t, i) => {
       set(pass.down, 'uCol', i ? this.glow[i - 1]!.texture : out.texture);
