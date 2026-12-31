@@ -1057,8 +1057,11 @@ export class Game implements City {
     }
     if (shown?.what === 'me' && !this.using) {
       // a mirror: the child from the front
-      const a = m.turn + 0.28,
-        d = 2.9;
+      const d = narrow ? 5.4 : 2.9,
+        open = (k: number): number =>
+          this.world.free(m.x, m.y + 1, m.z, m.x + Math.sin(m.turn + k) * d, m.y + 1, m.z + Math.cos(m.turn + k) * d),
+        // from where no wall is in between
+        a = m.turn + ([0.28, -0.4, 0.9, -1, 1.5, -1.6].find(k => open(k) > 0.98) ?? 0.28);
       eye.look([m.x + Math.sin(a) * d, m.y + high * 0.75, m.z + Math.cos(a) * d], [m.x, m.y + high * 0.52, m.z], 40, shift);
       return;
     }
