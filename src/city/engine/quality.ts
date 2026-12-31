@@ -1,0 +1,160 @@
+/* How much a device can draw. The city starts with a careful guess and then watches the clock: when pictures come too
+   slowly it draws fewer dots first, and gives up an effect only when that is not enough. */
+
+export interface Quality {
+  name: 'light' | 'normal' | 'beautiful' | 'cinema';
+  /** dots drawn for every dot of the page */
+  scale: number;
+  scans: 512 | 1024;
+  shadow: number;
+  ao: boolean;
+  ssr: boolean;
+  mirror: number;
+  probe: boolean;
+  /** steps through a cloud; 0 = a flat picture of clouds */
+  clouds: number;
+  mist: number;
+  particles: number;
+  grass: number;
+  sea: 64 | 128 | 256;
+  ripples: number;
+  blur: boolean;
+  /** metres up to which houses and trees show all their parts */
+  detail: number;
+  cars: number;
+  people: number;
+  parallax: number;
+}
+export const LEVELS: readonly Quality[] = [
+  {
+    name: 'light',
+    scale: 0.8,
+    scans: 512,
+    shadow: 768,
+    ao: false,
+    ssr: false,
+    mirror: 0,
+    probe: false,
+    clouds: 0,
+    mist: 0,
+    particles: 32,
+    grass: 0,
+    sea: 64,
+    ripples: 0,
+    blur: false,
+    detail: 70,
+    cars: 14,
+    people: 12,
+    parallax: 0,
+  },
+  {
+    name: 'normal',
+    scale: 1,
+    scans: 512,
+    shadow: 1024,
+    ao: true,
+    ssr: false,
+    mirror: 0.35,
+    probe: false,
+    clouds: 18,
+    mist: 10,
+    particles: 64,
+    grass: 14000,
+    sea: 128,
+    ripples: 128,
+    blur: false,
+    detail: 130,
+    cars: 26,
+    people: 24,
+    parallax: 0,
+  },
+  {
+    name: 'beautiful',
+    scale: 1.25,
+    scans: 1024,
+    shadow: 1536,
+    ao: true,
+    ssr: true,
+    mirror: 0.5,
+    probe: true,
+    clouds: 28,
+    mist: 16,
+    particles: 96,
+    grass: 40000,
+    sea: 128,
+    ripples: 192,
+    blur: true,
+    detail: 190,
+    cars: 40,
+    people: 40,
+    parallax: 10,
+  },
+  {
+    name: 'cinema',
+    scale: 1.6,
+    scans: 1024,
+    shadow: 2048,
+    ao: true,
+    ssr: true,
+    mirror: 0.6,
+    probe: true,
+    clouds: 44,
+    mist: 24,
+    particles: 128,
+    grass: 90000,
+    sea: 256,
+    ripples: 256,
+    blur: true,
+    detail: 260,
+    cars: 56,
+    people: 60,
+    parallax: 18,
+  },
+];
+
+/** The level to begin with, from what the browser says about the graphics chip. */
+export function firstGuess(gpu: string, touch: boolean, cores: number): number {
+  if (/swiftshader|llvmpipe|software|basic render/i.test(gpu)) return 0;
+  if (/apple m\d|rtx|radeon rx|geforce gtx 1[06-9]|arc a\d/i.test(gpu) && !touch) return 2;
+  if (touch) return /apple gpu/i.test(gpu) || cores >= 8 ? 1 : 0;
+  // Safari hides the name of the chip: "Apple GPU" on a computer is a Mac
+  if (/apple gpu/i.test(gpu)) return 2;
+  return /intel|uhd|iris|mali|adreno|powervr/i.test(gpu) ? 1 : cores >= 8 ? 2 : 1;
+}
+
+/** Keeps the pictures coming at a steady speed. Give it the time of every picture; it answers with a new size of the
+    picture (1 = as planned), or with -1 when the level has to go down. */
+export class Governor {
+  size = 1;
+  private mean = 0;
+  private n = 0;
+  private calm = 0;
+  constructor(
+    private readonly goal = 1000 / 50,
+    private readonly low = 0.55,
+  ) {}
+  tick(ms: number): number | null {
+    if (ms > 400) return null; // the page was in the background, or something was loading
+    this.mean += (ms - this.mean) * 0.05;
+    if (++this.n < 45) return null;
+    if (this.mean > this.goal * 1.12) {
+      this.n = 0;
+      this.calm = 0;
+      if (this.size <= this.low + 0.01) return -1;
+      this.size = Math.max(this.low, this.size * (this.mean > this.goal * 1.8 ? 0.75 : 0.88));
+      return this.size;
+    }
+    if (this.mean < this.goal * 0.8 && this.size < 1) {
+      // only after a good while, or the picture would keep jumping between two sizes
+      if (++this.calm < 260) return null;
+      this.calm = this.n = 0;
+      this.size = Math.min(1, this.size * 1.1);
+      return this.size;
+    }
+    return null;
+  }
+  fresh(): void {
+    this.n = this.calm = this.mean = 0;
+    this.size = 1;
+  }
+}
