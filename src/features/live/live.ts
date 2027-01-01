@@ -83,7 +83,9 @@ export const device = (): Device => {
 export const fits = (w: Wish, d: Device): boolean =>
   d.able && w !== 'off' && (w === 'on' || (!d.touch && d.cores >= 6 && (d.memory ?? 8) >= 8 && !d.saves && !d.low && !d.slow));
 
-export const liveReady = (): boolean => state.step === 'ready' && wish() !== 'off';
+/** the boy's sentences were recorded with an older voice: his names and sums would sound like another boy */
+export const liveFor = (): boolean => !boyVoice();
+export const liveReady = (): boolean => state.step === 'ready' && wish() !== 'off' && liveFor();
 
 function close(step: Step): void {
   worker?.terminate();
@@ -95,7 +97,7 @@ function close(step: Step): void {
 
 /** Gets the voice ready, if this device is made for it. Called when a sentence without a recording comes up. */
 export function wantLive(): void {
-  if (worker || state.step === 'failed' || (state.step === 'slow' && wish() !== 'on') || !fits(wish(), device())) return;
+  if (!liveFor() || worker || state.step === 'failed' || (state.step === 'slow' && wish() !== 'on') || !fits(wish(), device())) return;
   const own = location.origin === PAGES || !/(^|\.)lahlahlearn\.com$|\.netlify\.app$/.test(location.hostname),
     from = own ? new URL('voice-live/', document.baseURI).href : HOME + 'voice-live/';
   try {

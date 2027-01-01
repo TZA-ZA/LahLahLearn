@@ -3,8 +3,9 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import * as ort from 'onnxruntime-web/wasm';
 import { describe, expect, it } from 'vitest';
+import { voxSave } from '../src/app/voice/config.js';
 import { FILES } from '../src/features/live/files';
-import { type device, fits } from '../src/features/live/live';
+import { type device, fits, liveFor, liveState, wantLive } from '../src/features/live/live';
 import { nameless } from '../src/features/live/nameless';
 import { inWords, spokenAs } from '../src/features/live/spoken';
 import { FEEL, howFine, type Part, type Parts, RATE, Voice, wav } from '../src/features/live/voice';
@@ -91,6 +92,15 @@ describe('the large files', () => {
 });
 
 describe('the voice', () => {
+  it('belongs to the girl only, until the boy is recorded again too', () => {
+    voxSave({ engine: 'kokoro', kokoro: { voice: 'af_heart' } });
+    expect(liveFor()).toBe(true);
+    voxSave({ engine: 'kokoro', kokoro: { voice: 'am_puck' } });
+    expect(liveFor()).toBe(false);
+    wantLive();
+    expect(liveState().step).toBe('off');
+    voxSave({ engine: 'kokoro', kokoro: { voice: 'af_heart' } });
+  });
   it('is the same Pip as in the recordings', () => {
     const py = readFileSync('tools/voice/record.py', 'utf8'),
       who = ['F1', 'F2', 'F3', 'F4', 'F5', 'M1', 'M2', 'M3', 'M4', 'M5'];
