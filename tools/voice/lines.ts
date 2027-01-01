@@ -208,7 +208,7 @@ export async function spokenLines(): Promise<Spoken[]> {
     const book = /([a-z]+)\.txt$/.exec(f)![1]!;
     for (const p of readBook(book, await load()) as Page[]) add('pip-' + book, p.say[0], p.next[0], p.more[0]);
   }
-  city(add);
+  if (process.env.VOICE_CITY) city(add);
   return [...out.values()];
 }
 

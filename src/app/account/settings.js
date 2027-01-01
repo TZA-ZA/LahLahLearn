@@ -107,7 +107,7 @@ const liveOn = () => fits(wish(), device()) || wish() === 'on';
 function liveText() {
   const s = liveState();
   if (!liveOn()) return 'The voice of this device reads those.';
-  if (s.step === 'loading') return `Loading: ${Math.round(s.part * 100)}%`;
+  if (s.step === 'loading') return tr('Loading…') + ` ${Math.round(s.part * 100)}%`;
   return {
     ready: 'Ready on this device.',
     slow: 'This device is too slow for it. Its own voice helps out.',

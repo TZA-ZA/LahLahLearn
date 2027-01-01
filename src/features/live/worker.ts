@@ -11,6 +11,8 @@ export type Tell =
   | { t: 'failed'; why: string }
   | { t: 'sound'; id: number; sound: Blob | null };
 export const KEPT = 'lll-voice';
+/** nobody hears it: it only shows how quick this device is */
+const TRY = 'Hello! I am your learning buddy. Let us play and learn together.';
 
 const scope = self as unknown as { postMessage(m: Tell): void; onmessage: ((e: MessageEvent<Ask>) => void) | null },
   tell = (m: Tell): void => scope.postMessage(m);
@@ -64,10 +66,10 @@ async function open(from: string): Promise<void> {
     letters = new Int32Array(data.get('letters.bin')!.buffer);
   voice = new Voice(parts, speakers, letters, (type, d, dims) => new ort.Tensor(type as 'float32', d as Float32Array, dims));
   // the first sentence is always slower, the second one shows how quick this device is
-  const order: Order = { text: 'Hello! I am Pip.', tongue: 'en', mood: 'plain', who: 'girl' };
+  const order: Order = { text: TRY, tongue: 'en', mood: 'plain', who: 'girl' };
   await voice.say(order);
   const from0 = performance.now(),
-    s = await voice.say({ ...order, text: 'I am so happy to see you today.' });
+    s = await voice.say(order);
   tell({ t: 'ready', cost: (performance.now() - from0) / 1000 / (s!.wave.length / RATE) });
 }
 

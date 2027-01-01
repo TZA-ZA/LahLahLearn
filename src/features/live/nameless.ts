@@ -1,5 +1,5 @@
-/** The same sentence without calling the child by name: "Well done, Danial!" is "Well done!". A sentence that talks
-    about the child ("Danial has three apples") stays as it is. */
+/** The same sentence without calling the child by name: a cheer with a name at the end is the same cheer without it.
+    A sentence that talks about the child stays as it is. */
 export function nameless(text: string, name: string): string {
   if (!name || !text.includes(name)) return text;
   const n = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
