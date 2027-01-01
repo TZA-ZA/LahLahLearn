@@ -142,7 +142,8 @@ export async function spokenLines(): Promise<Spoken[]> {
     for (const [p, r, ws] of w.qs as [string, string, string[]][]) quiz('world-' + w.g, p, r, ws);
   }
   add('world-goals', 'Which goal is this?');
-  for (const g of SDG as [number, string, string, string][]) add('world-goals', g[1], g[2], 'I can: ' + g[3]);
+  for (const g of SDG as [number, string, string, string][])
+    add('world-goals', g[1], g[2], 'I can: ' + g[3], `Which number is ${g[1]}?`, `Goal ${g[0]} is`, `What can we do for ${g[1]}?`, g[3]);
   for (const d of Object.values(DISC as Record<string, { n: string; items: () => { say: string }[] }>))
     add('look', d.n, ...d.items().map(x => x.say));
   for (const [ch, sound] of Object.entries(LSN2 as Record<string, string>)) add('look', `${ch.toUpperCase()} says ${sound}.`);
