@@ -477,7 +477,7 @@ function market(c: City): Build {
     chosen = new Set<Good>();
   let note = '',
     tries = 0;
-  setTimeout(() => c.say(t('shopAsk', { n: S.money }) + ' ' + S.need.map(n => t(n)).join(', ')), 50);
+  setTimeout(() => c.say(t('shopAsk', { n: S.money }) + ' ' + S.need.map(n => t(n)).join('. ')), 50);
   return s => {
     const b = basket(S, [...chosen]);
     return {
@@ -488,7 +488,7 @@ function market(c: City): Build {
           'div',
           { class: 'ask' },
           h('p', {}, t('shopAsk', { n: S.money })),
-          listen(c, t('shopAsk', { n: S.money }) + ' ' + S.need.map(n => t(n)).join(', ')),
+          listen(c, t('shopAsk', { n: S.money }) + ' ' + S.need.map(n => t(n)).join('. ')),
         ),
         h(
           'ul',

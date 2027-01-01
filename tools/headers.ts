@@ -12,6 +12,8 @@ export function backend(): string {
 }
 /** where the page "Find help" looks up clinics when a family asks for it */
 const LOOKUP = ['https://overpass-api.de', 'https://overpass.kumi.systems', 'https://overpass.private.coffee'];
+/** our own pages on GitHub, which hold the large files of Pip's voice (src/features/live) */
+const PAGES = 'https://tza-za.github.io';
 const TILES = 'https://tile.openstreetmap.org';
 const FILMS = 'https://www.youtube-nocookie.com';
 
@@ -32,9 +34,17 @@ export function appPolicy(o: { header?: boolean; also?: string[] } = {}): string
     'img-src': ["'self'", 'data:', 'blob:', TILES],
     'font-src': ["'self'"],
     'media-src': ["'self'", 'blob:', 'data:'],
-    'connect-src': ["'self'", 'blob:', 'data:', db, db.replace('https:', 'wss:'), ...LOOKUP, ...OWN_SERVICES, ...(o.also ?? [])].filter(
-      Boolean,
-    ),
+    'connect-src': [
+      "'self'",
+      'blob:',
+      'data:',
+      db,
+      db.replace('https:', 'wss:'),
+      PAGES,
+      ...LOOKUP,
+      ...OWN_SERVICES,
+      ...(o.also ?? []),
+    ].filter(Boolean),
     'worker-src': ["'self'", 'blob:'],
     'frame-src': ["'self'", FILMS],
     'manifest-src': ["'self'"],
@@ -100,7 +110,9 @@ export function headersFile(): string {
       of('/app/*', keep(365, ', immutable')),
       of('/assets/fonts/*', keep(365, ', immutable')),
       ...['assets', 'signs', 'films', 'audio', 'vision'].map(d => of(`/${d}/*`, keep(7, ', stale-while-revalidate=2592000'))),
-      ...['/city/scans/*', '/city/scans-small/*', '/city/people/*'].map(p => of(p, keep(7, ', stale-while-revalidate=2592000'))),
+      ...['/city/scans/*', '/city/scans-small/*', '/city/people/*', '/city/things/*', '/voice-live/*'].map(p =>
+        of(p, keep(7, ', stale-while-revalidate=2592000')),
+      ),
       of('/assets/config.js', fresh),
       of('/assets/partners.json', fresh),
       ...['/', '/index.html', '/journey/*', '/city/', '/city/index.html', '/sw.js', '/files.json', '/manifest.webmanifest'].map(p =>

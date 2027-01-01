@@ -27,6 +27,7 @@ import { sfxPop, uiSndOn } from '../sound/effects.js';
 import { musOn, musSync } from '../sound/music.js';
 import { VOX, VOXL, voxGet, voxSave } from '../voice/config.js';
 import { voxSpeak } from '../voice/engines.js';
+import { device, fits, liveChosen, liveState, watchLive, wish } from '../../features/live/live';
 import { hear } from '../voice/say.js';
 import { WTIME, wtMode } from '../world3d/palette.js';
 
@@ -101,6 +102,24 @@ function pageHelpers() {
   go('profile');
 }
 
+/* names, sums and answers that nobody could record are said in Pip's own voice too, made on this device */
+const liveOn = () => fits(wish(), device()) || wish() === 'on';
+function liveText() {
+  const s = liveState();
+  if (!liveOn()) return 'The voice of this device reads those.';
+  if (s.step === 'loading') return `Loading: ${Math.round(s.part * 100)}%`;
+  return {
+    ready: 'Ready on this device.',
+    slow: 'This device is too slow for it. Its own voice helps out.',
+    failed: 'It could not be loaded. Please check the internet connection.',
+    off: 'It loads the first time it is needed.',
+  }[s.step];
+}
+function liveRow() {
+  const on = liveOn();
+  return `<button class="card flat row" style="flex-wrap:nowrap;justify-content:space-between;text-align:left;padding:14px 18px" id="voxLive" role="switch" aria-checked="${on}"><span class="stack" style="gap:2px"><b>Say names, sums and new answers in this voice too</b><span class="muted small">Made on this device, nothing is sent anywhere. The files are about 150 MB and load once.</span><span class="small" id="voxLiveIs" role="status">${liveText()}</span></span><i class="sw ${on ? 'on' : ''}"></i></button>`;
+}
+
 function voxCard() {
   const v = voxGet(),
     e = v.engine,
@@ -156,7 +175,8 @@ function voxCard() {
   }
   const more = Object.keys(VOX).filter(k => !['device', 'kokoro'].includes(k));
   return `<div class="card stack" style="gap:14px"><div class="stack" style="gap:2px"><b>Voice</b><span class="muted small">Used whenever the app reads aloud: questions, feelings, hand signs and your buddy.</span></div>
-   <div class="g3" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${tile('girl', girl, 'Happy girl', 'Warm and cheerful')}${tile('boy', boy, 'Happy boy', 'Bright and playful')}${tile('device', dev, 'Device voice', 'Built in, works offline')}</div>
+   <div class="g3" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${tile('girl', girl, 'Happy girl', 'Soft and warm')}${tile('boy', boy, 'Happy boy', 'Bright and playful')}${tile('device', dev, 'Device voice', 'Built in, works offline')}</div>
+   ${girl || boy ? liveRow() : ''}
    <div class="row" style="gap:10px"><button class="btn sm" id="voxTest">${ic('vol', 16)} Test this voice</button><span class="muted small" id="voxMsg" role="status"></span></div>
    <details class="vxadv" ${adv ? 'open' : ''}><summary class="small"><b>More voices</b> <span class="muted">(other voices and online services)</span></summary>
     <div class="stack" style="gap:12px;margin-top:12px"><div class="g3" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${more.map(k => `<button class="bpick ${e === k ? 'on' : ''}" data-vox="${k}" aria-pressed="${e === k}" style="padding:12px 10px"><b>${VOX[k].n}</b><span class="muted small">${VOX[k].d}</span></button>`).join('')}</div>
@@ -205,6 +225,21 @@ function voxBind(box) {
         if (i.dataset.vf === 'key') setComfort(box);
       }),
   );
+  const own = $('#voxLive', box);
+  if (own) {
+    own.onclick = () => {
+      const o = voxGet();
+      o.kokoro.live = liveOn() ? 'off' : 'on';
+      voxSave(o);
+      liveChosen();
+      setComfort(box);
+    };
+    const off = watchLive(() => {
+      const el = $('#voxLiveIs', box);
+      if (!el || !el.isConnected) return off();
+      el.textContent = tr(liveText());
+    });
+  }
   const t = $('#voxTest', box);
   if (t)
     t.onclick = async () => {

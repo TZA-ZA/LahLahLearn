@@ -22,6 +22,12 @@ import { ANIMALS, animals, many, nameOf } from '../../src/features/pip/animals';
 import { type Page, readBook } from '../../src/features/pip/search';
 import * as play from '../../src/features/play3d/rounds';
 import { FEELINGS, STORIES, teller } from '../../src/features/stories/data';
+import { SKILLS } from '../../src/city/home/skills';
+import { LESSONS } from '../../src/city/play/lessons';
+import { customers, shopping } from '../../src/city/play/jobs';
+import { rng } from '../../src/city/engine/maths';
+import { needLicence } from '../../src/city/ui/places';
+import { t as cityText, type Word, WORDS } from '../../src/city/ui/words';
 
 export interface Spoken {
   id: string;
@@ -202,5 +208,34 @@ export async function spokenLines(): Promise<Spoken[]> {
     const book = /([a-z]+)\.txt$/.exec(f)![1]!;
     for (const p of readBook(book, await load()) as Page[]) add('pip-' + book, p.say[0], p.next[0], p.more[0]);
   }
+  city(add);
   return [...out.values()];
+}
+
+/** The 3D City: its words, the skills for real life, the lessons, and what is said at the jobs. */
+function city(add: (pack: string, ...texts: (string | undefined)[]) => void): void {
+  const walk = (pack: string, x: unknown): void => {
+    if (!x || typeof x !== 'object') return;
+    const a = x as unknown[];
+    // three texts that belong together: English, Malay, Chinese
+    if (Array.isArray(x) && a.length === 3 && a.every(y => typeof y === 'string') && /[\u3400-\u9fff]/.test(a[2] as string))
+      add(pack, a[0] as string);
+    else for (const y of Object.values(x)) walk(pack, y);
+  };
+  walk('city', WORDS);
+  for (const s of SKILLS) walk(`city-skill-${s.id}`, s);
+  for (const l of LESSONS) walk('city-lessons', l);
+  for (let n = 1; n <= 160; n++) add('city', cityText('youGot', { n }));
+  for (let n = 30; n <= 110; n += 10) add('city', cityText('hSlow', { n }));
+  for (const x of ['lDrive', 'lSail', 'lFly'] as const) add('city', cityText('licence', { x: cityText(x) }));
+  for (const x of ['car', 'boat', 'plane'] as const) add('city', needLicence(x));
+  for (const x of ['binPaper', 'binGlass', 'binPlastic'] as const) add('city', cityText('sortWhy', { x: cityText(x) }));
+  for (const x of SKILLS) add('city', cityText('learnThis', { x: x.name[0] }));
+  for (let i = 0; i < 400; i++) {
+    for (const q of customers(rng(i))) {
+      const put = { x: cityText(q.what), a: q.price, b: q.pays, n: q.pays - q.price };
+      for (const w of ['changeAsk', 'changeYes', 'changeLess', 'changeMore'] as Word[]) add('city', cityText(w, put));
+    }
+    add('city', cityText('shopAsk', { n: shopping(rng(i)).money }));
+  }
 }

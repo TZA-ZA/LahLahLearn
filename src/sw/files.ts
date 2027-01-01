@@ -18,6 +18,8 @@ export function packOf(path: string): Pack | null {
   // the plain pages are for visitors, who are online
   if (/^(about|team|contact|privacy|terms|refunds|cookies|thank-you)\/|^pages\.|^assets\/img\/share\.png|\.map$|LICENSE|README/.test(path))
     return null;
+  // the voice that is made on the device keeps its own files (src/features/live/worker.ts)
+  if (/^voice-live\//.test(path)) return null;
   const sign = /^signs\/(en|ms|zh|ta)\//.exec(path);
   if (sign) return `signs-${sign[1] as 'en'}`;
   if (/^signs\//.test(path)) return 'learn';

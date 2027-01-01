@@ -2,7 +2,8 @@ import { cur } from '../core/routes.js';
 import { curArg, pipTalk, setPipTalk } from '../pip/config.js';
 import { sayDevice, speakable } from './device.js';
 import { sentences } from '../../features/kit/sentences';
-import { mayTalk, pipHas, say } from './say.js';
+import { wantLive } from '../../features/live/live';
+import { mayTalk, pipCan, say } from './say.js';
 import { moodOf } from '../../features/kit/mood';
 
 /* the voice of the device speaks with feeling: every sentence has a mood that sets its pace, its height and how loud it is */
@@ -25,7 +26,7 @@ export const sayVol = () => (storyVoice() ? 0.55 : pipTalk ? 0.6 : 0.85);
 export const sayPace = () => (storyVoice() ? 0.8 : 1);
 
 /* a breath after a calm sentence, hardly any after a cheer (milliseconds) */
-const PAUSE = { calm: 480, gentle: 320, ask: 260, cheer: 170, wow: 170 };
+export const PAUSE = { calm: 480, gentle: 320, care: 320, ask: 260, cheer: 170, wow: 170 };
 
 function sayChain(parts, done) {
   sayQ = { parts, i: 0 };
@@ -75,7 +76,10 @@ export function pipSay(text, done) {
     sayChain(sentences(t), done);
     return true;
   };
-  if (pipHas(t) === null) return void chain();
+  if (!pipCan(t)) {
+    wantLive();
+    return void chain();
+  }
   sayNext = done || null;
   if (say(t, null, chain)) return;
   sayNext = null;

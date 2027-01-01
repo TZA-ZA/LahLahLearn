@@ -49,6 +49,7 @@ const SWING = {
   ask: [0.45, 0.3],
   tell: [0.4, 0.35],
   gentle: [0.6, 0.2],
+  care: [0.6, 0.15],
   calm: [0.78, 0],
   plain: [0.5, 0.15],
 };
@@ -59,6 +60,7 @@ const STYLE = {
   ask: 'friendly',
   tell: 'friendly',
   gentle: 'hopeful',
+  care: 'friendly',
   calm: 'hopeful',
   plain: 'friendly',
 };

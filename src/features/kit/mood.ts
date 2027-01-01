@@ -2,7 +2,7 @@
    made on the spot, the one of the device or of a service, follows them too. Works for English, Malay and Chinese. */
 import { sentences } from './sentences';
 
-export type Mood = 'wow' | 'cheer' | 'gentle' | 'calm' | 'ask' | 'tell' | 'plain';
+export type Mood = 'wow' | 'cheer' | 'gentle' | 'calm' | 'care' | 'ask' | 'tell' | 'plain';
 
 const has = (words: string, more = ''): RegExp => new RegExp(`\\b(?:${words})\\b${more ? '|' + more : ''}`, 'i');
 const CALM = has(
@@ -18,9 +18,15 @@ const CALM = has(
     '哇|太棒|好极了|你做到了|万岁|惊喜',
   ),
   CHEER = has(
-    "well done|great|good (?:job|work|try|idea|morning)|nice (?:one|work|to)|lovely|wonderful|super|perfect|correct|that is right|that's right|you are right|thank you|thanks|happy|glad|proud|fun|love|loves|hello|hi|welcome|let's go|let us (?:play|go|start|dance)|birthday|party|bagus|betul|gembira|terima kasih|selamat|helo|hai|jom|seronok|sayang",
+    "you (?:get|got|earned) \\d+|well done|great|good (?:job|work|try|idea|morning)|nice (?:one|work|to)|lovely|wonderful|super|perfect|correct|that is right|that's right|you are right|thank you|thanks|happy|glad|proud|fun|love|loves|hello|hi|welcome|let's go|let us (?:play|go|start|dance)|birthday|party|bagus|betul|gembira|terima kasih|selamat|helo|hai|jom|seronok|sayang",
     '很好|做得好|真棒|对了|答对|高兴|开心|谢谢|你好|欢迎|出发|生日|喜欢',
   );
+
+/** something can hurt or go wrong: said slowly and seriously, but kindly */
+const CARE = has(
+  'careful(?:ly)?|danger(?:ous)?|never|burns?|sharp|poison(?:ous)?|emergency|999|fire(?: brigade)?|smoke|stay away|keep away|do not (?:touch|open|run|go|eat|drink|play with)|stranger|bahaya|berhati-hati|jangan|kecemasan|api|asap',
+  '小心|危险|千万|紧急|着火|冒烟|烫|不要(?:碰|摸|开|吃|喝)',
+);
 
 /** `story`: somebody is telling a story, so even a quiet sentence has a melody. */
 export function moodOf(sentence: string, story = false): Mood {
@@ -30,6 +36,7 @@ export function moodOf(sentence: string, story = false): Mood {
   if (CALM.test(s)) return 'calm';
   if (GENTLE.test(s)) return 'gentle';
   if (asks) return 'ask';
+  if (!story && CARE.test(s)) return 'care';
   if (WOW.test(s)) return 'wow';
   if (CHEER.test(s) || /[!！]["'”’)]*$/.test(s)) return 'cheer';
   return story ? 'tell' : 'plain';
@@ -41,6 +48,7 @@ export const SPEAK: Record<Mood, { rate: number; pitch: number; loud: number }> 
   cheer: { rate: 1.02, pitch: 1.26, loud: 1 },
   gentle: { rate: 0.84, pitch: 1.0, loud: 0.86 },
   calm: { rate: 0.74, pitch: 0.92, loud: 0.72 },
+  care: { rate: 0.86, pitch: 1.02, loud: 1 },
   ask: { rate: 0.94, pitch: 1.22, loud: 1 },
   tell: { rate: 0.92, pitch: 1.14, loud: 1 },
   plain: { rate: 0.94, pitch: 1.1, loud: 1 },
@@ -49,7 +57,7 @@ export const SPEAK: Record<Mood, { rate: number; pitch: number; loud: number }> 
 /** One mood for a text of several sentences, for a service that is asked once. Comfort wins over a cheer. */
 export function moodOfAll(text: string, story = false): Mood {
   const all = sentences(text).map(x => moodOf(x, story));
-  for (const m of ['calm', 'gentle', 'wow', 'cheer'] as const) if (all.includes(m)) return m;
+  for (const m of ['calm', 'gentle', 'care', 'wow', 'cheer'] as const) if (all.includes(m)) return m;
   return all.at(-1) ?? 'plain';
 }
 
@@ -59,6 +67,7 @@ export const MANNER: Record<Mood, string> = {
   cheer: 'cheerful and proud, with a smile',
   gentle: 'soft and comforting, like holding a hand',
   calm: 'very slow, quiet and peaceful, almost a whisper',
+  care: 'serious and caring, a little slower, never frightening',
   ask: 'curious and friendly, the voice rises at the end',
   tell: 'like reading a bedtime story, with a lively melody',
   plain: 'warm and clear',

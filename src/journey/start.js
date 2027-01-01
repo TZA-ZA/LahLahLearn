@@ -44,7 +44,7 @@ import {
   set_T,
   sunL,
 } from './three/core.js';
-import { loop, setClock } from './three/loop.js';
+import { firstLook, loop, setClock } from './three/loop.js';
 import { reserve } from './three/paths.js';
 import { applyMode, openAdjust } from './ui/adjust.js';
 import { closeDrawer, cycleTod, openDrawer, todBtn } from './ui/drawer.js';
@@ -59,7 +59,10 @@ import { START, ZONES } from './world/zones.js';
 
 const loadThree = () => import('three');
 
-function buildWorld() {
+/* The film plays while the islands are built, so every part is one step and the browser gets a moment after each of them.
+   Otherwise the film, its words and its voice would stand still for seconds. */
+const rest = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+async function buildWorld() {
   /* colours are written as sRGB; convert them so lighting and filmic tone mapping work in linear light */
   if (!T.Color.prototype._lin) {
     const sh = T.Color.prototype.setHex,
@@ -123,38 +126,61 @@ function buildWorld() {
     };
   step('Making the sea…');
   buildSky();
+  await rest();
   buildWater();
+  await rest();
   buildIslands();
+  await rest();
   buildPath();
+  await rest();
   reserve(START[0], START[1], 3);
   step('Building the islands…');
   buildStops();
+  await rest();
   buildTransitions();
+  await rest();
   seeThrough(buildLandmarks);
+  await rest();
   buildPlatforms();
+  await rest();
   buildGarden();
+  await rest();
   buildBabies();
+  await rest();
   buildChests();
+  await rest();
   buildPearls();
+  await rest();
   buildSigns();
+  await rest();
   step('Planting trees…');
   seeThrough(buildDecor);
+  await rest();
   buildCoins();
+  await rest();
   buildFish();
+  await rest();
   try {
     buildSea();
   } catch (e) {
     console.warn('sea', e);
   }
+  await rest();
   buildAnimals();
+  await rest();
   buildButterflies();
+  await rest();
   buildTreasure();
+  await rest();
   buildPieces();
+  await rest();
   zoneGroups();
+  await rest();
   makePlayer();
   setupFriends();
   setupInput();
   questInit();
+  await rest();
   applyMode(true);
   hud();
   jcard(true);
@@ -218,6 +244,7 @@ function buildWorld() {
       }
     }
   });
+  await firstLook();
   loop();
   const ld = $('#loading');
   ld.classList.add('out');
@@ -276,18 +303,12 @@ export function init() {
       set_T(TH);
       return fontsReady(2200);
     })
-    .then(() => {
-      const TH = T;
-      {
-        set_T(TH);
-        try {
-          buildWorld();
-        } catch (e) {
-          console.error(e);
-          $('#ldmsg').textContent = 'Something went wrong: ' + e.message;
-        }
-      }
-    })
+    .then(() =>
+      buildWorld().catch(e => {
+        console.error(e);
+        $('#ldmsg').textContent = 'Something went wrong: ' + e.message;
+      }),
+    )
     .catch(() => {
       $('#ldmsg').textContent = 'Could not load the 3D engine. Check the internet connection and refresh.';
     });

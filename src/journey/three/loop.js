@@ -18,7 +18,7 @@ import { updGrass } from '../scene/grass.js';
 import { FX, GFX } from '../scene/magic.js';
 import { fadeOccluders } from '../scene/stops.js';
 import { useFallbackMaterials } from '../scene/water.js';
-import { SHADER_FAIL, UT, W } from './core.js';
+import { SHADER_FAIL, UT, W, scene } from './core.js';
 import { postRender } from './post.js';
 import { BUB } from '../ui/messages.js';
 import { drawMini, mmT, set_mmT, updCrumbs } from '../ui/minimap.js';
@@ -40,10 +40,43 @@ export let TIME = 0;
 
 export let clock = null;
 
+/* behind the opening film the world is drawn a few times, so that everything is ready, and then it waits:
+   the film needs the graphics chip for itself */
+let drawn = 0;
+const filming = () => drawn > 5 && !!document.querySelector('#intro:not(.out)');
+
+/* The first picture of a world is slow: the graphics chip gets to know every shape, colour and shadow. So the parts are
+   drawn one after the other, with a moment for the film between them. */
+export async function firstLook() {
+  updateCamera(0);
+  const lit = o => {
+      let yes = false;
+      o.traverse(x => (yes = yes || !!x.isLight));
+      return yes;
+    },
+    parts = scene.children.filter(o => o.visible && !lit(o));
+  for (const o of parts) o.visible = false;
+  try {
+    for (let i = 0, many = 2; i < parts.length;) {
+      const some = parts.slice(i, (i += many)),
+        from = performance.now();
+      for (const o of some) o.visible = true;
+      postRender();
+      for (const o of some) o.visible = false;
+      many = performance.now() - from > 60 ? 1 : Math.min(40, many * 2);
+      await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+    }
+  } finally {
+    for (const o of parts) o.visible = true;
+  }
+}
+
 export function loop() {
   requestAnimationFrame(loop);
   if (document.hidden || held) return;
   const dt = Math.min(clock.getDelta(), 0.05);
+  if (filming()) return;
+  drawn++;
   TIME += dt;
   UT.value = TIME;
   if (CH && CH.runner) updChallenge(dt);
