@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { PerspectiveCamera } from 'three-now';
 import { describe, expect, it } from 'vitest';
 import { homeSolids } from '../src/city/home/indoors';
 import { isMade } from '../src/city/home/made';
@@ -9,6 +10,8 @@ import { Run, SKILLS } from '../src/city/home/skills';
 import { Things } from '../src/city/home/things';
 import { Land } from '../src/city/land/height';
 import { World } from '../src/city/move/world';
+import { Eye } from '../src/city/play/camera';
+import type { Input } from '../src/city/play/input';
 import { fresh, read } from '../src/city/play/save';
 import { buildTown } from '../src/city/town/build';
 import { Geo } from '../src/city/town/geo';
@@ -224,5 +227,23 @@ describe('skills for real life', () => {
     const old = JSON.parse(JSON.stringify(fresh())) as Record<string, unknown>;
     delete old.skills;
     expect(read(JSON.stringify(old)).skills).toEqual({});
+  });
+});
+
+describe('the camera on the hill', () => {
+  it('never cuts through the child, in the house high above the sea or on the mountain', () => {
+    const hill = town.indoors.find(h => h.id === 'hill')!,
+      turn = hill.turn + Math.PI;
+    for (const b of [1.2, 3.2, DEEP / 2 + 6]) {
+      const [x, z] = toTown(hill, 0, b),
+        y = b < DEEP / 2 ? hill.y : world.floor(x, z, hill.y + 1).y,
+        eye = new Eye(new PerspectiveCamera(), world),
+        i = { dragX: 0, dragY: 0, zoom: 0, touch: false, still: 0 } as unknown as Input;
+      eye.yaw = turn;
+      for (let n = 0; n < 40; n++) eye.update(0.033, i, 'foot', { x, y, z, turn, v: 0, long: 0, high: 1.3 }, false, { x: 0, y: 0 });
+      const far = Math.hypot(eye.cam.position.x - x, eye.cam.position.z - z);
+      expect(y, 'it is high up').toBeGreaterThan(150);
+      expect(eye.cam.near, `${b} m: the camera is ${far.toFixed(2)} m away`).toBeLessThan(far - 0.35);
+    }
   });
 });

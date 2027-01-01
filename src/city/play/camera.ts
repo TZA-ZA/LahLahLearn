@@ -4,6 +4,11 @@ import { clamp, damp, lerp, turn as way } from '../engine/maths';
 import type { World } from '../move/world';
 import type { Input } from './input';
 
+/** Everything closer than this is not drawn. Far things need fine numbers high up, in a plane or on a mountain, but
+    the line always stays well in front of the child, and in a room it never comes near anybody. */
+export const cutAt = (high: number, far: number, home: boolean): number =>
+  home ? 0.18 : clamp(Math.min((high - 30) / 90, (far - 0.5) * 0.5), 0.18, 1.6);
+
 export type View = 'foot' | 'car' | 'boat' | 'plane' | 'face';
 export class Eye {
   /** direction it looks, and how far down */
@@ -142,8 +147,7 @@ export class Eye {
     }
     const fov = home ? 68 : v === 'foot' ? 58 : v === 'face' ? 34 : lerp(56, calm ? 58 : 70, clamp(speed / 55));
     this.cam.fov = this.first ? fov : damp(this.cam.fov, fov, 3, dt);
-    // far things need fine numbers when flying high
-    this.cam.near = clamp((c.y - 30) / 90, 0.18, 1.6);
+    this.cam.near = cutAt(c.y, d, !!home);
     this.aside(shift);
     this.first = false;
   }
