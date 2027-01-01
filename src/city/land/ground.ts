@@ -25,7 +25,7 @@ import {
 import { material, U } from '../engine/gl';
 import { SCANS } from '../engine/scans';
 import { SHADOW_LAYER } from '../engine/shadows';
-import { MIRROR_LAYER, type Stage } from '../engine/stage';
+import { drawAt, LAST, MIRROR_LAYER, type Stage } from '../engine/stage';
 import { type Land, N, SPAN } from './height';
 
 const GRID = 32,
@@ -167,7 +167,10 @@ export class Ground {
     for (const m of [this.mesh, this.dark, this.glass]) m.frustumCulled = false;
   }
   add(stage: Stage): void {
-    for (const m of [this.mesh, this.dark, this.glass]) stage.add(m, null);
+    for (const m of [this.mesh, this.dark, this.glass]) {
+      drawAt(m, LAST);
+      stage.add(m, null);
+    }
     this.dark.layers.set(SHADOW_LAYER);
     this.glass.layers.set(MIRROR_LAYER);
     // close by, streets and lawns are flat: only a low sun behind a hill throws the shadow of the land there

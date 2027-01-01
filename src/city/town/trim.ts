@@ -10,6 +10,7 @@ import {
   WebGLRenderTarget,
 } from 'three-now';
 import { Pass, U } from '../engine/gl';
+import { lean } from '../engine/textures';
 
 export const TRIM = {
   cornice: 0,
@@ -72,7 +73,7 @@ export function makeTrim(r: WebGLRenderer): void {
     minFilter: LinearMipmapLinearFilter,
     magFilter: LinearFilter,
     generateMipmaps: true,
-    anisotropy: Math.min(8, r.capabilities.getMaxAnisotropy()),
+    anisotropy: lean.most,
   });
   new Pass(FS, {}, {}, false).run(r, t);
   U.uTrim.value = t.textures[0]!;

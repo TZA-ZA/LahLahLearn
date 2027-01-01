@@ -5,6 +5,23 @@ import type { View } from './herd';
 import { SHADOW_LAYER } from './shadows';
 
 export const MIRROR_LAYER = 1;
+/** Near things are drawn first: a dot that is already covered costs nothing, so the order decides how often every dot is
+    worked out. `near` is a step, and inside one step things with the same drawing rule stay together. */
+export const drawAt = (m: { userData: { near?: number } }, step: number): void => void (m.userData.near = step);
+export const stepOf = (metres: number): number => (metres < 20 ? 1 : metres < 70 ? 2 : metres < 200 ? 3 : 4);
+/** the land lies under everything */
+export const LAST = 9;
+interface Drawn {
+  renderOrder: number;
+  id: number;
+  material: { id: number };
+  object: { userData: { near?: number } };
+}
+export const order = (a: Drawn, b: Drawn): number =>
+  a.renderOrder - b.renderOrder ||
+  (a.object.userData.near ?? 2) - (b.object.userData.near ?? 2) ||
+  a.material.id - b.material.id ||
+  a.id - b.id;
 interface Item {
   mesh: Mesh<BufferGeometry | InstancedBufferGeometry, Material | Material[]>;
   main: Material | Material[];
@@ -16,9 +33,9 @@ export class Stage {
   /** water, glass, sparks */
   readonly clear = new Scene();
   private readonly items: Item[] = [];
-  /** asked before every shadow picture, so things can hand over only what is near; -1 = shadows are done */
   /** asked once for every picture: things that move choose what can be seen */
   readonly picks: ((eye: Vector3, view: View) => void)[] = [];
+  /** asked before every shadow picture, so things can hand over only what is near; -1 = shadows are done */
   readonly aims: ((cascade: number) => void)[] = [];
   constructor() {
     for (const s of [this.scene, this.clear]) s.matrixWorldAutoUpdate = false;

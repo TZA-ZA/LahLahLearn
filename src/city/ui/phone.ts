@@ -230,6 +230,7 @@ export const settings =
           x => put('pic', x),
         ),
         h('p', { class: 'small' }, t('picNote')),
+        c.held() ? h('p', { class: 'small', role: 'note' }, t('saving')) : null,
       ],
     };
   };

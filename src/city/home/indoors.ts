@@ -3,7 +3,7 @@
 import { Matrix4, Mesh, type RawShaderMaterial, Vector3 } from 'three-now';
 import { material, U } from '../engine/gl';
 import { clamp, damp } from '../engine/maths';
-import type { Stage } from '../engine/stage';
+import { drawAt, type Stage } from '../engine/stage';
 import { Many, plainLook } from '../move/look';
 import type { Indoor, Solid } from '../town/build';
 import { hex, type Rgb } from '../town/geo';
@@ -163,6 +163,7 @@ export class Indoors {
     for (const m of [shell, things, plain, pane]) {
       this.lay(m, h);
       m.frustumCulled = false;
+      drawAt(m, m === shell ? 0.5 : 0);
     }
     this.stage.add(shell, this.look.shade, true);
     this.stage.add(things, null);

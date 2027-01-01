@@ -26,6 +26,8 @@ export interface Quality {
   cars: number;
   people: number;
   parallax: number;
+  /** sharpness of surfaces at a flat angle */
+  lean: number;
 }
 export const LEVELS: readonly Quality[] = [
   {
@@ -49,6 +51,7 @@ export const LEVELS: readonly Quality[] = [
     cars: 14,
     people: 12,
     parallax: 0,
+    lean: 1,
   },
   {
     name: 'normal',
@@ -71,6 +74,7 @@ export const LEVELS: readonly Quality[] = [
     cars: 26,
     people: 24,
     parallax: 0,
+    lean: 2,
   },
   {
     name: 'beautiful',
@@ -93,6 +97,7 @@ export const LEVELS: readonly Quality[] = [
     cars: 40,
     people: 40,
     parallax: 8,
+    lean: 2,
   },
   {
     name: 'cinema',
@@ -115,6 +120,7 @@ export const LEVELS: readonly Quality[] = [
     cars: 56,
     people: 60,
     parallax: 18,
+    lean: 8,
   },
 ];
 
@@ -128,10 +134,50 @@ export function firstGuess(gpu: string, touch: boolean, cores: number): number {
   return /intel|uhd|iris|mali|adreno|powervr/i.test(gpu) ? 1 : cores >= 8 ? 2 : 1;
 }
 
-/** Keeps the pictures coming at a steady speed. Give it the time of every picture; it answers with a new size of the
-    picture (1 = as planned), or with -1 when the level has to go down. */
+/** A lower level is remembered for some days only: a computer is often slow for a while, and the city gets quicker too. */
+const KEEP = 3 * 86_400_000;
+export const levelNote = (level: number, now: number): string => `${level}@${now}`;
+export function levelRead(note: string | null, now: number): number | null {
+  const [level, at] = (note ?? '').split('@');
+  return at && LEVELS[Number(level)] && now - Number(at) < KEEP && now >= Number(at) ? Number(level) : null;
+}
+
+/** How long the chip really works on a picture. The time between two pictures does not tell: a browser that saves power
+    shows thirty a second however little there is to draw. One picture in twenty is watched until the chip has finished. */
+export class Work {
+  ms: number | undefined;
+  private n = 0;
+  private busy = false;
+  private from = 0;
+  constructor(private readonly gl: WebGL2RenderingContext) {}
+  begin(): void {
+    this.from = performance.now();
+  }
+  end(): void {
+    if (this.busy || ++this.n % 20) return;
+    const { gl, from } = this,
+      sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!sync) return;
+    gl.flush();
+    this.busy = true;
+    const look = () => {
+      const now = performance.now();
+      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) !== gl.SIGNALED && now - from < 300 && !gl.isContextLost())
+        return void setTimeout(look, 1);
+      gl.deleteSync(sync);
+      this.ms = this.ms === undefined ? now - from : this.ms + (now - from - this.ms) * 0.3;
+      this.busy = false;
+    };
+    setTimeout(look, 1);
+  }
+}
+
+/** Keeps the pictures coming at a steady speed. Give it the time between two pictures, and the time the chip works on one
+    if that is known; it answers with a new size of the picture (1 = as planned), or with -1 when the level has to go down. */
 export class Governor {
   size = 1;
+  /** the pictures come slowly although the chip is idle most of the time: the browser or the screen sets the pace */
+  held = false;
   private mean = 0;
   private n = 0;
   private calm = 0;
@@ -142,10 +188,12 @@ export class Governor {
     private readonly goal = 1000 / 58,
     private readonly low = 0.72,
   ) {}
-  tick(ms: number): number | null {
+  tick(ms: number, work?: number): number | null {
     if (ms > 400) return null; // the page was in the background, or something was loading
     this.mean += (ms - this.mean) * 0.05;
     if (++this.n < 45) return null;
+    this.held = this.mean > this.goal * 1.12 && work !== undefined && work < this.mean * 0.72;
+    if (this.held) return null;
     if (this.mean > this.goal * 1.12) {
       this.n = 0;
       this.calm = 0;
@@ -169,6 +217,6 @@ export class Governor {
     this.n = this.calm = this.mean = 0;
     this.size = 1;
     this.wait = 240;
-    this.tried = false;
+    this.tried = this.held = false;
   }
 }

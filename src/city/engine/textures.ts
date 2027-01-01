@@ -67,6 +67,9 @@ export const SCAN_IS: Record<Scan, readonly [size: number, rough: number, deep: 
 const place = new URL('../', document.baseURI).href;
 
 /** Several pictures of one size as the layers of one. They come one by one, straight into their layer. */
+/** how many times a picture is read where it is seen at a flat angle, like a street that runs away from the eye. Eight
+    times looks best on a single picture, but here every picture is added to the last ones, so two are enough. */
+export const lean = { most: 2 };
 export async function loadStack(
   r: WebGLRenderer,
   files: readonly string[],
@@ -84,7 +87,7 @@ export async function loadStack(
   t.wrapS = t.wrapT = RepeatWrapping;
   t.minFilter = LinearMipmapLinearFilter;
   t.magFilter = LinearFilter;
-  t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy());
+  t.anisotropy = lean.most;
   t.generateMipmaps = true;
   t.source.dataReady = false;
   t.needsUpdate = true;

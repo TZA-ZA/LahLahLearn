@@ -1,7 +1,7 @@
 /* Opens the city: finds out how much the device can draw, builds everything behind a loading picture, and starts the
    clock. Inside the app it talks to the page around it. */
 import { WebGLRenderer } from 'three-now';
-import { firstGuess, Governor, LEVELS } from '../engine/quality';
+import { firstGuess, Governor, LEVELS, levelNote, levelRead, Work } from '../engine/quality';
 import { h } from '../ui/dom';
 import { setLang, t, type Word } from '../ui/words';
 import { Game, type Host } from './game';
@@ -9,7 +9,7 @@ import { type CitySave, KEY, read } from './save';
 import { CityScene } from './scene';
 
 /** the level that was right last time on this device */
-const LEVEL_KEY = 'lahlah.city.level';
+const LEVEL_KEY = 'lahlah.city.level2';
 const store = {
   get(k: string): string | null {
     try {
@@ -100,17 +100,14 @@ export async function start(): Promise<void> {
     gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)),
     names = LEVELS.map(l => l.name),
     chosen = names.indexOf(save.set.pic as (typeof names)[number]),
-    known = store.get(LEVEL_KEY),
+    known = levelRead(store.get(LEVEL_KEY), Date.now()),
     level = q.has('q')
       ? Number(q.get('q'))
       : chosen >= 0
         ? chosen
-        : known !== null && LEVELS[Number(known)]
-          ? Number(known)
-          : firstGuess(gpu, matchMedia('(pointer: coarse)').matches, navigator.hardwareConcurrency || 4),
+        : (known ?? firstGuess(gpu, matchMedia('(pointer: coarse)').matches, navigator.hardwareConcurrency || 4)),
     quality = LEVELS[level]!,
     scene = new CityScene(r, quality);
-  if (save.set.pic === 'auto') store.set(LEVEL_KEY, String(level));
   try {
     await scene.build(p => {
       bar.style.width = `${Math.round(p * 100)}%`;
@@ -159,7 +156,9 @@ export async function start(): Promise<void> {
     load.classList.remove('gone');
     fail('noLoad');
   });
-  const gov = new Governor();
+  const gov = new Governor(),
+    work = new Work(gl as WebGL2RenderingContext);
+  game.held = () => gov.held;
   let last = performance.now(),
     count = 0;
   const loop = (now: number): void => {
@@ -167,16 +166,18 @@ export async function start(): Promise<void> {
     const ms = now - last;
     last = now;
     if (game.paused || document.hidden) return;
+    work.begin();
     game.tick(ms);
+    work.end();
     if (++count < 90 || q.has('q')) return;
-    const g = gov.tick(ms);
+    const g = gov.tick(ms, work.ms);
     if (g === null) return;
     if (g > 0) {
       scene.frame.size = g;
       resize();
     } else if (level > 0 && save.set.pic === 'auto') {
       // even a small picture is too much: one level lower, and remember it
-      store.set(LEVEL_KEY, String(level - 1));
+      store.set(LEVEL_KEY, levelNote(level - 1, Date.now()));
       gov.fresh();
       host.again();
     }

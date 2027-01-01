@@ -313,6 +313,11 @@ const W = {
   picBeautiful: ['Beautiful', 'Cantik', '精美'],
   picCinema: ['Cinema', 'Pawagam', '电影'],
   picNote: ['The city starts again with the new picture.', 'Bandar bermula semula dengan gambar baharu.', '城市会用新的画面重新开始。'],
+  saving: [
+    'This device is saving power, so the browser shows fewer pictures a second. Plug in the charger and the city runs smoothly again.',
+    'Peranti ini sedang menjimatkan kuasa, jadi pelayar menunjukkan kurang gambar sesaat. Pasang pengecas dan bandar akan lancar semula.',
+    '这台设备正在省电，所以浏览器每秒显示的画面变少了。接上充电器，城市就会恢复流畅。',
+  ],
   time: ['Time of day', 'Waktu', '时间'],
   tMove: ['Moves on', 'Berjalan', '会变化'],
   tMorning: ['Morning', 'Pagi', '早上'],

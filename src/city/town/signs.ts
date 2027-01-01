@@ -1,6 +1,7 @@
 /* Signs of shops and streets, painted once on a canvas. The shops are invented. As in many towns in Malaysia, a sign may
    speak Malay, English or Chinese. */
 import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, SRGBColorSpace } from 'three-now';
+import { lean } from '../engine/textures';
 
 export const SHOPS = [
   ['KEDAI ROTI SURIA', '#7a3b12', '#fff3dc'],
@@ -181,6 +182,6 @@ export function paintSigns(): CanvasTexture {
   t.colorSpace = SRGBColorSpace;
   t.minFilter = LinearMipmapLinearFilter;
   t.magFilter = LinearFilter;
-  t.anisotropy = 8;
+  t.anisotropy = lean.most * 2;
   return t;
 }

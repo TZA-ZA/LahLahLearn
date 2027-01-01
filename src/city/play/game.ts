@@ -77,6 +77,7 @@ export class Game implements City {
   using: Ride | null = null;
   goalId: string | null = null;
   paused = false;
+  held = (): boolean => false;
   /** the clock of the traffic lights */
   clock = 3;
   private readonly marks: Marks;

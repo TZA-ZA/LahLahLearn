@@ -9,8 +9,8 @@ import { clamp, damp, lerp, smooth } from '../engine/maths';
 import { Probe } from '../engine/probe';
 import type { Quality } from '../engine/quality';
 import { Sparks } from '../engine/sparks';
-import { MIRROR_LAYER, Stage } from '../engine/stage';
-import { HalfPicture, loadScans, makeNoise } from '../engine/textures';
+import { drawAt, MIRROR_LAYER, order, Stage, stepOf } from '../engine/stage';
+import { HalfPicture, lean, loadScans, makeNoise } from '../engine/textures';
 import { Grass } from '../land/grass';
 import { Indoors } from '../home/indoors';
 import { Things } from '../home/things';
@@ -134,6 +134,8 @@ export class CityScene {
     readonly q: Quality,
   ) {
     r.autoClear = false;
+    r.setOpaqueSort(order);
+    lean.most = Math.min(q.lean, r.capabilities.getMaxAnisotropy());
     r.info.autoReset = false;
   }
 
@@ -365,6 +367,7 @@ export class CityScene {
     for (const { m, lo, hi, far } of this.pieces) {
       const dx = Math.max(lo[0]! - eye.x, 0, eye.x - hi[0]!),
         dz = Math.max(lo[2]! - eye.z, 0, eye.z - hi[2]!);
+      drawAt(m, stepOf(Math.hypot(dx, dz)));
       Stage.show(m, Math.hypot(dx, dz) < far && this.occ.sees(lo, hi));
     }
     this.ground.update(cam, q.name === 'light' ? 0.5 : q.name === 'cinema' ? 1 : 0.72);

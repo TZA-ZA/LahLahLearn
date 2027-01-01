@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { type Copy, Herd, View } from '../src/city/engine/herd';
 import { Occlusion } from '../src/city/engine/cull';
 import { get } from '../src/city/engine/load';
-import { Governor, LEVELS } from '../src/city/engine/quality';
-import { Stage } from '../src/city/engine/stage';
+import { Governor, LEVELS, levelNote, levelRead } from '../src/city/engine/quality';
+import { drawAt, LAST, order, Stage, stepOf } from '../src/city/engine/stage';
 import { Land } from '../src/city/land/height';
 import { Many } from '../src/city/move/look';
 import { CARS, carBody, wheel } from '../src/city/move/shapes';
@@ -161,8 +161,47 @@ describe('the speed control', () => {
     run(g, 24, 60);
     expect(tries()).toBeGreaterThan(first * 1.5);
   });
+  it('knows a browser that saves power from a slow chip: fewer dots would not help there', () => {
+    const g = new Governor(),
+      said = Array.from({ length: 4000 }, () => g.tick(1000 / 30, 15)).filter(x => x !== null);
+    expect(said).toEqual([]);
+    expect(g.size).toBe(1);
+    expect(g.held).toBe(true);
+    // the charger is back: all is quick, nothing is held any more
+    for (let n = 0; n < 300; n++) g.tick(1000 / 60, 15);
+    expect(g.held).toBe(false);
+  });
+  it('still helps a chip that needs the whole time', () => {
+    const g = new Governor(),
+      said = Array.from({ length: 600 }, () => g.tick(1000 / 30, 31)).filter(x => x !== null);
+    expect(said[0]).toBeLessThan(1);
+    expect(g.held).toBe(false);
+  });
+  it('remembers a lower level only for some days', () => {
+    const now = Date.UTC(2027, 0, 1),
+      day = 86_400_000;
+    expect(levelRead(levelNote(1, now), now + day)).toBe(1);
+    expect(levelRead(levelNote(1, now), now + 5 * day)).toBeNull();
+    for (const bad of [null, '', '1', '9@3', 'x@y']) expect(levelRead(bad, now)).toBeNull();
+  });
   it('draws less than half of the dots at every level', () => {
     for (const l of LEVELS) expect(l.inner ** 2).toBeLessThan(0.5);
+  });
+});
+
+describe('near things are drawn first', () => {
+  const thing = (id: number, look: number, step?: number, late = 0) => {
+    const object = { userData: {} as { near?: number } };
+    if (step !== undefined) drawAt(object, step);
+    return { id, renderOrder: late, material: { id: look }, object };
+  };
+  it('the land comes last, and things with holes after all others', () => {
+    const list = [thing(1, 3, LAST), thing(2, 9, stepOf(150)), thing(3, 7, 0), thing(4, 1), thing(5, 2, 0, 1), thing(6, 9, stepOf(3))];
+    expect(list.sort(order).map(t => t.id)).toEqual([3, 6, 4, 2, 1, 5]);
+  });
+  it('the same drawing rule stays together inside one step', () => {
+    const list = [thing(1, 5, 1), thing(2, 4, 1), thing(3, 5, 1), thing(4, 4, 1)];
+    expect(list.sort(order).map(t => t.id)).toEqual([2, 4, 1, 3]);
   });
 });
 

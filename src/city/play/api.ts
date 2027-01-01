@@ -26,6 +26,8 @@ export interface City {
   readonly busy: string | null;
   /** sits in a car, boat or plane */
   readonly riding: boolean;
+  /** the browser saves power and shows fewer pictures than the chip could draw */
+  held(): boolean;
   stop(): void;
   /** starts a skill for real life, or shows the way home first */
   skill(id: string): void;

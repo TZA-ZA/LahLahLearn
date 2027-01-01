@@ -23,7 +23,7 @@ import type { View } from '../engine/herd';
 import { get } from '../engine/load';
 import { clamp, pick, rng } from '../engine/maths';
 import { REACH, SHADOW_LAYER } from '../engine/shadows';
-import type { Stage } from '../engine/stage';
+import { drawAt, type Stage } from '../engine/stage';
 import { loadStack } from '../engine/textures';
 import { hex, type Rgb } from '../town/geo';
 import { Body } from './body';
@@ -251,6 +251,7 @@ export class Crowd {
           const mesh = new Mesh(g, mat);
           mesh.frustumCulled = false;
           mesh.visible = false;
+          drawAt(mesh, 0);
           stage.add(mesh, null);
           return { mesh, g, a, n: 0 };
         };
