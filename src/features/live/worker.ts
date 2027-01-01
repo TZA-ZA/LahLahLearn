@@ -1,7 +1,7 @@
 /* Makes Pip's voice away from the page, so that nothing on the screen stops while he thinks of how to say it. */
 import * as ort from 'onnxruntime-web/wasm';
 import { ALL, FILES } from './files';
-import { type Order, type Part, type Parts, RATE, Voice, wav } from './voice';
+import { howFine, type Order, type Part, type Parts, RATE, Voice, wav } from './voice';
 
 export type Ask = { t: 'open'; from: string } | { t: 'say'; id: number; order: Order } | { t: 'stop'; id: number };
 export type Tell =
@@ -17,6 +17,7 @@ const TRY = 'Hello! I am your learning buddy. Let us play and learn together.';
 const scope = self as unknown as { postMessage(m: Tell): void; onmessage: ((e: MessageEvent<Ask>) => void) | null },
   tell = (m: Tell): void => scope.postMessage(m);
 let voice: Voice | null = null,
+  steps = 5,
   stopped = -1,
   line: Promise<unknown> = Promise.resolve();
 
@@ -67,10 +68,16 @@ async function open(from: string): Promise<void> {
   voice = new Voice(parts, speakers, letters, (type, d, dims) => new ort.Tensor(type as 'float32', d as Float32Array, dims));
   // the first sentence is always slower, the second one shows how quick this device is
   const order: Order = { text: TRY, tongue: 'en', mood: 'plain', who: 'girl' };
-  await voice.say(order);
-  const from0 = performance.now(),
-    s = await voice.say(order);
-  tell({ t: 'ready', cost: (performance.now() - from0) / 1000 / (s!.wave.length / RATE) });
+  await voice.say(order, 2);
+  const time = async (n: number): Promise<[ms: number, secs: number]> => {
+      const a = performance.now(),
+        s = await voice!.say(order, n);
+      return [performance.now() - a, s!.wave.length / RATE];
+    },
+    [two, secs] = await time(2),
+    [four] = await time(4);
+  steps = howFine(two / 1000 / secs, four / 1000 / secs);
+  tell({ t: 'ready', cost: (two + ((four - two) / 2) * (steps - 2)) / 1000 / secs });
 }
 
 scope.onmessage = ({ data: m }) => {
@@ -83,7 +90,7 @@ scope.onmessage = ({ data: m }) => {
       try {
         // a moment to hear whether somebody said stop
         await new Promise(r => setTimeout(r));
-        const s = over() ? null : await voice!.say(m.order, 5, over);
+        const s = over() ? null : await voice!.say(m.order, steps, over);
         sound = s && s.wave.length ? wav(s) : null;
       } catch (e) {
         console.warn('voice', e);

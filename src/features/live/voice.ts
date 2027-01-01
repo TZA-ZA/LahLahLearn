@@ -276,6 +276,13 @@ export class Voice {
   }
 }
 
+/** More steps make the voice finer, and a child waits longer. Two and four steps were timed (work for a second of speech);
+    this many keep the work at about half of the speaking time. Three are always needed for clear words. */
+export function howFine(two: number, four: number): number {
+  const one = Math.max(1e-3, (four - two) / 2);
+  return Math.max(3, Math.min(6, Math.floor((0.55 - (two - 2 * one)) / one)));
+}
+
 /** A sound file. Played at a higher rate than it was made, the voice sits higher. */
 export function wav({ wave, height }: Sound): Blob {
   const view = new DataView(new ArrayBuffer(44 + wave.length * 2)),

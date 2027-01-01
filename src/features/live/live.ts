@@ -45,10 +45,22 @@ interface Device {
   /** in GB; not every browser tells */
   memory: number | undefined;
   saves: boolean;
+  /** on battery, and not much is left */
+  low: boolean;
   slow: boolean;
   /** the browser has everything that is needed */
   able: boolean;
 }
+const battery = { low: false };
+if (typeof navigator !== 'undefined' && 'getBattery' in navigator)
+  void (navigator as unknown as { getBattery(): Promise<EventTarget & { charging: boolean; level: number }> })
+    .getBattery()
+    .then(b => {
+      const look = (): void => void (battery.low = !b.charging && b.level < 0.25);
+      look();
+      for (const e of ['chargingchange', 'levelchange']) b.addEventListener(e, look);
+    })
+    .catch(() => undefined);
 export const device = (): Device => {
   const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
   let slow = false;
@@ -62,13 +74,14 @@ export const device = (): Device => {
     cores: n.hardwareConcurrency || 2,
     memory: n.deviceMemory,
     saves: !!n.connection?.saveData || /2g|3g/.test(n.connection?.effectiveType ?? ''),
+    low: battery.low,
     slow,
     able: 'Worker' in window && 'WebAssembly' in window && 'caches' in window && !!globalThis.crypto?.subtle,
   };
 };
 /** May the files come? A phone, a small laptop or a slow line never loads them unasked. */
 export const fits = (w: Wish, d: Device): boolean =>
-  d.able && w !== 'off' && (w === 'on' || (!d.touch && d.cores >= 6 && (d.memory ?? 8) >= 8 && !d.saves && !d.slow));
+  d.able && w !== 'off' && (w === 'on' || (!d.touch && d.cores >= 6 && (d.memory ?? 8) >= 8 && !d.saves && !d.low && !d.slow));
 
 export const liveReady = (): boolean => state.step === 'ready' && wish() !== 'off';
 

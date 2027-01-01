@@ -7,7 +7,7 @@ import { FILES } from '../src/features/live/files';
 import { type device, fits } from '../src/features/live/live';
 import { nameless } from '../src/features/live/nameless';
 import { inWords, spokenAs } from '../src/features/live/spoken';
-import { FEEL, type Part, type Parts, RATE, Voice, wav } from '../src/features/live/voice';
+import { FEEL, howFine, type Part, type Parts, RATE, Voice, wav } from '../src/features/live/voice';
 import { appPolicy } from '../tools/headers';
 
 describe('what is said', () => {
@@ -65,12 +65,12 @@ describe('what is said', () => {
 });
 
 describe('the large files', () => {
-  const mac: ReturnType<typeof device> = { touch: false, cores: 8, memory: 8, saves: false, slow: false, able: true };
+  const mac: ReturnType<typeof device> = { touch: false, cores: 8, memory: 8, saves: false, low: false, slow: false, able: true };
   it('come by themselves only to a quick computer', () => {
     expect(fits('auto', mac)).toBe(true);
     // Safari does not tell how much memory there is
     expect(fits('auto', { ...mac, memory: undefined })).toBe(true);
-    for (const less of [{ touch: true }, { cores: 4 }, { memory: 4 }, { saves: true }, { slow: true }, { able: false }])
+    for (const less of [{ touch: true }, { cores: 4 }, { memory: 4 }, { saves: true }, { low: true }, { slow: true }, { able: false }])
       expect(fits('auto', { ...mac, ...less }), JSON.stringify(less)).toBe(false);
   });
   it('a grown-up can have them on a phone, or not at all', () => {
@@ -104,6 +104,13 @@ describe('the voice', () => {
         expect(mix.reduce((s, x) => s + x[1], 0)).toBeCloseTo(1);
       }
     }
+  });
+  it('takes as many steps as the device can make in good time', () => {
+    // work for a second of speech with two and with four steps
+    expect(howFine(0.1, 0.16)).toBe(6);
+    expect(howFine(0.24, 0.44)).toBe(5);
+    expect(howFine(0.3, 0.6)).toBe(3);
+    expect(howFine(0.9, 1.7)).toBe(3);
   });
   it('says a sentence nobody has recorded', async () => {
     const at = 'public/voice-live/',
