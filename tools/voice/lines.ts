@@ -22,6 +22,8 @@ import { ANIMALS, animals, many, nameOf } from '../../src/features/pip/animals';
 import { type Page, readBook } from '../../src/features/pip/search';
 import * as play from '../../src/features/play3d/rounds';
 import { FEELINGS, STORIES, teller } from '../../src/features/stories/data';
+import { answer as gameAnswer, start as startGame } from '../../src/features/pip/games';
+import type { Reply } from '../../src/features/pip/types';
 import { SKILLS } from '../../src/city/home/skills';
 import { LESSONS } from '../../src/city/play/lessons';
 import { customers, shopping } from '../../src/city/play/jobs';
@@ -208,8 +210,28 @@ export async function spokenLines(): Promise<Spoken[]> {
     const book = /([a-z]+)\.txt$/.exec(f)![1]!;
     for (const p of readBook(book, await load()) as Page[]) add('pip-' + book, p.say[0], p.next[0], p.more[0]);
   }
-  if (process.env.VOICE_CITY) city(add);
+  pipGames(add);
+  city(add);
   return [...out.values()];
+}
+
+/** Pip's quiz, riddles and small sums: every question with its hint, a wrong answer and the right one. */
+function pipGames(add: (pack: string, ...texts: (string | undefined)[]) => void): void {
+  for (const name of ['quiz', 'riddle', 'sums'] as const)
+    for (const level of name === 'sums' ? [0, 1] : [0, 1, 2, 3])
+      for (let i = 0; i < 160; i++) {
+        let r: Reply | null = startGame(name, 0, level);
+        for (let n = 0; r && n < 24; n++) {
+          const w = r.wait;
+          add('pip-games', r.text, ...(r.choices ?? []).map(c => c.text));
+          if (!w || (w.kind !== 'number' && w.kind !== 'word')) break;
+          const right = w.kind === 'number' ? String(w.answer) : w.show[0],
+            hint = gameAnswer('skip', w, 0),
+            tell = hint?.wait && gameAnswer('skip', hint.wait, 0);
+          add('pip-games', hint?.text, tell?.text);
+          r = gameAnswer(right, w, 0);
+        }
+      }
 }
 
 /** The 3D City: its words, the skills for real life, the lessons, and what is said at the jobs. */

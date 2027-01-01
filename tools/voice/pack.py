@@ -10,7 +10,7 @@ MOST = 420_000
 
 def silence(ms: int) -> bytes:
     return subprocess.run(
-        ['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(ms / 1000), '-c:a', 'libmp3lame', '-b:a', '32k',
+        ['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(ms / 1000), '-c:a', 'libmp3lame', '-b:a', '40k',
          '-write_xing', '0', '-id3v2_version', '0', '-f', 'mp3', '-'], capture_output=True, check=True).stdout  # fmt: skip
 
 
@@ -21,7 +21,7 @@ def base36(n: int) -> str:
 
 def main() -> None:
     lines, cache, to = sys.argv[1:4]
-    by: dict[str, list[tuple[str, bytes]]] = {'common': [('breath', silence(170))]}
+    by: dict[str, list[tuple[str, bytes]]] = {'common': [('breath', silence(240))]}
     gone = 0
     for x in json.load(open(lines, encoding='utf8')):
         f = f"{cache}/{x['id']}.mp3"

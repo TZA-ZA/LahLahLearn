@@ -42,11 +42,12 @@ const PIC: Record<string, Three> = {
 }; // prettier-ignore
 const pic = (id: string, l: L): Choice => ({ text: PIC[id]![l], pic: id });
 
+/* in English the answer is a sentence of its own, so that its recording fits behind every cheer */
 const YES: Three[] = [
   ['Yes! {a}.', 'Ya! {a}.', '对了！{a}。'],
-  ['Right, {a}.', 'Betul, {a}.', '没错，{a}。'],
-  ['You got it: {a}.', 'Tepat: {a}.', '答对了：{a}。'],
-  ['{a}, well thought!', '{a}, bagus fikiran kamu!', '{a}，想得真好！'],
+  ['Right! {a}.', 'Betul, {a}.', '没错，{a}。'],
+  ['You got it! {a}.', 'Tepat: {a}.', '答对了：{a}。'],
+  ['Well thought! {a}.', '{a}, bagus fikiran kamu!', '{a}，想得真好！'],
 ];
 const SOFT: Three[] = [
   ['Not this one. {h} Try once more.', 'Bukan yang ini. {h} Cuba sekali lagi.', '不是这个。{h}再试一次。'],
@@ -545,7 +546,7 @@ export function answer(text: string, wait: Wait, l: L): Reply | null {
       kind: 'game',
       sure: 1,
       text: idk
-        ? fill(l, ['Here is a hint: {h}', 'Ini petunjuk: {h}', '给你一个提示：{h}'], { h: help })
+        ? fill(l, ['Here is a hint. {h}', 'Ini petunjuk: {h}', '给你一个提示：{h}'], { h: help })
         : fill(l, take(SOFT), { h: help }),
       wait: { ...wait, tries },
       choices,
