@@ -59,6 +59,7 @@ const FOLDERS: Record<string, string> = {
 const Q = `'((?:[^'\\\\\\n]|\\\\.)*)'|"((?:[^"\\\\\\n]|\\\\.)*)"`,
   THREE = new RegExp(`\\[\\s*(?:${Q})\\s*,\\s*(?:${Q})\\s*,\\s*(?:${Q})\\s*,?\\s*\\]`, 'g'),
   T = new RegExp(`\\bt\\(\\s*(?:${Q})\\s*[,)]`, 'g');
+const KEY = new RegExp(`^\\s*(?:${Q})\\s*:\\s*\\[`, 'gm');
 const un = (s: string) => s.replace(/\\(['"\\])/g, '$1');
 
 export async function spokenLines(): Promise<Spoken[]> {
@@ -140,6 +141,7 @@ export async function spokenLines(): Promise<Spoken[]> {
     add('world-' + w.g, w.n, ...w.slides.map(x => x[1]));
     for (const [p, r, ws] of w.qs as [string, string, string[]][]) quiz('world-' + w.g, p, r, ws);
   }
+  add('world-goals', 'Which goal is this?');
   for (const g of SDG as [number, string, string, string][]) add('world-goals', g[1], g[2], 'I can: ' + g[3]);
   for (const d of Object.values(DISC as Record<string, { n: string; items: () => { say: string }[] }>))
     add('look', d.n, ...d.items().map(x => x.say));
@@ -202,6 +204,12 @@ export async function spokenLines(): Promise<Spoken[]> {
       const s = un(m[1] ?? m[2] ?? '');
       if (/[.!?]$/.test(s)) add(pack, s);
     }
+    // the lists of words with their translations: whole sentences, and what is said while breathing
+    if (/\/strings\.ts$/.test(f))
+      for (const m of text.matchAll(KEY)) {
+        const s = un(m[1] ?? m[2] ?? '');
+        if (/[.!?]$|^(?:Breathe (?:in|out)|Hold tight|Let go|Hold|Rest)$/.test(s)) add(pack, s);
+      }
   }
 
   /* Pip's books: what he says, one sentence at a time */
@@ -223,12 +231,12 @@ function pipGames(add: (pack: string, ...texts: (string | undefined)[]) => void)
         let r: Reply | null = startGame(name, 0, level);
         for (let n = 0; r && n < 24; n++) {
           const w = r.wait;
-          add('pip-games', r.text, ...(r.choices ?? []).map(c => c.text));
+          add(`pip-${name}`, r.text, ...(r.choices ?? []).map(c => c.text));
           if (!w || (w.kind !== 'number' && w.kind !== 'word')) break;
           const right = w.kind === 'number' ? String(w.answer) : w.show[0],
             hint = gameAnswer('skip', w, 0),
             tell = hint?.wait && gameAnswer('skip', hint.wait, 0);
-          add('pip-games', hint?.text, tell?.text);
+          add(`pip-${name}`, hint?.text, tell?.text);
           r = gameAnswer(right, w, 0);
         }
       }

@@ -72,7 +72,7 @@ function pack(i: number): Promise<Pack | null> {
       return null;
     });
   open.set(i, p);
-  if (open.size > 16) open.delete(open.keys().next().value!);
+  if (open.size > 24) open.delete(open.keys().next().value!);
   return p;
 }
 /** Gets the voice of a lesson or a story ready while its first picture is being looked at. */
