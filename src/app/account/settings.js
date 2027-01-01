@@ -174,7 +174,7 @@ function voxCard() {
     );
   }
   const more = Object.keys(VOX).filter(k => !['device', 'kokoro'].includes(k));
-  return `<div class="card stack" style="gap:14px"><div class="stack" style="gap:2px"><b>Voice</b><span class="muted small">Used whenever the app reads aloud: questions, feelings, hand signs and your buddy.</span></div>
+  return `<div class="card stack" style="gap:14px"><div class="stack" style="gap:2px"><b>Voice</b><span class="muted small">Used whenever the app reads aloud: questions, feelings, hand signs and your buddy.</span><span class="muted small">All these voices are made by a computer. Nobody is speaking live.</span></div>
    <div class="g3" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${tile('girl', girl, 'Happy girl', 'Soft and warm')}${tile('boy', boy, 'Happy boy', 'Bright and playful')}${tile('device', dev, 'Device voice', 'Built in, works offline')}</div>
    ${girl || boy ? liveRow() : ''}
    <div class="row" style="gap:10px"><button class="btn sm" id="voxTest">${ic('vol', 16)} Test this voice</button><span class="muted small" id="voxMsg" role="status"></span></div>

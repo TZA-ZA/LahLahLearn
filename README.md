@@ -51,4 +51,4 @@ Thant Zaw Aung, Fatima Abdullah and Chelsea Choo Minshe, students at Sunway Univ
 
 ## Made with
 
-React, three.js, Leaflet, supabase-js and MediaPipe. Fonts: Lexend, Fredoka and Patrick Hand (SIL Open Font License). Maps: OpenStreetMap. Pip's recorded voice was made with Kokoro (Apache 2.0). Please report security problems as described in [SECURITY.md](SECURITY.md).
+React, three.js, Leaflet, supabase-js and MediaPipe. Fonts: Lexend, Fredoka and Patrick Hand (SIL Open Font License). Maps: OpenStreetMap. Pip's voice is made by a computer with Supertonic 3 (model: BigScience Open RAIL-M, see [public/voice-live](public/voice-live/NOTICE.txt)) and ONNX Runtime (MIT); the boy's recordings were made with Kokoro (Apache 2.0). Please report security problems as described in [SECURITY.md](SECURITY.md).

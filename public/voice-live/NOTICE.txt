@@ -1,0 +1,12 @@
+The voice in this folder
+
+The .bin files are the speech model Supertonic 3, Copyright (c) 2026 Supertone Inc., under the BigScience Open RAIL-M
+License (LICENSE.txt in this folder). Whoever uses or passes on these files has to keep to the use restrictions in
+paragraph 5 and Attachment A of that licence, and has to pass them on too.
+
+Changes: the sherpa-onnx project (https://github.com/k2-fsa/sherpa-onnx) turned the weights into 8-bit numbers. For this
+app the files were cut into parts of at most 24 MB, and nothing in them was changed.
+
+Speech made with this model is made by a computer. The app says so where the voice is chosen.
+
+engine.wasm is ONNX Runtime Web 1.31.1, Copyright (c) Microsoft Corporation, under the MIT License.

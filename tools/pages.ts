@@ -210,7 +210,8 @@ ${FAQ.map(f => `<details><summary>${esc(f[0]!)}</summary><p>${esc(f[1]!)}</p></d
 <ul><li>Fonts: Fredoka, Lexend and Patrick Hand, each under the SIL Open Font License 1.1.</li>
 <li>Some pictures are adapted from <a href="https://openmoji.org/" rel="noopener">OpenMoji</a>, licensed CC BY-SA 4.0. The adapted pictures are shared under the same licence.</li>
 <li>Maps and places: <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> and its contributors.</li>
-<li>Open-source software in the app: React, three.js, Leaflet, supabase-js and MediaPipe. The recorded voices were made with Kokoro.</li>
+<li>Open-source software in the app: React, three.js, Leaflet, supabase-js and MediaPipe.</li>
+<li>Pip’s voice is made by a computer, with Supertonic 3 by Supertone Inc. (<a href="../voice-live/LICENSE.txt">BigScience Open RAIL-M licence</a>, whose use restrictions also apply to everyone who takes the voice files from this site) and ONNX Runtime (MIT). The boy’s recordings were made with Kokoro (Apache 2.0).</li>
 <li>The official Global Goals names and logos belong to the United Nations. Our goal tiles use our own colours.</li></ul>`,
   data: [
     ORG,
