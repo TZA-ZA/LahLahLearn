@@ -7,6 +7,12 @@ import { clamp, damp, rng, turn as way } from '../engine/maths';
 import { Many } from '../move/look';
 import type { World } from '../move/world';
 
+/** Is it drawn? Not when it is far away, and not when it stands right in front of the camera: there it would only be a
+    large brown shape that hides the child. */
+export const shown = (b: { x: number; y: number; z: number }, eye: { x: number; y: number; z: number }): boolean => {
+  const d = Math.hypot(b.x - eye.x, b.z - eye.z);
+  return d < 120 && Math.hypot(d, b.y + 0.4 - eye.y) > 1.6;
+};
 export interface Beast {
   x: number;
   y: number;
@@ -134,7 +140,7 @@ export class Animals {
     this.dogs.begin();
     this.flock.begin();
     const put = (many: Many, b: Beast, legs: number, swing: number, nod: number): void => {
-      if (Math.hypot(b.x - eye.x, b.z - eye.z) > 120) return;
+      if (!shown(b, eye)) return;
       this.m.makeRotationY(b.turn);
       if (nod) this.m.multiply(this.tip.makeRotationX(nod));
       this.m.setPosition(b.x, b.y, b.z);

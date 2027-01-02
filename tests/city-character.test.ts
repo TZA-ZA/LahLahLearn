@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Traffic } from '../src/city/move/traffic';
 import type { World } from '../src/city/move/world';
+import { shown } from '../src/city/people/animals';
 import { Body } from '../src/city/people/body';
 import { BOATS } from '../src/city/move/shapes';
 import { HAIR_OF } from '../src/city/people/crowd';
@@ -436,5 +437,14 @@ describe('the file with the people', () => {
             if (b.readUInt16LE(4 + top + at + k * 2) >= i.corners) throw new Error(`${i.name}: a face without a corner`);
       }
     }
+  });
+});
+
+describe('the animals', () => {
+  it('are not drawn right in front of the camera, where they would hide the child', () => {
+    const eye = { x: 0, y: 1, z: 0 };
+    expect(shown({ x: 0.9, y: 0, z: 0.3 }, eye)).toBe(false);
+    expect(shown({ x: 1.9, y: 0, z: 0.3 }, eye)).toBe(true);
+    expect(shown({ x: 130, y: 0, z: 0 }, eye)).toBe(false);
   });
 });
